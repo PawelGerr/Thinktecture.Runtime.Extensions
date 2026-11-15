@@ -174,7 +174,7 @@ public class TTRESG084_TypeMustNotBeAbstractOrClosed
    public async Task Should_not_trigger_when_regular_union_is_abstract()
    {
       await VerifyAsync("""
-                           [Union]
+                           [RegularUnion]
                            public abstract partial class TestUnion
                            {
                               private TestUnion()

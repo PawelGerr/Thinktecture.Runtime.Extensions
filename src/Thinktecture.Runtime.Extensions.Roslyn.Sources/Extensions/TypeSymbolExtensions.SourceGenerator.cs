@@ -168,9 +168,10 @@ public static partial class TypeSymbolExtensions
           || namedType.Arity != 0)
          return false;
 
+      // The arm 'NAME' is the non-generic UnionAttribute.
       return attributeType is
       {
-         Name: Constants.Attributes.Union.NAME,
+         Name: Constants.Attributes.Union.NAME_REGULAR or Constants.Attributes.Union.NAME,
          ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true }
       };
    }
@@ -182,7 +183,7 @@ public static partial class TypeSymbolExtensions
 
       return attributeType is
       {
-         Name: Constants.Attributes.Union.NAME or Constants.Attributes.Union.NAME_AD_HOC,
+         Name: Constants.Attributes.Union.NAME_REGULAR or Constants.Attributes.Union.NAME or Constants.Attributes.Union.NAME_AD_HOC,
          ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true }
       };
    }
@@ -205,7 +206,8 @@ public static partial class TypeSymbolExtensions
          Name: Constants.Attributes.SmartEnum.NAME
          or Constants.Attributes.ValueObject.KEYED_NAME
          or Constants.Attributes.ValueObject.COMPLEX_NAME
-         or Constants.Attributes.Union.NAME         // both regular and generic ad-hoc
+         or Constants.Attributes.Union.NAME_REGULAR // regular
+         or Constants.Attributes.Union.NAME         // 'UnionAttribute': generic ad-hoc and non-generic regular
          or Constants.Attributes.Union.NAME_AD_HOC, // non-generic ad-hoc
          ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true }
       };

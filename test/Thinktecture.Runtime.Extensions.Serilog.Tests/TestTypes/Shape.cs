@@ -1,6 +1,6 @@
 namespace Thinktecture.Runtime.Tests.TestTypes;
 
-[Union]
+[RegularUnion]
 public partial class Shape
 {
    public sealed class Circle : Shape;

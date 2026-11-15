@@ -20,7 +20,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public closed partial record TestUnion
             {
                public sealed record Child1(string Name) : TestUnion;
@@ -28,7 +28,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """ + CSharp15Polyfills.Source;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -43,13 +43,13 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
             public closed partial class ApiResponse
             {
                public sealed class Success : ApiResponse;
 
-               [Union]
+               [RegularUnion]
                public closed partial class Failure : ApiResponse
                {
                   public sealed class NotFound : Failure;
@@ -58,7 +58,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """ + CSharp15Polyfills.Source;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.ApiResponse.RegularUnion.g.cs",
@@ -77,12 +77,12 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public closed partial class ApiResponse
             {
                public sealed class Success : ApiResponse;
 
-               [Union]
+               [RegularUnion]
                public partial class Failure : ApiResponse
                {
                   public sealed class NotFound : Failure;
@@ -91,7 +91,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """ + CSharp15Polyfills.Source;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value.Should().NotContain("abstract partial");
       outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.Failure.RegularUnion.g.cs")).Value.Should().Contain("abstract partial class Failure");
@@ -110,7 +110,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion;
@@ -120,7 +120,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             public closed partial class TestUnion;
          }
          """ + CSharp15Polyfills.Source;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       var output = outputs.Should().ContainSingle().Which.Value;
       output.Should().Contain("partial class TestUnion :");
@@ -136,7 +136,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [ObjectFactory<string>]
             public closed partial class TestUnion
             {
@@ -151,7 +151,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """ + CSharp15Polyfills.Source;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       var output = outputs.Should().ContainSingle().Which.Value;
       output.Should().Contain("partial class TestUnion :");
@@ -165,7 +165,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
          _SOURCE_WITHOUT_CLOSED,
          _SOURCE_WITH_CLOSED,
          ".RegularUnion",
-         typeof(UnionAttribute).Assembly);
+         typeof(RegularUnionAttribute).Assembly);
 
       var output = outputs.Should().ContainSingle().Which.Value;
       output.Should().Contain("partial class TestUnion :");
@@ -179,7 +179,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
          _SOURCE_WITH_CLOSED,
          _SOURCE_WITHOUT_CLOSED,
          ".RegularUnion",
-         typeof(UnionAttribute).Assembly);
+         typeof(RegularUnionAttribute).Assembly);
 
       outputs.Should().ContainSingle().Which.Value.Should().Contain("abstract partial class TestUnion :");
    }
@@ -191,7 +191,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
       namespace Thinktecture.Tests
       {
-         [Union]
+         [RegularUnion]
          public partial class TestUnion
          {
             public sealed class Child1 : TestUnion;
@@ -208,7 +208,7 @@ public class CSharp15RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
       namespace Thinktecture.Tests
       {
-         [Union]
+         [RegularUnion]
          public partial class TestUnion
          {
             public sealed class Child1 : TestUnion;

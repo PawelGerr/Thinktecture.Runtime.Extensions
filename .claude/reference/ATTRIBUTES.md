@@ -218,16 +218,18 @@ AdHocUnionAttribute(Type t1, Type t2, Type? t3 = null, Type? t4 = null, Type? t5
 
 **Inherits all properties from `UnionAttributeBase`** (see above).
 
-### UnionAttribute (Regular, Inheritance-Based)
+### RegularUnionAttribute (Regular, Inheritance-Based)
 
 For inheritance-based unions with derived types.
+
+The non-generic `UnionAttribute` has the same properties and generates the same code. `RegularUnionAttribute` is the recommended attribute; the analyzer reports the suggestion TTRESG1002 with a code fix on `[Union]`.
 
 **Targets**: `class`
 
 **Constructor**:
 
 ```csharp
-UnionAttribute()
+RegularUnionAttribute()
 ```
 
 **Properties**:
@@ -249,7 +251,7 @@ UnionAttribute()
 
 ```csharp
 // Default mode (backward compatible)
-[Union]
+[RegularUnion]
 public partial class ApiResponse
 {
    public sealed class Success : ApiResponse;
@@ -263,7 +265,7 @@ public partial class ApiResponse
 // Generated parameter names: success, failureNotFound
 
 // Simple mode (shorter names)
-[Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+[RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
 public partial class ApiResponse
 {
    public sealed class Success : ApiResponse;

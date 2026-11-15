@@ -254,6 +254,7 @@ public class MyGeneratorTests : SourceGeneratorTestsBase
 - `SmartEnumAttribute<T>`
 - `ValueObjectAttribute<T>`
 - `ComplexValueObjectAttribute`
+- `RegularUnionAttribute`
 - `UnionAttribute<T1, T2>`
 - `AdHocUnionAttribute`
 - `ObjectFactoryAttribute<T>`

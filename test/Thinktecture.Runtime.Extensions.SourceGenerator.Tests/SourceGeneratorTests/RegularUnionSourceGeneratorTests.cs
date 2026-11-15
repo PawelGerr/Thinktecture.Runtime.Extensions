@@ -19,7 +19,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -28,7 +28,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -43,7 +43,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -54,7 +54,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -69,7 +69,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public sealed record Success(T Value) : Result<T>
@@ -83,7 +83,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -98,7 +98,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public sealed record Success(T Value) : Result<T>
@@ -112,7 +112,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -127,7 +127,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -138,7 +138,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -153,7 +153,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(ConversionFromValue = ConversionOperatorsGeneration.None)]
+            [RegularUnion(ConversionFromValue = ConversionOperatorsGeneration.None)]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -162,7 +162,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -177,7 +177,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public required string Property { get; set; }
@@ -188,7 +188,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -203,7 +203,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public required string Field;
@@ -214,7 +214,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -229,7 +229,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>
@@ -241,7 +241,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -256,7 +256,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>
@@ -268,7 +268,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -284,7 +284,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1(IReadOnlyList<string> List) : TestUnion;
@@ -293,7 +293,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -309,14 +309,14 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1(TestUnion Value) : TestUnion;
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -332,7 +332,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class Child1 : TestUnion
@@ -346,7 +346,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -362,7 +362,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class Child1 : TestUnion
@@ -376,7 +376,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -394,14 +394,14 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
             public class BaseClass;
 
-            [Union]
+            [RegularUnion]
             public partial class TestUnion : BaseClass
             {
                public class Child1(BaseClass value) : TestUnion;
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -416,7 +416,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -430,7 +430,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -445,7 +445,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(ConversionFromValue = ConversionOperatorsGeneration.Explicit)]
+            [RegularUnion(ConversionFromValue = ConversionOperatorsGeneration.Explicit)]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -459,7 +459,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs");
@@ -474,7 +474,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record Result<T>
             {
                public partial record Success(T Value) : Result<T>;
@@ -482,7 +482,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                public partial record Failure(string Error) : Result<T>;
             }
 
-            [Union]
+            [RegularUnion]
             public partial record Result
             {
                public partial record Success : Result;
@@ -491,7 +491,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Result`1.RegularUnion.g.cs",
@@ -507,7 +507,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public string Name { get; }
@@ -523,7 +523,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -538,7 +538,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion;
@@ -547,7 +547,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -562,7 +562,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion;
@@ -574,7 +574,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -589,14 +589,14 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class _1TestUnionWithSpecialChars
             {
                public sealed class _1Test : _1TestUnionWithSpecialChars;
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests._1TestUnionWithSpecialChars.RegularUnion.g.cs");
@@ -611,14 +611,14 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(SwitchMapStateParameterName = "context")]
+            [RegularUnion(SwitchMapStateParameterName = "context")]
             public partial class TestUnion
             {
                public sealed class Test : TestUnion;
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -633,13 +633,13 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       outputs.Should().BeEmpty();
    }
@@ -653,14 +653,14 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class OnlyChild : TestUnion;
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -675,7 +675,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(Child1)])]
             public partial class TestUnion
             {
@@ -685,7 +685,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -700,7 +700,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(Child1)])]
             [UnionSwitchMapOverload(StopAt = [typeof(Child1), typeof(Child2)])]
             public partial class TestUnion
@@ -711,7 +711,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -726,7 +726,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -744,7 +744,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -759,7 +759,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -777,7 +777,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -792,7 +792,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -806,7 +806,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -821,7 +821,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -835,7 +835,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -850,7 +850,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -864,7 +864,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -879,7 +879,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class Level1 : TestUnion
@@ -902,7 +902,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -917,7 +917,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class Branch1 : TestUnion
@@ -942,7 +942,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -957,7 +957,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public abstract class AbstractChild : TestUnion
@@ -973,7 +973,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -988,7 +988,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class SealedChild(string Value) : TestUnion;
@@ -1004,7 +1004,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1019,7 +1019,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -1033,7 +1033,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1048,7 +1048,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -1062,7 +1062,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1077,7 +1077,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -1092,7 +1092,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1107,7 +1107,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -1121,7 +1121,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1136,7 +1136,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -1150,7 +1150,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1165,7 +1165,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(SwitchMethods = SwitchMapMethodsGeneration.None)]
+            [RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.None)]
             public partial class TestUnion
             {
                public sealed class Child1(string Value) : TestUnion;
@@ -1173,7 +1173,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1188,7 +1188,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(MapMethods = SwitchMapMethodsGeneration.None)]
+            [RegularUnion(MapMethods = SwitchMapMethodsGeneration.None)]
             public partial class TestUnion
             {
                public sealed class Child1(string Value) : TestUnion;
@@ -1196,7 +1196,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1211,7 +1211,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(SwitchMethods = SwitchMapMethodsGeneration.None, MapMethods = SwitchMapMethodsGeneration.None)]
+            [RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.None, MapMethods = SwitchMapMethodsGeneration.None)]
             public partial class TestUnion
             {
                public sealed class Child1(string Value) : TestUnion;
@@ -1219,7 +1219,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1234,7 +1234,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                internal sealed class InternalChild(string Value) : TestUnion;
@@ -1242,7 +1242,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1262,7 +1262,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                public string BaseProperty { get; set; } = "";
             }
 
-            [Union]
+            [RegularUnion]
             public partial class TestUnion : BaseClass
             {
                public sealed class Child1(string Value) : TestUnion;
@@ -1270,7 +1270,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1285,7 +1285,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1 : TestUnion
@@ -1311,7 +1311,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1326,7 +1326,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1(string Value) : TestUnion;
@@ -1337,7 +1337,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1354,7 +1354,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1(string? Value) : TestUnion;
@@ -1362,7 +1362,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1377,7 +1377,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class Child1(int? Value) : TestUnion;
@@ -1385,7 +1385,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1400,7 +1400,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class L1 : TestUnion
@@ -1427,7 +1427,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -1444,7 +1444,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
             public partial class Container
             {
-               [Union]
+               [RegularUnion]
                public partial record Result
                {
                   public sealed record Success : Result;
@@ -1453,7 +1453,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Container.Result.RegularUnion.g.cs");
@@ -1468,12 +1468,12 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class ApiResponse
             {
                public sealed class Success : ApiResponse;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class Failure : ApiResponse
                {
                   private Failure() { }
@@ -1484,7 +1484,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.ApiResponse.RegularUnion.g.cs",
@@ -1500,12 +1500,12 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             public partial class ApiResponse
             {
                public sealed class Success : ApiResponse;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class Failure : ApiResponse
                {
                   private Failure() { }
@@ -1516,7 +1516,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.ApiResponse.RegularUnion.g.cs",
@@ -1532,17 +1532,17 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class Response
             {
                public sealed class Success : Response;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class ErrorCategory : Response
                {
                   private ErrorCategory() { }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ClientError : ErrorCategory
                   {
                      private ClientError() { }
@@ -1551,7 +1551,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                      public sealed class NotFound : ClientError;
                   }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ServerError : ErrorCategory
                   {
                      private ServerError() { }
@@ -1563,7 +1563,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Response.RegularUnion.g.cs",
@@ -1581,17 +1581,17 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             public partial class Response
             {
                public sealed class Success : Response;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class ErrorCategory : Response
                {
                   private ErrorCategory() { }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ClientError : ErrorCategory
                   {
                      private ClientError() { }
@@ -1600,7 +1600,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                      public sealed class NotFound : ClientError;
                   }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ServerError : ErrorCategory
                   {
                      private ServerError() { }
@@ -1612,7 +1612,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Response.RegularUnion.g.cs",
@@ -1630,7 +1630,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class DeepNested
             {
                public class Level1 : DeepNested
@@ -1654,7 +1654,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.DeepNested.RegularUnion.g.cs");
@@ -1669,7 +1669,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             public partial class DeepNested
             {
                public class Level1 : DeepNested
@@ -1693,7 +1693,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.DeepNested.RegularUnion.g.cs");
@@ -1708,18 +1708,18 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(ErrorCategory)])]
             public partial class Response
             {
                public sealed class Success : Response;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class ErrorCategory : Response
                {
                   private ErrorCategory() { }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ClientError : ErrorCategory
                   {
                      private ClientError() { }
@@ -1728,7 +1728,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                      public sealed class NotFound : ClientError;
                   }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ServerError : ErrorCategory
                   {
                      private ServerError() { }
@@ -1740,7 +1740,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Response.RegularUnion.g.cs",
@@ -1758,18 +1758,18 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             [UnionSwitchMapOverload(StopAt = [typeof(ErrorCategory)])]
             public partial class Response
             {
                public sealed class Success : Response;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class ErrorCategory : Response
                {
                   private ErrorCategory() { }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ClientError : ErrorCategory
                   {
                      private ClientError() { }
@@ -1778,7 +1778,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                      public sealed class NotFound : ClientError;
                   }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ServerError : ErrorCategory
                   {
                      private ServerError() { }
@@ -1790,7 +1790,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Response.RegularUnion.g.cs",
@@ -1808,19 +1808,19 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             [UnionSwitchMapOverload(StopAt = [typeof(ErrorCategory)])]
             [UnionSwitchMapOverload(StopAt = [typeof(ErrorCategory.ClientError), typeof(ErrorCategory.ServerError)])]
             public partial class Response
             {
                public sealed class Success : Response;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class ErrorCategory : Response
                {
                   private ErrorCategory() { }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ClientError : ErrorCategory
                   {
                      private ClientError() { }
@@ -1829,7 +1829,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
                      public sealed class NotFound : ClientError;
                   }
 
-                  [Union]
+                  [RegularUnion]
                   public abstract partial class ServerError : ErrorCategory
                   {
                      private ServerError() { }
@@ -1841,7 +1841,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Response.RegularUnion.g.cs",
@@ -1859,13 +1859,13 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class MixedResponse
             {
                public sealed class Success(string Value) : MixedResponse;
                public sealed class Pending : MixedResponse;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class Error : MixedResponse
                {
                   private Error() { }
@@ -1878,7 +1878,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.MixedResponse.RegularUnion.g.cs",
@@ -1894,13 +1894,13 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             public partial class MixedResponse
             {
                public sealed class Success(string Value) : MixedResponse;
                public sealed class Pending : MixedResponse;
 
-               [Union]
+               [RegularUnion]
                public abstract partial class Error : MixedResponse
                {
                   private Error() { }
@@ -1913,7 +1913,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.MixedResponse.RegularUnion.g.cs",
@@ -1929,7 +1929,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             public partial class _TestUnion
             {
                public class _Category : _TestUnion
@@ -1944,7 +1944,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests._TestUnion.RegularUnion.g.cs");
@@ -1959,7 +1959,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class Container<T>
             {
                public sealed class Value(T Data) : Container<T>;
@@ -1973,7 +1973,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Container`1.RegularUnion.g.cs");
@@ -1988,7 +1988,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
             public partial class Container<T>
             {
                public sealed class Value(T Data) : Container<T>;
@@ -2002,7 +2002,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.Container`1.RegularUnion.g.cs");
@@ -2017,7 +2017,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial class BackwardCompatTest
             {
                public sealed class Direct : BackwardCompatTest;
@@ -2032,7 +2032,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.BackwardCompatTest.RegularUnion.g.cs");
@@ -2047,7 +2047,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Default)]
+            [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Default)]
             public partial class ExplicitDefaultTest
             {
                public sealed class Direct : ExplicitDefaultTest;
@@ -2062,7 +2062,7 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.ExplicitDefaultTest.RegularUnion.g.cs");

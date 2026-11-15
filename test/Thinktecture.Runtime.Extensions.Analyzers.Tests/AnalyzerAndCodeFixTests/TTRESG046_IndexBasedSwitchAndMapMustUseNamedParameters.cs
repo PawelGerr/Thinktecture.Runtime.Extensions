@@ -1538,7 +1538,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1565,7 +1565,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -1597,7 +1597,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1626,7 +1626,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1654,7 +1654,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -1686,7 +1686,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1714,7 +1714,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -1747,7 +1747,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1777,7 +1777,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1806,7 +1806,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -1837,7 +1837,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1864,7 +1864,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -1896,7 +1896,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1925,7 +1925,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -1953,7 +1953,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
 
          [Fact]
@@ -1982,7 +1982,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
 
          [Fact]
@@ -2013,7 +2013,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -2045,7 +2045,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -2073,7 +2073,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -2106,7 +2106,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -2136,7 +2136,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -2165,7 +2165,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -2196,7 +2196,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -2223,7 +2223,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -2255,7 +2255,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -2284,7 +2284,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
 
          [Fact]
@@ -2313,7 +2313,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
    }
@@ -2757,7 +2757,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestUnion));
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
       }
 
       [Fact]
@@ -2931,7 +2931,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments(nameof(TestRegularUnions.TestUnionWithCustomSwitchMapStateParameterName));
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestRegularUnions.TestUnionWithCustomSwitchMapStateParameterName).Assembly], expected);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestRegularUnions.TestUnionWithCustomSwitchMapStateParameterName).Assembly], expected);
          }
 
          [Fact]
@@ -2959,7 +2959,7 @@ public class TTRESG046_IndexBasedSwitchAndMapMustUseNamedParameters
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestRegularUnions.TestUnionWithCustomSwitchMapStateParameterName).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestRegularUnions.TestUnionWithCustomSwitchMapStateParameterName).Assembly]);
          }
       }
 

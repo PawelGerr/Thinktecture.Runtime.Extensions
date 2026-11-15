@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace Thinktecture.Unions;
 
-[Union]
+[RegularUnion]
 [JsonConverter(typeof(JurisdictionJsonConverter))]
 public abstract partial class Jurisdiction
 {

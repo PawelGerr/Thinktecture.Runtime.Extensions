@@ -2,7 +2,7 @@ using System;
 
 namespace Thinktecture.Unions;
 
-[Union]
+[RegularUnion]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.Json)]
 public abstract partial record PartiallyKnownDateSerializable
 {

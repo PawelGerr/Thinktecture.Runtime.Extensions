@@ -6,7 +6,7 @@ namespace Thinktecture.Unions;
 [JsonDerivedType(typeof(YearOnly), "Year")]
 [JsonDerivedType(typeof(YearMonth), "YearMonth")]
 [JsonDerivedType(typeof(Date), "Date")]
-[Union]
+[RegularUnion]
 public abstract partial record PartiallyKnownDate
 {
    public int Year { get; }

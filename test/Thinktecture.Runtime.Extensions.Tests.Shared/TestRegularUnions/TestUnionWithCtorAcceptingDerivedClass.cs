@@ -3,7 +3,7 @@ namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 #pragma warning disable CS9113
 
 // ReSharper disable once InconsistentNaming
-[Union]
+[RegularUnion]
 public partial class TestUnionWithCtorAcceptingDerivedClass
 {
    public class Child1 : TestUnionWithCtorAcceptingDerivedClass

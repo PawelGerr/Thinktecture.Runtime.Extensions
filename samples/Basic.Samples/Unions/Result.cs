@@ -1,7 +1,7 @@
 namespace Thinktecture.Unions;
 
-[Union(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-       MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+[RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+              MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
 public partial record Result<T>
 {
    public sealed record Success(T Value) : Result<T>;

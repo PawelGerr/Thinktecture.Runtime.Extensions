@@ -18,7 +18,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public record {|#0:First|} : TestUnion;
@@ -33,7 +33,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public sealed record {|#0:First|} : TestUnion;
@@ -42,7 +42,7 @@ public record TTRESG055_UnionRecordMustBeSealed
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First");
-      await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(UnionAttribute).Assembly], expected);
+      await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Fact]
@@ -55,7 +55,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public record {|#0:First|} : TestUnion
@@ -75,7 +75,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public sealed record {|#0:First|} : TestUnion
@@ -89,7 +89,7 @@ public record TTRESG055_UnionRecordMustBeSealed
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First");
-      await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(UnionAttribute).Assembly], expected);
+      await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Fact]
@@ -102,7 +102,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public abstract record {|#0:First|} : TestUnion
@@ -122,7 +122,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public sealed record {|#0:First|} : TestUnion
@@ -136,7 +136,7 @@ public record TTRESG055_UnionRecordMustBeSealed
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First");
-      await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(UnionAttribute).Assembly], expected);
+      await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Fact]
@@ -149,7 +149,7 @@ public record TTRESG055_UnionRecordMustBeSealed
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public sealed record {|#0:First|} : TestUnion;
@@ -157,6 +157,6 @@ public record TTRESG055_UnionRecordMustBeSealed
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 }

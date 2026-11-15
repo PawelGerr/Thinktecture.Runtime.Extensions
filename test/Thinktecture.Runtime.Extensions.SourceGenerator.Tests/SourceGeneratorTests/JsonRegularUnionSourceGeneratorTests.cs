@@ -19,7 +19,7 @@ public class JsonRegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Unions
          {
-            [Union]
+            [RegularUnion]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.Json)]
             public abstract partial record TestUnion
             {
@@ -36,7 +36,7 @@ public class JsonRegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly,
+                                                                    typeof(RegularUnionAttribute).Assembly,
                                                                     typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly,
                                                                     typeof(System.Text.Json.JsonDocument).Assembly);
 

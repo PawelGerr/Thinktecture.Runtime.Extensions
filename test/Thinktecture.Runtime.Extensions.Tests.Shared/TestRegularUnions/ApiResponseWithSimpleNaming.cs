@@ -1,12 +1,12 @@
 namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 
-[Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+[RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
 [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
 public partial class ApiResponseWithSimpleNaming
 {
    public sealed class Success : ApiResponseWithSimpleNaming;
 
-   [Union]
+   [RegularUnion]
    public abstract partial class Failure : ApiResponseWithSimpleNaming
    {
       private Failure()

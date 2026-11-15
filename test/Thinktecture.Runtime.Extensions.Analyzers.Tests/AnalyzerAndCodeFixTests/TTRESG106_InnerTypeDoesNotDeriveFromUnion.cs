@@ -22,7 +22,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial {{type}} TestUnion
                {
                   public sealed {{type}} First : TestUnion;
@@ -32,7 +32,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("Second", "TestUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -45,7 +45,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class TestUnion
                {
                   public sealed class First : TestUnion;
@@ -57,7 +57,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
          var expected0 = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("Second", "TestUnion");
          var expected1 = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(1).WithArguments("Third", "TestUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected0, expected1);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected0, expected1);
       }
 
       [Fact]
@@ -70,7 +70,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class TestUnion
                {
                   public sealed class First : TestUnion;
@@ -80,7 +80,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -93,14 +93,14 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class TestUnion
                {
                }
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -113,7 +113,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class TestUnion
                {
                   public class First : TestUnion
@@ -126,7 +126,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -139,7 +139,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class TestUnion
                {
                   public sealed class First : TestUnion;
@@ -149,7 +149,7 @@ public class TTRESG106_InnerTypeDoesNotDeriveFromUnion
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 }

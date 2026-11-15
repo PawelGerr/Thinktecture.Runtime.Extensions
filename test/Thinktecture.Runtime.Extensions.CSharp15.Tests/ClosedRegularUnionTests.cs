@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace Thinktecture.Runtime.Tests;
 
-[Union]
+[RegularUnion]
 public closed partial record ClosedShape
 {
    public sealed record Circle(double Radius) : ClosedShape;
@@ -12,7 +12,7 @@ public closed partial record ClosedShape
 }
 
 // The modifier 'closed' is on the second declaration, which does not carry the attribute.
-[Union]
+[RegularUnion]
 public partial class ClosedAnimal
 {
    public sealed class Dog : ClosedAnimal;
@@ -22,13 +22,13 @@ public partial class ClosedAnimal
 
 public closed partial class ClosedAnimal;
 
-[Union]
+[RegularUnion]
 [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
 public closed partial class ClosedApiResponse
 {
    public sealed class Success : ClosedApiResponse;
 
-   [Union]
+   [RegularUnion]
    public closed partial class Failure : ClosedApiResponse
    {
       public sealed class NotFound : Failure;
@@ -38,12 +38,12 @@ public closed partial class ClosedApiResponse
 }
 
 // The nested union is neither 'abstract' nor 'closed'. Its generated part makes it abstract.
-[Union]
+[RegularUnion]
 public closed partial class ClosedApiResponseWithOpenFailure
 {
    public sealed class Success : ClosedApiResponseWithOpenFailure;
 
-   [Union]
+   [RegularUnion]
    public partial class Failure : ClosedApiResponseWithOpenFailure
    {
       public sealed class NotFound : Failure;
@@ -52,7 +52,7 @@ public closed partial class ClosedApiResponseWithOpenFailure
    }
 }
 
-[Union]
+[RegularUnion]
 public closed partial record ClosedResult<T>
 {
    public sealed record Success(T Value) : ClosedResult<T>;

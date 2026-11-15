@@ -57,7 +57,7 @@ namespace Test;
 [Union]
 public abstract partial class MyUnion;
 ";
-      var compilation = CreateCompilation(src, additionalReferences: [typeof(UnionAttribute).Assembly.Location]);
+      var compilation = CreateCompilation(src, additionalReferences: [typeof(RegularUnionAttribute).Assembly.Location]);
       var type = GetTypeSymbol(compilation, "Test.MyUnion");
 
       var result = type.IsAdHocUnionType(out var attr);

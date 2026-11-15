@@ -195,13 +195,13 @@ public class TTRESG043_PrimaryConstructorNotAllowed
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class {|#0:TestUnion|}();
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -214,13 +214,13 @@ public class TTRESG043_PrimaryConstructorNotAllowed
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial record {|#0:TestUnion|}();
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
    }
 }

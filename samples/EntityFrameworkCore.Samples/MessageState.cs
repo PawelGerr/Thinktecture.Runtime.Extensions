@@ -2,7 +2,7 @@ using System;
 
 namespace Thinktecture;
 
-[Union]
+[RegularUnion]
 public abstract partial record MessageState
 {
    public int Order { get; }

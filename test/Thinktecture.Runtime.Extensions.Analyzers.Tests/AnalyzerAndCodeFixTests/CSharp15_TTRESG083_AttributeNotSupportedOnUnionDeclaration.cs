@@ -132,6 +132,17 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
    }
 
    [Fact]
+   public async Task Should_trigger_next_to_CS0592_when_RegularUnionAttribute_is_on_union_declaration()
+   {
+      await VerifyAsync("""
+                           [{|#0:RegularUnion|}]
+                           public partial union Pet(Cat, Dog);
+                        """,
+                        Expect(0, "RegularUnionAttribute", "Pet", _CLASS),
+                        DiagnosticResult.CompilerError("CS0592").WithLocation(0));
+   }
+
+   [Fact]
    public async Task Should_trigger_for_each_attribute_when_union_declaration_has_attributes_of_different_kinds()
    {
       await VerifyAsync("""

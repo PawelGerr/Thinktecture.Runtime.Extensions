@@ -1,8 +1,13 @@
 namespace Thinktecture;
 
 /// <summary>
-/// Marks a type as a discriminated union.
+/// Marks a type as a regular (inheritance-based) discriminated union.
 /// </summary>
+/// <remarks>
+/// <see cref="RegularUnionAttribute"/> has the same settings and is the recommended attribute.
+/// On .NET 11 the name <c>[Union]</c> is ambiguous (CS0104) in a file that imports the namespaces <c>Thinktecture</c> and <c>System.Runtime.CompilerServices</c>.
+/// </remarks>
+/// <seealso cref="RegularUnionAttribute">Recommended attribute for regular unions.</seealso>
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
 public sealed class UnionAttribute : Attribute
 {
@@ -32,24 +37,6 @@ public sealed class UnionAttribute : Attribute
    /// Controls how parameter names are generated in Switch/Map methods for nested Regular Union types.
    /// Default is <see cref="NestedUnionParameterNameGeneration.Default"/>, which includes intermediate type names.
    /// </summary>
-   /// <example>
-   /// <code>
-   /// [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
-   /// public partial class ApiResponse
-   /// {
-   ///    public sealed class Success : ApiResponse;
-   ///
-   ///    public abstract partial class Failure : ApiResponse
-   ///    {
-   ///       private Failure() {}
-   ///
-   ///       public sealed class NotFound : Failure;      // Parameter: notFound (Simple)
-   ///       public sealed class Unauthorized : Failure;  // Parameter: unauthorized (Simple)
-   ///       // With Default: failureNotFound, failureUnauthorized
-   ///    }
-   /// }
-   /// </code>
-   /// </example>
    public NestedUnionParameterNameGeneration NestedUnionParameterNames { get; set; }
 
    /// <summary>

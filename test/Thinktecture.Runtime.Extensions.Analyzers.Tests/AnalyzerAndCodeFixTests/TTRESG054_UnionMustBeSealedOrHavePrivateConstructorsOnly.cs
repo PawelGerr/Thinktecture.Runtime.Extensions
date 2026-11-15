@@ -18,7 +18,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class {|#0:First|} : TestUnion;
@@ -27,7 +27,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Fact]
@@ -40,7 +40,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class {|#0:First|} : TestUnion
@@ -58,7 +58,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Fact]
@@ -71,7 +71,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public sealed class {|#0:First|} : TestUnion;
@@ -79,7 +79,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
    [Fact]
@@ -92,7 +92,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public class {|#0:First|} : TestUnion
@@ -105,7 +105,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
    [Fact]
@@ -118,7 +118,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial class TestUnion
             {
                public abstract class First : TestUnion
@@ -133,7 +133,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
    public class DerivedTypes
@@ -148,7 +148,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -162,7 +162,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("DerivedUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -175,7 +175,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -189,7 +189,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("DerivedUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -202,7 +202,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -216,7 +216,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("DerivedUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -229,7 +229,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -243,7 +243,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("DerivedUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -256,7 +256,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -270,7 +270,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -283,7 +283,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -296,7 +296,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -309,7 +309,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -324,7 +324,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("DerivedUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
    }
 
@@ -340,7 +340,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -354,7 +354,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("NestedDerived");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -367,7 +367,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -380,7 +380,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -393,7 +393,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -406,7 +406,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 
@@ -422,7 +422,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -444,7 +444,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("DerivedUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -457,7 +457,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -478,7 +478,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -491,7 +491,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class BaseUnion
                {
                   private BaseUnion() { }
@@ -512,7 +512,7 @@ public class TTRESG054_UnionMustBeSealedOrHavePrivateConstructorsOnly
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 }

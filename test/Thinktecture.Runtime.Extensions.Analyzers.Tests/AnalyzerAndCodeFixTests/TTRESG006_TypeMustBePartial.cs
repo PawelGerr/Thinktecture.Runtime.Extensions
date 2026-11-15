@@ -450,7 +450,7 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union]
+                [RegularUnion]
             	   public class {|#0:TestUnion|};
             }
             """;
@@ -461,13 +461,13 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union]
+                [RegularUnion]
             	   public partial class {|#0:TestUnion|};
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -480,12 +480,12 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
 
       [Fact]
@@ -497,7 +497,7 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union]
+                [RegularUnion]
             	   public record {|#0:TestUnion|};
             }
             """;
@@ -508,13 +508,13 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union]
+                [RegularUnion]
             	   public partial record {|#0:TestUnion|};
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -527,12 +527,12 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial record {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 }

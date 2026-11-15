@@ -36,7 +36,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
 
       await VerifyAsync(output);
    }
@@ -65,7 +65,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
 
       await VerifyAsync(output);
    }
@@ -91,7 +91,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
 
       output.Should().BeNull();
    }
@@ -128,7 +128,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
 
       output.Should().BeNull();
    }
@@ -157,7 +157,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
 
       output.Should().BeNull();
    }
@@ -186,7 +186,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,,>).Assembly, typeof(System.Text.Json.JsonDocument).Assembly);
 
       await VerifyAsync(output);
    }

@@ -242,7 +242,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
       }
    }
 
-   [Union]
+   [RegularUnion]
    private abstract partial class Node
    {
       public required string Name { get; set; }

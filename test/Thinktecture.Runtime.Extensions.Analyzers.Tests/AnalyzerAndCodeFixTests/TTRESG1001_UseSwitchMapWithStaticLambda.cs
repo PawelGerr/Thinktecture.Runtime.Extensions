@@ -768,7 +768,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
 
          [Fact]
@@ -815,7 +815,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("Switch");
-            await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
       }
 
@@ -844,7 +844,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
 
          [Fact]
@@ -891,7 +891,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("SwitchPartially");
-            await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
       }
 
@@ -920,7 +920,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
 
          [Fact]
@@ -967,7 +967,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                """;
 
             var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("Switch");
-            await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
+            await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly], expected);
          }
       }
 
@@ -996,7 +996,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
 
@@ -1025,7 +1025,7 @@ public class TTRESG1001_UseSwitchMapWithStaticLambda
                }
                """;
 
-            await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly, typeof(TestUnion).Assembly]);
+            await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly, typeof(TestUnion).Assembly]);
          }
       }
    }

@@ -11,6 +11,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
 
       SetupLogger(context, options);
 
+      InitializeUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_REGULAR);
       InitializeUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME);
    }
 
@@ -78,6 +79,16 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
          if (attributeType.Arity != 0)
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "UnionAttribute must not have generic arguments"]);
 
+         // 'UnionAttribute' and 'RegularUnionAttribute' on one type: each attribute has its own pipeline, and two
+         // outputs for one type have the same hint name, which fails the whole generator. Therefore neither pipeline
+         // emits code, and only the pipeline of 'RegularUnionAttribute' reports the error.
+         if (HasOtherRegularUnionAttribute(type, attributeType))
+         {
+            return attributeType.Name == Constants.Attributes.Union.NAME_REGULAR
+                      ? new SourceGenDiagnostic(tds, DiagnosticsDescriptors.TypeMustNotHaveMoveThanOneDiscriminatedUnionAttribute, [type.ToMinimallyQualifiedDisplayString()])
+                      : null;
+         }
+
          var derivedTypeInfos = type.FindDerivedInnerTypes();
 
          if (derivedTypeInfos.Count == 0)
@@ -120,6 +131,21 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
       {
          return new SourceGenException("Error during extraction of relevant information out of semantic model for generation of a discriminated union", ex, tds);
       }
+   }
+
+   private static bool HasOtherRegularUnionAttribute(INamedTypeSymbol type, INamedTypeSymbol attributeType)
+   {
+      var attributes = type.GetAttributes();
+
+      for (var i = 0; i < attributes.Length; i++)
+      {
+         var attributeClass = attributes[i].AttributeClass;
+
+         if (attributeClass.IsRegularUnionAttribute() && attributeClass?.Name != attributeType.Name)
+            return true;
+      }
+
+      return false;
    }
 
    private static List<ImmutableArray<DefaultMemberState>> GetSingleArgumentConstructors(

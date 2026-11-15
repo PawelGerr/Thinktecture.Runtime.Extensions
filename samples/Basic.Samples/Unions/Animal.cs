@@ -1,7 +1,7 @@
 namespace Thinktecture.Unions;
 
-[Union(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-       MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+[RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+              MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
 public partial class Animal
 {
    public sealed class None : Animal

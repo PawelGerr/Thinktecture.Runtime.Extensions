@@ -1,8 +1,8 @@
 namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 
-[Union(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-       MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-       ConversionFromValue = ConversionOperatorsGeneration.None)]
+[RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+              MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+              ConversionFromValue = ConversionOperatorsGeneration.None)]
 public partial record ResultWithCustomConversion<T>
 {
    public sealed record Success(T Value) : ResultWithCustomConversion<T>;

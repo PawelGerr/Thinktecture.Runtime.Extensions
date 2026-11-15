@@ -67,6 +67,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.AdHocUnionMustHaveAtLeastTwoMemberTypes,
       DiagnosticsDescriptors.ComparisonAndEqualityOperatorsMismatch,
       DiagnosticsDescriptors.UseSwitchMapWithStaticLambda,
+      DiagnosticsDescriptors.UseRegularUnionAttribute,
       DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint,
       DiagnosticsDescriptors.SingleBackingFieldTypeConflictsWithUseSingleBackingField,
       DiagnosticsDescriptors.ValidateFactoryArgumentsAdditionalParameterMustNotHaveDefaultOrBeByRef,
@@ -185,6 +186,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
          if (regularUnionAttribute is not null)
          {
+            ReportUnionAttributeUsage(context, type);
             ValidateRegularUnion(context, type);
             ValidateObjectFactories(context, type, objectFactoryAttributes, false);
 
@@ -212,6 +214,33 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
                                                     Location.None,
                                                     type.ToFullyQualifiedDisplayString(), ex.ToString()));
       }
+   }
+
+   /// <summary>
+   /// TTRESG1002: the type carries the non-generic 'UnionAttribute'. The diagnostic recommends 'RegularUnionAttribute' and offers the code fix.
+   /// It is not reported when the type also carries 'RegularUnionAttribute', because the source generator reports
+   /// TTRESG066 for such a type and the code fix would produce a duplicate attribute.
+   /// </summary>
+   private static void ReportUnionAttributeUsage(SymbolAnalysisContext context, INamedTypeSymbol type)
+   {
+      var attributes = type.GetAttributes();
+      AttributeData? unionAttribute = null;
+
+      for (var i = 0; i < attributes.Length; i++)
+      {
+         var attribute = attributes[i];
+
+         if (!attribute.AttributeClass.IsRegularUnionAttribute())
+            continue;
+
+         if (attribute.AttributeClass?.Name == Constants.Attributes.Union.NAME_REGULAR)
+            return;
+
+         unionAttribute = attribute;
+      }
+
+      if (unionAttribute?.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken) is AttributeSyntax attributeSyntax)
+         ReportDiagnostic(context, DiagnosticsDescriptors.UseRegularUnionAttribute, attributeSyntax.Name.GetLocation(), BuildTypeName(type));
    }
 
    /// <summary>

@@ -17,7 +17,7 @@ namespace Test;
 [Union]
 public partial class MyUnion;
 ";
-      var compilation = CreateCompilation(src, additionalReferences: [typeof(UnionAttribute).Assembly.Location]);
+      var compilation = CreateCompilation(src, additionalReferences: [typeof(RegularUnionAttribute).Assembly.Location]);
       var type = GetTypeSymbol(compilation, "Test.MyUnion");
 
       var result = type.IsAnyUnionType(out var attr);

@@ -219,6 +219,10 @@ public static class Constants
          public const string NAME_AD_HOC = "AdHocUnionAttribute";
          public const string FULL_NAME_AD_HOC = $"{NAMESPACE}.{NAME_AD_HOC}";
 
+         public const string NAME_REGULAR = "RegularUnionAttribute";
+         public const string FULL_NAME_REGULAR = $"{NAMESPACE}.{NAME_REGULAR}";
+
+         // 'NAME' is the simple name of the generic ad hoc union attributes and of the non-generic UnionAttribute of regular unions.
          public const string NAME = "UnionAttribute";
          public const string FULL_NAME = $"{NAMESPACE}.{NAME}";
          public const string FULL_NAME_2_TYPES = $"{NAMESPACE}.{NAME}`2";

@@ -1,7 +1,7 @@
 namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 
-[Union(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-       MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+[RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+              MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
 public partial record TestUnion
 {
    public string Name { get; set; }

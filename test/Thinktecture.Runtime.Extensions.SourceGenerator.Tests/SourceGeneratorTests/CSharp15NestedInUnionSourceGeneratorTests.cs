@@ -48,7 +48,7 @@ public class CSharp15NestedInUnionSourceGeneratorTests : SourceGeneratorTestsBas
             [Union<string, int>]
             public partial class TextOrNumber;
 
-            [Union]
+            [RegularUnion]
             public abstract partial record Result
             {
                public sealed record Ok : Result;

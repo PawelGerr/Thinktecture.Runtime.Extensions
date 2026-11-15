@@ -234,7 +234,7 @@ public class KeywordIdentifierEscapingTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public sealed record State : TestUnion;
@@ -259,7 +259,7 @@ public class KeywordIdentifierEscapingTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             public partial record TestUnion
             {
                public sealed record Value : TestUnion;

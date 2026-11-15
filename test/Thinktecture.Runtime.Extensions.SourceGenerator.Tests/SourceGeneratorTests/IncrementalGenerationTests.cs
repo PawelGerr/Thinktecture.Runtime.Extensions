@@ -57,7 +57,7 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
          _REGULAR_UNION_WITHOUT_ABSTRACT,
          _REGULAR_UNION_WITH_ABSTRACT,
          ".RegularUnion",
-         typeof(UnionAttribute).Assembly);
+         typeof(RegularUnionAttribute).Assembly);
 
       var output = outputs.Values.Single();
 
@@ -72,7 +72,7 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
          _REGULAR_UNION_WITH_ABSTRACT,
          _REGULAR_UNION_WITHOUT_ABSTRACT,
          ".RegularUnion",
-         typeof(UnionAttribute).Assembly);
+         typeof(RegularUnionAttribute).Assembly);
 
       outputs.Values.Single().Should().Contain("abstract partial class TestUnion :");
    }
@@ -84,7 +84,7 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
 
       namespace Thinktecture.Tests
       {
-         [Union]
+         [RegularUnion]
          public partial class TestUnion
          {
             public sealed class Child1 : TestUnion;
@@ -101,7 +101,7 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
 
       namespace Thinktecture.Tests
       {
-         [Union]
+         [RegularUnion]
          public abstract partial class TestUnion
          {
             public sealed class Child1 : TestUnion;

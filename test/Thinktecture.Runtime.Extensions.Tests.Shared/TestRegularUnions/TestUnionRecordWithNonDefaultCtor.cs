@@ -1,6 +1,6 @@
 namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 
-[Union]
+[RegularUnion]
 public partial record TestUnionRecordWithNonDefaultCtor
 {
    public string Name { get; }

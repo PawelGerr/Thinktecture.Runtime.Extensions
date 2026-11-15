@@ -19,7 +19,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(ConcreteType1)])]
             public partial class TestUnion
             {
@@ -29,7 +29,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -44,7 +44,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(ConcreteType1), typeof(ConcreteType2)])]
             public partial class TestUnion
             {
@@ -54,7 +54,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -71,7 +71,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(Result<T>.Success)])]
             public partial record Result<T>
             {
@@ -82,7 +82,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
          }
          """;
       var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source,
-                                                                     [typeof(UnionAttribute).Assembly],
+                                                                     [typeof(RegularUnionAttribute).Assembly],
                                                                      ["'Thinktecture.Tests.Result<T>.Success': an attribute argument cannot use type parameters"]);
 
       await VerifyAsync(outputs,
@@ -98,7 +98,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(BaseType)])]
             public partial class TestUnion
             {
@@ -109,7 +109,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -124,7 +124,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(BaseType1), typeof(ConcreteType4)])]
             public partial class TestUnion
             {
@@ -146,7 +146,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -161,7 +161,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [UnionSwitchMapOverload(StopAt = [typeof(NonExistentType)])]
             public partial class TestUnion
             {
@@ -174,7 +174,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -189,7 +189,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(
+            [RegularUnion(
                SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
                MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
             [UnionSwitchMapOverload(StopAt = [typeof(BaseType)])]
@@ -202,7 +202,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.TestUnion.RegularUnion.g.cs");
@@ -217,8 +217,8 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-                   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+            [RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+                          MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
             public partial class PlaceId
             {
                public class Unknown : PlaceId
@@ -257,7 +257,7 @@ public class RegularUnionSwitchMapOverloadTests : SourceGeneratorTestsBase
             }
          }
          """;
-      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(UnionAttribute).Assembly);
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.PlaceId.RegularUnion.g.cs");

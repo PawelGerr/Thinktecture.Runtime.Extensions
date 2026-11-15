@@ -1,12 +1,12 @@
 namespace Thinktecture.Unions;
 
-[Union]
+[RegularUnion]
 [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
 public partial class ApiResponse
 {
    public sealed class Success : ApiResponse;
 
-   [Union]
+   [RegularUnion]
    public abstract partial class Failure : ApiResponse
    {
       private Failure()

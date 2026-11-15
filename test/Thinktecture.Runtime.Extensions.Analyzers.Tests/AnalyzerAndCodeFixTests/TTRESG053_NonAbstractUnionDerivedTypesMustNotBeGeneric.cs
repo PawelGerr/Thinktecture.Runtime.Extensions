@@ -22,7 +22,7 @@ public class TTRESG053_NonAbstractUnionDerivedTypesMustNotBeGeneric
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial {{type}} TestUnion<T>
                {
                   public sealed {{type}} {|#0:First|}<T>(T Value) : TestUnion<T>;
@@ -31,7 +31,7 @@ public class TTRESG053_NonAbstractUnionDerivedTypesMustNotBeGeneric
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First<T>");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -44,7 +44,7 @@ public class TTRESG053_NonAbstractUnionDerivedTypesMustNotBeGeneric
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial class TestUnion<T>
                {
                   public abstract class {|#0:First|}<T> : TestUnion<T>
@@ -58,7 +58,7 @@ public class TTRESG053_NonAbstractUnionDerivedTypesMustNotBeGeneric
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First<T>");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Theory]
@@ -73,7 +73,7 @@ public class TTRESG053_NonAbstractUnionDerivedTypesMustNotBeGeneric
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
                public partial {{type}} TestUnion<T>
                {
                   public sealed {{type}} {|#0:First|}(T Value) : TestUnion<T>;
@@ -81,7 +81,7 @@ public class TTRESG053_NonAbstractUnionDerivedTypesMustNotBeGeneric
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 }

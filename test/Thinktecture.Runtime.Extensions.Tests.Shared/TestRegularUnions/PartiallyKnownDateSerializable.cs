@@ -2,7 +2,7 @@ using System;
 
 namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 
-[Union]
+[RegularUnion]
 [ObjectFactory<string>(
    UseForSerialization = SerializationFrameworks.All,
    UseForModelBinding = true,

@@ -3,13 +3,13 @@ namespace Thinktecture.Runtime.Tests.TestRegularUnions;
 #pragma warning disable CS9113 // Parameter is unread.
 
 // ReSharper disable InconsistentNaming
-[Union]
+[RegularUnion]
 public partial class TestUnionWithCtorAcceptingBaseClass_1
 {
    public sealed class Child1(TestUnionWithCtorAcceptingBaseClass_1 value) : TestUnionWithCtorAcceptingBaseClass_1;
 }
 
-[Union]
+[RegularUnion]
 public partial class TestUnionWithCtorAcceptingBaseClass_2
 {
    public class Child1 : TestUnionWithCtorAcceptingBaseClass_2
@@ -22,7 +22,7 @@ public partial class TestUnionWithCtorAcceptingBaseClass_2
    }
 }
 
-[Union]
+[RegularUnion]
 public partial class TestUnionWithCtorAcceptingBaseClass_3
 {
    public class Child1 : TestUnionWithCtorAcceptingBaseClass_3
@@ -35,7 +35,7 @@ public partial class TestUnionWithCtorAcceptingBaseClass_3
    }
 }
 
-[Union]
+[RegularUnion]
 public partial class TestUnionWithCtorAcceptingBaseClass_4 : TestUnionWithCtorAcceptingBaseClass_TestBaseClass
 {
    public sealed class Child1(TestUnionWithCtorAcceptingBaseClass_TestBaseClass value) : TestUnionWithCtorAcceptingBaseClass_4;

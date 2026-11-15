@@ -50,7 +50,7 @@ A .NET library providing Smart Enums, Value Objects, and Discriminated Unions vi
 | Simple Value Object  | `[ValueObject<TKey>]`                         | Single-value immutable type wrapping one underlying value.                                                       |
 | Complex Value Object | `[ComplexValueObject]`                        | Multi-property immutable type.                                                                                   |
 | Ad-hoc Union         | `[Union<T1, T2, ...>]` or `[AdHocUnion(...)]` | "One of" several types. Up to 5 type parameters. Cannot be generic.                                              |
-| Regular Union        | `[Union]`                                     | Inheritance-based union. Abstract base with sealed derived types.                                                |
+| Regular Union        | `[RegularUnion]`                              | Inheritance-based union. Abstract base with sealed derived types.                                                |
 
 All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>` (NET9+), and serialization integration.
 
@@ -80,7 +80,7 @@ All types must be declared as `partial`. Source generators produce: factory meth
 
 - Stateless types (`TXIsStateless = true`): store only discriminator, not instance. Prefer structs.
 
-**Regular Unions** (`[Union]`):
+**Regular Unions** (`[RegularUnion]`):
 
 - Base type abstract, derived types sealed. Conversion operators + Switch/Map.
 

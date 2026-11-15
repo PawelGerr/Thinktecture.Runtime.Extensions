@@ -52,7 +52,7 @@ public class CSharp15AnalyzerTests
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public closed partial class ClassUnion
             {
                public sealed class First : ClassUnion;
@@ -67,14 +67,14 @@ public class CSharp15AnalyzerTests
                }
             }
 
-            [Union]
+            [RegularUnion]
             public closed partial record RecordUnion
             {
                public sealed record First(string Name) : RecordUnion;
                public sealed record Second(int Number) : RecordUnion;
             }
 
-            [Union]
+            [RegularUnion]
             public closed partial record GenericUnion<T>
             {
                public sealed record First(T Value) : GenericUnion<T>;
@@ -83,7 +83,7 @@ public class CSharp15AnalyzerTests
          }
          """ + CSharp15Polyfills.Source;
 
-      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
    [Fact]
@@ -95,7 +95,7 @@ public class CSharp15AnalyzerTests
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public closed partial class TestUnion
             {
                public sealed class First : TestUnion;
@@ -109,7 +109,7 @@ public class CSharp15AnalyzerTests
          """ + CSharp15Polyfills.Source;
 
       var expected = AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.Diagnostic("TTRESG054").WithLocation(0).WithArguments("Second");
-      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Fact]
@@ -121,7 +121,7 @@ public class CSharp15AnalyzerTests
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public closed partial record TestUnion
             {
                public sealed record First : TestUnion;
@@ -135,6 +135,6 @@ public class CSharp15AnalyzerTests
          """ + CSharp15Polyfills.Source;
 
       var expected = AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.Diagnostic("TTRESG055").WithLocation(0).WithArguments("Second");
-      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 }

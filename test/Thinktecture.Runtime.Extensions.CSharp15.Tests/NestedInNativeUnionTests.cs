@@ -30,7 +30,7 @@ public partial union Shipment(Parcel, Letter)
    [Union<string, int>]
    public partial class Reference;
 
-   [Union]
+   [RegularUnion]
    public abstract partial record Status
    {
       public sealed record Delivered : Status;

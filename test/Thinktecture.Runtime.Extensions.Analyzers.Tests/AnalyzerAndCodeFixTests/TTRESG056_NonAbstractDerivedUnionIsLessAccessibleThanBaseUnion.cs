@@ -20,7 +20,7 @@ public record TTRESG056_NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             public partial {{type}} TestUnion
             {
                internal sealed {{type}} {|#0:First|} : TestUnion;
@@ -29,7 +29,7 @@ public record TTRESG056_NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("First", "TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
    }
 
    [Theory]
@@ -44,7 +44,7 @@ public record TTRESG056_NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             internal partial {{type}} TestUnion
             {
                internal sealed {{type}} {|#0:First|} : TestUnion;
@@ -52,7 +52,7 @@ public record TTRESG056_NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
    [Theory]
@@ -67,7 +67,7 @@ public record TTRESG056_NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion
 
          namespace TestNamespace
          {
-            [Union]
+            [RegularUnion]
             internal partial {{type}} TestUnion
             {
                public sealed {{type}} {|#0:First|} : TestUnion;
@@ -75,7 +75,7 @@ public record TTRESG056_NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
 }

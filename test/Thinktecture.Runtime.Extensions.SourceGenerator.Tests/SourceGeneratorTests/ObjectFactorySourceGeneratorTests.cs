@@ -116,7 +116,7 @@ public class ObjectFactorySourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union]
+            [RegularUnion]
             [ObjectFactory<string>]
             public partial record Result<T>
             {

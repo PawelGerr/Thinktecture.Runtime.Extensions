@@ -22,16 +22,16 @@ public enum NestedUnionParameterNameGeneration
    /// <example>
    /// This will cause a compilation error:
    /// <code>
-   /// [Union(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
+   /// [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
    /// public partial class Response
    /// {
-   ///    [Union]
+   ///    [RegularUnion]
    ///    public abstract partial class Success : Response
    ///    {
    ///       public sealed class Status : Success;  // Parameter: status
    ///    }
    ///
-   ///    [Union]
+   ///    [RegularUnion]
    ///    public abstract partial class Failure : Response
    ///    {
    ///       public sealed class Status : Failure;  // Parameter: status (CONFLICT!)

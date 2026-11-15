@@ -26,6 +26,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    private const string _GENERATE_TO_VALUE_METHOD = "Generate ToValue method";
    private const string _MAKE_LAMBDA_STATIC = "Make lambdas static";
    private const string _ADD_NOTNULL_CONSTRAINT = "Add 'notnull' constraint";
+   private const string _USE_REGULAR_UNION_ATTRIBUTE = "Replace with 'RegularUnion'";
 
    /// <inheritdoc />
    public override ImmutableArray<string> FixableDiagnosticIds { get; } =
@@ -50,6 +51,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       DiagnosticsDescriptors.ObjectFactoryMustImplementToValueMethod.Id,
       DiagnosticsDescriptors.UseSwitchMapWithStaticLambda.Id,
       DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint.Id,
+      DiagnosticsDescriptors.UseRegularUnionAttribute.Id,
    ];
 
    /// <inheritdoc />
@@ -185,7 +187,61 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
                context.RegisterCodeFix(CodeAction.Create(_ADD_NOTNULL_CONSTRAINT, _ => AddNotnullConstraintAsync(context.Document, root, GetCodeFixesContext().TypeDeclaration, typeParamName), _ADD_NOTNULL_CONSTRAINT), diagnostic);
             }
          }
+         else if (diagnostic.Id == DiagnosticsDescriptors.UseRegularUnionAttribute.Id)
+         {
+            // The diagnostic is reported on the name of the attribute: 'Union', 'Thinktecture.Union', 'global::Thinktecture.UnionAttribute' or an alias.
+            if (root.FindNode(diagnostic.Location.SourceSpan, getInnermostNodeForTie: true) is NameSyntax attributeName)
+               context.RegisterCodeFix(CodeAction.Create(_USE_REGULAR_UNION_ATTRIBUTE, t => UseRegularUnionAttributeAsync(context.Document, root, attributeName, t), _USE_REGULAR_UNION_ATTRIBUTE), diagnostic);
+         }
       }
+   }
+
+   private static async Task<Document> UseRegularUnionAttributeAsync(
+      Document document,
+      SyntaxNode root,
+      NameSyntax attributeName,
+      CancellationToken cancellationToken)
+   {
+      var simpleName = attributeName switch
+      {
+         QualifiedNameSyntax qualifiedName => qualifiedName.Right,
+         AliasQualifiedNameSyntax aliasQualifiedName => aliasQualifiedName.Name,
+         SimpleNameSyntax name => name,
+         _ => null
+      };
+
+      if (simpleName is null)
+         return document;
+
+      // '[UnionAttribute]' becomes '[RegularUnionAttribute]', every other form gets the short name.
+      const string suffix = "Attribute";
+      var newIdentifier = simpleName.Identifier.ValueText.EndsWith(suffix, StringComparison.Ordinal)
+                             ? Constants.Attributes.Union.NAME_REGULAR
+                             : Constants.Attributes.Union.NAME_REGULAR.Substring(0, Constants.Attributes.Union.NAME_REGULAR.Length - suffix.Length);
+
+      NameSyntax newName = SyntaxFactory.IdentifierName(SyntaxFactory.Identifier(newIdentifier).WithTriviaFrom(simpleName.Identifier));
+
+      // A qualified name keeps its qualifier. An unqualified name stays unqualified only if 'RegularUnionAttribute'
+      // is in scope. It is not in scope when 'UnionAttribute' was reachable through a using alias only.
+      // In that case the name is fully qualified, and the simplifier reduces it to the shortest name that binds.
+      // The name is also qualified when another type with the name 'RegularUnionAttribute' is in scope,
+      // because the unqualified name would be ambiguous (CS0104).
+      if (ReferenceEquals(simpleName, attributeName))
+      {
+         var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
+         var candidates = model?.LookupNamespacesAndTypes(attributeName.SpanStart, name: Constants.Attributes.Union.NAME_REGULAR) ?? [];
+         var isInScope = candidates.Length > 0
+                         && candidates.All(static symbol => symbol is INamedTypeSymbol { Arity: 0 } type && type.IsRegularUnionAttribute());
+
+         if (!isInScope)
+         {
+            newName = SyntaxFactory.ParseName($"global::{Constants.Attributes.NAMESPACE}.{newIdentifier}")
+                                   .WithTriviaFrom(attributeName)
+                                   .WithAdditionalAnnotations(Simplifier.Annotation);
+         }
+      }
+
+      return document.WithSyntaxRoot(root.ReplaceNode(simpleName, newName));
    }
 
    private static Task<Document> AddTypeModifierAsync(

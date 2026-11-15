@@ -8,7 +8,7 @@ namespace Thinktecture.Internal;
 /// any release. You should only use it directly in your code with extreme caution and knowing that
 /// doing so can result in application failures when updating to a new Thinktecture.Runtime.Extensions release.
 /// </summary>
-[Union]
+[RegularUnion]
 public abstract partial class Metadata
 {
    /// <summary>
@@ -35,7 +35,7 @@ public abstract partial class Metadata
    /// any release. You should only use it directly in your code with extreme caution and knowing that
    /// doing so can result in application failures when updating to a new Thinktecture.Runtime.Extensions release.
    /// </summary>
-   [Union]
+   [RegularUnion]
    public abstract partial class Keyed : Metadata
    {
       /// <summary>

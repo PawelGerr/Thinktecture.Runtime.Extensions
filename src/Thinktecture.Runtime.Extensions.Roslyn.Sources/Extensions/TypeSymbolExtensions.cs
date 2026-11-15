@@ -41,7 +41,7 @@ public static partial class TypeSymbolExtensions
          if (datas[i].AttributeClass is
              {
                 TypeKind: not TypeKind.Error,
-                Name: CodeAnalysis.Constants.Attributes.Union.NAME or CodeAnalysis.Constants.Attributes.Union.NAME_AD_HOC,
+                Name: CodeAnalysis.Constants.Attributes.Union.NAME_REGULAR or CodeAnalysis.Constants.Attributes.Union.NAME or CodeAnalysis.Constants.Attributes.Union.NAME_AD_HOC,
                 ContainingNamespace:
                 {
                    Name: CodeAnalysis.Constants.Attributes.NAMESPACE,

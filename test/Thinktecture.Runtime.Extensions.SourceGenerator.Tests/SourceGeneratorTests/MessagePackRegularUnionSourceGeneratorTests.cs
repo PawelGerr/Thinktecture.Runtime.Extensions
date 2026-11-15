@@ -19,7 +19,7 @@ public class MessagePackRegularUnionSourceGeneratorTests : SourceGeneratorTestsB
 
          namespace Thinktecture.Unions
          {
-            [Union]
+            [RegularUnion]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.MessagePack)]
             public abstract partial record TestUnion
             {
@@ -36,7 +36,7 @@ public class MessagePackRegularUnionSourceGeneratorTests : SourceGeneratorTestsB
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".MessagePack",
-                                                                    typeof(UnionAttribute).Assembly,
+                                                                    typeof(RegularUnionAttribute).Assembly,
                                                                     typeof(Formatters.ThinktectureMessagePackFormatter<,,>).Assembly,
                                                                     typeof(MessagePack.MessagePackFormatterAttribute).Assembly);
 

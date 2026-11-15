@@ -31,7 +31,7 @@ public partial class MyType;
          typeof(SmartEnumAttribute<>).Assembly.Location,
          typeof(ValueObjectAttribute<>).Assembly.Location,
          typeof(ComplexValueObjectAttribute).Assembly.Location,
-         typeof(UnionAttribute).Assembly.Location,
+         typeof(RegularUnionAttribute).Assembly.Location,
          typeof(UnionAttribute<,>).Assembly.Location,
          typeof(AdHocUnionAttribute).Assembly.Location
       ]);

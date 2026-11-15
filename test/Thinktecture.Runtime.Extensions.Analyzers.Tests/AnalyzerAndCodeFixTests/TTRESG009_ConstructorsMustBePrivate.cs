@@ -100,7 +100,7 @@ public class TTRESG009_ConstructorsMustBePrivate
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
             	public partial class TestEnum
             	{
                   protected {|#0:TestEnum|}()
@@ -111,7 +111,7 @@ public class TTRESG009_ConstructorsMustBePrivate
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestEnum");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -124,7 +124,7 @@ public class TTRESG009_ConstructorsMustBePrivate
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
             	public partial class TestEnum
             	{
                   private protected {|#0:TestEnum|}()
@@ -135,7 +135,7 @@ public class TTRESG009_ConstructorsMustBePrivate
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestEnum");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -148,7 +148,7 @@ public class TTRESG009_ConstructorsMustBePrivate
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
             	public partial class TestEnum
             	{
                   private {|#0:TestEnum|}()
@@ -158,7 +158,7 @@ public class TTRESG009_ConstructorsMustBePrivate
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 
@@ -174,7 +174,7 @@ public class TTRESG009_ConstructorsMustBePrivate
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
             	public partial record TestEnum
             	{
                   protected {|#0:TestEnum|}()
@@ -185,7 +185,7 @@ public class TTRESG009_ConstructorsMustBePrivate
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestEnum");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -198,7 +198,7 @@ public class TTRESG009_ConstructorsMustBePrivate
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
             	public partial record TestEnum
             	{
                   private protected {|#0:TestEnum|}()
@@ -209,7 +209,7 @@ public class TTRESG009_ConstructorsMustBePrivate
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestEnum");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
       }
 
       [Fact]
@@ -222,7 +222,7 @@ public class TTRESG009_ConstructorsMustBePrivate
 
             namespace TestNamespace
             {
-               [Union]
+               [RegularUnion]
             	public partial record TestEnum
             	{
                   private {|#0:TestEnum|}()
@@ -232,7 +232,7 @@ public class TTRESG009_ConstructorsMustBePrivate
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
       }
    }
 }

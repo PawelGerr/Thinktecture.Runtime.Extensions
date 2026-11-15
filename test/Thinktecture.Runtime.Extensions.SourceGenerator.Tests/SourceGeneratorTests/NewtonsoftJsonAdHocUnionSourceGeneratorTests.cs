@@ -36,7 +36,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".NewtonsoftJson",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
 
       await VerifyAsync(output);
    }
@@ -65,7 +65,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".NewtonsoftJson",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
 
       await VerifyAsync(output);
    }
@@ -90,7 +90,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".NewtonsoftJson",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
 
       output.Should().BeNull();
    }
@@ -127,7 +127,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".NewtonsoftJson",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
 
       output.Should().BeNull();
    }
@@ -156,7 +156,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".NewtonsoftJson",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
 
       output.Should().BeNull();
    }
@@ -185,7 +185,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".NewtonsoftJson",
-                                                                    typeof(UnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
+                                                                    typeof(RegularUnionAttribute).Assembly, typeof(Json.ThinktectureNewtonsoftJsonConverterFactory).Assembly, typeof(Newtonsoft.Json.JsonToken).Assembly);
 
       await VerifyAsync(output);
    }
