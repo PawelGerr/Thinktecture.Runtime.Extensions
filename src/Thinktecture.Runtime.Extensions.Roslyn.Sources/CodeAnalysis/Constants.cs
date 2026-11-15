@@ -11,6 +11,7 @@ public static class Constants
    public static class Keywords
    {
       public const string UNION = "union";
+      public const string CLOSED = "closed";
    }
 
    public static class SmartEnum

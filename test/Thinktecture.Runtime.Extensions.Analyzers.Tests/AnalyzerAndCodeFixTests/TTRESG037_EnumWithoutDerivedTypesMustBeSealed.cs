@@ -239,14 +239,17 @@ public class TTRESG037_EnumWithoutDerivedTypesMustBeSealed
          namespace TestNamespace
          {
             [SmartEnum<string>]
-         	public abstract partial class {|#0:TestEnum|}
+         	public {|#0:abstract|} partial class TestEnum
          	{
                public static readonly TestEnum Item1 = default;
             }
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(ISmartEnum<>).Assembly]);
+      // TTRESG037 does not fire. TTRESG084 fires, because an abstract Smart Enum needs derived inner types.
+      var expected = Verifier.Diagnostic("TTRESG084").WithLocation(0).WithArguments("TestEnum", "abstract");
+
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(ISmartEnum<>).Assembly], expected);
    }
 
    [Fact]

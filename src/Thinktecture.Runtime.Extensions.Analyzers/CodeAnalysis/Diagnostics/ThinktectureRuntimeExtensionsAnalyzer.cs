@@ -76,6 +76,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.DefaultValueHandlingMapToFirstMemberRequiresStructUnion,
       DiagnosticsDescriptors.DefaultValueHandlingMapToFirstMemberRequiresStatelessFirstMember,
       DiagnosticsDescriptors.AttributeNotSupportedOnUnionDeclaration,
+      DiagnosticsDescriptors.TypeMustNotBeAbstractOrClosed,
    ];
 
    /// <inheritdoc />
@@ -748,6 +749,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
       CheckConstructors(context, type, mustBePrivate: false, canHavePrimaryConstructor: false);
       TypeMustBePartial(context, type);
+      TypeMustNotBeAbstractOrClosed(context, type);
 
       // TTRESG075: explicit 'UseSingleBackingField = false' conflicts with 'SingleBackingFieldType'.
       var singleBackingFieldType = adHocUnionAttribute.FindSingleBackingFieldType();
@@ -1227,6 +1229,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
       CheckConstructors(context, type, mustBePrivate: false, canHavePrimaryConstructor: false);
       TypeMustBePartial(context, type);
+      TypeMustNotBeAbstractOrClosed(context, type);
 
       var assignableMembers = type.GetAssignableFieldsAndPropertiesAndCheckForReadOnly(factory, false, true, context.CancellationToken, context)
                                   .Where(m => !m.IsStatic)
@@ -1642,6 +1645,9 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       var derivedTypes = type.FindDerivedInnerTypes();
       var typesToLeaveOpen = ImmutableArray.Create<INamedTypeSymbol>();
 
+      if (derivedTypes.Count == 0)
+         TypeMustNotBeAbstractOrClosed(context, type);
+
       for (var i = 0; i < derivedTypes.Count; i++)
       {
          var (derivedType, _, level) = derivedTypes[i];
@@ -1781,6 +1787,26 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
          if (!tds.IsPartial())
             ReportDiagnostic(context, DiagnosticsDescriptors.TypeMustBePartial, tds.Identifier.GetLocation(), type);
       }
+   }
+
+   /// <summary>
+   /// TTRESG084: the source generators declare the type as 'sealed', so 'abstract' or 'closed' cannot compile (CS0418, CS9381).
+   /// The caller must have excluded interfaces before, because 'IsAbstract' is true for an interface as well.
+   /// </summary>
+   private static void TypeMustNotBeAbstractOrClosed(SymbolAnalysisContext context, INamedTypeSymbol type)
+   {
+      if (!type.IsAbstract)
+         return;
+
+      var modifier = type.FindAbstractOrClosedModifier(context.CancellationToken);
+      var hasModifier = modifier != default;
+
+      ReportDiagnostic(
+         context,
+         DiagnosticsDescriptors.TypeMustNotBeAbstractOrClosed,
+         hasModifier ? modifier.GetLocation() : type.GetTypeIdentifierLocation(context.CancellationToken),
+         BuildTypeName(type),
+         hasModifier ? modifier.Text : "abstract");
    }
 
    private static void CheckConstructors(

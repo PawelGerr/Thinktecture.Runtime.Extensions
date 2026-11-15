@@ -1,3 +1,4 @@
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Thinktecture.CodeAnalysis;
 using Thinktecture.CodeAnalysis.SmartEnums;
@@ -145,6 +146,31 @@ public static class NamedTypeSymbolExtensions
       }
 
       return false;
+   }
+
+   /// <summary>
+   /// Returns the first modifier <c>abstract</c> or <c>closed</c> (C# 15) in the declarations of the type, or the default token if there is none.
+   /// <c>ISymbol.IsAbstract</c> is <c>true</c> for both modifiers, so only the token tells which one the user wrote.
+   /// The check compares the text of <c>closed</c>, because Roslyn 5.0.0 has no syntax kind for it.
+   /// Only the first token is returned, also when several declarations carry such a modifier.
+   /// </summary>
+   public static SyntaxToken FindAbstractOrClosedModifier(this INamedTypeSymbol type, CancellationToken cancellationToken)
+   {
+      for (var i = 0; i < type.DeclaringSyntaxReferences.Length; i++)
+      {
+         if (type.DeclaringSyntaxReferences[i].GetSyntax(cancellationToken) is not TypeDeclarationSyntax tds)
+            continue;
+
+         for (var j = 0; j < tds.Modifiers.Count; j++)
+         {
+            var modifier = tds.Modifiers[j];
+
+            if (modifier.IsKind(SyntaxKind.AbstractKeyword) || modifier.Text == Constants.Keywords.CLOSED)
+               return modifier;
+         }
+      }
+
+      return default;
    }
 
    public static Location GetTypeIdentifierLocation(this INamedTypeSymbol type, CancellationToken cancellationToken)

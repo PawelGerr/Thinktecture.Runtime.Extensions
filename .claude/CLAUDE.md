@@ -58,6 +58,8 @@ All types must be declared as `partial`. Source generators produce: factory meth
 
 A Thinktecture type attribute or `[ObjectFactory<T>]` on a C# 15 `union` declaration (`public partial union Pet(Cat, Dog);`) is error TTRESG083. No generator emits code for a union declaration, and the analyzer skips all its other rules for such a type. Product code detects the declaration by the text of its keyword (`NamedTypeSymbolExtensions.IsUnionDeclaration`). A struct or class with `[System.Runtime.CompilerServices.Union]` is not a union declaration.
 
+A value object class, an ad-hoc union class, or a Smart Enum without derived types that is declared `abstract` or `closed` (C# 15) is error TTRESG084, because the generators declare these types as `sealed`. The analyzer decides by `ISymbol.IsAbstract`, which is true for both modifiers, and reads the modifier token only for the location and the message (`NamedTypeSymbolExtensions.FindAbstractOrClosedModifier`, text comparison for `closed`). A Smart Enum with derived types, the base type of a regular union, and a class with only `[ObjectFactory<T>]` may carry either modifier.
+
 ### Type Details
 
 **Keyed Smart Enums** (`[SmartEnum<TKey>]`):
