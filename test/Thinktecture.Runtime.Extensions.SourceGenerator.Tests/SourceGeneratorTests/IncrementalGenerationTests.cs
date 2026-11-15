@@ -1,5 +1,6 @@
 using System.Linq;
 using Thinktecture.CodeAnalysis.ObjectFactories;
+using Thinktecture.CodeAnalysis.RegularUnions;
 using Thinktecture.CodeAnalysis.ValueObjects;
 
 namespace Thinktecture.Runtime.Tests.SourceGeneratorTests;
@@ -48,6 +49,67 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
       formattable.Should().Contain("partial record Container");
       formattable.Should().NotContain("partial class Container");
    }
+
+   [Fact]
+   public void Should_regenerate_regular_union_without_abstract_when_abstract_modifier_is_added()
+   {
+      var outputs = GetGeneratedOutputsAfterEdit<RegularUnionSourceGenerator>(
+         _REGULAR_UNION_WITHOUT_ABSTRACT,
+         _REGULAR_UNION_WITH_ABSTRACT,
+         ".RegularUnion",
+         typeof(UnionAttribute).Assembly);
+
+      var output = outputs.Values.Single();
+
+      output.Should().Contain("partial class TestUnion :");
+      output.Should().NotContain("abstract partial");
+   }
+
+   [Fact]
+   public void Should_regenerate_regular_union_with_abstract_when_abstract_modifier_is_removed()
+   {
+      var outputs = GetGeneratedOutputsAfterEdit<RegularUnionSourceGenerator>(
+         _REGULAR_UNION_WITH_ABSTRACT,
+         _REGULAR_UNION_WITHOUT_ABSTRACT,
+         ".RegularUnion",
+         typeof(UnionAttribute).Assembly);
+
+      outputs.Values.Single().Should().Contain("abstract partial class TestUnion :");
+   }
+
+   private const string _REGULAR_UNION_WITHOUT_ABSTRACT = """
+
+      using System;
+      using Thinktecture;
+
+      namespace Thinktecture.Tests
+      {
+         [Union]
+         public partial class TestUnion
+         {
+            public sealed class Child1 : TestUnion;
+            public sealed class Child2 : TestUnion;
+         }
+      }
+
+      """;
+
+   private const string _REGULAR_UNION_WITH_ABSTRACT = """
+
+      using System;
+      using Thinktecture;
+
+      namespace Thinktecture.Tests
+      {
+         [Union]
+         public abstract partial class TestUnion
+         {
+            public sealed class Child1 : TestUnion;
+            public sealed class Child2 : TestUnion;
+         }
+      }
+
+      """;
 
 #if NET9_0_OR_GREATER
    [Fact]

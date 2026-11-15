@@ -150,7 +150,7 @@ namespace ").Append(_state.Namespace).Append(@";
    {
       _sb.Append(@"
 [global::System.Diagnostics.CodeAnalysis.SuppressMessage(""ThinktectureRuntimeExtensionsAnalyzer"", ""TTRESG1000:Internal Thinktecture.Runtime.Extensions API usage"")]
-abstract partial ").AppendTypeKind(_state).Append(" ").Append(_state.Name).AppendGenericTypeParameters(_state).Append(@" :
+").Append(_state.IsAbstract ? "" : "abstract ").Append("partial ").AppendTypeKind(_state).Append(" ").Append(_state.Name).AppendGenericTypeParameters(_state).Append(@" :
    global::Thinktecture.Internal.IMetadataOwner
 {
    ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"

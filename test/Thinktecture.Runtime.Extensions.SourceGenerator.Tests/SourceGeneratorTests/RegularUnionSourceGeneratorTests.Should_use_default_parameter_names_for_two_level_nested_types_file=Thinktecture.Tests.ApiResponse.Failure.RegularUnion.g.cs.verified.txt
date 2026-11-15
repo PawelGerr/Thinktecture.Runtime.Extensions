@@ -6,7 +6,7 @@ namespace Thinktecture.Tests;
 partial class ApiResponse
 {
 [global::System.Diagnostics.CodeAnalysis.SuppressMessage("ThinktectureRuntimeExtensionsAnalyzer", "TTRESG1000:Internal Thinktecture.Runtime.Extensions API usage")]
-abstract partial class Failure :
+partial class Failure :
    global::Thinktecture.Internal.IMetadataOwner
 {
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]

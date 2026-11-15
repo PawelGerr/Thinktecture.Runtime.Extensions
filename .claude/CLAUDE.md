@@ -104,6 +104,7 @@ All types must be declared as `partial`. Source generators produce: factory meth
 **Regular Unions** (`[Union]`):
 
 - Base type abstract, derived types sealed. Conversion operators + Switch/Map.
+- `closed` base (C# 15): the user may declare the base `closed` instead of `abstract`. The generated part emits `abstract` only when the user's declarations are neither `abstract` nor `closed` (`RegularUnionSourceGenState.IsAbstract`, taken from `ITypeSymbol.IsAbstract`, which is `true` for a closed type), because `closed` together with `abstract` is CS9384. The generator does not add `closed`. The compiler then checks a `switch` expression over the union without `_` (warning CS8509); a `switch` statement is not checked. `Switch`/`Map` stay the recommended default. A `closed` intermediate follows the rules of an `abstract` one (TTRESG054, TTRESG055).
 
 ### Setting Interdependencies
 

@@ -15,6 +15,10 @@ public sealed class RegularUnionSourceGenState
    public bool IsRecord { get; }
    public bool HasNonDefaultConstructor { get; }
 
+   // True when the declarations of the user make the type abstract: with 'abstract' or with 'closed' (C# 15, implicitly abstract).
+   // The generated part must not repeat 'abstract' on a closed type (CS9384).
+   public bool IsAbstract { get; }
+
    public bool IsTypeParameter => false;
    public bool IsReferenceType => true;
    public bool IsValueType => false;
@@ -40,6 +44,7 @@ public sealed class RegularUnionSourceGenState
       GenericParameters = type.GetGenericTypeParameters();
 
       IsRecord = type.IsRecord;
+      IsAbstract = type.IsAbstract;
       TypeMembers = typeMembers;
       Settings = settings;
    }
@@ -58,6 +63,7 @@ public sealed class RegularUnionSourceGenState
 
       return TypeFullyQualified == other.TypeFullyQualified
              && IsRecord == other.IsRecord
+             && IsAbstract == other.IsAbstract
              && HasNonDefaultConstructor == other.HasNonDefaultConstructor
              && Settings.Equals(other.Settings)
              && GenericParameters.SequenceEqual(other.GenericParameters)
@@ -71,6 +77,7 @@ public sealed class RegularUnionSourceGenState
       {
          var hashCode = TypeFullyQualified.GetHashCode();
          hashCode = (hashCode * 397) ^ IsRecord.GetHashCode();
+         hashCode = (hashCode * 397) ^ IsAbstract.GetHashCode();
          hashCode = (hashCode * 397) ^ HasNonDefaultConstructor.GetHashCode();
          hashCode = (hashCode * 397) ^ Settings.GetHashCode();
          hashCode = (hashCode * 397) ^ GenericParameters.ComputeHashCode();

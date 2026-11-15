@@ -42,4 +42,99 @@ public class CSharp15AnalyzerTests
    {
       await CodeFixVerifier<ThinktectureRuntimeExtensionsAnalyzer, ThinktectureRuntimeExtensionsCodeFixProvider>.VerifyAnalyzerAsync(_CODE, [typeof(UnionAttribute<,>).Assembly]);
    }
+
+   [Fact]
+   public async Task Should_not_report_diagnostics_when_regular_union_is_closed()
+   {
+      var code = """
+
+         using Thinktecture;
+
+         namespace TestNamespace
+         {
+            [Union]
+            public closed partial class ClassUnion
+            {
+               public sealed class First : ClassUnion;
+
+               public closed class Second : ClassUnion
+               {
+                  private Second()
+                  {
+                  }
+
+                  public sealed class Third : Second;
+               }
+            }
+
+            [Union]
+            public closed partial record RecordUnion
+            {
+               public sealed record First(string Name) : RecordUnion;
+               public sealed record Second(int Number) : RecordUnion;
+            }
+
+            [Union]
+            public closed partial record GenericUnion<T>
+            {
+               public sealed record First(T Value) : GenericUnion<T>;
+               public sealed record Second(string Error) : GenericUnion<T>;
+            }
+         }
+         """ + CSharp15Polyfills.Source;
+
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly]);
+   }
+
+   [Fact]
+   public async Task Should_report_TTRESG054_when_closed_nested_class_has_non_private_constructor()
+   {
+      var code = """
+
+         using Thinktecture;
+
+         namespace TestNamespace
+         {
+            [Union]
+            public closed partial class TestUnion
+            {
+               public sealed class First : TestUnion;
+
+               public closed class {|#0:Second|} : TestUnion
+               {
+                  public sealed class Third : Second;
+               }
+            }
+         }
+         """ + CSharp15Polyfills.Source;
+
+      var expected = AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.Diagnostic("TTRESG054").WithLocation(0).WithArguments("Second");
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+   }
+
+   [Fact]
+   public async Task Should_report_TTRESG055_when_nested_record_is_closed()
+   {
+      var code = """
+
+         using Thinktecture;
+
+         namespace TestNamespace
+         {
+            [Union]
+            public closed partial record TestUnion
+            {
+               public sealed record First : TestUnion;
+
+               public closed record {|#0:Second|} : TestUnion
+               {
+                  public sealed record Third : Second;
+               }
+            }
+         }
+         """ + CSharp15Polyfills.Source;
+
+      var expected = AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.Diagnostic("TTRESG055").WithLocation(0).WithArguments("Second");
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(UnionAttribute).Assembly], expected);
+   }
 }

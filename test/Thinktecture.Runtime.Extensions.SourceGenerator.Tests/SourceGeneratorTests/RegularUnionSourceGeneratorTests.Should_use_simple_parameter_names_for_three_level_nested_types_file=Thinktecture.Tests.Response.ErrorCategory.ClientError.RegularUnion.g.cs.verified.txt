@@ -8,7 +8,7 @@ partial class Response
 partial class ErrorCategory
 {
 [global::System.Diagnostics.CodeAnalysis.SuppressMessage("ThinktectureRuntimeExtensionsAnalyzer", "TTRESG1000:Internal Thinktecture.Runtime.Extensions API usage")]
-abstract partial class ClientError :
+partial class ClientError :
    global::Thinktecture.Internal.IMetadataOwner
 {
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
