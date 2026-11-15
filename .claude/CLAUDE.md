@@ -31,9 +31,10 @@ This file is organized in tiers:
 
 ### Development Requirements
 
-- .NET 10.0 SDK (as specified in global.json)
-- C# 14.0 (as specified in Directory.Build.props)
-- Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing
+- .NET 11 SDK. `global.json` requires 11.0.100 with `rollForward: latestMajor`, so the newest installed SDK builds the solution. An older SDK cannot build the solution, because `CSharp15.Tests` compiles as C# 15. Without the .NET 11 SDK every SDK command (restore, build, test, pack) fails with the message "A compatible .NET SDK was not found", also on GitHub Actions.
+- C# 14.0 (as specified in Directory.Build.props). Only the project `test/Thinktecture.Runtime.Extensions.CSharp15.Tests` is compiled as C# 15.
+- Roslyn: the product projects (SourceGenerator, Analyzers, Refactorings) compile against `Microsoft.CodeAnalysis.CSharp.Workspaces` 5.0.0 (`Directory.Packages.props`). The Roslyn test projects load them into 5.12.0 (`test/Directory.Packages.props`), therefore their in-memory test compilations use C# 15. Product code must detect C# 15 syntax by text, because the `SyntaxKind` members and symbol APIs for it do not exist in 5.0.0.
+- Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing; `CSharp15.Tests` also runs on 11.0.
 - IDE: The user primarily works in JetBrains Rider, but all IDE features (refactorings, code fixes) must work in both Rider and Visual Studio
 
 ---
@@ -187,7 +188,8 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 - **`src/Thinktecture.Runtime.Extensions.Roslyn.Sources`** -- Shared Roslyn source files compiled into SourceGenerator, Analyzers, and Refactorings (via `<Compile Include>`, not a project reference)
 - **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10`, `.AspNetCore`, `.Swashbuckle`
 - **`test/Thinktecture.Runtime.Extensions.Tests.Shared`** -- Shared test types (Smart Enums, Value Objects, Unions) and string utilities, referenced by all test projects
-- **`test/Thinktecture.Runtime.Extensions.RoslynTests.Shared`** -- Shared Roslyn test infrastructure (nullable warning handling), referenced by SourceGenerator.Tests, Analyzers.Tests, and Refactorings.Tests
+- **`test/Thinktecture.Runtime.Extensions.RoslynTests.Shared`** -- Shared Roslyn test infrastructure (nullable warning handling, `CSharp15Polyfills` source for tests that use `union` or `closed`), referenced by SourceGenerator.Tests, Analyzers.Tests, and Refactorings.Tests
+- **`test/Thinktecture.Runtime.Extensions.CSharp15.Tests`** -- Runtime tests that need C# 15 (`union`, `closed`). `LangVersion` 15, targets net8.0 to net11.0, internal polyfills of the compiler support types below net11.0.
 - **`agent-skills/`** -- Git submodule of https://github.com/PawelGerr/agent-skills. The AI agent skill of this library lives in `agent-skills/skills/thinktecture-runtime-extensions/` (`SKILL.md` plus `references/*.md`). Other folders under `agent-skills/skills/` belong to other libraries and must never be edited from this repository.
 - **`skills/`** -- Holds only the redirect stub `skills/thinktecture-runtime-extensions/SKILL.md` for users who installed the skill from this repository. Do not edit it as the skill. The stub is removed after one or two releases.
 
@@ -196,7 +198,7 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 - `Thinktecture.Runtime.Extensions.slnx` -- Main solution file (.slnx format)
 - `Directory.Build.props` -- Global MSBuild properties (version, framework targets)
   - **Version bump** (`VersionPrefix`): the source generator writes its assembly version into every generated file (`[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "X.Y.Z.0")]`). In the same commit, replace the old `"X.Y.Z.0"` with the new one in all `*.verified.txt` files under `test/` (about 2,000 files); otherwise all snapshot tests fail.
-- `Directory.Packages.props` -- Centralized NuGet package version management (all versions here)
+- `Directory.Packages.props` -- Centralized NuGet package version management (all versions here; `test/Directory.Packages.props` imports it and overrides only the Roslyn version of the test projects)
 - `global.json` -- .NET SDK version specification
 - `.editorconfig` -- Code style configuration (especially `src/.editorconfig`)
 

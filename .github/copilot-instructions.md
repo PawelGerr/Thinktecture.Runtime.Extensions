@@ -31,7 +31,7 @@ This file is organized in tiers:
 
 ### Development Requirements
 
-- .NET 10.0 SDK (as specified in global.json)
+- .NET 11 SDK (as specified in global.json)
 - C# 14.0 (as specified in Directory.Build.props)
 - Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing
 

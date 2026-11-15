@@ -9,7 +9,7 @@ jobs:
 
     steps:
 
-      - name: install .NET Core 8/9/10 SDKs
+      - name: install .NET 8/9/10/11 SDKs
         uses: actions/setup-dotnet@v2
         with:
           include-prerelease: false
@@ -17,6 +17,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: .NET info
         run: dotnet --info

@@ -5,7 +5,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
@@ -120,14 +119,6 @@ public static class CodeFixVerifier<TAnalyzer, TCodeFix>
 
          CodeFixTestBehaviors = CodeFixTestBehaviors.SkipLocalDiagnosticCheck;
          this.DisableNullableReferenceWarnings();
-      }
-
-      protected override ParseOptions CreateParseOptions()
-      {
-         var options = (CSharpParseOptions)base.CreateParseOptions();
-         options = options.WithLanguageVersion(LanguageVersion.CSharp14);
-
-         return options;
       }
    }
 }

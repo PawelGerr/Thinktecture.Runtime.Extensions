@@ -3,9 +3,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeRefactorings;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
 using Thinktecture.Extensions;
@@ -65,14 +63,6 @@ public static class CodeRefactoringVerifier<TRefactoring>
          }
 
          this.DisableNullableReferenceWarnings();
-      }
-
-      protected override ParseOptions CreateParseOptions()
-      {
-         var options = (CSharpParseOptions)base.CreateParseOptions();
-         options = options.WithLanguageVersion(LanguageVersion.CSharp14);
-
-         return options;
       }
    }
 }

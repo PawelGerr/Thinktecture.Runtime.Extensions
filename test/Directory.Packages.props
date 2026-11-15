@@ -1,0 +1,10 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup>
+    <!-- The Roslyn test projects load the product into a newer Roslyn than the product compiles against, so that in-memory test compilations can use the newest C# version. The product projects use the version of the root file, which is the oldest supported host. Only projects that reference the package directly get this version. -->
+    <PackageVersion Update="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
+  </ItemGroup>
+
+</Project>
