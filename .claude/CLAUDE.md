@@ -56,6 +56,8 @@ A .NET library providing Smart Enums, Value Objects, and Discriminated Unions vi
 
 All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>` (NET9+), and serialization integration.
 
+A Thinktecture type attribute or `[ObjectFactory<T>]` on a C# 15 `union` declaration (`public partial union Pet(Cat, Dog);`) is error TTRESG083. No generator emits code for a union declaration, and the analyzer skips all its other rules for such a type. Product code detects the declaration by the text of its keyword (`NamedTypeSymbolExtensions.IsUnionDeclaration`). A struct or class with `[System.Runtime.CompilerServices.Union]` is not a union declaration.
+
 ### Type Details
 
 **Keyed Smart Enums** (`[SmartEnum<TKey>]`):

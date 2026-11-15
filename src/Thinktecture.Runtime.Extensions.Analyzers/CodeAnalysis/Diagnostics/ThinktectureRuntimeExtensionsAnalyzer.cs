@@ -75,6 +75,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.IDisallowDefaultValueHasNoEffectOnReferenceTypes,
       DiagnosticsDescriptors.DefaultValueHandlingMapToFirstMemberRequiresStructUnion,
       DiagnosticsDescriptors.DefaultValueHandlingMapToFirstMemberRequiresStatelessFirstMember,
+      DiagnosticsDescriptors.AttributeNotSupportedOnUnionDeclaration,
    ];
 
    /// <inheritdoc />
@@ -113,6 +114,13 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             // The type carries no Thinktecture attribute, but it may still implement 'IDisallowDefaultValue'
             // manually. A reference type gains no effect from the interface (TTRESG110).
             CheckManualIDisallowDefaultValue(context, type, keyedValueObjectAttribute: null, complexValueObjectAttribute: null);
+            return;
+         }
+
+         // TTRESG083: no generator emits code for a C# 'union' declaration, so no other rule applies to the type.
+         if (type.IsUnionDeclaration(context.CancellationToken))
+         {
+            ReportAttributesOnUnionDeclaration(context, type);
             return;
          }
 
@@ -206,6 +214,54 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    }
 
    /// <summary>
+   /// TTRESG083: reports every Thinktecture type attribute and every 'ObjectFactoryAttribute' on a C# 'union' declaration.
+   /// The method reads all attributes of the type, because a type can carry several attributes of one kind.
+   /// </summary>
+   private static void ReportAttributesOnUnionDeclaration(SymbolAnalysisContext context, INamedTypeSymbol type)
+   {
+      var attributes = type.GetAttributes();
+      var typeName = BuildTypeName(type);
+
+      for (var i = 0; i < attributes.Length; i++)
+      {
+         var attribute = attributes[i];
+         var attributeClass = attribute.AttributeClass;
+
+         if (attributeClass is null)
+            continue;
+
+         string supportedDeclaration;
+
+         if (attributeClass.IsSmartEnumAttribute() || attributeClass.IsRegularUnionAttribute())
+         {
+            supportedDeclaration = "a partial class";
+         }
+         else if (attributeClass.IsKeyedValueObjectAttribute()
+                  || attributeClass.IsComplexValueObjectAttribute()
+                  || attributeClass.IsAdHocUnionAttribute()
+                  || attributeClass.IsObjectFactoryAttribute())
+         {
+            supportedDeclaration = "a partial class or a partial struct";
+         }
+         else
+         {
+            continue;
+         }
+
+         var location = attribute.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken).GetLocation()
+                        ?? type.GetTypeIdentifierLocation(context.CancellationToken);
+
+         ReportDiagnostic(
+            context,
+            DiagnosticsDescriptors.AttributeNotSupportedOnUnionDeclaration,
+            location,
+            BuildTypeName(attributeClass),
+            typeName,
+            supportedDeclaration);
+      }
+   }
+
+   /// <summary>
    /// Reports on a manual (user-declared) implementation of 'IDisallowDefaultValue'.
    /// <list type="bullet">
    /// <item>TTRESG110 (Warning): the type is a reference type, where the interface has no effect.</item>
@@ -291,6 +347,8 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       return null;
    }
 
+   // 'ReportAttributesOnUnionDeclaration' uses the same six attribute predicates. Add a new attribute kind to both methods,
+   // otherwise a C# 'union' declaration that carries only the new attribute gets no diagnostic.
    private static bool TryGetThinktectureAttibutes(
       INamedTypeSymbol type,
       out AttributeData? smartEnumAttribute,

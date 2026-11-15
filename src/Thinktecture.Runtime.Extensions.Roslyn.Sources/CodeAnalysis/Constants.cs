@@ -5,6 +5,14 @@ public static class Constants
    public const string ANALYZER_CATEGORY = "ThinktectureRuntimeExtensionsAnalyzer";
    public const string INTERNAL_USAGE_ANALYZER_CATEGORY = "ThinktectureRuntimeExtensionsInternalUsageAnalyzer";
 
+   /// <summary>
+   /// Texts of C# keywords that the Roslyn version of the product (5.0.0) has no <c>SyntaxKind</c> for.
+   /// </summary>
+   public static class Keywords
+   {
+      public const string UNION = "union";
+   }
+
    public static class SmartEnum
    {
       public const AccessModifier DEFAULT_KEY_MEMBER_ACCESS_MODIFIER = AccessModifier.Public;

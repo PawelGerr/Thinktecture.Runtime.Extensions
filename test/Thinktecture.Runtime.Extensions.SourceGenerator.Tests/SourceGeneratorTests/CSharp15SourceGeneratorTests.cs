@@ -3,6 +3,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Thinktecture.CodeAnalysis.AdHocUnions;
+using Thinktecture.CodeAnalysis.ObjectFactories;
+using Thinktecture.CodeAnalysis.ValueObjects;
 
 namespace Thinktecture.Runtime.Tests.SourceGeneratorTests;
 
@@ -48,6 +50,83 @@ public class CSharp15SourceGeneratorTests : SourceGeneratorTestsBase
       var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
 
       outputs.Should().ContainSingle().Which.Key.Should().Contain("Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
+   }
+
+   [Fact]
+   public void Should_not_generate_ad_hoc_union_when_attribute_is_on_union_declaration()
+   {
+      var source = """
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            public sealed record Cat(string Name);
+            public sealed record Dog(string Name);
+
+            [Union<Cat, Dog>]
+            public partial union Pet(Cat, Dog);
+         }
+         """ + CSharp15Polyfills.Source;
+
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+
+      outputs.Should().BeEmpty();
+   }
+
+   [Fact]
+   public void Should_not_generate_value_object_when_attribute_is_on_union_declaration()
+   {
+      var source = """
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            public sealed record Cat(string Name);
+            public sealed record Dog(string Name);
+
+            [ValueObject<int>]
+            public partial union KeyedPet(Cat, Dog);
+
+            [ComplexValueObject]
+            public partial union ComplexPet(Cat, Dog);
+         }
+         """ + CSharp15Polyfills.Source;
+
+      var outputs = GetGeneratedOutputs<ValueObjectSourceGenerator>(source, typeof(ComplexValueObjectAttribute).Assembly);
+
+      outputs.Should().BeEmpty();
+   }
+
+   [Fact]
+   public void Should_not_generate_object_factory_when_attribute_is_on_union_declaration()
+   {
+      var source = """
+         #nullable enable
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            public sealed record Cat(string Name);
+            public sealed record Dog(string Name);
+
+            [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
+            public partial union Pet(Cat, Dog)
+            {
+               public static ValidationError? Validate(string? value, IFormatProvider? provider, out Pet item)
+               {
+                  item = new Cat(value ?? "");
+                  return null;
+               }
+
+               public string ToValue() => "cat";
+            }
+         }
+         """ + CSharp15Polyfills.Source;
+
+      var outputs = GetGeneratedOutputs<ObjectFactorySourceGenerator>(source, typeof(ObjectFactoryAttribute<>).Assembly);
+
+      outputs.Should().BeEmpty();
    }
 
    [Fact]

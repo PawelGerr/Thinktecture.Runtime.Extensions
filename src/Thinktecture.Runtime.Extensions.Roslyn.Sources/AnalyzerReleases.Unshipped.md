@@ -8,6 +8,7 @@
  TTRESG080 | ThinktectureRuntimeExtensionsAnalyzer | Error | 'AllowDefaultStructs' must be 'false' if the type implements 'IDisallowDefaultValue'
  TTRESG081 | ThinktectureRuntimeExtensionsAnalyzer | Error | 'DefaultValueHandling = MapToFirstMember' requires a struct union
  TTRESG082 | ThinktectureRuntimeExtensionsAnalyzer | Error | 'DefaultValueHandling = MapToFirstMember' requires a stateless first member
+ TTRESG083 | ThinktectureRuntimeExtensionsAnalyzer | Error | Attribute is not supported on a C# 'union' declaration
  TTRESG108 | ThinktectureRuntimeExtensionsAnalyzer | Warning | Object factory with a ref struct value type is ignored by the configured serialization frameworks
  TTRESG109 | ThinktectureRuntimeExtensionsAnalyzer | Warning | 'EmptyStringInFactoryMethodsYieldsNull' has no effect on structs
  TTRESG110 | ThinktectureRuntimeExtensionsAnalyzer | Warning | 'IDisallowDefaultValue' has no effect on reference types
