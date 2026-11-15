@@ -28,16 +28,23 @@ public sealed class AdHocUnionSourceGenState
    public AdHocUnionSettings Settings { get; }
    public AttributeInfo AttributeInfo { get; }
 
+   /// <summary>
+   /// Whether the property <c>HasValue</c> of the non-boxing access pattern of a C# 15 union is generated.
+   /// </summary>
+   public bool GenerateHasValue { get; }
+
    public AdHocUnionSourceGenState(
       INamedTypeSymbol type,
       ImmutableArray<ContainingTypeState> containingTypes,
       ImmutableArray<AdHocUnionMemberTypeState> memberTypes,
       AdHocUnionSettings settings,
-      AttributeInfo attributeInfo)
+      AttributeInfo attributeInfo,
+      bool generateHasValue)
    {
       MemberTypes = memberTypes;
       Settings = settings;
       AttributeInfo = attributeInfo;
+      GenerateHasValue = generateHasValue;
       Name = type.Name;
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
       ContainingTypes = containingTypes;
@@ -65,6 +72,7 @@ public sealed class AdHocUnionSourceGenState
              && IsReferenceType == other.IsReferenceType
              && IsValueType == other.IsValueType
              && IsRefStruct == other.IsRefStruct
+             && GenerateHasValue == other.GenerateHasValue
              && Settings.Equals(other.Settings)
              && AttributeInfo.Equals(other.AttributeInfo)
              && MemberTypes.SequenceEqual(other.MemberTypes)
@@ -80,6 +88,7 @@ public sealed class AdHocUnionSourceGenState
          hashCode = (hashCode * 397) ^ IsReferenceType.GetHashCode();
          hashCode = (hashCode * 397) ^ IsValueType.GetHashCode();
          hashCode = (hashCode * 397) ^ IsRefStruct.GetHashCode();
+         hashCode = (hashCode * 397) ^ GenerateHasValue.GetHashCode();
          hashCode = (hashCode * 397) ^ Settings.GetHashCode();
          hashCode = (hashCode * 397) ^ AttributeInfo.GetHashCode();
          hashCode = (hashCode * 397) ^ MemberTypes.ComputeHashCode();

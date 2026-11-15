@@ -1,7 +1,7 @@
 namespace Thinktecture.Runtime.Tests.CompilerUnions;
 
-// 'int' converts implicitly to 'double'. The 'Value' of the union must still return the content with its own type,
-// because the compiler tests 'Value' in a pattern on a union type.
+// 'int' converts implicitly to 'double'. The 'Value' of the union must return the content with its own type:
+// 'TryGetValue(out T)' must equal 'Value is T', and the compiler tests 'Value' in a pattern on a union type without 'TryGetValue'.
 [Union<int, double>]
 [System.Runtime.CompilerServices.Union]
 public partial struct NumberOrFraction;
@@ -44,5 +44,20 @@ public class ValueOfConvertibleMembersTests
       };
 
       result.Should().Be("number 1");
+   }
+
+   [Fact]
+   public void Should_get_the_value_only_with_its_member_type_when_one_member_type_converts_implicitly_to_another()
+   {
+      NumberOrFraction number = 1;
+      NumberOrFractionClass fractionOfClass = 1.5;
+
+      number.TryGetValue(out int numberValue).Should().Be(number.Value is int);
+      number.TryGetValue(out double _).Should().Be(number.Value is double);
+      numberValue.Should().Be(1);
+
+      fractionOfClass.TryGetValue(out double fractionValue).Should().Be(fractionOfClass.Value is double);
+      fractionOfClass.TryGetValue(out int _).Should().Be(fractionOfClass.Value is int);
+      fractionValue.Should().Be(1.5);
    }
 }

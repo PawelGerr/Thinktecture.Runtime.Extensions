@@ -160,6 +160,7 @@ namespace ").Append(_state.Namespace).Append(@"
       GenerateMemberTypeFieldsAndProps();
       GenerateGetMemberTypeName();
       GenerateRawValueGetter();
+      GenerateNonBoxingAccessMembers();
       GenerateConstructors();
       GenerateFactoryMethods();
 
@@ -1574,6 +1575,152 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@"
          _ => throw new global::System.IndexOutOfRangeException($""Unexpected value index '{this._valueIndex}'."")
       };");
+   }
+
+   /// <summary>
+   /// Generates the non-boxing access pattern of a C# 15 union: the property 'HasValue' and the methods 'TryGetValue'.
+   /// When a union type has these members, a pattern on the union calls them and does not read the value property,
+   /// so that a value type member is not boxed. Both members must give the same result as a test of the value property:
+   /// 'HasValue' is true when the value is not null, and 'TryGetValue' is true when the value is not null and has the type.
+   /// The members describe the value and not the member: 'TryGetValue' is false for a member that holds null.
+   /// </summary>
+   private void GenerateNonBoxingAccessMembers()
+   {
+      if (_state.GenerateHasValue)
+         GenerateHasValue();
+
+      for (var i = 0; i < _state.MemberTypes.Length; i++)
+      {
+         if (_state.MemberTypes[i].GenerateTryGetValue)
+            GenerateTryGetValue(_state.MemberTypes[i], i);
+      }
+   }
+
+   private void GenerateHasValue()
+   {
+      _sb.Append(@"
+
+      /// <summary>
+      /// Indication whether the union holds a value that is not <c>null</c>.
+      /// The property is <c>false</c> when the current member holds <c>null</c>").Append(!_state.IsReferenceType && !_firstMemberIsDefault ? ", and for the default value of the struct" : null).Append(@".
+      /// The C# compiler reads this property for patterns on the union.
+      /// </summary>
+      ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
+      [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+      public bool ").Append(Constants.Members.HAS_VALUE).Append(@" => this._valueIndex switch
+      {");
+
+      for (var i = 0; i < _state.MemberTypes.Length; i++)
+      {
+         var memberType = _state.MemberTypes[i];
+
+         _sb.Append(@"
+         ").Append(MemberIndex(i)).Append(" => ");
+
+         if (memberType is { IsValueType: true, IsNullableStruct: false })
+         {
+            _sb.Append("true");
+         }
+         else if (memberType.Setting.IsStateless)
+         {
+            // The value of a stateless member is 'default(T)'.
+            if (memberType.IsReferenceType || memberType.IsNullableStruct)
+            {
+               _sb.Append("false");
+            }
+            else
+            {
+               _sb.Append("!global::System.Object.ReferenceEquals(default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append("), null)");
+            }
+         }
+         else if (memberType.IsNullableStruct)
+         {
+            _sb.AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType).Append(".HasValue");
+         }
+         else
+         {
+            // ReferenceEquals keeps the reference comparison when the member type is a C# 15 union itself.
+            // The same text serves a type parameter member: ReferenceEquals boxes such a value, and the boxed value is null only when the value is null.
+            _sb.Append("!global::System.Object.ReferenceEquals(").AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType, withCast: false).Append(", null)");
+         }
+
+         _sb.Append(",");
+      }
+
+      _sb.Append(@"
+         _ => false
+      };");
+   }
+
+   private void GenerateTryGetValue(AdHocUnionMemberTypeState memberType, int memberIndex)
+   {
+      // A value type that is not 'Nullable<T>' is never null.
+      var notNullText = memberType is { IsValueType: true, IsNullableStruct: false } ? null : " that is not <c>null</c>";
+
+      _sb.Append(@"
+
+      /// <summary>
+      /// Gets the value of the union if the union holds a value of type ").AppendMemberTypeForXmlComment(memberType).Append(notNullText).Append(@".
+      /// The C# compiler calls this method for a pattern of this type.
+      /// </summary>
+      /// <param name=""value"">The value if the method returns <c>true</c>; otherwise the default value.</param>
+      /// <returns><c>true</c> if the union holds a value of type ").AppendMemberTypeForXmlComment(memberType).Append(notNullText).Append(@"; otherwise <c>false</c>.</returns>
+      ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
+      [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+      public bool ").Append(Constants.Methods.TRY_GET_VALUE).Append("(");
+
+      if (memberType.IsReferenceType)
+         _sb.Append("[global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] ");
+
+      _sb.Append("out ").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType);
+
+      // The parameter of a 'Nullable<T>' member has the type 'T' ("int?" becomes "int"), because the method never returns null
+      // and the pattern type is 'T'.
+      if (memberType.IsNullableStruct)
+         _sb.Length -= 1;
+
+      _sb.Append(@" value)
+      {
+         if (this._valueIndex == ").Append(MemberIndex(memberIndex)).Append(@")
+         {
+            value = ");
+
+      // The read is inside the index check, because the read of a shared backing field is a cast that fails for another member.
+      if (memberType.Setting.IsStateless)
+      {
+         _sb.Append("default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(")");
+      }
+      else
+      {
+         _sb.AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType);
+
+         if (memberType.IsNullableStruct)
+            _sb.Append(".GetValueOrDefault()");
+      }
+
+      _sb.Append(@";
+            return ");
+
+      if (memberType.IsNullableStruct)
+      {
+         _sb.AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType).Append(".HasValue");
+      }
+      else if (memberType.IsValueType)
+      {
+         _sb.Append("true");
+      }
+      else
+      {
+         // ReferenceEquals keeps the reference comparison when the member type is a C# 15 union itself.
+         _sb.Append("!global::System.Object.ReferenceEquals(value, null)");
+      }
+
+      _sb.Append(@";
+         }
+
+         value = default;
+         return false;
+      }");
    }
 
    // Maps the zero-based member position to the discriminator value. With 'MapToFirstMember' the discriminator

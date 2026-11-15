@@ -23,12 +23,18 @@ public sealed class AdHocUnionMemberTypeState
    public bool IsRecord => false;
    public bool IsTypeParameter { get; }
 
+   /// <summary>
+   /// Whether the method <c>TryGetValue</c> of the non-boxing access pattern of a C# 15 union is generated for this member.
+   /// </summary>
+   public bool GenerateTryGetValue { get; }
+
    public AdHocUnionMemberTypeState(
       string name,
       string defaultName,
       int typeDuplicateCounter,
       ITypedMemberState typeState,
-      AdHocUnionMemberTypeSetting setting)
+      AdHocUnionMemberTypeSetting setting,
+      bool generateTryGetValue)
    {
       Name = name;
       ArgumentName = ArgumentName.Create(Name);
@@ -47,6 +53,7 @@ public sealed class AdHocUnionMemberTypeState
       IsInterface = typeState.TypeKind == TypeKind.Interface;
       IsTypeParameter = typeState.IsTypeParameter;
       Setting = setting;
+      GenerateTryGetValue = generateTryGetValue;
    }
 
    public override bool Equals(object? obj)
@@ -68,6 +75,7 @@ public sealed class AdHocUnionMemberTypeState
              && IsInterface == other.IsInterface
              && IsTypeParameter == other.IsTypeParameter
              && TypeDuplicateCounter == other.TypeDuplicateCounter
+             && GenerateTryGetValue == other.GenerateTryGetValue
              && Setting.Equals(other.Setting);
    }
 
@@ -82,6 +90,7 @@ public sealed class AdHocUnionMemberTypeState
          hashCode = (hashCode * 397) ^ IsInterface.GetHashCode();
          hashCode = (hashCode * 397) ^ IsTypeParameter.GetHashCode();
          hashCode = (hashCode * 397) ^ TypeDuplicateCounter;
+         hashCode = (hashCode * 397) ^ GenerateTryGetValue.GetHashCode();
          hashCode = (hashCode * 397) ^ Setting.GetHashCode();
 
          return hashCode;

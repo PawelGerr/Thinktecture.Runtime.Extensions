@@ -1,3 +1,4 @@
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Thinktecture.CodeAnalysis.AdHocUnions;
@@ -143,6 +144,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
 
          SourceGenDiagnostic? warning = null;
          ITypeParameterSymbol? firstAllowsRefLikeTypeParam = null;
+         var hasMemberTypeWithTypeParameter = false;
 
          if (type.Arity == 0)
          {
@@ -171,6 +173,8 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
 
                resolvedBuilder.Add(resolved);
             }
+
+            hasMemberTypeWithTypeParameter = anyTypeParamRefResolved;
 
             if (!anyTypeParamRefResolved)
                warning = new SourceGenDiagnostic(tds, DiagnosticsDescriptors.GenericUnionWithoutTypeParamRef, [type.ToMinimallyQualifiedDisplayString()]);
@@ -218,11 +222,28 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
          // A type with 'System.Runtime.CompilerServices.UnionAttribute' is a C# 15 union. The user writes the attribute.
          // 'FindCSharpUnionSemanticDifferences' lists every configuration that the C# compiler treats differently from the generated members,
          // and the differences make the generator report TTRESG112. The code is generated in every case.
+         // For a C# 15 union the generator adds the non-boxing access pattern ('HasValue' and 'TryGetValue'),
+         // so that a pattern on the union does not read the value property.
+         // A member with one of these names that the user declares or inherits takes precedence, because a second declaration
+         // does not compile (CS0102, CS0111) or hides the inherited member (CS0108). The same applies to a value property with such a name.
+         // A union type with one of these names gets no member with that name, because a member cannot have the name of its enclosing type (CS0542).
+         // A union in which a member type is or contains a type parameter gets no 'TryGetValue': a type parameter can be every type at run time,
+         // and the conversion rules of C# do not describe that (there is no conversion from an unconstrained 'T' to 'string').
          var isCompilerUnion = HasCompilerUnionAttribute(type);
          List<string>? semanticDifferences = isCompilerUnion ? FindCSharpUnionSemanticDifferences(type, settings, memberTypeSymbols) : null;
          SourceGenDiagnostic? csharpUnionDiagnostic = semanticDifferences is { Count: > 0 }
                                                          ? new SourceGenDiagnostic(tds, DiagnosticsDescriptors.AdHocUnionBehavesDifferentlyAsCSharpUnion, [type.ToMinimallyQualifiedDisplayString(), String.Join("; ", semanticDifferences)])
                                                          : null;
+         var generateHasValue = isCompilerUnion
+                                && type.Name != Constants.Members.HAS_VALUE
+                                && settings.ValueMemberName != Constants.Members.HAS_VALUE
+                                && !DeclaresOrInheritsMember(type, Constants.Members.HAS_VALUE);
+         var canGenerateTryGetValue = isCompilerUnion
+                                      && !hasMemberTypeWithTypeParameter
+                                      && context.SemanticModel.Compilation is CSharpCompilation
+                                      && type.Name != Constants.Methods.TRY_GET_VALUE
+                                      && settings.ValueMemberName != Constants.Methods.TRY_GET_VALUE
+                                      && !DeclaresOrInheritsMember(type, Constants.Methods.TRY_GET_VALUE);
 
          var memberTypeStates = ImmutableArray.CreateBuilder<AdHocUnionMemberTypeState>(memberTypeSymbols.Length);
 
@@ -269,18 +290,26 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
             if (String.IsNullOrWhiteSpace(name))
                return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringGeneration, [type.ToMinimallyQualifiedDisplayString(), $"The name for type '{memberType.Name}' must not be null nor empty."]);
 
+            // The value of a stateless member is 'default(T)'. For a reference type and for 'Nullable<T>' that value is 'null',
+            // and 'TryGetValue' never returns 'null'.
+            var generateTryGetValue = canGenerateTryGetValue
+                                      && !(memberTypeSettings.IsStateless && (memberType.IsReferenceType || typeState.IsNullableStruct))
+                                      && !CanBeValueOfOtherMember((CSharpCompilation)context.SemanticModel.Compilation, memberTypeSymbols, i);
+
             memberTypeStates.Add(new AdHocUnionMemberTypeState(name,
                                                                defaultName,
                                                                typeDuplicateCounter,
                                                                typeState,
-                                                               memberTypeSettings));
+                                                               memberTypeSettings,
+                                                               generateTryGetValue));
          }
 
          var state = new AdHocUnionSourceGenState(type,
                                                   type.GetContainingTypes(cancellationToken),
                                                   memberTypeStates.DrainToImmutable(),
                                                   settings,
-                                                  attributeInfo);
+                                                  attributeInfo,
+                                                  generateHasValue);
 
          if (warning.HasValue || csharpUnionDiagnostic.HasValue)
             return new SourceGenContext(state, null, warning, csharpUnionDiagnostic);
@@ -407,6 +436,55 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
       }
 
       return differences;
+   }
+
+   // The compilation of a generator contains no generated code, therefore every member that is found here is written by the user.
+   private static bool DeclaresOrInheritsMember(INamedTypeSymbol type, string name)
+   {
+      for (var current = type; !ReferenceEquals(current, null) && current.SpecialType != SpecialType.System_Object; current = current.BaseType)
+      {
+         if (!current.GetMembers(name).IsEmpty)
+            return true;
+      }
+
+      return false;
+   }
+
+   /// <summary>
+   /// Whether the value of another member can have the type of the member at <paramref name="index"/> at run time.
+   /// A pattern of a C# 15 union matches by the runtime type of the value, and 'TryGetValue' must return the same result.
+   /// The generated 'TryGetValue' compares the member index only. This comparison is correct only when no other member
+   /// can hold a value of this type. Two types can share a value when an identity, reference, boxing or unboxing conversion
+   /// exists between them (implicit or explicit), for example an interface and a type that implements it,
+   /// a base class and a derived class, 'object' and every type, or the same type twice.
+   /// </summary>
+   private static bool CanBeValueOfOtherMember(
+      CSharpCompilation compilation,
+      ImmutableArray<ITypeSymbol> memberTypes,
+      int index)
+   {
+      var type = GetNullableUnderlyingTypeOrSelf(memberTypes[index]);
+
+      for (var i = 0; i < memberTypes.Length; i++)
+      {
+         if (i == index)
+            continue;
+
+         var conversion = compilation.ClassifyConversion(GetNullableUnderlyingTypeOrSelf(memberTypes[i]), type);
+
+         if (conversion.IsIdentity || conversion.IsReference || conversion.IsBoxing || conversion.IsUnboxing)
+            return true;
+      }
+
+      return false;
+   }
+
+   // The value of a member of type 'Nullable<T>' is 'null' or a 'T'.
+   private static ITypeSymbol GetNullableUnderlyingTypeOrSelf(ITypeSymbol type)
+   {
+      return type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable
+                ? nullable.TypeArguments[0]
+                : type;
    }
 
    private static SingleBackingFieldTypeInfo? NormalizeSingleBackingFieldType(
