@@ -102,7 +102,7 @@ public sealed class ObjectFactorySourceGenerator : ThinktectureSourceGeneratorBa
                            : null;
          }
 
-         return new ObjectFactorySourceGeneratorState(type, attributeInfo, thinktectureComponentAttribute, keyMember);
+         return new ObjectFactorySourceGeneratorState(type, type.GetContainingTypes(cancellationToken), attributeInfo, thinktectureComponentAttribute, keyMember);
       }
       catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
       {

@@ -890,11 +890,13 @@ public static class StringBuilderExtensions
       for (var i = 0; i < containingTypes.Length; i++)
       {
          var containingType = containingTypes[i];
-         var typeKind = containingType.IsInterface
-                           ? "interface "
-                           : containingType.IsRecord
-                              ? containingType.IsReferenceType ? "record " : "record struct "
-                              : containingType.IsReferenceType ? "class " : "struct ";
+         var typeKind = containingType.IsUnionDeclaration
+                           ? Constants.Keywords.UNION + " "
+                           : containingType.IsInterface
+                              ? "interface "
+                              : containingType.IsRecord
+                                 ? containingType.IsReferenceType ? "record " : "record struct "
+                                 : containingType.IsReferenceType ? "class " : "struct ";
 
          sb.Append("\npartial ").Append(typeKind).Append(containingType.Name).AppendGenericTypeParameters(containingType).Append("\n{");
       }

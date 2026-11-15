@@ -37,6 +37,7 @@ public sealed class SmartEnumSourceGeneratorState
    public SmartEnumSourceGeneratorState(
       TypedMemberStateFactory factory,
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       KeyMemberState? keyMember,
       ValidationErrorState validationError,
       SmartEnumSettings settings,
@@ -50,7 +51,7 @@ public sealed class SmartEnumSourceGeneratorState
       GenericParameters = type.GetGenericTypeParameters();
       Name = type.Name;
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
       TypeFullyQualified = type.ToFullyQualifiedDisplayString();
       TypeMinimallyQualified = type.ToMinimallyQualifiedDisplayString();
 

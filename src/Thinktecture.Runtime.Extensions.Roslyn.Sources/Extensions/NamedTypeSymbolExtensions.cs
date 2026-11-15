@@ -83,7 +83,8 @@ public static class NamedTypeSymbolExtensions
    }
 
    public static ImmutableArray<ContainingTypeState> GetContainingTypes(
-      this INamedTypeSymbol type)
+      this INamedTypeSymbol type,
+      CancellationToken cancellationToken = default)
    {
       if (type.ContainingType is null)
          return [];
@@ -98,7 +99,8 @@ public static class NamedTypeSymbolExtensions
             containingType.IsReferenceType,
             containingType.IsRecord,
             containingType.TypeKind == TypeKind.Interface,
-            containingType.GetGenericTypeParameters());
+            containingType.GetGenericTypeParameters(),
+            isUnionDeclaration: containingType.IsUnionDeclaration(cancellationToken));
          types.Add(typeState);
          containingType = containingType.ContainingType;
       }

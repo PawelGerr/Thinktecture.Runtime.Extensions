@@ -41,6 +41,7 @@ public sealed class ComplexValueObjectSourceGeneratorState
    public ComplexValueObjectSourceGeneratorState(
       TypedMemberStateFactory factory,
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       ValidationErrorState validationError,
       ValueObjectSettings settings,
       CancellationToken cancellationToken)
@@ -51,7 +52,7 @@ public sealed class ComplexValueObjectSourceGeneratorState
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
       TypeFullyQualified = type.ToFullyQualifiedDisplayString();
       TypeMinimallyQualified = type.ToMinimallyQualifiedDisplayString();
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
       GenericParameters = type.GetGenericTypeParameters();
       IsReferenceType = type.IsReferenceType;
       IsValueType = type.IsValueType;

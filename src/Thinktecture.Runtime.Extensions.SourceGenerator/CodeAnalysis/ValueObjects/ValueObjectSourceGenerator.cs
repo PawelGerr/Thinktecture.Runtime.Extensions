@@ -484,7 +484,7 @@ public sealed class ValueObjectSourceGenerator()
          var keyTypedMemberState = factory.Create(keyMemberType);
          var keyMember = settings.CreateKeyMember(keyTypedMemberState);
 
-         var state = new KeyedValueObjectSourceGeneratorState(type, keyMember, attributeInfo.ValidationError, new ValueObjectSettings(settings, attributeInfo));
+         var state = new KeyedValueObjectSourceGeneratorState(type, type.GetContainingTypes(cancellationToken), keyMember, attributeInfo.ValidationError, new ValueObjectSettings(settings, attributeInfo));
 
          return new KeyedValidSourceGenState(state, settings, attributeInfo);
       }
@@ -518,7 +518,7 @@ public sealed class ValueObjectSourceGenerator()
             return new SourceGenDiagnostic(tds, diagnostic.Value.Descriptor, diagnostic.Value.Args);
 
          var settings = new AllValueObjectSettings(context.Attributes[0], false);
-         var state = new ComplexValueObjectSourceGeneratorState(factory, type, attributeInfo.ValidationError, new ValueObjectSettings(settings, attributeInfo), cancellationToken);
+         var state = new ComplexValueObjectSourceGeneratorState(factory, type, type.GetContainingTypes(cancellationToken), attributeInfo.ValidationError, new ValueObjectSettings(settings, attributeInfo), cancellationToken);
 
          return new ComplexValidSourceGenState(state, settings, attributeInfo);
       }

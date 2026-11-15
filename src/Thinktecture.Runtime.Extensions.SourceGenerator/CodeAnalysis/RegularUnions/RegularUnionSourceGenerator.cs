@@ -101,13 +101,14 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
             if (derivedTypeInfo.Type.BaseType is null)
                return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), $"Inner union type '{derivedTypeInfo.Type.ToFullyQualifiedDisplayString()}' has no base type"]);
 
-            derivedTypes.Add(new RegularUnionTypeMemberState(derivedTypeInfo.Type, derivedTypeInfo.TypeDef, singleArgCtorsPerType[i]));
+            derivedTypes.Add(new RegularUnionTypeMemberState(derivedTypeInfo.Type, derivedTypeInfo.Type.GetContainingTypes(cancellationToken), derivedTypeInfo.TypeDef, singleArgCtorsPerType[i]));
          }
 
          var switchMapOverloads = GetSwitchMapOverloads(type);
          var settings = new RegularUnionSettings(context.Attributes[0], switchMapOverloads);
 
          return new RegularUnionSourceGenState(type,
+                                               type.GetContainingTypes(cancellationToken),
                                                derivedTypes.DrainToImmutable(),
                                                settings);
       }

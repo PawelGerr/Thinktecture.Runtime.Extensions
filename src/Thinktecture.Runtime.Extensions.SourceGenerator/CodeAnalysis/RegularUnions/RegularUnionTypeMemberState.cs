@@ -17,6 +17,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
 
    public RegularUnionTypeMemberState(
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       INamedTypeSymbol typeDefinition,
       ImmutableArray<DefaultMemberState> uniqueSingleArgumentConstructors)
    {
@@ -37,7 +38,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
       UniqueSingleArgumentConstructors = uniqueSingleArgumentConstructors;
       HasRequiredMembers = type.HasRequiredMembers();
 
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
    }
 
    public override bool Equals(object? obj)

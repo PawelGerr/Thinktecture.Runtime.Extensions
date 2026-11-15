@@ -268,6 +268,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
          }
 
          var state = new AdHocUnionSourceGenState(type,
+                                                  type.GetContainingTypes(cancellationToken),
                                                   memberTypeStates.DrainToImmutable(),
                                                   settings,
                                                   attributeInfo);

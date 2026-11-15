@@ -374,6 +374,7 @@ public sealed class SmartEnumSourceGenerator()
 
          var enumState = new SmartEnumSourceGeneratorState(factory,
                                                            type,
+                                                           type.GetContainingTypes(cancellationToken),
                                                            keyMember,
                                                            attributeInfo.ValidationError,
                                                            new SmartEnumSettings(settings, attributeInfo),

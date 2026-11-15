@@ -9,6 +9,10 @@ public sealed class ContainingTypeState
    public bool IsReferenceType { get; }
    public bool IsRecord { get; }
    public bool IsInterface { get; }
+
+   // True for a C# 15 'union' declaration only. A Thinktecture union is a class or a struct, so the value is false for it.
+   public bool IsUnionDeclaration { get; }
+
    public ImmutableArray<GenericTypeParameterState> GenericParameters { get; }
 
    public ContainingTypeState(
@@ -16,13 +20,15 @@ public sealed class ContainingTypeState
       bool isReferenceType,
       bool isRecord,
       bool isInterface,
-      ImmutableArray<GenericTypeParameterState> genericParameters)
+      ImmutableArray<GenericTypeParameterState> genericParameters,
+      bool isUnionDeclaration)
    {
       Name = name;
       IsReferenceType = isReferenceType;
       IsRecord = isRecord;
       IsInterface = isInterface;
       GenericParameters = genericParameters;
+      IsUnionDeclaration = isUnionDeclaration;
    }
 
    public bool Equals(ContainingTypeState? other)
@@ -37,6 +43,7 @@ public sealed class ContainingTypeState
              && IsReferenceType == other.IsReferenceType
              && IsRecord == other.IsRecord
              && IsInterface == other.IsInterface
+             && IsUnionDeclaration == other.IsUnionDeclaration
              && GenericParameters.SequenceEqual(other.GenericParameters);
    }
 
@@ -53,6 +60,7 @@ public sealed class ContainingTypeState
          hashCode = (hashCode * 397) ^ IsReferenceType.GetHashCode();
          hashCode = (hashCode * 397) ^ IsRecord.GetHashCode();
          hashCode = (hashCode * 397) ^ IsInterface.GetHashCode();
+         hashCode = (hashCode * 397) ^ IsUnionDeclaration.GetHashCode();
          hashCode = (hashCode * 397) ^ GenericParameters.ComputeHashCode();
 
          return hashCode;

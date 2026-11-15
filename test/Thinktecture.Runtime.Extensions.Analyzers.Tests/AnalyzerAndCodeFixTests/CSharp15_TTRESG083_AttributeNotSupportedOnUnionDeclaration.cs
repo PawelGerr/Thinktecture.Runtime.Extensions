@@ -209,4 +209,17 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
                         DiagnosticResult.CompilerError("CS9385").WithLocation(0),
                         DiagnosticResult.CompilerError("CS9386").WithLocation(0));
    }
+
+   [Fact]
+   public async Task Should_not_trigger_when_attribute_is_on_type_nested_in_union_declaration()
+   {
+      // The attribute is on a struct. The union declaration is only the containing type.
+      await VerifyAsync("""
+                           public partial union Pet(Cat, Dog)
+                           {
+                              [ValueObject<int>]
+                              public partial struct Age;
+                           }
+                        """);
+   }
 }

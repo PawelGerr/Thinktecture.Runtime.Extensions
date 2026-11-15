@@ -17,7 +17,7 @@ public class TopLevel;
 ";
       var type = GetTypeSymbol(src, "Test.TopLevel");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().BeEmpty();
    }
@@ -37,7 +37,7 @@ public class Outer
 ";
       var type = GetTypeSymbol(src, "Test.Outer+Inner");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("Outer");
@@ -64,7 +64,7 @@ public class Level1
 ";
       var type = GetTypeSymbol(src, "Test.Level1+Level2+Level3");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(2);
       result[0].Name.Should().Be("Level1");
@@ -88,7 +88,7 @@ public struct OuterStruct
 ";
       var type = GetTypeSymbol(src, "Test.OuterStruct+InnerClass");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("OuterStruct");
@@ -111,7 +111,7 @@ public record OuterRecord
 ";
       var type = GetTypeSymbol(src, "Test.OuterRecord+InnerClass");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("OuterRecord");
@@ -129,7 +129,7 @@ public struct TopLevelStruct;
 ";
       var type = GetTypeSymbol(src, "Test.TopLevelStruct");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().BeEmpty();
    }
@@ -158,7 +158,7 @@ public class Level1
 ";
       var type = GetTypeSymbol(src, "Test.Level1+Level2+Level3+Level4+Level5");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(4);
       result[0].Name.Should().Be("Level1");
@@ -182,7 +182,7 @@ public class Outer<T>
 ";
       var type = GetTypeSymbol(src, "Test.Outer`1+Inner");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("Outer");
@@ -205,7 +205,7 @@ public class Outer<T> where T : class
 ";
       var type = GetTypeSymbol(src, "Test.Outer`1+Inner");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("Outer");
@@ -229,7 +229,7 @@ public struct OuterStruct<T>
 ";
       var type = GetTypeSymbol(src, "Test.OuterStruct`1+InnerClass");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("OuterStruct");
@@ -248,7 +248,7 @@ public record TopLevelRecord;
 ";
       var type = GetTypeSymbol(src, "Test.TopLevelRecord");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().BeEmpty();
    }
@@ -271,7 +271,7 @@ public class Outermost
 ";
       var type = GetTypeSymbol(src, "Test.Outermost+Middle+Innermost");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(2);
       // Verify order: outermost first due to Reverse() call in implementation
@@ -300,7 +300,7 @@ public class OuterClass
 ";
       var type = GetTypeSymbol(src, "Test.OuterClass+MiddleStruct+InnerRecord+DeepestClass");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(3);
       result[0].Name.Should().Be("OuterClass");
@@ -334,7 +334,7 @@ public class Outer<T1, T2> where T1 : class where T2 : struct
 ";
       var type = GetTypeSymbol(src, "Test.Outer`2+Middle`1+Inner");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(2);
 
@@ -370,7 +370,7 @@ public record OuterRecord<T> where T : IDisposable
 ";
       var type = GetTypeSymbol(src, "Test.OuterRecord`1+MiddleStruct+InnerClass");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(2);
 
@@ -404,7 +404,7 @@ public class Single
 ";
       var type = GetTypeSymbol(src, "Test.Single+Nested");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("Single");
@@ -425,7 +425,7 @@ public interface IOuter<T>
 ";
       var type = GetTypeSymbol(src, "Test.IOuter`1+Inner");
 
-      var result = type.GetContainingTypes();
+      var result = type.GetContainingTypes(TestContext.Current.CancellationToken);
 
       result.Should().HaveCount(1);
       result[0].Name.Should().Be("IOuter");

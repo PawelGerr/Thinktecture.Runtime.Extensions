@@ -30,6 +30,7 @@ public sealed class AdHocUnionSourceGenState
 
    public AdHocUnionSourceGenState(
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       ImmutableArray<AdHocUnionMemberTypeState> memberTypes,
       AdHocUnionSettings settings,
       AttributeInfo attributeInfo)
@@ -39,7 +40,7 @@ public sealed class AdHocUnionSourceGenState
       AttributeInfo = attributeInfo;
       Name = type.Name;
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
       GenericParameters = type.GetGenericTypeParameters();
       TypeFullyQualified = type.ToFullyQualifiedDisplayString();
       TypeMinimallyQualified = type.ToMinimallyQualifiedDisplayString();

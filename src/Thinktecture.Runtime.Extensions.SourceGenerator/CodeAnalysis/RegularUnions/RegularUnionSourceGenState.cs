@@ -32,6 +32,7 @@ public sealed class RegularUnionSourceGenState
 
    public RegularUnionSourceGenState(
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       ImmutableArray<RegularUnionTypeMemberState> typeMembers,
       RegularUnionSettings settings)
    {
@@ -40,7 +41,7 @@ public sealed class RegularUnionSourceGenState
       TypeFullyQualified = type.ToFullyQualifiedDisplayString();
       TypeDefinitionFullyQualified = type.GetGenericTypeDefinition().ToFullyQualifiedDisplayString();
       HasNonDefaultConstructor = !type.Constructors.IsDefaultOrEmpty && type.Constructors.Any(c => !c.IsImplicitlyDeclared);
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
       GenericParameters = type.GetGenericTypeParameters();
 
       IsRecord = type.IsRecord;

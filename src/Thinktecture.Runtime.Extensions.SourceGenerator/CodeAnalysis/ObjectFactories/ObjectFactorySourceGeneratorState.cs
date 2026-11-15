@@ -27,6 +27,7 @@ public sealed class ObjectFactorySourceGeneratorState :
 
    public ObjectFactorySourceGeneratorState(
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       AttributeInfo attributeInfo,
       AttributeData? thinktectureComponentAttribute,
       ITypedMemberState? keyMember)
@@ -42,7 +43,7 @@ public sealed class ObjectFactorySourceGeneratorState :
       IsRefStruct = type is { IsRefLikeType: true, IsReferenceType: false };
       NullableAnnotation = type.NullableAnnotation;
       IsNullableStruct = type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
       GenericParameters = type.GetGenericTypeParameters();
       SkipIParsable = thinktectureComponentAttribute?.FindSkipIParsable() ?? false;
       SkipISpanParsable = (thinktectureComponentAttribute?.FindSkipISpanParsable() ?? false) || SkipIParsable;

@@ -34,6 +34,7 @@ public sealed class KeyedValueObjectSourceGeneratorState
 
    public KeyedValueObjectSourceGeneratorState(
       INamedTypeSymbol type,
+      ImmutableArray<ContainingTypeState> containingTypes,
       KeyMemberState keyMember,
       ValidationErrorState validationError,
       ValueObjectSettings settings)
@@ -45,7 +46,7 @@ public sealed class KeyedValueObjectSourceGeneratorState
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
       TypeFullyQualified = type.ToFullyQualifiedDisplayString();
       TypeMinimallyQualified = type.ToMinimallyQualifiedDisplayString();
-      ContainingTypes = type.GetContainingTypes();
+      ContainingTypes = containingTypes;
       IsReferenceType = type.IsReferenceType;
       IsValueType = type.IsValueType;
       (FactoryValidationReturnType, FactoryValidationAdditionalParameters) = type.GetValidateFactoryArgumentsInfo(2);
