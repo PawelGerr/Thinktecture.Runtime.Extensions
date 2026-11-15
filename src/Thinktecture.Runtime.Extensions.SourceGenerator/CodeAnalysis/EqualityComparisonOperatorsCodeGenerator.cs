@@ -143,9 +143,9 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
 
             sb.Append(@"
          if (global::System.Object.ReferenceEquals(obj, null))
-            return ").AppendNullCheckPrefix(isKeyReferenceType).Append("value").AppendNullCheckSuffix(isKeyReferenceType).Append(@";
+            return ").AppendNullCheckPrefix(isKeyReferenceType, state.KeyMember.IsNullableStruct).Append("value").AppendNullCheckSuffix(isKeyReferenceType, state.KeyMember.IsNullableStruct).Append(@";
 
-         if(").AppendNullCheckPrefix(isKeyReferenceType).Append("value").AppendNullCheckSuffix(isKeyReferenceType).Append(@")
+         if(").AppendNullCheckPrefix(isKeyReferenceType, state.KeyMember.IsNullableStruct).Append("value").AppendNullCheckSuffix(isKeyReferenceType, state.KeyMember.IsNullableStruct).Append(@")
             return false;
 ");
          }
@@ -178,8 +178,8 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
       {
          var isKeyReferenceType = state.KeyMember.IsReferenceType;
 
-         sb.AppendNullCheckPrefix(isKeyReferenceType).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isKeyReferenceType)
-           .Append(" ? ").AppendNullCheckPrefix(isKeyReferenceType).Append("value").AppendNullCheckSuffix(isKeyReferenceType)
+         sb.AppendNullCheckPrefix(isKeyReferenceType, state.KeyMember.IsNullableStruct).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isKeyReferenceType, state.KeyMember.IsNullableStruct)
+           .Append(" ? ").AppendNullCheckPrefix(isKeyReferenceType, state.KeyMember.IsNullableStruct).Append("value").AppendNullCheckSuffix(isKeyReferenceType, state.KeyMember.IsNullableStruct)
            .Append(" : obj.").AppendIdentifier(state.KeyMember.Name).Append(".Equals(value").Append(")");
       }
       else

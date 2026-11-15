@@ -78,6 +78,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.DefaultValueHandlingMapToFirstMemberRequiresStatelessFirstMember,
       DiagnosticsDescriptors.AttributeNotSupportedOnUnionDeclaration,
       DiagnosticsDescriptors.TypeMustNotBeAbstractOrClosed,
+      DiagnosticsDescriptors.TypeNotCompatibleWithCompilerUnionAttribute,
    ];
 
    /// <inheritdoc />
@@ -127,6 +128,21 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
          }
 
          CheckManualIDisallowDefaultValue(context, type, keyedValueObjectAttribute, complexValueObjectAttribute);
+
+         // TTRESG085: only the generated code of an ad-hoc union supports the union attribute of C# 15.
+         // A type that has only 'ObjectFactoryAttribute' is not reported, because its members are written by the user.
+         if (ReferenceEquals(adHocUnionAttribute, null)
+             && (!ReferenceEquals(smartEnumAttribute, null) || !ReferenceEquals(keyedValueObjectAttribute, null) || !ReferenceEquals(complexValueObjectAttribute, null) || !ReferenceEquals(regularUnionAttribute, null))
+             && FindCompilerUnionAttribute(type) is { } compilerUnionAttribute)
+         {
+            ReportDiagnostic(
+               context,
+               DiagnosticsDescriptors.TypeNotCompatibleWithCompilerUnionAttribute,
+               GetAttributeLocation(context, type, compilerUnionAttribute),
+               BuildTypeName(type),
+               "the attribute is supported only on an ad-hoc union",
+               "Remove the attribute");
+         }
 
          var needsObjectFactoryHandling = true;
 
@@ -802,6 +818,121 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
       CheckAdHocUnionMemberTypeAccessibility(context, type, adHocUnionAttribute);
       CheckAdHocUnionDefaultValueHandling(context, type, adHocUnionAttribute);
+      CheckAdHocUnionCompilerUnionAttribute(context, type, adHocUnionAttribute);
+   }
+
+   /// <summary>
+   /// TTRESG085: the user made the ad-hoc union a C# 15 union with 'System.Runtime.CompilerServices.UnionAttribute'.
+   /// The compiler then needs a public constructor with one parameter per member type and a public property 'Value'
+   /// of type 'object'. The checks read the settings and not the generated members, because the analyzer also runs
+   /// without the generated code. They mirror these generator rules of 'AdHocUnionCodeGenerator':
+   /// 'GenerateConstructors' (access modifier; one private constructor with an index for a duplicated member type)
+   /// and 'GenerateRawValueGetter' (name, access modifier and type of the value property).
+   /// </summary>
+   private static void CheckAdHocUnionCompilerUnionAttribute(
+      SymbolAnalysisContext context,
+      INamedTypeSymbol type,
+      AttributeData adHocUnionAttribute)
+   {
+      var compilerUnionAttribute = FindCompilerUnionAttribute(type);
+
+      if (ReferenceEquals(compilerUnionAttribute, null))
+         return;
+
+      var location = GetAttributeLocation(context, type, compilerUnionAttribute);
+      var typeName = BuildTypeName(type);
+      var memberTypes = GetAdHocUnionMemberTypes(adHocUnionAttribute);
+
+      // With a union member provider the compiler takes the creation members and 'Value' from the provider, so the user owns them.
+      if (!type.HasUnionMemberProvider())
+      {
+         var constructorAccessModifier = adHocUnionAttribute.FindUnionConstructorAccessModifier();
+
+         if (constructorAccessModifier != UnionConstructorAccessModifier.Public)
+            Report($"'{Constants.Attributes.Properties.CONSTRUCTOR_ACCESS_MODIFIER}' is '{constructorAccessModifier}', and a C# union needs public constructors", "Use public constructors or remove the attribute");
+
+         var valueMemberName = adHocUnionAttribute.FindValueMemberName();
+
+         if (!ReferenceEquals(valueMemberName, null) && valueMemberName != _COMPILER_UNION_VALUE_PROPERTY_NAME)
+         {
+            // The generated property has another name, so a member 'Value' is written by the user. The compiler checks that member (CS9386).
+            if (type.GetMembers(_COMPILER_UNION_VALUE_PROPERTY_NAME).IsEmpty)
+               Report($"'{Constants.Attributes.Properties.VALUE_MEMBER_NAME}' is '{valueMemberName}', and {_COMPILER_UNION_NEEDS_VALUE_PROPERTY}", $"Keep the name '{_COMPILER_UNION_VALUE_PROPERTY_NAME}' or remove the attribute");
+         }
+         else
+         {
+            var valueMemberAccessModifier = adHocUnionAttribute.FindValueMemberAccessModifier();
+
+            if (valueMemberAccessModifier is not null && valueMemberAccessModifier != AccessModifier.Public)
+               Report($"'{Constants.Attributes.Properties.VALUE_MEMBER_ACCESS_MODIFIER}' is '{valueMemberAccessModifier}', and {_COMPILER_UNION_NEEDS_VALUE_PROPERTY}", "Make the property public or remove the attribute");
+
+            var singleBackingFieldType = adHocUnionAttribute.FindSingleBackingFieldType();
+
+            if (!ReferenceEquals(singleBackingFieldType, null) && singleBackingFieldType.SpecialType != SpecialType.System_Object)
+               Report($"'{Constants.Attributes.Properties.SINGLE_BACKING_FIELD_TYPE}' is '{BuildTypeName(singleBackingFieldType)}', and {_COMPILER_UNION_NEEDS_VALUE_PROPERTY}", $"Remove '{Constants.Attributes.Properties.SINGLE_BACKING_FIELD_TYPE}' or remove the attribute");
+         }
+
+         for (var i = 0; i < memberTypes.Length; i++)
+         {
+            var memberType = memberTypes[i];
+
+            if (memberType.TypeKind == TypeKind.Error || IndexOfMemberType(memberTypes, memberType) != i || IndexOfMemberType(memberTypes, memberType, i + 1) < 0)
+               continue;
+
+            Report($"the member type '{BuildTypeName(memberType)}' occurs more than once, and a duplicated member type has no public constructor, so it is not a case type of the C# union", "Use distinct member types or remove the attribute");
+         }
+      }
+
+      // Deliberate limitation: a member type that contains TypeParamRef1 to TypeParamRef5 is not resolved here, so it is skipped.
+      for (var i = 0; i < memberTypes.Length; i++)
+      {
+         var memberType = memberTypes[i];
+
+         if (memberType.TypeKind == TypeKind.Error || !memberType.IsReferenceType || memberType.GetMaxTypeParamRefIndex() > 0 || !adHocUnionAttribute.FindTxIsStateless(i + 1))
+            continue;
+
+         var memberTypeName = BuildTypeName(memberType);
+
+         Report($"'T{i + 1}IsStateless' is 'true' for the reference type '{memberTypeName}', so its value is always 'null' and the type pattern '{memberTypeName}' never matches", "Use a struct as the stateless member type or remove the attribute");
+      }
+
+      void Report(string reason, string fix)
+      {
+         ReportDiagnostic(context, DiagnosticsDescriptors.TypeNotCompatibleWithCompilerUnionAttribute, location, typeName, reason, fix);
+      }
+   }
+
+   private const string _COMPILER_UNION_VALUE_PROPERTY_NAME = "Value";
+   private const string _COMPILER_UNION_NEEDS_VALUE_PROPERTY = "a C# union needs a public property 'Value' of type 'object'";
+
+   private static int IndexOfMemberType(ImmutableArray<ITypeSymbol> memberTypes, ITypeSymbol memberType, int startIndex = 0)
+   {
+      for (var i = startIndex; i < memberTypes.Length; i++)
+      {
+         if (SymbolEqualityComparer.Default.Equals(memberTypes[i], memberType))
+            return i;
+      }
+
+      return -1;
+   }
+
+   private static AttributeData? FindCompilerUnionAttribute(INamedTypeSymbol type)
+   {
+      var attributes = type.GetAttributes();
+
+      for (var i = 0; i < attributes.Length; i++)
+      {
+         if (attributes[i].AttributeClass.IsCompilerUnionAttribute())
+            return attributes[i];
+      }
+
+      return null;
+   }
+
+   private static Location GetAttributeLocation(SymbolAnalysisContext context, INamedTypeSymbol type, AttributeData attribute)
+   {
+      return attribute.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken).GetLocation()
+             ?? type.GetTypeIdentifierLocation(context.CancellationToken);
    }
 
    /// <summary>

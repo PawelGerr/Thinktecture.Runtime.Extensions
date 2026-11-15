@@ -889,7 +889,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyProperty.MayBeNull())
       {
          _sb.Append(@"
-         if (").AppendNullCheckPrefix(keyProperty.IsReferenceType).AppendEscaped(keyProperty.ArgumentName).AppendNullCheckSuffix(keyProperty.IsReferenceType).Append(@")
+         if (").AppendNullCheckPrefix(keyProperty.IsReferenceType, keyProperty.IsNullableStruct).AppendEscaped(keyProperty.ArgumentName).AppendNullCheckSuffix(keyProperty.IsReferenceType, keyProperty.IsNullableStruct).Append(@")
          {
             ").Append(itemArgName).Append(@" = default;
             return false;
@@ -1121,7 +1121,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (keyMember.MayBeNull())
          {
             _sb.Append(@"
-            if (").AppendNullCheckPrefix(keyMember.IsReferenceType).Append("item.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType).Append(@")
+            if (").AppendNullCheckPrefix(keyMember.IsReferenceType, keyMember.IsNullableStruct).Append("item.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType, keyMember.IsNullableStruct).Append(@")
                throw new global::System.ArgumentException($""The \""").Append(keyMember.Name).Append(@"\"" of the item \""{itemName}\"" of type \""").AppendTypeMinimallyQualified(_state).Append(@"\"" must not be null."");
 ");
          }
@@ -1312,7 +1312,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyProperty.MayBeNull())
       {
          _sb.Append(@"
-         if (").AppendNullCheckPrefix(keyProperty.IsReferenceType).AppendEscaped(keyProperty.ArgumentName).AppendNullCheckSuffix(keyProperty.IsReferenceType).Append(@")
+         if (").AppendNullCheckPrefix(keyProperty.IsReferenceType, keyProperty.IsNullableStruct).AppendEscaped(keyProperty.ArgumentName).AppendNullCheckSuffix(keyProperty.IsReferenceType, keyProperty.IsNullableStruct).Append(@")
             return default;
 ");
       }
@@ -1506,7 +1506,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (_state.KeyMember.MayBeNull())
          {
             _sb.Append(@"
-         if (").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType).Append(@")
+         if (").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType, _state.KeyMember.IsNullableStruct).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType, _state.KeyMember.IsNullableStruct).Append(@")
             throw new global::System.ArgumentNullException(nameof(").AppendEscaped(_state.KeyMember.ArgumentName).Append(@"));
 ");
          }

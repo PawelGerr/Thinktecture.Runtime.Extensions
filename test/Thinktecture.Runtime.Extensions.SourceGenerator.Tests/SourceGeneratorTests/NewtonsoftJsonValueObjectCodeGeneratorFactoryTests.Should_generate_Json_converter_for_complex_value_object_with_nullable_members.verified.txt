@@ -161,7 +161,7 @@ partial class TestValueObject
          }
          var @nullableIntValuePropertyValue = obj.NullableIntValue;
 
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nullableIntValuePropertyValue is not null)
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nullableIntValuePropertyValue.HasValue)
          {
             writer.WritePropertyName((resolver != null) ? resolver.GetResolvedPropertyName("NullableIntValue") : "NullableIntValue");
             serializer.Serialize(writer, @nullableIntValuePropertyValue);

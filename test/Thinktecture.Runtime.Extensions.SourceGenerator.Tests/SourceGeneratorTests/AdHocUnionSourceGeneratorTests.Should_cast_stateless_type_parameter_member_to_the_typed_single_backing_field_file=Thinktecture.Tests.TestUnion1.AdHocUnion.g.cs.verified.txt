@@ -22,8 +22,8 @@ namespace Thinktecture.Tests
                            typeof(global::Thinktecture.Tests.Foo)
                        }
                        .AsReadOnly(),
-         ConvertToValue = static global::Thinktecture.Tests.IFoo (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
-         ConvertToValueExpression = static global::Thinktecture.Tests.IFoo (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
+         ConvertToValue = static global::Thinktecture.Tests.IFoo (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
+         ConvertToValueExpression = static global::Thinktecture.Tests.IFoo (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
          GetValue = static object? (object item) => ((global::Thinktecture.Tests.TestUnion<T>)item).Value
       };
 

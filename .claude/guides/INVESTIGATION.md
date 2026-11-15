@@ -338,7 +338,7 @@ Checklists for reviewing code changes to this library's source generators, analy
 ### Analyzer Changes
 
 - [ ] Diagnostic ID follows `TTRESG` prefix convention (IDs < 100 are primarily errors with rare exceptions; >= 100 = warnings/info)
-- [ ] Category is `"Thinktecture.Runtime.Extensions"`
+- [ ] Category is `Constants.ANALYZER_CATEGORY` (`"ThinktectureRuntimeExtensionsAnalyzer"`)
 - [ ] `context.EnableConcurrentExecution()` called
 - [ ] `context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None)` called
 - [ ] Diagnostics reported with precise `Location` from syntax nodes (not symbol locations)

@@ -283,14 +283,14 @@ partial class ComplexValueObjectWithJsonIgnore
          }
          var @nullableIntProperty_Ignore_WhenWritingDefaultPropertyValue = value.NullableIntProperty_Ignore_WhenWritingDefault;
 
-         if(@nullableIntProperty_Ignore_WhenWritingDefaultPropertyValue is not null)
+         if(@nullableIntProperty_Ignore_WhenWritingDefaultPropertyValue.HasValue)
          {
             writer.WritePropertyName(this._nullableIntProperty_Ignore_WhenWritingDefaultPropertyName);
             this._nullableIntProperty_Ignore_WhenWritingDefaultConverter.Write(writer, @nullableIntProperty_Ignore_WhenWritingDefaultPropertyValue, options);
          }
          var @nullableIntProperty_Ignore_WhenWritingNullPropertyValue = value.NullableIntProperty_Ignore_WhenWritingNull;
 
-         if(@nullableIntProperty_Ignore_WhenWritingNullPropertyValue is not null)
+         if(@nullableIntProperty_Ignore_WhenWritingNullPropertyValue.HasValue)
          {
             writer.WritePropertyName(this._nullableIntProperty_Ignore_WhenWritingNullPropertyName);
             this._nullableIntProperty_Ignore_WhenWritingNullConverter.Write(writer, @nullableIntProperty_Ignore_WhenWritingNullPropertyValue, options);
@@ -301,7 +301,7 @@ partial class ComplexValueObjectWithJsonIgnore
             this._nullableIntProperty_Ignore_NeverConverter.Write(writer, @nullableIntProperty_Ignore_NeverPropertyValue, options);
          var @nullableIntPropertyPropertyValue = value.NullableIntProperty;
 
-         if(!ignoreNullValues || @nullableIntPropertyPropertyValue is not null)
+         if(!ignoreNullValues || @nullableIntPropertyPropertyValue.HasValue)
          {
             writer.WritePropertyName(this._nullableIntPropertyPropertyName);
             this._nullableIntPropertyConverter.Write(writer, @nullableIntPropertyPropertyValue, options);

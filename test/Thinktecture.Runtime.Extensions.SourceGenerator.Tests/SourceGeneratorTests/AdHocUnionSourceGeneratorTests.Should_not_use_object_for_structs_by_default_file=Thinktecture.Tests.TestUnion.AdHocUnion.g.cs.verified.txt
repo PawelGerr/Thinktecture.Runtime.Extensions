@@ -124,11 +124,11 @@ namespace Thinktecture.Tests
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
       public object? Value => this._valueIndex switch
       {
-         1 => this._int32,
-         2 => this._obj,
-         3 => this._obj,
-         4 => this._boolean,
-         5 => this._nullableOfInt32,
+         1 => (object?)this._int32,
+         2 => (object?)this._obj,
+         3 => (object?)this._obj,
+         4 => (object?)this._boolean,
+         5 => (object?)this._nullableOfInt32,
          _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
       };
 

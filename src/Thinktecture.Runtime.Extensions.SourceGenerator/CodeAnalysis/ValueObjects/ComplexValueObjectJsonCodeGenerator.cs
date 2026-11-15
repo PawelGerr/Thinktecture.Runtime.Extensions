@@ -302,7 +302,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
                                                   : "!ignoreNullValues || ";
 
                _sb.Append(@"
-         if(").Append(ignoreNullValuesCondition).AppendNullCheckPrefix(memberInfo.IsReferenceType, negate: true).AppendEscaped(memberInfo.ArgumentName).Append("PropertyValue").AppendNullCheckSuffix(memberInfo.IsReferenceType, negate: true).Append(@")
+         if(").Append(ignoreNullValuesCondition).AppendNullCheckPrefix(memberInfo.IsReferenceType, memberInfo.IsNullableStruct, negate: true).AppendEscaped(memberInfo.ArgumentName).Append("PropertyValue").AppendNullCheckSuffix(memberInfo.IsReferenceType, memberInfo.IsNullableStruct, negate: true).Append(@")
          {");
             }
             else

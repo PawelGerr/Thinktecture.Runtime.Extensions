@@ -140,7 +140,7 @@ partial class TestValueObject
          }
          var @nullableStructPropertyValue = value._nullableStruct;
 
-         if(!ignoreNullValues || @nullableStructPropertyValue is not null)
+         if(!ignoreNullValues || @nullableStructPropertyValue.HasValue)
          {
             writer.WritePropertyName(this._nullableStructPropertyName);
             this._nullableStructConverter.Write(writer, @nullableStructPropertyValue, options);

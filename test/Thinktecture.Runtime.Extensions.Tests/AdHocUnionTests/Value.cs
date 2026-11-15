@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Thinktecture.Runtime.Tests.TestAdHocUnions;
+using Thinktecture.Runtime.Tests.TestValueObjects;
 
 namespace Thinktecture.Runtime.Tests.AdHocUnionTests;
 
@@ -27,6 +28,23 @@ public class Value
 
       new TestUnion_class_with_array(["text"]).Value.Should().BeEquivalentTo(new[] { "text" });
       new TestUnion_class_with_array(1).Value.Should().Be(1);
+   }
+
+   [Fact]
+   public void Should_return_value_of_the_member_type_when_one_member_type_converts_implicitly_to_another()
+   {
+      new TestUnion_class_int_double(1).Value.Should().BeOfType<int>().Which.Should().Be(1);
+      new TestUnion_class_int_double(1.5).Value.Should().BeOfType<double>().Which.Should().Be(1.5);
+      new TestUnion_struct_int_double(1).Value.Should().BeOfType<int>().Which.Should().Be(1);
+      new TestUnion_struct_int_double(1.5).Value.Should().BeOfType<double>().Which.Should().Be(1.5);
+   }
+
+   [Fact]
+   public void Should_return_value_of_the_member_type_when_one_member_type_has_a_user_defined_implicit_conversion_to_another()
+   {
+      var structValueObject = IntBasedStructValueObject.Create(42);
+      new TestUnion_struct_int_IntBasedStructValueObject(1).Value.Should().BeOfType<int>().Which.Should().Be(1);
+      new TestUnion_struct_int_IntBasedStructValueObject(structValueObject).Value.Should().BeOfType<IntBasedStructValueObject>().Which.Should().Be(structValueObject);
    }
 
    [Fact]

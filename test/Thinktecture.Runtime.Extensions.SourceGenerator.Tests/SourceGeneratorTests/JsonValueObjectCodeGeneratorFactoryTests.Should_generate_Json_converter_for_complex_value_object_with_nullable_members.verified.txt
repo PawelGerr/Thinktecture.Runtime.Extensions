@@ -113,7 +113,7 @@ partial class TestValueObject
          }
          var @nullableIntValuePropertyValue = value.NullableIntValue;
 
-         if(!ignoreNullValues || @nullableIntValuePropertyValue is not null)
+         if(!ignoreNullValues || @nullableIntValuePropertyValue.HasValue)
          {
             writer.WritePropertyName(this._nullableIntValuePropertyName);
             this._nullableIntValueConverter.Write(writer, @nullableIntValuePropertyValue, options);

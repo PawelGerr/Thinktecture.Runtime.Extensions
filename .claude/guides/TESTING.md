@@ -113,7 +113,7 @@ public void Should_add_numbers_correctly(int a, int b, int expected)
 
 The test suite is organized into multiple projects, each with a specific purpose:
 
-1. **`Thinktecture.Runtime.Extensions.SourceGenerator.Tests`**: Tests for source generators and analyzers themselves
+1. **`Thinktecture.Runtime.Extensions.SourceGenerator.Tests`**: Tests for the source generators themselves. Analyzer and code fix tests are in `Thinktecture.Runtime.Extensions.Analyzers.Tests`, refactoring tests in `Thinktecture.Runtime.Extensions.Refactorings.Tests`
 2. **`Thinktecture.Runtime.Extensions.Tests.Shared`**: Compilation smoke tests
 3. **`Thinktecture.Runtime.Extensions.Tests`**: Core runtime functionality tests
 4. **Framework integration test projects**: Tests for specific framework integrations (JSON, MessagePack, Newtonsoft.Json, EF Core 8/9/10, ASP.NET Core, Swashbuckle including 3.0 and 3.1 variants)
@@ -272,6 +272,7 @@ A test source that uses `union` or `closed` follows these rules:
 - A code fix test and a refactoring test append the constant to the input and to the expected text.
 - A source whose namespace is outside `Thinktecture` and that contains `using Thinktecture;`, `using System.Runtime.CompilerServices;` and the unqualified attribute `[Union]` does not compile (CS0104), the same as on .NET 11. Inside `namespace Thinktecture.Tests` the unqualified `[Union]` binds to `Thinktecture.UnionAttribute` without a diagnostic, because the enclosing namespace is searched before the `using` directives. Therefore write `[System.Runtime.CompilerServices.Union]` in full when the test means the attribute of .NET. `[Union<T1, T2>]` is not affected.
 - Put the test into a file named `CSharp15*.cs`. The same rule applies to test code that uses Roslyn API newer than 5.0.0, for example `UnionDeclarationSyntax`. Reason: the product compiles against Roslyn 5.0.0, and all other test files must stay runnable against Roslyn 5.0.0.
+- `CSharp15AdHocUnionSemanticsWarningTests` (TTRESG112) does not use `SourceGeneratorTestsBase`. Its private runner does not assert the compiler errors of the input compilation, because a source with a written `[System.Runtime.CompilerServices.Union]` has such errors by definition, and some rows do not compile as a C# union at all. The tests assert only the diagnostics of the generator. The runner takes its references from the test host, the same as `SourceGeneratorTestsBase`.
 
 ```csharp
 var source = """

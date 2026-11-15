@@ -33,8 +33,8 @@ public abstract class SmartEnumAndValueObjectCodeGeneratorBase : CodeGeneratorBa
       else
       {
          if (keyMember.MayBeNull())
-            sb.AppendNullCheckPrefix(keyMember.IsReferenceType).Append("this.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType)
-              .Append(" ? ").AppendNullCheckPrefix(keyMember.IsReferenceType).Append("other.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType)
+            sb.AppendNullCheckPrefix(keyMember.IsReferenceType, keyMember.IsNullableStruct).Append("this.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType, keyMember.IsNullableStruct)
+              .Append(" ? ").AppendNullCheckPrefix(keyMember.IsReferenceType, keyMember.IsNullableStruct).Append("other.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType, keyMember.IsNullableStruct)
               .Append(" : ");
 
          sb.Append("this.").AppendIdentifier(keyMember.Name).Append(".Equals(other.").AppendIdentifier(keyMember.Name).Append(");");

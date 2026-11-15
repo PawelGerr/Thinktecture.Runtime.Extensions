@@ -22,8 +22,8 @@ namespace Thinktecture.Tests
                            typeof(T)
                        }
                        .AsReadOnly(),
-         ConvertToValue = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
-         ConvertToValueExpression = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
+         ConvertToValue = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
+         ConvertToValueExpression = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
          GetValue = static object? (object item) => ((global::Thinktecture.Tests.TestUnion<T>)item).Value
       };
 
@@ -75,8 +75,8 @@ namespace Thinktecture.Tests
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
       public object Value => this._valueIndex switch
       {
-         0 => default(global::Thinktecture.Tests.EmptyState),
-         1 => this._t!,
+         0 => (object)default(global::Thinktecture.Tests.EmptyState),
+         1 => (object)this._t!,
          _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
       };
 

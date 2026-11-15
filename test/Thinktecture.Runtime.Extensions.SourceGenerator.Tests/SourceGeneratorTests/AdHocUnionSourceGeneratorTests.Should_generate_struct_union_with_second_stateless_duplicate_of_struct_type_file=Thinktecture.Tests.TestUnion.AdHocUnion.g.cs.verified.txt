@@ -79,8 +79,8 @@ namespace Thinktecture.Tests
       public object Value => this._valueIndex switch
       {
          0 => throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values."),
-         1 => this._emptyState,
-         2 => default(global::Thinktecture.Tests.EmptyState),
+         1 => (object)this._emptyState,
+         2 => (object)default(global::Thinktecture.Tests.EmptyState),
          _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
       };
 

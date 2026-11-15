@@ -64,6 +64,7 @@ public static class Constants
       public const string TO_STRING = "ToString";
       public const string TO_VALUE = "ToValue";
       public const string TRY_CREATE = "TryCreate";
+      public const string TRY_GET_VALUE = "TryGetValue";
       public const string VALIDATE = "Validate";
       public const string VALIDATE_FACTORY_ARGUMENTS = "ValidateFactoryArguments";
    }
@@ -71,6 +72,7 @@ public static class Constants
    public static class Members
    {
       public const string VALUE = "Value";
+      public const string HAS_VALUE = "HasValue";
    }
 
    public static class Parameters

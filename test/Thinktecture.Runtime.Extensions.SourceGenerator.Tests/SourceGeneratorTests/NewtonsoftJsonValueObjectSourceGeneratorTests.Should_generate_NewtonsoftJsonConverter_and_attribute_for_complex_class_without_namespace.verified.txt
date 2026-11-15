@@ -163,7 +163,7 @@ partial class TestValueObject
          writer.WriteValue(@structPropertyPropertyValue);
          var @nullableStructPropertyPropertyValue = obj.NullableStructProperty;
 
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nullableStructPropertyPropertyValue is not null)
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nullableStructPropertyPropertyValue.HasValue)
          {
             writer.WritePropertyName((resolver != null) ? resolver.GetResolvedPropertyName("NullableStructProperty") : "NullableStructProperty");
             serializer.Serialize(writer, @nullableStructPropertyPropertyValue);

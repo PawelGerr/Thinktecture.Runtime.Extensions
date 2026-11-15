@@ -109,6 +109,13 @@ namespace ").Append(_state.Namespace).Append(@"
                          ? singleBackingFieldType + (_state.SingleBackingFieldNeedsNullableAnnotation() ? "?" : null)
                          : "object" + (_state.HasNullableMemberTypes() ? "?" : null);
 
+      // A type with 'System.Runtime.CompilerServices.UnionAttribute' is a C# 15 union. For such a type the compiler takes
+      // the null state of the value property from the member types and not from the declared type of the property.
+      // A type parameter member without a 'notnull' constraint then makes the value "maybe null" (CS8603),
+      // although the property is declared as non-nullable. The generator does not read that attribute,
+      // so the suppression is emitted for every union with a type parameter member.
+      var valueNullSuppression = !valueType.EndsWith("?", StringComparison.Ordinal) && _state.MemberTypes.Any(static m => m.IsTypeParameter) ? "!" : null;
+
       _sb.Append(@"
       global::Thinktecture.Internal.IMetadataOwner
    {
@@ -139,8 +146,8 @@ namespace ").Append(_state.Namespace).Append(@"
       else
       {
          _sb.Append(@"
-         ConvertToValue = static ").Append(valueType).Append(" (").AppendTypeFullyQualified(_state).Append(@" item) => item.").Append(_state.Settings.ValueMemberName).Append(@",
-         ConvertToValueExpression = static ").Append(valueType).Append(" (").AppendTypeFullyQualified(_state).Append(@" item) => item.").Append(_state.Settings.ValueMemberName).Append(@",
+         ConvertToValue = static ").Append(valueType).Append(" (").AppendTypeFullyQualified(_state).Append(@" item) => item.").Append(_state.Settings.ValueMemberName).Append(valueNullSuppression).Append(@",
+         ConvertToValueExpression = static ").Append(valueType).Append(" (").AppendTypeFullyQualified(_state).Append(@" item) => item.").Append(_state.Settings.ValueMemberName).Append(valueNullSuppression).Append(@",
          GetValue = static object? (object item) => ((").AppendTypeFullyQualified(_state).Append(@")item).").Append(_state.Settings.ValueMemberName);
       }
 
@@ -1528,6 +1535,12 @@ namespace ").Append(_state.Namespace).Append(@"
 
          _sb.Append(@"
          ").Append(MemberIndex(i)).Append(" => ");
+
+         // Without the cast the switch expression takes the best common type of its arms. When one member type converts
+         // implicitly to another (int to double, or a user-defined conversion), every arm is converted to that type.
+         // With a typed single backing field the arms have that type or convert to it only, so no cast is needed.
+         if (ReferenceEquals(singleBackingFieldType, null))
+            _sb.Append("(object").Append(hasNullableTypes ? "?" : null).Append(")");
 
          if (memberType.Setting.IsStateless)
          {

@@ -137,7 +137,7 @@ partial class ComplexValueObject<T1, T2, T3>
          }
          var @nullableStructPropertyPropertyValue = value.NullableStructProperty;
 
-         if(!ignoreNullValues || @nullableStructPropertyPropertyValue is not null)
+         if(!ignoreNullValues || @nullableStructPropertyPropertyValue.HasValue)
          {
             writer.WritePropertyName(this._nullableStructPropertyPropertyName);
             this._nullableStructPropertyConverter.Write(writer, @nullableStructPropertyPropertyValue, options);

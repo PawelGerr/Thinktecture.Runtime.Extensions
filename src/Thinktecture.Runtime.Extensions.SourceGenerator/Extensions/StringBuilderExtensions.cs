@@ -227,24 +227,34 @@ public static class StringBuilderExtensions
 
    /// <summary>
    /// Appends the start of a generated null check. A reference type operand gets <c>ReferenceEquals</c>,
-   /// because a pattern on a C# 15 union type tests the content and not the reference. Any other operand keeps
-   /// the pattern, which <see cref="AppendNullCheckSuffix"/> appends, because <c>ReferenceEquals</c> would box it.
+   /// because a pattern on a C# 15 union type tests the content and not the reference. A <c>Nullable&lt;T&gt;</c>
+   /// operand gets <c>HasValue</c>, because a pattern on a <c>Nullable&lt;T&gt;</c> of a struct union tests the
+   /// content of the union. Any other operand keeps the pattern, which <see cref="AppendNullCheckSuffix"/> appends,
+   /// because <c>ReferenceEquals</c> would box it.
    /// </summary>
-   public static StringBuilder AppendNullCheckPrefix(this StringBuilder sb, bool isReferenceType, bool negate = false)
+   public static StringBuilder AppendNullCheckPrefix(this StringBuilder sb, bool isReferenceType, bool isNullableStruct, bool negate = false)
    {
       if (isReferenceType)
-         sb.Append(negate ? "!global::System.Object.ReferenceEquals(" : "global::System.Object.ReferenceEquals(");
+         return sb.Append(negate ? "!global::System.Object.ReferenceEquals(" : "global::System.Object.ReferenceEquals(");
+
+      if (isNullableStruct && !negate)
+         sb.Append("!");
 
       return sb;
    }
 
    /// <summary>
    /// Appends the end of a generated null check that <see cref="AppendNullCheckPrefix"/> started.
+   /// A reference type operand gets <c>ReferenceEquals</c>, a <c>Nullable&lt;T&gt;</c> operand gets <c>HasValue</c>,
+   /// and any other operand keeps the pattern.
    /// </summary>
-   public static StringBuilder AppendNullCheckSuffix(this StringBuilder sb, bool isReferenceType, bool negate = false)
+   public static StringBuilder AppendNullCheckSuffix(this StringBuilder sb, bool isReferenceType, bool isNullableStruct, bool negate = false)
    {
       if (isReferenceType)
          return sb.Append(", null)");
+
+      if (isNullableStruct)
+         return sb.Append(".HasValue");
 
       return sb.Append(negate ? " is not null" : " is null");
    }

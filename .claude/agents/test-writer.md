@@ -33,7 +33,8 @@ You are a test architect for the Thinktecture.Runtime.Extensions library. You wr
 
 | Project                                                 | Purpose                                                                                                                  |
 |---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| `Thinktecture.Runtime.Extensions.SourceGenerator.Tests` | Tests for source generators and analyzers themselves                                                                     |
+| `Thinktecture.Runtime.Extensions.SourceGenerator.Tests` | Tests for the source generators themselves (snapshot tests)                                                              |
+| `Thinktecture.Runtime.Extensions.Analyzers.Tests`       | Tests for the analyzers and code fixes                                                                                   |
 | `Thinktecture.Runtime.Extensions.Tests.Shared`          | Compilation smoke tests (partial types with attributes)                                                                  |
 | `Thinktecture.Runtime.Extensions.Tests`                 | Core runtime functionality tests                                                                                         |
 | Framework integration test projects                     | Tests for JSON, MessagePack, Newtonsoft.Json, EF Core 8/9/10, ASP.NET Core, Swashbuckle (including 3.0 and 3.1 variants) |
@@ -104,7 +105,7 @@ These are compilation smoke tests. If the project builds, the source generator p
 
 ### Layer 2: Source Generator/Analyzer Tests (if applicable)
 
-- **Analyzer tests** in `SourceGenerator.Tests/AnalyzerAndCodeFixTests/` -- verify diagnostics fire correctly, test code fix providers
+- **Analyzer tests** in `Analyzers.Tests/AnalyzerAndCodeFixTests/` -- verify diagnostics fire correctly, test code fix providers
 - **Snapshot tests** in `SourceGenerator.Tests/SourceGeneratorTests/` -- verify generated code output using Verify.XunitV3
 
 ### Layer 3: Core Behavior Tests

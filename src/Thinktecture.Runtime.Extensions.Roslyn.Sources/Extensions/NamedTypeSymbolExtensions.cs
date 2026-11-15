@@ -130,6 +130,31 @@ public static class NamedTypeSymbolExtensions
    }
 
    /// <summary>
+   /// A union member provider is a public nested interface 'IUnionMembers' that the union type implements, directly or through a base class.
+   /// Other shapes with this name are ignored by the compiler.
+   /// </summary>
+   public static bool HasUnionMemberProvider(this INamedTypeSymbol type)
+   {
+      var candidates = type.GetTypeMembers("IUnionMembers");
+
+      for (var i = 0; i < candidates.Length; i++)
+      {
+         var candidate = candidates[i];
+
+         if (candidate.TypeKind != TypeKind.Interface || candidate.DeclaredAccessibility != Accessibility.Public)
+            continue;
+
+         for (var j = 0; j < type.AllInterfaces.Length; j++)
+         {
+            if (SymbolEqualityComparer.Default.Equals(type.AllInterfaces[j], candidate))
+               return true;
+         }
+      }
+
+      return false;
+   }
+
+   /// <summary>
    /// Indication whether the type is declared with the C# 15 keyword <c>union</c>.
    /// The check compares the keyword text, because Roslyn 5.0.0 has neither a syntax kind nor a symbol API for a union declaration.
    /// A struct or class with <c>System.Runtime.CompilerServices.UnionAttribute</c> is not a union declaration.

@@ -5,11 +5,14 @@
     <LangVersion>15.0</LangVersion>
     <Nullable>enable</Nullable>
     <!-- CS8509: a switch that is not exhaustive. As an error it proves that the compiler treats the types as a union and as a closed hierarchy. -->
-    <WarningsAsErrors>$(WarningsAsErrors);CS8509</WarningsAsErrors>
+    <!-- CS8600: a possible null value that is converted to a type that is not nullable. As an error it proves that the casts in the generated Value property of an ad hoc union with the union attribute of C# 15 have no nullable warning. -->
+    <!-- CS8603: a possible null reference return. As an error it proves that the generated code of an ad hoc union with the union attribute of C# 15 has no nullable warning. -->
+    <WarningsAsErrors>$(WarningsAsErrors);CS8509;CS8600;CS8603</WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions\Thinktecture.Runtime.Extensions.csproj" />
+    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.Json\Thinktecture.Runtime.Extensions.Json.csproj" />
     <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.SourceGenerator\Thinktecture.Runtime.Extensions.SourceGenerator.csproj"
                       SetTargetFramework="TargetFramework=netstandard2.0"
                       ReferenceOutputAssembly="false"

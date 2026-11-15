@@ -215,6 +215,15 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
                                                hasSingleBackingFieldType,
                                                singleBackingFieldTypeInfo);
 
+         // A type with 'System.Runtime.CompilerServices.UnionAttribute' is a C# 15 union. The user writes the attribute.
+         // 'FindCSharpUnionSemanticDifferences' lists every configuration that the C# compiler treats differently from the generated members,
+         // and the differences make the generator report TTRESG112. The code is generated in every case.
+         var isCompilerUnion = HasCompilerUnionAttribute(type);
+         List<string>? semanticDifferences = isCompilerUnion ? FindCSharpUnionSemanticDifferences(type, settings, memberTypeSymbols) : null;
+         SourceGenDiagnostic? csharpUnionDiagnostic = semanticDifferences is { Count: > 0 }
+                                                         ? new SourceGenDiagnostic(tds, DiagnosticsDescriptors.AdHocUnionBehavesDifferentlyAsCSharpUnion, [type.ToMinimallyQualifiedDisplayString(), String.Join("; ", semanticDifferences)])
+                                                         : null;
+
          var memberTypeStates = ImmutableArray.CreateBuilder<AdHocUnionMemberTypeState>(memberTypeSymbols.Length);
 
          for (var i = 0; i < memberTypeSymbols.Length; i++)
@@ -273,8 +282,8 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
                                                   settings,
                                                   attributeInfo);
 
-         if (warning is not null)
-            return new SourceGenContext(state, null, warning);
+         if (warning.HasValue || csharpUnionDiagnostic.HasValue)
+            return new SourceGenContext(state, null, warning, csharpUnionDiagnostic);
 
          return state;
       }
@@ -286,6 +295,118 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
       {
          return new SourceGenException("Error during extraction of relevant information out of semantic model for generation of a discriminated union", ex, tds);
       }
+   }
+
+   private static bool HasCompilerUnionAttribute(INamedTypeSymbol type)
+   {
+      var attributes = type.GetAttributes();
+
+      for (var i = 0; i < attributes.Length; i++)
+      {
+         if (attributes[i].AttributeClass.IsCompilerUnionAttribute())
+            return true;
+      }
+
+      return false;
+   }
+
+   /// <summary>
+   /// Lists every configuration of the ad hoc union that the C# compiler treats differently from the generated members.
+   /// For a type with a written attribute 'System.Runtime.CompilerServices.UnionAttribute' the generator reports the list as TTRESG112.
+   /// The differences are independent of each other, and the order of the list is fixed.
+   /// The comments name the differences ('ConversionFromValue', 'PublicConstructor', 'HasValue', 'TryGetValue', 'UnionMemberProvider', 'StatelessNullable', 'StatelessTypeParameter'); the generator tests use these names.
+   /// The compilation of a generator contains no generated code, therefore every constructor and member that is found here is written by the user.
+   /// </summary>
+   private static List<string> FindCSharpUnionSemanticDifferences(
+      INamedTypeSymbol type,
+      AdHocUnionSettings settings,
+      ImmutableArray<ITypeSymbol> memberTypes)
+   {
+      var differences = new List<string>();
+
+      // With a union member provider the compiler takes the case types, the creation members and the members for patterns from the provider.
+      // Measured with the C# 15 compiler: a public constructor adds no case type then, and 'HasValue' and 'TryGetValue' of the type are not read.
+      // Therefore ConversionFromValue, PublicConstructor, HasValue and TryGetValue are not listed for such a type.
+      var hasUnionMemberProvider = type.HasUnionMemberProvider();
+
+      if (!hasUnionMemberProvider)
+      {
+         // ConversionFromValue: the compiler adds its own implicit conversion from every case type.
+         if (settings.ConversionFromValue != ConversionOperatorsGeneration.Implicit)
+            differences.Add($"'{Constants.Attributes.Properties.CONVERSION_FROM_VALUE}' is '{settings.ConversionFromValue}' (the C# compiler adds an implicit conversion from every member type)");
+
+         // PublicConstructor: the compiler takes the case types from the public constructors with one parameter that is passed by value or with 'in'.
+         // Measured with the C# 15 compiler: a parameter with 'ref' or 'ref readonly' adds no case type.
+         for (var i = 0; i < type.InstanceConstructors.Length; i++)
+         {
+            var ctor = type.InstanceConstructors[i];
+
+            if (ctor.IsImplicitlyDeclared
+                || ctor.DeclaredAccessibility != Accessibility.Public
+                || ctor.Parameters.Length != 1
+                || (ctor.Parameters[0].RefKind != RefKind.None && ctor.Parameters[0].RefKind != RefKind.In))
+               continue;
+
+            differences.Add($"the public constructor with the parameter type '{ctor.Parameters[0].Type.ToMinimallyQualifiedDisplayString()}' adds a case type that is no member type");
+         }
+
+         // HasValue and TryGetValue: the compiler reads 'HasValue' and calls 'TryGetValue' for patterns, also when the user wrote them.
+         // Every type up to 'object' is checked on purpose, also when a nearer type declares a member 'HasValue' of another shape:
+         // whether the compiler then reads the hidden property is not known, and a false warning is safer than a silent change of the patterns.
+         // One difference is enough for 'HasValue', therefore the walk stops at the first matching property.
+         var foundHasValue = false;
+
+         for (var current = type; !foundHasValue && !ReferenceEquals(current, null) && current.SpecialType != SpecialType.System_Object; current = current.BaseType)
+         {
+            var members = current.GetMembers(Constants.Members.HAS_VALUE);
+
+            for (var i = 0; i < members.Length; i++)
+            {
+               if (members[i] is IPropertySymbol { IsStatic: false, DeclaredAccessibility: Accessibility.Public, Type.SpecialType: SpecialType.System_Boolean })
+               {
+                  differences.Add($"the property '{Constants.Members.HAS_VALUE}' of '{current.ToMinimallyQualifiedDisplayString()}' is read by the C# compiler for patterns");
+                  foundHasValue = true;
+                  break;
+               }
+            }
+         }
+
+         // TryGetValue: an override is skipped, because the method that it overrides is listed with its declaring type.
+         for (var current = type; !ReferenceEquals(current, null) && current.SpecialType != SpecialType.System_Object; current = current.BaseType)
+         {
+            var members = current.GetMembers(Constants.Methods.TRY_GET_VALUE);
+
+            for (var i = 0; i < members.Length; i++)
+            {
+               if (members[i] is IMethodSymbol { IsStatic: false, IsOverride: false, DeclaredAccessibility: Accessibility.Public, IsGenericMethod: false, ReturnType.SpecialType: SpecialType.System_Boolean } method
+                   && method.Parameters.Length == 1
+                   && method.Parameters[0].RefKind == RefKind.Out)
+               {
+                  differences.Add($"the method '{Constants.Methods.TRY_GET_VALUE}(out {method.Parameters[0].Type.ToMinimallyQualifiedDisplayString()})' of '{current.ToMinimallyQualifiedDisplayString()}' has the shape that the C# compiler calls for patterns");
+               }
+            }
+         }
+      }
+
+      // UnionMemberProvider
+      if (hasUnionMemberProvider)
+         differences.Add("the type implements its nested interface 'IUnionMembers' (the C# compiler takes the members of a C# union from it)");
+
+      // StatelessNullable
+      for (var i = 0; i < memberTypes.Length; i++)
+      {
+         if (settings.MemberTypeSettings[i].IsStateless && memberTypes[i] is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T })
+            differences.Add($"'T{i + 1}IsStateless' is 'true' for '{memberTypes[i].ToMinimallyQualifiedDisplayString()}' (its value is always 'null')");
+      }
+
+      // StatelessTypeParameter: a stateless member of a type parameter that is constrained neither to a reference type nor to a value type.
+      for (var i = 0; i < memberTypes.Length; i++)
+      {
+         if (settings.MemberTypeSettings[i].IsStateless && memberTypes[i] is ITypeParameterSymbol { IsValueType: false, IsReferenceType: false } typeParameter)
+            differences.Add($"'T{i + 1}IsStateless' is 'true' for the type parameter '{typeParameter.Name}' (its value is 'null' for a reference type argument)");
+      }
+
+      return differences;
    }
 
    private static SingleBackingFieldTypeInfo? NormalizeSingleBackingFieldType(
@@ -349,30 +470,43 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
       IncrementalGeneratorInitializationContext context,
       IncrementalValuesProvider<SourceGenContext> unionTypeOrException)
    {
-      var exceptions = unionTypeOrException.SelectMany(static (state, _) => state.Diagnostic is not null
-                                                                               ? [state.Diagnostic.Value]
-                                                                               : ImmutableArray<SourceGenDiagnostic>.Empty);
-      context.RegisterSourceOutput(exceptions, ReportDiagnostic);
+      var diagnostics = unionTypeOrException.SelectMany(static (state, _) =>
+      {
+         if (!state.Diagnostic.HasValue && !state.CSharpUnionDiagnostic.HasValue)
+            return ImmutableArray<SourceGenDiagnostic>.Empty;
+
+         var builder = ImmutableArray.CreateBuilder<SourceGenDiagnostic>(2);
+
+         if (state.Diagnostic.HasValue)
+            builder.Add(state.Diagnostic.Value);
+
+         if (state.CSharpUnionDiagnostic.HasValue)
+            builder.Add(state.CSharpUnionDiagnostic.Value);
+
+         return builder.ToImmutable();
+      });
+      context.RegisterSourceOutput(diagnostics, ReportDiagnostic);
    }
 
    private readonly record struct SourceGenContext(
       AdHocUnionSourceGenState? ValidState,
       SourceGenException? Exception,
-      SourceGenDiagnostic? Diagnostic)
+      SourceGenDiagnostic? Diagnostic,
+      SourceGenDiagnostic? CSharpUnionDiagnostic)
    {
       public static implicit operator SourceGenContext(AdHocUnionSourceGenState state)
       {
-         return new SourceGenContext(state, null, null);
+         return new SourceGenContext(state, null, null, null);
       }
 
       public static implicit operator SourceGenContext(SourceGenException exception)
       {
-         return new SourceGenContext(null, exception, null);
+         return new SourceGenContext(null, exception, null, null);
       }
 
       public static implicit operator SourceGenContext(SourceGenDiagnostic diagnostic)
       {
-         return new SourceGenContext(null, null, diagnostic);
+         return new SourceGenContext(null, null, diagnostic, null);
       }
    }
 }

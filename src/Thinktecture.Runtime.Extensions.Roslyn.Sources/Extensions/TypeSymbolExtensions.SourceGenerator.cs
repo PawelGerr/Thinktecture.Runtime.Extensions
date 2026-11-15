@@ -213,6 +213,37 @@ public static partial class TypeSymbolExtensions
       };
    }
 
+   /// <summary>
+   /// Indication whether the type is <c>System.Runtime.CompilerServices.UnionAttribute</c>, which makes a struct or class a C# 15 union.
+   /// The check compares the name, because Roslyn 5.0.0 has no symbol API for a union type.
+   /// A copy of the attribute that a project declares itself matches as well, because the compiler accepts such a copy.
+   /// </summary>
+   public static bool IsCompilerUnionAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
+   {
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
+         return false;
+
+      return attributeType is INamedTypeSymbol
+      {
+         Name: "UnionAttribute",
+         Arity: 0,
+         ContainingType: null,
+         ContainingNamespace:
+         {
+            Name: "CompilerServices",
+            ContainingNamespace:
+            {
+               Name: "Runtime",
+               ContainingNamespace:
+               {
+                  Name: "System",
+                  ContainingNamespace.IsGlobalNamespace: true
+               }
+            }
+         }
+      };
+   }
+
    public static bool IsMessagePackKeyAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
    {
       if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)

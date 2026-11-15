@@ -680,7 +680,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (_state.IsReferenceType || _state is { IsTypeParameter: true, IsValueType: false })
       {
          _sb.Append(@"
-         if (").AppendNullCheckPrefix(_state.IsReferenceType).Append("other").AppendNullCheckSuffix(_state.IsReferenceType).Append(@")
+         if (").AppendNullCheckPrefix(_state.IsReferenceType, false).Append("other").AppendNullCheckSuffix(_state.IsReferenceType, false).Append(@")
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))
@@ -717,8 +717,8 @@ namespace ").Append(_state.Namespace).Append(@"
             {
                if (member.IsReferenceType || member is { IsTypeParameter: true, IsValueType: false })
                {
-                  _sb.Append("(").AppendNullCheckPrefix(member.IsReferenceType).Append("this.").AppendIdentifier(member.Name).AppendNullCheckSuffix(member.IsReferenceType)
-                     .Append(" ? ").AppendNullCheckPrefix(member.IsReferenceType).Append("other.").AppendIdentifier(member.Name).AppendNullCheckSuffix(member.IsReferenceType)
+                  _sb.Append("(").AppendNullCheckPrefix(member.IsReferenceType, member.IsNullableStruct).Append("this.").AppendIdentifier(member.Name).AppendNullCheckSuffix(member.IsReferenceType, member.IsNullableStruct)
+                     .Append(" ? ").AppendNullCheckPrefix(member.IsReferenceType, member.IsNullableStruct).Append("other.").AppendIdentifier(member.Name).AppendNullCheckSuffix(member.IsReferenceType, member.IsNullableStruct)
                      .Append(" : this.").AppendIdentifier(member.Name).Append(".Equals(other.").AppendIdentifier(member.Name).Append("))");
                }
                else

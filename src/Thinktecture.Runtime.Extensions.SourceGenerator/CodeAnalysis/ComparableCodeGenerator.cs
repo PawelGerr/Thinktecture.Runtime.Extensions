@@ -75,9 +75,9 @@ public sealed class ComparableCodeGenerator : IInterfaceCodeGenerator
             var isReferenceType = state.KeyMember.IsReferenceType;
 
             sb.Append(@"
-      if(").AppendNullCheckPrefix(isReferenceType).Append("this.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType).Append(@")
-         return ").AppendNullCheckPrefix(isReferenceType).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType).Append(@" ? 0 : -1;
-      if(").AppendNullCheckPrefix(isReferenceType).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType).Append(@")
+      if(").AppendNullCheckPrefix(isReferenceType, state.KeyMember.IsNullableStruct).Append("this.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType, state.KeyMember.IsNullableStruct).Append(@")
+         return ").AppendNullCheckPrefix(isReferenceType, state.KeyMember.IsNullableStruct).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType, state.KeyMember.IsNullableStruct).Append(@" ? 0 : -1;
+      if(").AppendNullCheckPrefix(isReferenceType, state.KeyMember.IsNullableStruct).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType, state.KeyMember.IsNullableStruct).Append(@")
          return 1;
 ");
          }

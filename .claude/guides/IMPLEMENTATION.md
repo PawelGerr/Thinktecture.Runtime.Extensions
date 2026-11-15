@@ -553,7 +553,7 @@ Define descriptics with:
 - **Id**: Unique identifier (e.g., "TTRESG001")
 - **Title**: Short description
 - **MessageFormat**: Detailed message with placeholders
-- **Category**: "Thinktecture.Runtime.Extensions"
+- **Category**: `Constants.ANALYZER_CATEGORY` (`"ThinktectureRuntimeExtensionsAnalyzer"`)
 - **DiagnosticSeverity**: Error, Warning, Info
 - **IsEnabledByDefault**: Usually true
 
@@ -661,25 +661,26 @@ File: `test/Thinktecture.Runtime.Extensions.SourceGenerator.Tests/SourceGenerato
 ### Recipe 2: Adding a New Analyzer Diagnostic
 
 **Step 1 -- Define the DiagnosticDescriptor**
-File: `src/Thinktecture.Runtime.Extensions.SourceGenerator/CodeAnalysis/DiagnosticsDescriptors.cs`
+File: `src/Thinktecture.Runtime.Extensions.Roslyn.Sources/CodeAnalysis/DiagnosticsDescriptors.cs`
 
 - Choose next available ID (e.g. `TTRESG042`). IDs below 100 are primarily errors (with rare exceptions); 100+ are warnings/info.
-- Define `static readonly DiagnosticDescriptor` with title, message format, category `"Thinktecture.Runtime.Extensions"`, and severity.
+- Define `static readonly DiagnosticDescriptor` with title, message format, category `Constants.ANALYZER_CATEGORY`, and severity.
+- Add a row to `src/Thinktecture.Runtime.Extensions.Roslyn.Sources/AnalyzerReleases.Unshipped.md`.
 
 **Step 2 -- Register and implement**
-File: `src/.../CodeAnalysis/Diagnostics/ThinktectureRuntimeExtensionsAnalyzer.cs`
+File: `src/Thinktecture.Runtime.Extensions.Analyzers/CodeAnalysis/Diagnostics/ThinktectureRuntimeExtensionsAnalyzer.cs`
 
 - Add to `SupportedDiagnostics`.
 - Register with appropriate action (`RegisterSymbolAction`, `RegisterSyntaxNodeAction`, etc.).
 - Call `context.ReportDiagnostic()` with precise `Location`.
 
 **Step 3 -- Implement a code fix (if applicable)**
-Directory: `src/Thinktecture.Runtime.Extensions.SourceGenerator/CodeAnalysis/CodeFixes/`
+Directory: `src/Thinktecture.Runtime.Extensions.Analyzers/CodeAnalysis/CodeFixes/`
 
 - Create `CodeFixProvider`, register for the diagnostic ID, provide clear fix title.
 
 **Step 4 -- Add tests**
-Directory: `test/Thinktecture.Runtime.Extensions.SourceGenerator.Tests/AnalyzerAndCodeFixTests/`
+Directory: `test/Thinktecture.Runtime.Extensions.Analyzers.Tests/AnalyzerAndCodeFixTests/`
 
 - Name file after ID: `TTRESG042_Description.cs`.
 - Test positive (triggers) and negative (no false positive) cases.

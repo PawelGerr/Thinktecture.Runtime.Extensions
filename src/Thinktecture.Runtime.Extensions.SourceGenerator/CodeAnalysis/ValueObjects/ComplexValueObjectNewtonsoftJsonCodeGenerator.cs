@@ -318,7 +318,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
          if (memberInfo.IsReferenceTypeOrNullableStruct)
          {
             _sb.Append(@"
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || ").AppendNullCheckPrefix(memberInfo.IsReferenceType, negate: true).AppendEscaped(memberInfo.ArgumentName).Append("PropertyValue").AppendNullCheckSuffix(memberInfo.IsReferenceType, negate: true).Append(@")
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || ").AppendNullCheckPrefix(memberInfo.IsReferenceType, memberInfo.IsNullableStruct, negate: true).AppendEscaped(memberInfo.ArgumentName).Append("PropertyValue").AppendNullCheckSuffix(memberInfo.IsReferenceType, memberInfo.IsNullableStruct, negate: true).Append(@")
          {
             ");
          }

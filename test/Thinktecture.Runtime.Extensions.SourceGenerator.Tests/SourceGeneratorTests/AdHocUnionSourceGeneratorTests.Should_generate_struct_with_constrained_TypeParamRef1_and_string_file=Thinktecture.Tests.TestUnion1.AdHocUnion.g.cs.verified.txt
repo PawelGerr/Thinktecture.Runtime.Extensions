@@ -23,8 +23,8 @@ namespace Thinktecture.Tests
                            typeof(string)
                        }
                        .AsReadOnly(),
-         ConvertToValue = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
-         ConvertToValueExpression = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
+         ConvertToValue = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
+         ConvertToValueExpression = static object (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
          GetValue = static object? (object item) => ((global::Thinktecture.Tests.TestUnion<T>)item).Value
       };
 
@@ -80,8 +80,8 @@ namespace Thinktecture.Tests
       public object Value => this._valueIndex switch
       {
          0 => throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values."),
-         1 => this._t,
-         2 => this._string!,
+         1 => (object)this._t,
+         2 => (object)this._string!,
          _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
       };
 

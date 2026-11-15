@@ -229,7 +229,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyMember is { IsTypeParameter: true, IsValueType: false, IsReferenceType: false })
       {
          _sb.Append(@"
-         return ").AppendNullCheckPrefix(_state.IsReferenceType).Append("obj").AppendNullCheckSuffix(_state.IsReferenceType).Append(" ? default(").AppendTypeFullyQualified(keyMember).Append(") : obj.");
+         return ").AppendNullCheckPrefix(_state.IsReferenceType, _state.IsValueType).Append("obj").AppendNullCheckSuffix(_state.IsReferenceType, _state.IsValueType).Append(" ? default(").AppendTypeFullyQualified(keyMember).Append(") : obj.");
 
          if (_state.IsValueType)
             _sb.Append("Value.");
@@ -332,7 +332,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (bothAreReferenceTypes)
       {
          _sb.Append(@"
-         if(").AppendNullCheckPrefix(keyMember.IsReferenceType).AppendEscaped(keyMember.ArgumentName).AppendNullCheckSuffix(keyMember.IsReferenceType).Append(@")
+         if(").AppendNullCheckPrefix(keyMember.IsReferenceType, keyMember.IsNullableStruct).AppendEscaped(keyMember.ArgumentName).AppendNullCheckSuffix(keyMember.IsReferenceType, keyMember.IsNullableStruct).Append(@")
             return null;
 ");
       }
@@ -466,7 +466,7 @@ namespace ").Append(_state.Namespace).Append(@"
       else if (allowNullOutput)
       {
          _sb.Append(@"
-         if(").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType).Append(@")
+         if(").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType, _state.KeyMember.IsNullableStruct).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType, _state.KeyMember.IsNullableStruct).Append(@")
          {
             ").Append(_objArgumentName).Append(@" = default;
             return null;
@@ -476,7 +476,7 @@ namespace ").Append(_state.Namespace).Append(@"
       else if (_state.KeyMember.MayBeNull())
       {
          _sb.Append(@"
-         if(").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType).Append(@")
+         if(").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType, _state.KeyMember.IsNullableStruct).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType, _state.KeyMember.IsNullableStruct).Append(@")
          {
             ").Append(_objArgumentName).Append(@" = default;
             return global::Thinktecture.Internal.ValidationErrorCreator.CreateValidationError<").AppendTypeFullyQualified(_state.ValidationError).Append(@">(""The argument '").AppendArgumentName(_state.KeyMember.ArgumentName).Append(@"' must not be null."");
