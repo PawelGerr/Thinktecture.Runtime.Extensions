@@ -151,7 +151,7 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 
 - `Thinktecture.Runtime.Extensions.slnx` -- Main solution file (.slnx format)
 - `Directory.Build.props` -- Global MSBuild properties (version, framework targets)
-- `Directory.Packages.props` -- Centralized NuGet package version management (all versions here)
+- `Directory.Packages.props` -- Centralized NuGet package version management (central versions here; a project that needs another version states it with `VersionOverride`, and the `EntityFrameworkCore` projects state their EF Core version ranges this way)
 - `global.json` -- .NET SDK version specification
 - `.editorconfig` -- Code style configuration (especially `src/.editorconfig`)
 

@@ -5,6 +5,8 @@
     <PackageTags>smart-enum;value-object;discriminated-union;EntityFrameworkCore</PackageTags>
     <DefineConstants>$(DefineConstants);USE_FIND_COMPLEX_PROPERTY_FIX;USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION;</DefineConstants>
     <TargetFramework>net8.0</TargetFramework>
+    <!-- NuGet reports "-a" in the upper bound of the Entity Framework Core references as a prerelease dependency. -->
+    <NoWarn>$(NoWarn);NU5104</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -14,7 +16,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" VersionOverride="9.0.21" />
+    <!-- The package accepts one major version of Entity Framework Core only. "-a" also excludes the preview and release candidate versions of the next major version. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" VersionOverride="[9.0.21, 10.0.0-a)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" VersionOverride="[9.0.21, 10.0.0-a)" />
   </ItemGroup>
 
 </Project>
