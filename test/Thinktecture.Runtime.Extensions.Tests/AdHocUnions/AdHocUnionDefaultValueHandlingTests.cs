@@ -4,25 +4,25 @@ using Thinktecture.Runtime.Tests.TestAdHocUnions;
 namespace Thinktecture.Runtime.Tests.AdHocUnions;
 
 // Local unions so the tests are self-contained. 'default(TUnion)' maps to the stateless first member (T1).
-[Union<NullValueStruct, int>(
+[AdHocUnion<NullValueStruct, int>(
    T1IsStateless = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
 public partial struct MaybeInt;
 
 // Regression reference: the default behavior (Disallow) must keep throwing on 'default(TUnion)'.
-[Union<NullValueStruct, int>(T1IsStateless = true)]
+[AdHocUnion<NullValueStruct, int>(T1IsStateless = true)]
 public partial struct DisallowMaybeInt;
 
 // UseSingleBackingField: the stateless struct T1 is stored as a cached boxed default. 'default(TUnion).Value'
 // must return that boxed T1, not null (the collapsed getter must not read the null '_obj' at index 0).
-[Union<EmptyFooStruct, Foo1>(
+[AdHocUnion<EmptyFooStruct, Foo1>(
    T1IsStateless = true,
    UseSingleBackingField = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
 public partial struct MaybeFoo_SingleBackingField;
 
 // SingleBackingFieldType: same as above, but the backing field and 'Value' are typed as 'IFoo'.
-[Union<EmptyFooStruct, Foo1>(
+[AdHocUnion<EmptyFooStruct, Foo1>(
    T1IsStateless = true,
    SingleBackingFieldType = typeof(IFoo),
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]

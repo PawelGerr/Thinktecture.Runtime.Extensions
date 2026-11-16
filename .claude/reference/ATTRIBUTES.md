@@ -30,7 +30,7 @@ Base class for `ValueObjectAttribute<TKey>` and `ComplexValueObjectAttribute`.
 
 ### UnionAttributeBase
 
-Base class for `AdHocUnionAttribute` and generic `UnionAttribute<T1, T2, ...>`.
+Base class for `AdHocUnionAttribute`, the generic `AdHocUnionAttribute<T1, T2, ...>` and the generic `UnionAttribute<T1, T2, ...>`.
 
 **Properties**:
 
@@ -176,9 +176,11 @@ For multi-property immutable types.
 
 ## Union Attributes
 
-### UnionAttribute&lt;T1, T2&gt; through UnionAttribute&lt;T1, T2, T3, T4, T5&gt;
+### AdHocUnionAttribute&lt;T1, T2&gt; through AdHocUnionAttribute&lt;T1, T2, T3, T4, T5&gt;
 
 Ad-hoc unions for 2-5 types (generic syntax).
+
+The generic `UnionAttribute<T1, T2>` through `UnionAttribute<T1, T2, T3, T4, T5>` have the same properties and generate the same code. `AdHocUnionAttribute<T1, T2, ...>` is the recommended attribute; the analyzer reports the suggestion TTRESG1002 with a code fix on `[Union<T1, T2, ...>]`.
 
 **Targets**: `class` or `struct`
 
@@ -196,7 +198,7 @@ Ad-hoc unions for 2-5 types (generic syntax).
 
 ### AdHocUnionAttribute
 
-Ad-hoc unions for 2-5 types (non-generic syntax, alternative to `UnionAttribute<T1, T2, ...>`).
+Ad-hoc unions for 2-5 types (non-generic syntax, alternative to `AdHocUnionAttribute<T1, T2, ...>`).
 
 **Targets**: `class` or `struct`
 

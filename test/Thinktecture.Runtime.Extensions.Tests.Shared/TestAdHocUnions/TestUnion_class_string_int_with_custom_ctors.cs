@@ -1,8 +1,8 @@
 namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 
 // ReSharper disable once InconsistentNaming
-[Union<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None,
-                    ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+[AdHocUnion<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None,
+                         ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
 public partial class TestUnion_class_string_int_with_custom_ctors
 {
    public required object OtherValue { get; init; }

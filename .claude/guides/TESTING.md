@@ -255,7 +255,7 @@ public class MyGeneratorTests : SourceGeneratorTestsBase
 - `ValueObjectAttribute<T>`
 - `ComplexValueObjectAttribute`
 - `RegularUnionAttribute`
-- `UnionAttribute<T1, T2>`
+- `AdHocUnionAttribute<T1, T2>`
 - `AdHocUnionAttribute`
 - `ObjectFactoryAttribute<T>`
 
@@ -270,7 +270,7 @@ A test source that uses `union` or `closed` follows these rules:
 - Append `CSharp15Polyfills.Source` to the source. The test target frameworks (net8.0 to net10.0) lack the compiler support types `UnionAttribute`, `IUnion` and `IsClosedTypeAttribute` in `System.Runtime.CompilerServices`. These types come only from that constant. Do not declare them by hand in a test source.
 - Use a block-scoped namespace in the source. The constant contains a block-scoped namespace, and a file cannot mix both forms (CS8955).
 - A code fix test and a refactoring test append the constant to the input and to the expected text.
-- A source whose namespace is outside `Thinktecture` and that contains `using Thinktecture;`, `using System.Runtime.CompilerServices;` and the unqualified attribute `[Union]` does not compile (CS0104), the same as on .NET 11. Inside `namespace Thinktecture.Tests` the unqualified `[Union]` binds to `Thinktecture.UnionAttribute` without a diagnostic, because the enclosing namespace is searched before the `using` directives. Therefore write `[System.Runtime.CompilerServices.Union]` in full when the test means the attribute of .NET. `[Union<T1, T2>]` is not affected.
+- A source whose namespace is outside `Thinktecture` and that contains `using Thinktecture;`, `using System.Runtime.CompilerServices;` and the unqualified attribute `[Union]` does not compile (CS0104), the same as on .NET 11. Inside `namespace Thinktecture.Tests` the unqualified `[Union]` binds to `Thinktecture.UnionAttribute` without a diagnostic, because the enclosing namespace is searched before the `using` directives. Therefore write `[System.Runtime.CompilerServices.Union]` in full when the test means the attribute of .NET. `[AdHocUnion<T1, T2>]` is not affected.
 - Put the test into a file named `CSharp15*.cs`. The same rule applies to test code that uses Roslyn API newer than 5.0.0, for example `UnionDeclarationSyntax`. Reason: the product compiles against Roslyn 5.0.0, and all other test files must stay runnable against Roslyn 5.0.0.
 - A generator test whose source has an ad hoc union with `[System.Runtime.CompilerServices.Union]` passes two compiler messages as `expectedCompilerErrors` (see `_INPUT_ERRORS` in `CSharp15AdHocUnionSourceGeneratorTests`). Reason: the compiler requires constructors and the property `Value` of a union type, and the input compilation of a generator test does not contain them, because they are generated (CS9385, CS9386).
 - `CSharp15AdHocUnionSemanticsWarningTests` (TTRESG112) does not use `SourceGeneratorTestsBase`. Its private runner does not assert the compiler errors of the input compilation, because a source with a written `[System.Runtime.CompilerServices.Union]` has such errors by definition, and some rows do not compile as a C# union at all. The tests assert only the diagnostics of the generator. The runner takes its references from the test host, the same as `SourceGeneratorTestsBase`.

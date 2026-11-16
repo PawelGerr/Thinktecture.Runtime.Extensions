@@ -4,7 +4,7 @@ namespace Thinktecture.Unions;
 /// API response union demonstrating stateless types for memory optimization.
 /// NotFound and Unauthorized are stateless types that carry no instance data.
 /// </summary>
-[Union<SuccessResponse, NotFound, Unauthorized>(
+[AdHocUnion<SuccessResponse, NotFound, Unauthorized>(
    T1Name = "Success",
    T2Name = "NotFound", T2IsStateless = true,
    T3Name = "Unauthorized", T3IsStateless = true)]

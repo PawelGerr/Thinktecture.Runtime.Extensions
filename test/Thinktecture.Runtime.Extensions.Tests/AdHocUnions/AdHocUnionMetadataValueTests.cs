@@ -6,10 +6,10 @@ using Thinktecture.Internal;
 namespace Thinktecture.Runtime.Tests.AdHocUnions;
 
 // Local test unions so the test is self-contained and independent of shared-type churn.
-[Union<int, string>]
+[AdHocUnion<int, string>]
 public partial class MetadataIntOrString;
 
-[Union<int, string>]
+[AdHocUnion<int, string>]
 public partial struct MetadataIntOrStringStruct;
 
 public class AdHocUnionMetadataValueTests

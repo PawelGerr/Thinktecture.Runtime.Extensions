@@ -452,7 +452,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<double>(UseForSerialization = SerializationFrameworks.MessagePack)]
             public partial class TestUnion
             {
@@ -469,7 +469,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".MessagePack",
-                                                                    typeof(UnionAttribute<,>).Assembly,
+                                                                    typeof(AdHocUnionAttribute<,>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
                                                                     typeof(MessagePackFormatterAttribute).Assembly);

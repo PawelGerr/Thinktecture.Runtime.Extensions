@@ -26,7 +26,7 @@ public class RenamedValueUnionRoundTrip
 // The union renames its raw-value property to RawValue but is still serializable, because
 // serialization goes through the metadata delegates and the object factory, not through the Value
 // property by name.
-[Union<string, int>(ValueMemberName = "RawValue")]
+[AdHocUnion<string, int>(ValueMemberName = "RawValue")]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
 public partial class RenamedValueSerializableUnion
 {

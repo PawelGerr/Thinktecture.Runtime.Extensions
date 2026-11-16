@@ -1,4 +1,4 @@
 namespace Thinktecture.Unions;
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial struct TextOrNumberStruct;

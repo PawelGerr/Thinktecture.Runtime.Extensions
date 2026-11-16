@@ -6,7 +6,7 @@ public readonly struct FooStruct : IFoo
 }
 
 // ReSharper disable once InconsistentNaming
-[Union<TypeParamRef1, Foo1>(
+[AdHocUnion<TypeParamRef1, Foo1>(
    SingleBackingFieldType = typeof(IFoo),
    T1IsStateless = true,
    // Without a nullable member the typed backing field is non-nullable, and the constructor of the

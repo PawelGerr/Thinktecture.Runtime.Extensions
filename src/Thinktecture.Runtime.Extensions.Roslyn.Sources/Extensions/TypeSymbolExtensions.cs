@@ -38,6 +38,7 @@ public static partial class TypeSymbolExtensions
 
       for (var i = 0; i < datas.Length; i++)
       {
+         // The arm 'NAME' is the non-generic UnionAttribute and the generic UnionAttribute.
          if (datas[i].AttributeClass is
              {
                 TypeKind: not TypeKind.Error,

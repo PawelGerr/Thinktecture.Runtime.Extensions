@@ -306,7 +306,7 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union<string, int>]
+                [AdHocUnion<string, int>]
             	   public class {|#0:TestUnion|};
             }
             """;
@@ -317,13 +317,13 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union<string, int>]
+                [AdHocUnion<string, int>]
             	   public partial class {|#0:TestUnion|};
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -336,12 +336,12 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-               [Union<string, int>]
+               [AdHocUnion<string, int>]
                public partial class {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -353,7 +353,7 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union<string, int>]
+                [AdHocUnion<string, int>]
             	   public struct {|#0:TestUnion|};
             }
             """;
@@ -364,13 +364,13 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union<string, int>]
+                [AdHocUnion<string, int>]
             	   public partial struct {|#0:TestUnion|};
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -383,12 +383,12 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-               [Union<string, int>]
+               [AdHocUnion<string, int>]
                public partial struct {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -400,7 +400,7 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union<string, int>]
+                [AdHocUnion<string, int>]
             	   public ref struct {|#0:TestUnion|};
             }
             """;
@@ -411,13 +411,13 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-                [Union<string, int>]
+                [AdHocUnion<string, int>]
             	   public ref partial struct {|#0:TestUnion|};
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyCodeFixAsync(code, expectedCode, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -430,12 +430,12 @@ public class TTRESG006_TypeMustBePartial
 
             namespace TestNamespace
             {
-               [Union<string, int>]
+               [AdHocUnion<string, int>]
                public ref partial struct {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 

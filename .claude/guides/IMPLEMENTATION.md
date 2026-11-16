@@ -53,7 +53,7 @@ Each generator has corresponding state classes that capture all information need
 
 ### Union State
 
-- **`AdHocUnionSourceGenState`**: State for ad-hoc unions (Union<T1, T2, ...>)
+- **`AdHocUnionSourceGenState`**: State for ad-hoc unions (AdHocUnion<T1, T2, ...>)
 - **`RegularUnionSourceGenState`**: State for inheritance-based unions
 
 ### Common State Interfaces

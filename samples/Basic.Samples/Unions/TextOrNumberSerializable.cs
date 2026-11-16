@@ -2,10 +2,10 @@ using System;
 
 namespace Thinktecture.Unions;
 
-[Union<string, int>(T1Name = "Text",
-                    T2Name = "Number",
-                    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-                    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+[AdHocUnion<string, int>(T1Name = "Text",
+                         T2Name = "Number",
+                         SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+                         MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
 public partial class TextOrNumberSerializable
 {

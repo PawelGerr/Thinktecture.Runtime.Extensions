@@ -19,7 +19,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
             public partial class TestUnion
             {
@@ -49,7 +49,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
          public partial class TestUnion
          {
@@ -84,7 +84,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             {
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TestUnion;
          }
 
@@ -110,7 +110,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             {
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
             [JsonConverter(typeof(TestJsonConverter))]
             public partial class TestUnion
@@ -141,7 +141,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.MessagePack)]
          public partial class TestUnion
          {
@@ -170,7 +170,7 @@ public class JsonAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.SystemTextJson)]
          public partial class TestUnion
          {

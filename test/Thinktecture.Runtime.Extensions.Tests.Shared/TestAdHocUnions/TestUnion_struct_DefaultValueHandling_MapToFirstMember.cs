@@ -3,7 +3,7 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 // The "MaybeOf<T>" shape: 'default(TUnion)' represents the stateless first member (the "Null" state).
 
 // ReSharper disable once InconsistentNaming
-[Union<NullValueStruct, int>(
+[AdHocUnion<NullValueStruct, int>(
    T1IsStateless = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
@@ -11,7 +11,7 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 public partial struct TestUnion_struct_MapToFirstMember_stateless_int;
 
 // ReSharper disable once InconsistentNaming
-[Union<NullValueStruct, int>(
+[AdHocUnion<NullValueStruct, int>(
    T1IsStateless = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember,
    UseSingleBackingField = true,
@@ -20,7 +20,7 @@ public partial struct TestUnion_struct_MapToFirstMember_stateless_int;
 public partial struct TestUnion_struct_MapToFirstMember_UseSingleBackingField;
 
 // ReSharper disable once InconsistentNaming
-[Union<EmptyFooStruct, Foo1>(
+[AdHocUnion<EmptyFooStruct, Foo1>(
    SingleBackingFieldType = typeof(IFoo),
    T1IsStateless = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember,
@@ -30,7 +30,7 @@ public readonly partial struct TestUnion_struct_MapToFirstMember_SingleBackingFi
 
 // Generic "MaybeOf<T>": the value member is the type parameter, the first member is the stateless "Null" marker.
 // ReSharper disable once InconsistentNaming
-[Union<NullValueStruct, TypeParamRef1>(
+[AdHocUnion<NullValueStruct, TypeParamRef1>(
    T1IsStateless = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,

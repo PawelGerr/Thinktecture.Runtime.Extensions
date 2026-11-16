@@ -102,7 +102,7 @@ public partial class CompilerUnionTests
       public CompilerClassUnion ClassUnion { get; set; }
    }
 
-   [Union<int, string>]
+   [AdHocUnion<int, string>]
    [System.Runtime.CompilerServices.Union]
    [ObjectFactory<string>(UseWithEntityFramework = true)]
    public partial struct CompilerStructUnion
@@ -119,7 +119,7 @@ public partial class CompilerUnionTests
       }
    }
 
-   [Union<int, string>]
+   [AdHocUnion<int, string>]
    [System.Runtime.CompilerServices.Union]
    [ObjectFactory<string>(UseWithEntityFramework = true)]
    public partial class CompilerClassUnion

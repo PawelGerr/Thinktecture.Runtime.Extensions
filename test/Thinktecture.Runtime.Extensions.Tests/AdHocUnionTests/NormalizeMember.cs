@@ -186,7 +186,7 @@ public class NormalizeMember
 
 // ----- Test types -----
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial class NormalizingUnion
 {
    static partial void NormalizeString(ref string @string)
@@ -208,7 +208,7 @@ public interface INormalizeFoo
 // Forces factory generation for all members via the interface trigger while keeping both members
 // at counter==0. The factory delegates to the public ctor; Normalize lives in the ctor. Owns a
 // private static counter so no other test type can race on it.
-[Union<string, INormalizeFoo>]
+[AdHocUnion<string, INormalizeFoo>]
 public partial class FactoryThroughCtorUnion
 {
    private static int _normalizeStringCallCount;
@@ -224,7 +224,7 @@ public partial class FactoryThroughCtorUnion
 
 // Both members have counter != 0 (T1=1, T2=2). Normalize lives in the factory body, not in the
 // private indexed ctor. Owns a private static counter so no other test type can race on it.
-[Union<string, string>(T1Name = "Name", T2Name = "Email")]
+[AdHocUnion<string, string>(T1Name = "Name", T2Name = "Email")]
 public partial class DuplicateFactoryUnion
 {
    private static int _normalizeEmailCallCount;
@@ -245,7 +245,7 @@ public partial class DuplicateFactoryUnion
 
 public sealed class Missing;
 
-[Union<Missing, string>(T1IsStateless = true)]
+[AdHocUnion<Missing, string>(T1IsStateless = true)]
 public partial class StatelessAwareUnion
 {
    static partial void NormalizeString(ref string @string)
@@ -254,7 +254,7 @@ public partial class StatelessAwareUnion
    }
 }
 
-[Union<Thinktecture.TypeParamRef1, string>]
+[AdHocUnion<Thinktecture.TypeParamRef1, string>]
 public partial class Box<T>
 {
    static partial void NormalizeT(ref T @t)
@@ -269,7 +269,7 @@ public partial class Box<T>
    }
 }
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial class ThrowingUnion
 {
    static partial void NormalizeString(ref string @string)
@@ -278,7 +278,7 @@ public partial class ThrowingUnion
    }
 }
 
-[Union<string, string>(T1Name = "Name", T2Name = "Email")]
+[AdHocUnion<string, string>(T1Name = "Name", T2Name = "Email")]
 public partial class ContactUnionThrowing
 {
    static partial void NormalizeName(ref string @name)
@@ -292,10 +292,10 @@ public partial class ContactUnionThrowing
    }
 }
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial class PassthroughUnion;
 
-[Union<int, double>(SingleBackingFieldType = typeof(IComparable))]
+[AdHocUnion<int, double>(SingleBackingFieldType = typeof(IComparable))]
 public partial class ComparableUnion
 {
    static partial void NormalizeInt32(ref int @int32)

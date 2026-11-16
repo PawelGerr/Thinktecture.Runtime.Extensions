@@ -35,7 +35,13 @@ public class RegularUnionAttributeTests
    {
       typeof(UnionAttribute).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
       typeof(UnionAttribute<,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
+      typeof(UnionAttribute<,,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
+      typeof(UnionAttribute<,,,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
       typeof(UnionAttribute<,,,,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
+      typeof(AdHocUnionAttribute<,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
+      typeof(AdHocUnionAttribute<,,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
+      typeof(AdHocUnionAttribute<,,,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
+      typeof(AdHocUnionAttribute<,,,,>).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
       typeof(AdHocUnionAttribute).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
       typeof(RegularUnionAttribute).GetCustomAttribute<ObsoleteAttribute>().Should().BeNull();
    }

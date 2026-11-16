@@ -20,12 +20,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
          {
             public struct EmptyState;
 
-            [Union<EmptyState, string>(T1IsStateless = true, UseSingleBackingField = true, {|#0:SingleBackingFieldType = typeof(int)|})]
+            [AdHocUnion<EmptyState, string>(T1IsStateless = true, UseSingleBackingField = true, {|#0:SingleBackingFieldType = typeof(int)|})]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly],
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly],
          Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("EmptyState", "TestUnion", "int"),
          Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("string", "TestUnion", "int"));
    }
@@ -40,13 +40,13 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
 
          namespace TestNamespace
          {
-            [Union<int, string>({|#0:SingleBackingFieldType = typeof(string)|})]
+            [AdHocUnion<int, string>({|#0:SingleBackingFieldType = typeof(string)|})]
             public partial class TestUnion;
          }
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("int", "TestUnion", "string");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -65,13 +65,13 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
                public static implicit operator int(Celsius value) => 0;
             }
 
-            [Union<Celsius, int>({|#0:SingleBackingFieldType = typeof(int)|})]
+            [AdHocUnion<Celsius, int>({|#0:SingleBackingFieldType = typeof(int)|})]
             public partial class TestUnion;
          }
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("Celsius", "TestUnion", "int");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -89,12 +89,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
             public class NotFound;
             public class Invalid;
 
-            [Union<NotFound, Invalid>(T1IsStateless = true, T2IsStateless = true, {|#0:SingleBackingFieldType = typeof(string)|})]
+            [AdHocUnion<NotFound, Invalid>(T1IsStateless = true, T2IsStateless = true, {|#0:SingleBackingFieldType = typeof(string)|})]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly],
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly],
                                          Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("NotFound", "TestUnion", "string"),
                                          Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("Invalid", "TestUnion", "string"));
    }
@@ -113,12 +113,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
             public class NotFound;
             public class Product;
 
-            [Union<NotFound, Product>(T1IsStateless = true, SingleBackingFieldType = typeof(Product))]
+            [AdHocUnion<NotFound, Product>(T1IsStateless = true, SingleBackingFieldType = typeof(Product))]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -136,12 +136,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
             public struct FooStruct : IFoo;
             public class FooClass : IFoo;
 
-            [Union<FooStruct, FooClass>(SingleBackingFieldType = typeof(IFoo))]
+            [AdHocUnion<FooStruct, FooClass>(SingleBackingFieldType = typeof(IFoo))]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -154,12 +154,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
 
          namespace TestNamespace
          {
-            [Union<int, short>(SingleBackingFieldType = typeof(int?))]
+            [AdHocUnion<int, short>(SingleBackingFieldType = typeof(int?))]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -172,12 +172,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
 
          namespace TestNamespace
          {
-            [Union<int, string>(SingleBackingFieldType = typeof(object))]
+            [AdHocUnion<int, string>(SingleBackingFieldType = typeof(object))]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -190,13 +190,13 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
 
          namespace TestNamespace
          {
-            [Union<TypeParamRef1, int>(SingleBackingFieldType = typeof(int))]
+            [AdHocUnion<TypeParamRef1, int>(SingleBackingFieldType = typeof(int))]
             public partial class TestUnion<T>
                where T : notnull;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -209,13 +209,13 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
 
          namespace TestNamespace
          {
-            [Union<TypeParamRef1, string>(SingleBackingFieldType = typeof(TypeParamRef1))]
+            [AdHocUnion<TypeParamRef1, string>(SingleBackingFieldType = typeof(TypeParamRef1))]
             public partial class TestUnion<T>
                where T : notnull;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -229,12 +229,12 @@ public class TTRESG079_AdHocUnionMemberTypeNotConvertibleToSingleBackingFieldTyp
 
          namespace TestNamespace
          {
-            [{|#0:Union<int, string>(SingleBackingFieldType = typeof(string), UseSingleBackingField = false)|}]
+            [{|#0:AdHocUnion<int, string>(SingleBackingFieldType = typeof(string), UseSingleBackingField = false)|}]
             public partial class TestUnion;
          }
          """;
 
       var expected = Verifier.Diagnostic("TTRESG075").WithLocation(0).WithArguments("TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 }

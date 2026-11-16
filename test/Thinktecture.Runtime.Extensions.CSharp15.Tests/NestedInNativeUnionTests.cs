@@ -27,7 +27,7 @@ public partial union Shipment(Parcel, Letter)
       public int Height { get; }
    }
 
-   [Union<string, int>]
+   [AdHocUnion<string, int>]
    public partial class Reference;
 
    [RegularUnion]

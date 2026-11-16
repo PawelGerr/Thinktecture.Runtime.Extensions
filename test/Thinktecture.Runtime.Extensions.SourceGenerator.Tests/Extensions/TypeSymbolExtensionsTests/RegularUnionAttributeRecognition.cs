@@ -109,7 +109,7 @@ namespace Test;
 [Union]
 public partial class MyUnion;
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial class MyAdHocUnion;
 ";
       var compilation = CreateCompilation(src, additionalReferences: [typeof(ComplexValueObjectAttribute).Assembly.Location]);

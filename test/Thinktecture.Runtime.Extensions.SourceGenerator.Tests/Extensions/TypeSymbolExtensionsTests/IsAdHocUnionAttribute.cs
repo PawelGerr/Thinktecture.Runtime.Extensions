@@ -17,7 +17,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -35,7 +35,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int, bool>]
+[AdHocUnion<string, int, bool>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -53,7 +53,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int, bool, double>]
+[AdHocUnion<string, int, bool, double>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -71,7 +71,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int, bool, double, decimal>]
+[AdHocUnion<string, int, bool, double, decimal>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -107,7 +107,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial struct TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -297,7 +297,7 @@ namespace Test;
 
 public class Outer
 {
-   [Union<string, int>]
+   [AdHocUnion<string, int>]
    public partial class Inner;
 }
 ";
@@ -316,7 +316,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 [System.Serializable]
 public partial class TestUnion;
 ";
@@ -338,7 +338,7 @@ namespace Test;
 public class CustomType1;
 public class CustomType2;
 
-[Union<CustomType1, CustomType2>]
+[AdHocUnion<CustomType1, CustomType2>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -357,7 +357,7 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string?, int?>]
+[AdHocUnion<string?, int?>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -376,7 +376,7 @@ using System.Collections.Generic;
 
 namespace Test;
 
-[Union<List<string>, Dictionary<int, string>>]
+[AdHocUnion<List<string>, Dictionary<int, string>>]
 public partial class TestUnion;
 ";
       var attributeType = GetAttributeType(src, "Test.TestUnion");
@@ -394,7 +394,7 @@ public partial class TestUnion;
                                 .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
                                 .Select(a => MetadataReference.CreateFromFile(a.Location))
                                 .Concat([
-                                   MetadataReference.CreateFromFile(typeof(UnionAttribute<,>).Assembly.Location),
+                                   MetadataReference.CreateFromFile(typeof(AdHocUnionAttribute<,>).Assembly.Location),
                                 ]);
 
       var compilation = CSharpCompilation.Create(

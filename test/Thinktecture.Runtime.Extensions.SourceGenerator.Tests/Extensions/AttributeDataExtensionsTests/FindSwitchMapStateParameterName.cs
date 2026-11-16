@@ -94,7 +94,7 @@ public class FindSwitchMapStateParameterName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(SwitchMapStateParameterName = "ctx")]
+         [AdHocUnion<string, int>(SwitchMapStateParameterName = "ctx")]
          public partial class TestUnion
          {
          }

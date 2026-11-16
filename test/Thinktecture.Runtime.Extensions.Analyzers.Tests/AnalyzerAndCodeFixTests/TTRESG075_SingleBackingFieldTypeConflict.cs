@@ -22,13 +22,13 @@ public class TTRESG075_SingleBackingFieldTypeConflict
             public class Foo1 : IFoo { public string Bar => "foo1"; }
             public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-            [Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo), UseSingleBackingField = false)]
+            [AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo), UseSingleBackingField = false)]
             public partial class TestUnion;
          }
          """;
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithSpan(11, 5, 11, 92).WithArguments("TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithSpan(11, 5, 11, 97).WithArguments("TestUnion");
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -43,13 +43,13 @@ public class TTRESG075_SingleBackingFieldTypeConflict
 
          namespace TestNamespace
          {
-            [Union<int, string>(SingleBackingFieldType = typeof(object), UseSingleBackingField = false)]
+            [AdHocUnion<int, string>(SingleBackingFieldType = typeof(object), UseSingleBackingField = false)]
             public partial class TestUnion;
          }
          """;
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithSpan(7, 5, 7, 95).WithArguments("TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithSpan(7, 5, 7, 100).WithArguments("TestUnion");
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -66,12 +66,12 @@ public class TTRESG075_SingleBackingFieldTypeConflict
             public class Foo1 : IFoo { public string Bar => "foo1"; }
             public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-            [Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo), UseSingleBackingField = true)]
+            [AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo), UseSingleBackingField = true)]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -89,12 +89,12 @@ public class TTRESG075_SingleBackingFieldTypeConflict
             public class Foo1 : IFoo { public string Bar => "foo1"; }
             public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-            [Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
+            [AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -108,12 +108,12 @@ public class TTRESG075_SingleBackingFieldTypeConflict
 
          namespace TestNamespace
          {
-            [Union<int, string>(UseSingleBackingField = false)]
+            [AdHocUnion<int, string>(UseSingleBackingField = false)]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -126,11 +126,11 @@ public class TTRESG075_SingleBackingFieldTypeConflict
 
          namespace TestNamespace
          {
-            [Union<int, string>]
+            [AdHocUnion<int, string>]
             public partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 }

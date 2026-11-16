@@ -87,7 +87,7 @@ public class ObjectFactorySourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>]
             public partial class TestUnion
             {
@@ -911,7 +911,7 @@ public class ObjectFactorySourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<double>]
             public partial class TestUnion
             {

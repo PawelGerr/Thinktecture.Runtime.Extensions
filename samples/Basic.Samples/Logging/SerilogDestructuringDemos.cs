@@ -9,14 +9,14 @@ namespace Thinktecture.Logging;
 // Ad-hoc union whose value is a KEYED value object. When logged, the policy unwraps the union to its
 // value (the Amount), then re-enters the destructuring pipeline for that value - where the policy runs
 // AGAIN and composes through to the Amount's key. The inner value is handled by OUR policy, not reflection.
-[Union<Amount, string>]
+[AdHocUnion<Amount, string>]
 public partial class AmountOrText;
 
 // Ad-hoc union whose value is a COMPLEX value object. The union unwraps to the Boundary, the pipeline
 // re-enters, the policy DECLINES the complex value object, and Serilog destructures it structurally
 // (via reflection). This is what `destructureObjects: true` buys us: each inner value is routed correctly
 // even though the wrapper does not know the inner type.
-[Union<Boundary, int>]
+[AdHocUnion<Boundary, int>]
 public partial class BoundaryOrNumber;
 
 public static class SerilogDestructuringDemos

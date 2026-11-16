@@ -1,4 +1,4 @@
 namespace Thinktecture.Runtime.Tests.TestTypes;
 
-[Union<Money, int>]
+[AdHocUnion<Money, int>]
 public partial class MoneyOrInt;

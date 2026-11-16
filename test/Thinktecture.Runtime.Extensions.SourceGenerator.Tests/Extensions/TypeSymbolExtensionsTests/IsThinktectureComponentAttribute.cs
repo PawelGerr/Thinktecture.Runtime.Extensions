@@ -13,6 +13,7 @@ public class IsThinktectureComponentAttribute : CompilationTestBase
    [InlineData("ValueObject<int>")]
    [InlineData("ComplexValueObject")]
    [InlineData("Union")]
+   [InlineData("AdHocUnion<int, string>")]
    [InlineData("Union<int, string>")]
    [InlineData("AdHocUnion(typeof(int), typeof(string))")]
    public void Returns_true_for_Thinktecture_component_attributes(string attributeUsage)
@@ -32,7 +33,7 @@ public partial class MyType;
          typeof(ValueObjectAttribute<>).Assembly.Location,
          typeof(ComplexValueObjectAttribute).Assembly.Location,
          typeof(RegularUnionAttribute).Assembly.Location,
-         typeof(UnionAttribute<,>).Assembly.Location,
+         typeof(AdHocUnionAttribute<,>).Assembly.Location,
          typeof(AdHocUnionAttribute).Assembly.Location
       ]);
 

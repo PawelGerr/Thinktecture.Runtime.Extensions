@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace Thinktecture.Runtime.Tests.CompilerUnions;
 
-[Union<string, int>(T1IsNullableReferenceType = true)]
+[AdHocUnion<string, int>(T1IsNullableReferenceType = true)]
 [System.Runtime.CompilerServices.Union]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.SystemTextJson)]
 public partial struct NullableTextOrNumberWithObjectFactory

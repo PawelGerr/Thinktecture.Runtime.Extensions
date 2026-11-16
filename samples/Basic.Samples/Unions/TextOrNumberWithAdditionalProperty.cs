@@ -1,9 +1,9 @@
 namespace Thinktecture.Unions;
 
-[Union<string, int>(T1Name = "Text",
-                    T2Name = "Number",
-                    ConversionFromValue = ConversionOperatorsGeneration.None,
-                    ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+[AdHocUnion<string, int>(T1Name = "Text",
+                         T2Name = "Number",
+                         ConversionFromValue = ConversionOperatorsGeneration.None,
+                         ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
 public partial class TextOrNumberExtended
 {
    public required string AdditionalProperty { get; init; }

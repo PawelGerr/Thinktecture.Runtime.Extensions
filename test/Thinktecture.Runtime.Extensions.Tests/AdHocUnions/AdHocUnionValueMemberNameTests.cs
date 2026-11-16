@@ -4,11 +4,11 @@ using System.Reflection;
 namespace Thinktecture.Runtime.Tests.AdHocUnions;
 
 // Local test unions so the test is self-contained and independent of shared-type churn.
-[Union<int, string>(ValueMemberName = "RawValue")]
+[AdHocUnion<int, string>(ValueMemberName = "RawValue")]
 public partial class RenamedValueUnion;
 
 // The generated member is renamed, which frees the Value identifier for the user's own property.
-[Union<int, string>(ValueMemberName = "RawValue")]
+[AdHocUnion<int, string>(ValueMemberName = "RawValue")]
 public partial class RenamedValueUnionWithHandwrittenValue
 {
    public string Value => RawValue?.ToString() ?? "";

@@ -13,7 +13,7 @@ public class FindUseSingleBackingField : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(UseSingleBackingField = true)]
+         [AdHocUnion<string, int>(UseSingleBackingField = true)]
          public partial class TestUnion
          {
          }
@@ -39,7 +39,7 @@ public class FindUseSingleBackingField : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(UseSingleBackingField = false)]
+         [AdHocUnion<string, int>(UseSingleBackingField = false)]
          public partial class TestUnion
          {
          }
@@ -65,7 +65,7 @@ public class FindUseSingleBackingField : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          public partial class TestUnion
          {
          }
@@ -91,7 +91,7 @@ public class FindUseSingleBackingField : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(UseSingleBackingField = true)]
+         [AdHocUnion<string, int>(UseSingleBackingField = true)]
          public partial struct TestUnion
          {
          }
@@ -117,7 +117,7 @@ public class FindUseSingleBackingField : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int, double>(UseSingleBackingField = true)]
+         [AdHocUnion<string, int, double>(UseSingleBackingField = true)]
          public partial class TestUnion
          {
          }
@@ -143,7 +143,7 @@ public class FindUseSingleBackingField : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int, double, bool, decimal>(UseSingleBackingField = false)]
+         [AdHocUnion<string, int, double, bool, decimal>(UseSingleBackingField = false)]
          public partial class TestUnion
          {
          }

@@ -6,7 +6,7 @@ public readonly struct EmptyFooStruct : IFoo
 }
 
 // ReSharper disable once InconsistentNaming
-[Union<EmptyFooStruct, Foo1>(
+[AdHocUnion<EmptyFooStruct, Foo1>(
    SingleBackingFieldType = typeof(IFoo),
    T1IsStateless = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,

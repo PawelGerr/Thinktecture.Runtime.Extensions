@@ -39,7 +39,7 @@ public class TTRESG1002_UseRegularUnionAttribute
       var code = CreateSource(usings, $"{{|#0:{name}|}}");
       var fixedCode = CreateSource(usings, fixedName);
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute");
       await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(ComplexValueObjectAttribute).Assembly], expected);
    }
 
@@ -50,7 +50,7 @@ public class TTRESG1002_UseRegularUnionAttribute
       var code = CreateSource("using Thinktecture;", $"{{|#0:Union|}}{arguments}");
       var fixedCode = CreateSource("using Thinktecture;", $"RegularUnion{arguments}");
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute");
       await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(ComplexValueObjectAttribute).Assembly], expected);
    }
 
@@ -65,7 +65,7 @@ public class TTRESG1002_UseRegularUnionAttribute
       var code = CreateSource(usings, $"{{|#0:{name}|}}");
       var fixedCode = CreateSource(usings, fixedName);
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute");
       await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(ComplexValueObjectAttribute).Assembly], expected);
    }
 
@@ -76,7 +76,7 @@ public class TTRESG1002_UseRegularUnionAttribute
       var code = CreateSource(usings, "{|#0:U|}", "Company.Thinktecture.Api");
       var fixedCode = CreateSource(usings, "global::Thinktecture.RegularUnion", "Company.Thinktecture.Api");
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute");
       await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(ComplexValueObjectAttribute).Assembly], expected);
    }
 
@@ -108,7 +108,7 @@ public class TTRESG1002_UseRegularUnionAttribute
       var code = CreateSourceWithOtherAttribute("{|#0:Union|}");
       var fixedCode = CreateSourceWithOtherAttribute("Thinktecture.RegularUnion");
 
-      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
+      var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute");
       await Verifier.VerifyCodeFixAsync(code, fixedCode, [typeof(ComplexValueObjectAttribute).Assembly], expected);
    }
 
@@ -143,7 +143,7 @@ public class TTRESG1002_UseRegularUnionAttribute
                public sealed record First : TestRecord;
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TestAdHocUnion;
          }
          """;
@@ -176,7 +176,7 @@ public class TTRESG1002_UseRegularUnionAttribute
                public sealed record First : TestRecord;
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TestAdHocUnion;
          }
          """;
@@ -184,9 +184,9 @@ public class TTRESG1002_UseRegularUnionAttribute
       await Verifier.VerifyCodeFixAsync(code,
                                         fixedCode,
                                         [typeof(ComplexValueObjectAttribute).Assembly],
-                                        Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion"),
-                                        Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(1).WithArguments("Second"),
-                                        Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(2).WithArguments("TestRecord"));
+                                        Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute"),
+                                        Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(1).WithArguments("Second", "UnionAttribute", "RegularUnionAttribute"),
+                                        Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(2).WithArguments("TestRecord", "UnionAttribute", "RegularUnionAttribute"));
    }
 
    [Fact]
@@ -207,12 +207,12 @@ public class TTRESG1002_UseRegularUnionAttribute
 
       await AnalyzerVerifier.VerifyAnalyzerAsync(code,
                                                  [typeof(ComplexValueObjectAttribute).Assembly],
-                                                 AnalyzerVerifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion"),
+                                                 AnalyzerVerifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion", "UnionAttribute", "RegularUnionAttribute"),
                                                  AnalyzerVerifier.Diagnostic("TTRESG055").WithLocation(1).WithArguments("First"));
    }
 
    [Fact]
-   public async Task Should_not_trigger_when_type_has_RegularUnionAttribute_or_generic_UnionAttribute()
+   public async Task Should_not_trigger_when_type_has_RegularUnionAttribute_or_AdHocUnionAttribute()
    {
       var code = """
          using Thinktecture;
@@ -225,7 +225,7 @@ public class TTRESG1002_UseRegularUnionAttribute
                public sealed class First : TestUnion;
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TestAdHocUnion;
 
             [AdHocUnion(typeof(string), typeof(int))]

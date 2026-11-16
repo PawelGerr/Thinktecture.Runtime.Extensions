@@ -155,8 +155,9 @@ public static partial class TypeSymbolExtensions
 
       return attributeType.ContainingNamespace is { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true }
              && (
-                   attributeType.Name == Constants.Attributes.Union.NAME && namedType.Arity > 0
-                   || attributeType.Name == Constants.Attributes.Union.NAME_AD_HOC && namedType.Arity == 0
+                   attributeType.Name == Constants.Attributes.Union.NAME_AD_HOC
+                   // The arm 'NAME' is the generic UnionAttribute.
+                   || attributeType.Name == Constants.Attributes.Union.NAME && namedType.Arity > 0
                 );
    }
 
@@ -181,6 +182,7 @@ public static partial class TypeSymbolExtensions
       if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
+      // The arm 'NAME' is the non-generic UnionAttribute and the generic UnionAttribute.
       return attributeType is
       {
          Name: Constants.Attributes.Union.NAME_REGULAR or Constants.Attributes.Union.NAME or Constants.Attributes.Union.NAME_AD_HOC,
@@ -201,6 +203,7 @@ public static partial class TypeSymbolExtensions
       if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
+      // The arm 'NAME' is the non-generic UnionAttribute and the generic UnionAttribute.
       return attributeType is
       {
          Name: Constants.Attributes.SmartEnum.NAME
@@ -208,7 +211,7 @@ public static partial class TypeSymbolExtensions
          or Constants.Attributes.ValueObject.COMPLEX_NAME
          or Constants.Attributes.Union.NAME_REGULAR // regular
          or Constants.Attributes.Union.NAME         // 'UnionAttribute': generic ad-hoc and non-generic regular
-         or Constants.Attributes.Union.NAME_AD_HOC, // non-generic ad-hoc
+         or Constants.Attributes.Union.NAME_AD_HOC, // generic and non-generic ad-hoc
          ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true }
       };
    }

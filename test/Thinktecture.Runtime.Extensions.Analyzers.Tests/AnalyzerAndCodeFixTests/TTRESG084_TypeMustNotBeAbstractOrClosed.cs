@@ -27,7 +27,7 @@ public class TTRESG084_TypeMustNotBeAbstractOrClosed
 
    private static Task VerifyAsync(string declaration, params DiagnosticResult[] expected)
    {
-      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(UnionAttribute<,>).Assembly], expected);
+      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    private static DiagnosticResult Expect(int location, string type, string modifier = "abstract")
@@ -62,7 +62,7 @@ public class TTRESG084_TypeMustNotBeAbstractOrClosed
    public async Task Should_trigger_when_ad_hoc_union_class_is_abstract()
    {
       await VerifyAsync("""
-                           [Union<int, string>]
+                           [AdHocUnion<int, string>]
                            public {|#0:abstract|} partial class TestUnion;
                         """,
                         Expect(0, "TestUnion"));
@@ -134,7 +134,7 @@ public class TTRESG084_TypeMustNotBeAbstractOrClosed
       await VerifyAsync("""
                            public partial class Outer
                            {
-                              [Union<TypeParamRef1, string>]
+                              [AdHocUnion<TypeParamRef1, string>]
                               private protected {|#0:abstract|} partial class TestUnion<T>
                                  where T : notnull;
                            }
@@ -215,7 +215,7 @@ public class TTRESG084_TypeMustNotBeAbstractOrClosed
                            [ComplexValueObject]
                            public sealed partial class TestComplexValueObject;
 
-                           [Union<int, string>]
+                           [AdHocUnion<int, string>]
                            public partial class TestUnion;
 
                            [SmartEnum<int>]

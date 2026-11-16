@@ -67,7 +67,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.AdHocUnionMustHaveAtLeastTwoMemberTypes,
       DiagnosticsDescriptors.ComparisonAndEqualityOperatorsMismatch,
       DiagnosticsDescriptors.UseSwitchMapWithStaticLambda,
-      DiagnosticsDescriptors.UseRegularUnionAttribute,
+      DiagnosticsDescriptors.UseRecommendedUnionAttribute,
       DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint,
       DiagnosticsDescriptors.SingleBackingFieldTypeConflictsWithUseSingleBackingField,
       DiagnosticsDescriptors.ValidateFactoryArgumentsAdditionalParameterMustNotHaveDefaultOrBeByRef,
@@ -202,7 +202,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
          if (!ReferenceEquals(regularUnionAttribute, null))
          {
-            ReportUnionAttributeUsage(context, type);
+            ReportUnionAttributeUsage(context, type, isAdHocUnion: false);
             ValidateRegularUnion(context, type);
             ValidateObjectFactories(context, type, objectFactoryAttributes, false);
 
@@ -211,6 +211,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
          if (!ReferenceEquals(adHocUnionAttribute, null))
          {
+            ReportUnionAttributeUsage(context, type, isAdHocUnion: true);
             ValidateAdHocUnion(context, type, adHocUnionAttribute);
             ValidateObjectFactories(context, type, objectFactoryAttributes, false);
 
@@ -233,11 +234,15 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    }
 
    /// <summary>
-   /// TTRESG1002: the type carries the non-generic 'UnionAttribute'. The diagnostic recommends 'RegularUnionAttribute' and offers the code fix.
-   /// It is not reported when the type also carries 'RegularUnionAttribute', because the source generator reports
-   /// TTRESG066 for such a type and the code fix would produce a duplicate attribute.
+   /// TTRESG1002: the type carries a 'UnionAttribute': the non-generic one of a regular union
+   /// or a generic one of an ad hoc union. The diagnostic recommends 'RegularUnionAttribute' or 'AdHocUnionAttribute' and offers the code fix.
+   /// It is not reported when the type also carries the recommended attribute of the same kind ('RegularUnionAttribute' or
+   /// 'AdHocUnionAttribute'), because the source generator reports an error for such a type (TTRESG066 or TTRESG063)
+   /// and the code fix would produce a duplicate attribute.
+   /// It is not reported for an ad hoc union whose attribute name has no type argument list (a using alias of a
+   /// constructed attribute type), because the code fix replaces the name and keeps the type argument list.
    /// </summary>
-   private static void ReportUnionAttributeUsage(SymbolAnalysisContext context, INamedTypeSymbol type)
+   private static void ReportUnionAttributeUsage(SymbolAnalysisContext context, INamedTypeSymbol type, bool isAdHocUnion)
    {
       var attributes = type.GetAttributes();
       AttributeData? unionAttribute = null;
@@ -245,18 +250,39 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       for (var i = 0; i < attributes.Length; i++)
       {
          var attribute = attributes[i];
+         var attributeClass = attribute.AttributeClass;
 
-         if (!attribute.AttributeClass.IsRegularUnionAttribute())
+         if (!(isAdHocUnion ? attributeClass.IsAdHocUnionAttribute() : attributeClass.IsRegularUnionAttribute()))
             continue;
 
-         if (attribute.AttributeClass?.Name == Constants.Attributes.Union.NAME_REGULAR)
+         if (attributeClass?.Name != Constants.Attributes.Union.NAME)
             return;
 
          unionAttribute = attribute;
       }
 
-      if (unionAttribute?.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken) is AttributeSyntax attributeSyntax)
-         ReportDiagnostic(context, DiagnosticsDescriptors.UseRegularUnionAttribute, attributeSyntax.Name.GetLocation(), BuildTypeName(type));
+      if (unionAttribute?.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken) is not AttributeSyntax attributeSyntax)
+         return;
+
+      var simpleName = attributeSyntax.Name switch
+      {
+         QualifiedNameSyntax qualifiedName => qualifiedName.Right,
+         AliasQualifiedNameSyntax aliasQualifiedName => aliasQualifiedName.Name,
+         var name => name
+      };
+
+      if (isAdHocUnion && simpleName is not GenericNameSyntax)
+         return;
+
+      // The message names the attribute in use and the recommended attribute: 'UnionAttribute' and 'RegularUnionAttribute',
+      // or 'UnionAttribute<...>' and 'AdHocUnionAttribute<...>'.
+      const string typeArguments = "<...>";
+
+      context.ReportDiagnostic(Diagnostic.Create(DiagnosticsDescriptors.UseRecommendedUnionAttribute,
+                                                 attributeSyntax.Name.GetLocation(),
+                                                 BuildTypeName(type),
+                                                 isAdHocUnion ? Constants.Attributes.Union.NAME + typeArguments : Constants.Attributes.Union.NAME,
+                                                 isAdHocUnion ? Constants.Attributes.Union.NAME_AD_HOC + typeArguments : Constants.Attributes.Union.NAME_REGULAR));
    }
 
    /// <summary>

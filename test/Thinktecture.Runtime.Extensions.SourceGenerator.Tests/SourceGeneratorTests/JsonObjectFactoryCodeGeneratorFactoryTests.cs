@@ -452,7 +452,7 @@ public class JsonObjectFactoryCodeGeneratorFactoryTests : SourceGeneratorTestsBa
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<double>(UseForSerialization = SerializationFrameworks.SystemTextJson)]
             public partial class TestUnion
             {
@@ -469,7 +469,7 @@ public class JsonObjectFactoryCodeGeneratorFactoryTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ObjectFactorySourceGenerator>(source,
                                                                     ".Json",
-                                                                    typeof(UnionAttribute<,>).Assembly,
+                                                                    typeof(AdHocUnionAttribute<,>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureJsonConverter<,,>).Assembly,
                                                                     typeof(JsonConverterAttribute).Assembly);

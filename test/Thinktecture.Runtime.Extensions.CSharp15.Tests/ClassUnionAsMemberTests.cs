@@ -9,7 +9,7 @@ public partial class PetOwner
 }
 
 // One reference type member, so the union holds the pet in a typed backing field.
-[Union<NullableCatOrNullableDog, int>]
+[AdHocUnion<NullableCatOrNullableDog, int>]
 public partial class PetOrNumber;
 
 public class ClassUnionAsMemberTests

@@ -2,11 +2,11 @@ namespace Thinktecture.Runtime.Tests.CompilerUnions;
 
 // 'int' converts implicitly to 'double'. The 'Value' of the union must return the content with its own type:
 // 'TryGetValue(out T)' must equal 'Value is T', and the compiler tests 'Value' in a pattern on a union type without 'TryGetValue'.
-[Union<int, double>]
+[AdHocUnion<int, double>]
 [System.Runtime.CompilerServices.Union]
 public partial struct NumberOrFraction;
 
-[Union<int, double>]
+[AdHocUnion<int, double>]
 [System.Runtime.CompilerServices.Union]
 public partial class NumberOrFractionClass;
 

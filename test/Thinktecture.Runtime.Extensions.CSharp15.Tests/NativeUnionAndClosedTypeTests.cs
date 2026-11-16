@@ -12,7 +12,7 @@ public sealed record Circle(double Radius) : Shape;
 
 public sealed record Square(double Side) : Shape;
 
-[Union<NativePet, int>]
+[AdHocUnion<NativePet, int>]
 public partial struct NativePetOrInt;
 
 public class NativeUnionAndClosedTypeTests

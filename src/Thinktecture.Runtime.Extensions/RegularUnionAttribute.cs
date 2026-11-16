@@ -3,7 +3,7 @@ namespace Thinktecture;
 /// <summary>
 /// Marks a type as a regular (inheritance-based) discriminated union.
 /// </summary>
-/// <seealso cref="UnionAttribute{T1, T2}">Attribute for ad hoc unions.</seealso>
+/// <seealso cref="AdHocUnionAttribute{T1, T2}">Attribute for ad hoc unions.</seealso>
 /// <seealso cref="AdHocUnionAttribute">Non-generic attribute for ad hoc unions.</seealso>
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
 public sealed class RegularUnionAttribute : Attribute

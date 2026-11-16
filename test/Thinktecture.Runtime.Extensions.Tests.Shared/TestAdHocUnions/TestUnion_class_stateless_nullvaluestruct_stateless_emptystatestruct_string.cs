@@ -1,7 +1,7 @@
 namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 
 // ReSharper disable once InconsistentNaming
-[Union<NullValueStruct, EmptyStateStruct, string>(
+[AdHocUnion<NullValueStruct, EmptyStateStruct, string>(
    T1IsStateless = true,
    T2IsStateless = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,

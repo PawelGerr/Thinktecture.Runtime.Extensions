@@ -1,5 +1,5 @@
 namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 
 // ReSharper disable once InconsistentNaming
-[Union<TypeParamRef1[], string>]
+[AdHocUnion<TypeParamRef1[], string>]
 public partial struct TestUnion_generic_struct_array_TypeParamRef1<T>;

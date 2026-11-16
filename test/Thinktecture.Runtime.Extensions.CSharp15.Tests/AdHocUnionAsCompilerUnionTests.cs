@@ -12,47 +12,47 @@ namespace Thinktecture.Runtime.Tests.CompilerUnions;
 
 public readonly struct Nothing;
 
-[Union<int, string>]
+[AdHocUnion<int, string>]
 [System.Runtime.CompilerServices.Union]
 public partial struct TextOrNumber;
 
-[Union<Cat, Dog>(T1IsNullableReferenceType = true)]
+[AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true)]
 [System.Runtime.CompilerServices.Union]
 public partial class NullableCatOrDog;
 
-[Union<Cat, Dog>(T1IsNullableReferenceType = true)]
+[AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true)]
 public partial class NullableCatOrDogWithoutAttribute;
 
-[Union<Cat, Dog>(T1IsNullableReferenceType = true, T2IsNullableReferenceType = true)]
+[AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true, T2IsNullableReferenceType = true)]
 [System.Runtime.CompilerServices.Union]
 public partial class NullableCatOrNullableDog;
 
-[Union<Nothing, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+[AdHocUnion<Nothing, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
 [System.Runtime.CompilerServices.Union]
 public partial struct NothingOrNumber;
 
-[Union<int, string>]
+[AdHocUnion<int, string>]
 [System.Runtime.CompilerServices.Union]
 public ref partial struct RefTextOrNumber;
 
 // The type parameter has no 'notnull' constraint on purpose. The project treats CS8603 as an error,
 // so this type proves that the generated code has no nullable warning for a C# union.
-[Union<TypeParamRef1, string>]
+[AdHocUnion<TypeParamRef1, string>]
 [System.Runtime.CompilerServices.Union]
 public partial struct ValueOrText<T>;
 
 // 'int' implements 'IFormattable', so the member types overlap.
-[Union<IFormattable, int>]
+[AdHocUnion<IFormattable, int>]
 [System.Runtime.CompilerServices.Union]
 public partial class FormattableOrNumber;
 
 #pragma warning disable TTRESG112 // The difference is the subject of the test.
-[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)]
+[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)]
 [System.Runtime.CompilerServices.Union]
 public partial struct TextOrNumberWithoutConversion;
 #pragma warning restore TTRESG112
 
-[Union<int, string>]
+[AdHocUnion<int, string>]
 [System.Runtime.CompilerServices.Union]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.SystemTextJson)]
 public partial struct TaggedTextOrNumber
@@ -75,31 +75,31 @@ public partial struct TaggedTextOrNumber
    }
 }
 
-[Union<int, long>]
+[AdHocUnion<int, long>]
 [System.Runtime.CompilerServices.Union]
 public partial struct NumberOrBigNumber;
 
-[Union<int?, string>(T2IsNullableReferenceType = true)]
+[AdHocUnion<int?, string>(T2IsNullableReferenceType = true)]
 [System.Runtime.CompilerServices.Union]
 public partial struct NullableNumberOrNullableText;
 
 // 'string' and 'Cat' share one backing field of type 'object'.
-[Union<string, Cat, int>]
+[AdHocUnion<string, Cat, int>]
 [System.Runtime.CompilerServices.Union]
 public partial struct TextOrCatOrNumber;
 
-[Union<int, string>(UseSingleBackingField = true)]
+[AdHocUnion<int, string>(UseSingleBackingField = true)]
 [System.Runtime.CompilerServices.Union]
 public partial struct SingleFieldTextOrNumber;
 
 // The stateless struct member is stored as a cached boxed default value.
-[Union<Nothing, int>(T1IsStateless = true, UseSingleBackingField = true)]
+[AdHocUnion<Nothing, int>(T1IsStateless = true, UseSingleBackingField = true)]
 [System.Runtime.CompilerServices.Union]
 public partial struct SingleFieldNothingOrNumber;
 
 // The generator generates no 'TryGetValue' when the type declares a member with that name.
 #pragma warning disable TTRESG112 // The difference is the subject of the test.
-[Union<int, string>]
+[AdHocUnion<int, string>]
 [System.Runtime.CompilerServices.Union]
 public partial struct TextOrNumberWithOwnTryGetValue
 {
@@ -118,13 +118,13 @@ public class UnionBaseWithHasValue
 
 // The generator generates no 'HasValue' when a base class declares a member with that name.
 #pragma warning disable TTRESG112 // The difference is the subject of the test.
-[Union<int, string>]
+[AdHocUnion<int, string>]
 [System.Runtime.CompilerServices.Union]
 public partial class TextOrNumberWithInheritedHasValue : UnionBaseWithHasValue;
 #pragma warning restore TTRESG112
 
 // The runtime converts 'int[]' and 'uint[]' into each other. The conversion rules of C# do not.
-[Union<int[], uint[]>]
+[AdHocUnion<int[], uint[]>]
 [System.Runtime.CompilerServices.Union]
 public partial class NumbersOrUnsignedNumbers;
 

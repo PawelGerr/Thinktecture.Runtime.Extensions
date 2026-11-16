@@ -66,12 +66,12 @@ public partial class Boundary
 
 ## Discriminated Unions
 
-Model "one of" types with full type safety. Choose ad-hoc unions for quick combinations (`Union<T1, T2>`) or regular unions (`RegularUnion`) for rich domain modeling with exhaustive `Switch`/`Map`.
+Model "one of" types with full type safety. Choose ad-hoc unions for quick combinations (`AdHocUnion<T1, T2>`) or regular unions (`RegularUnion`) for rich domain modeling with exhaustive `Switch`/`Map`.
 
 **Ad-hoc union**
 
 ```csharp
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial struct TextOrNumber;
 ```
 

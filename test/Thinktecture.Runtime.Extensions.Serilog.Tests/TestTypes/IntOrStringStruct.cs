@@ -1,4 +1,4 @@
 namespace Thinktecture.Runtime.Tests.TestTypes;
 
-[Union<int, string>]
+[AdHocUnion<int, string>]
 public partial struct IntOrStringStruct;

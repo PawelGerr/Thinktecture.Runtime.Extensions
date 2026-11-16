@@ -34,10 +34,10 @@ using Thinktecture;
 
 namespace Test;
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 public partial class MyUnion;
 ";
-      var compilation = CreateCompilation(src, additionalReferences: [typeof(UnionAttribute<,>).Assembly.Location]);
+      var compilation = CreateCompilation(src, additionalReferences: [typeof(AdHocUnionAttribute<,>).Assembly.Location]);
       var type = GetTypeSymbol(compilation, "Test.MyUnion");
 
       var result = type.IsAnyUnionType(out var attr);

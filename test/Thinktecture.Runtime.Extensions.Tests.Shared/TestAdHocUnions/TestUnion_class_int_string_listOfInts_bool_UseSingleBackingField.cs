@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 
 // ReSharper disable once InconsistentNaming
-[Union<int, string, List<int>, bool>(
+[AdHocUnion<int, string, List<int>, bool>(
    UseSingleBackingField = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]

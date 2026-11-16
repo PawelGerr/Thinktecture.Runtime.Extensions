@@ -21,7 +21,7 @@ public class MessagePackAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBas
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
             public partial class TestUnion
             {
@@ -51,7 +51,7 @@ public class MessagePackAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBas
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
          public partial class TestUnion
          {
@@ -85,7 +85,7 @@ public class MessagePackAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBas
             {
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TestUnion;
          }
 
@@ -111,7 +111,7 @@ public class MessagePackAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBas
             {
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
             [MessagePackFormatter(typeof(TestMessagePackFormatter))]
             public partial class TestUnion
@@ -142,7 +142,7 @@ public class MessagePackAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBas
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.SystemTextJson)]
          public partial class TestUnion
          {
@@ -171,7 +171,7 @@ public class MessagePackAdHocUnionSourceGeneratorTests : SourceGeneratorTestsBas
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.MessagePack)]
          public partial class TestUnion
          {

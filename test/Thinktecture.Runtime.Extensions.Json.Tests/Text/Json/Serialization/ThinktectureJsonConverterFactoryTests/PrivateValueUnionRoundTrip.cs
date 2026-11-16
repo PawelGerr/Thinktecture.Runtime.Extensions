@@ -25,7 +25,7 @@ public class PrivateValueUnionRoundTrip
 
 // The union hides its raw Value property but is still serializable, because serialization goes
 // through the metadata delegates and the object factory, not through the Value property by name.
-[Union<string, int>(ValueMemberAccessModifier = AccessModifier.Private)]
+[AdHocUnion<string, int>(ValueMemberAccessModifier = AccessModifier.Private)]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
 public partial class PrivateValueSerializableUnion
 {

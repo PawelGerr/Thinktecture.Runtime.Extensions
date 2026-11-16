@@ -19,7 +19,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
 
          namespace Thinktecture.Tests
          {
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
             public partial class TestUnion
             {
@@ -49,7 +49,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
          public partial class TestUnion
          {
@@ -83,7 +83,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
             {
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TestUnion;
          }
 
@@ -109,7 +109,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
             {
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
             [JsonConverterAttribute(typeof(TestJsonConverter))]
             public partial class TestUnion
@@ -140,7 +140,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.MessagePack)]
          public partial class TestUnion
          {
@@ -169,7 +169,7 @@ public class NewtonsoftJsonAdHocUnionSourceGeneratorTests : SourceGeneratorTests
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.NewtonsoftJson)]
          public partial class TestUnion
          {

@@ -20,7 +20,7 @@ public class CSharp15AnalyzerTests
          public closed record Shape;
          public sealed record Circle : Shape;
 
-         [Union<NativePet, int>]
+         [AdHocUnion<NativePet, int>]
          public partial struct TestUnion;
 
          public static class Usage
@@ -34,13 +34,13 @@ public class CSharp15AnalyzerTests
    [Fact]
    public async Task Should_not_report_diagnostics_for_native_union_and_closed_type_when_verified_with_analyzer_verifier()
    {
-      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(_CODE, [typeof(UnionAttribute<,>).Assembly]);
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(_CODE, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
    public async Task Should_not_report_diagnostics_for_native_union_and_closed_type_when_verified_with_code_fix_verifier()
    {
-      await CodeFixVerifier<ThinktectureRuntimeExtensionsAnalyzer, ThinktectureRuntimeExtensionsCodeFixProvider>.VerifyAnalyzerAsync(_CODE, [typeof(UnionAttribute<,>).Assembly]);
+      await CodeFixVerifier<ThinktectureRuntimeExtensionsAnalyzer, ThinktectureRuntimeExtensionsCodeFixProvider>.VerifyAnalyzerAsync(_CODE, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]

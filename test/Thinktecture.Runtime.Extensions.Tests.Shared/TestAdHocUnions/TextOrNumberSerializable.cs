@@ -4,7 +4,7 @@ using Thinktecture.Text.Json.Serialization;
 
 namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 
-[Union<string, int>(T1Name = "Text", T2Name = "Number")]
+[AdHocUnion<string, int>(T1Name = "Text", T2Name = "Number")]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
 [JsonConverter(typeof(ThinktectureJsonConverterFactory))]
 public partial class TextOrNumberSerializable

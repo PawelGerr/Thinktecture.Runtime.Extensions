@@ -18,7 +18,7 @@ public class Foo2 : IFoo
 }
 
 // ReSharper disable once InconsistentNaming
-[Union<Foo1, Foo2>(
+[AdHocUnion<Foo1, Foo2>(
    SingleBackingFieldType = typeof(IFoo),
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]

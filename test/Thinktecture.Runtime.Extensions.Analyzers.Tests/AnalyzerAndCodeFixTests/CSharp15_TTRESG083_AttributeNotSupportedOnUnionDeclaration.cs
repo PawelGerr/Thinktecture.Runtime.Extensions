@@ -31,7 +31,7 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
 
    private static Task VerifyAsync(string declaration, params DiagnosticResult[] expected)
    {
-      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(UnionAttribute<,>).Assembly], expected);
+      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    private static DiagnosticResult Expect(int location, string attribute, string type, string supportedDeclaration)
@@ -43,10 +43,10 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
    public async Task Should_trigger_when_generic_union_attribute_is_on_union_declaration()
    {
       await VerifyAsync("""
-                           [{|#0:Union<Cat, Dog>|}]
+                           [{|#0:AdHocUnion<Cat, Dog>|}]
                            public partial union Pet(Cat, Dog);
                         """,
-                        Expect(0, "UnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
+                        Expect(0, "AdHocUnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
    }
 
    [Fact]
@@ -146,7 +146,7 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
    public async Task Should_trigger_for_each_attribute_when_union_declaration_has_attributes_of_different_kinds()
    {
       await VerifyAsync("""
-                           [{|#0:Union<Cat, Dog>|}]
+                           [{|#0:AdHocUnion<Cat, Dog>|}]
                            [{|#1:ObjectFactory<string>|}]
                            public partial union Pet(Cat, Dog)
                            {
@@ -157,7 +157,7 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
                               }
                            }
                         """,
-                        Expect(0, "UnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT),
+                        Expect(0, "AdHocUnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT),
                         Expect(1, "ObjectFactoryAttribute<string>", "Pet", _CLASS_OR_STRUCT));
    }
 
@@ -165,11 +165,11 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
    public async Task Should_trigger_for_each_attribute_when_union_declaration_has_two_attributes_of_same_kind()
    {
       await VerifyAsync("""
-                           [{|#0:Union<Cat, Dog>|}]
+                           [{|#0:AdHocUnion<Cat, Dog>|}]
                            [{|#1:AdHocUnion(typeof(Cat), typeof(Dog))|}]
                            public partial union Pet(Cat, Dog);
                         """,
-                        Expect(0, "UnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT),
+                        Expect(0, "AdHocUnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT),
                         Expect(1, "AdHocUnionAttribute", "Pet", _CLASS_OR_STRUCT));
    }
 
@@ -177,10 +177,10 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
    public async Task Should_trigger_without_TTRESG006_when_union_declaration_is_not_partial()
    {
       await VerifyAsync("""
-                           [{|#0:Union<Cat, Dog>|}]
+                           [{|#0:AdHocUnion<Cat, Dog>|}]
                            public union Pet(Cat, Dog);
                         """,
-                        Expect(0, "UnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
+                        Expect(0, "AdHocUnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
    }
 
    [Fact]
@@ -189,22 +189,22 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
       await VerifyAsync("""
                            public partial union Pet(Cat, Dog);
 
-                           [{|#0:Union<Cat, Dog>|}]
+                           [{|#0:AdHocUnion<Cat, Dog>|}]
                            public partial union Pet
                            {
                            }
                         """,
-                        Expect(0, "UnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
+                        Expect(0, "AdHocUnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
    }
 
    [Fact]
    public async Task Should_trigger_when_union_declaration_is_generic()
    {
       await VerifyAsync("""
-                           [{|#0:Union<TypeParamRef1, Dog>|}]
+                           [{|#0:AdHocUnion<TypeParamRef1, Dog>|}]
                            public partial union Pet<T>(T, Dog);
                         """,
-                        Expect(0, "UnionAttribute<TypeParamRef1, Dog>", "Pet<T>", _CLASS_OR_STRUCT));
+                        Expect(0, "AdHocUnionAttribute<TypeParamRef1, Dog>", "Pet<T>", _CLASS_OR_STRUCT));
    }
 
    [Fact]
@@ -213,7 +213,7 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
       // The struct is a valid ad hoc union that opts in to the union pattern of C# 15. It is not a 'union' declaration.
       // The compiler errors appear only because an analyzer test does not run the source generator.
       await VerifyAsync("""
-                           [Union<Cat, Dog>]
+                           [AdHocUnion<Cat, Dog>]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#0:OptInPet|};
                         """,
@@ -232,5 +232,17 @@ public class CSharp15_TTRESG083_AttributeNotSupportedOnUnionDeclaration
                               public partial struct Age;
                            }
                         """);
+   }
+
+   // The source of this test uses the generic UnionAttribute on purpose.
+   [Fact]
+   public async Task Should_trigger_when_generic_UnionAttribute_is_on_union_declaration()
+   {
+      // TTRESG1002 is not reported, because the analyzer skips all other rules for a union declaration.
+      await VerifyAsync("""
+                           [{|#0:Union<Cat, Dog>|}]
+                           public partial union Pet(Cat, Dog);
+                        """,
+                        Expect(0, "UnionAttribute<Cat, Dog>", "Pet", _CLASS_OR_STRUCT));
    }
 }

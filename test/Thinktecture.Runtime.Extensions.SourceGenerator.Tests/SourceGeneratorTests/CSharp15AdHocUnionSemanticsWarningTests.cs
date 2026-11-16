@@ -41,55 +41,55 @@ public class CSharp15AdHocUnionSemanticsWarningTests
 
    // The columns are: declaration, the expected differences separated by '|' (empty: no warning).
    [Theory]
-   [InlineData("[Union<int, string>] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
-   [InlineData("[Union<int, string>] [System.Runtime.CompilerServices.Union] public partial struct TestUnion;", "")]
-   // ConversionFromValue
+   [InlineData("[AdHocUnion<int, string>] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
+   [InlineData("[AdHocUnion<int, string>] [System.Runtime.CompilerServices.Union] public partial struct TestUnion;", "")]
+   // ConversionFromValue. The first row uses the generic 'UnionAttribute<T1, T2>', which also marks an ad hoc union.
    [InlineData("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.Explicit)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
-   [InlineData("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
+   [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
    [InlineData("[AdHocUnion(typeof(int), typeof(string), ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
    // PublicConstructor: a public constructor with one parameter that is passed by value, with 'in', or as 'params'.
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(Guid id) { } }", "PublicConstructor")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(in Guid id) { } }", "PublicConstructor")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(params Guid[] ids) { } }", "PublicConstructor")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(ref Guid id) { } }", "")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(ref readonly Guid id) { } }", "")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { internal TestUnion(Guid id) { } }", "")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(Guid id, int x = 0) { } }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(Guid id) { } }", "PublicConstructor")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(in Guid id) { } }", "PublicConstructor")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(params Guid[] ids) { } }", "PublicConstructor")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(ref Guid id) { } }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(ref readonly Guid id) { } }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { internal TestUnion(Guid id) { } }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public TestUnion(Guid id, int x = 0) { } }", "")]
    // HasValue: a public instance property 'HasValue' of type 'bool', declared or inherited.
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool HasValue => true; }", "HasValue")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithHasValue;", "HasValue")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithProtectedHasValue;", "")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public int HasValue => 1; }", "")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public static bool HasValue => true; }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool HasValue => true; }", "HasValue")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithHasValue;", "HasValue")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithProtectedHasValue;", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public int HasValue => 1; }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public static bool HasValue => true; }", "")]
    // TryGetValue: a public, non-static, non-generic method 'TryGetValue' that returns 'bool' and has one 'out' parameter of any type.
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool TryGetValue(out int value) { value = 0; return false; } }", "TryGetValue")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool TryGetValue(out Guid value) { value = default; return false; } }", "TryGetValue")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithTryGetValue;", "TryGetValue")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithVirtualTryGetValue { public override bool TryGetValue(out int value) { value = 1; return true; } }", "TryGetValue")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithGenericTryGetValue;", "")]
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool TryGetValue(string key, out int value) { value = 0; return false; } }", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool TryGetValue(out int value) { value = 0; return false; } }", "TryGetValue")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool TryGetValue(out Guid value) { value = default; return false; } }", "TryGetValue")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithTryGetValue;", "TryGetValue")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithVirtualTryGetValue { public override bool TryGetValue(out int value) { value = 1; return true; } }", "TryGetValue")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : BaseWithGenericTryGetValue;", "")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool TryGetValue(string key, out int value) { value = 0; return false; } }", "")]
    // UnionMemberProvider: with a union member provider the compiler takes all members from the provider, therefore ConversionFromValue, PublicConstructor, HasValue and TryGetValue are not listed.
-   [InlineData("[Union<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; }", "UnionMemberProvider")]
-   [InlineData("[Union<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; public TestUnion(Guid id) { } public bool HasValue => true; public bool TryGetValue(out int value) { value = 0; return false; } }", "UnionMemberProvider")]
-   [InlineData("[Union<long?, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; }", "UnionMemberProvider|StatelessNullable")]
+   [InlineData("[AdHocUnion<string, int>] [System.Runtime.CompilerServices.Union] public partial class TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; }", "UnionMemberProvider")]
+   [InlineData("[AdHocUnion<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; public TestUnion(Guid id) { } public bool HasValue => true; public bool TryGetValue(out int value) { value = 0; return false; } }", "UnionMemberProvider")]
+   [InlineData("[AdHocUnion<long?, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; }", "UnionMemberProvider|StatelessNullable")]
    // A non-public interface 'IUnionMembers' is no union member provider, therefore ConversionFromValue is listed.
-   [InlineData("[Union<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion : TestUnion.IUnionMembers { internal interface IUnionMembers; }", "ConversionFromValue")]
+   [InlineData("[AdHocUnion<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion : TestUnion.IUnionMembers { internal interface IUnionMembers; }", "ConversionFromValue")]
    // StatelessNullable and StatelessTypeParameter
-   [InlineData("[Union<long?, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion;", "StatelessNullable")]
-   [InlineData("[Union<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T>;", "StatelessTypeParameter")]
-   [InlineData("[Union<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T> where T : struct;", "")]
-   [InlineData("[Union<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T> where T : class;", "")]
-   [InlineData("[Union<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T> where T : notnull;", "StatelessTypeParameter")]
+   [InlineData("[AdHocUnion<long?, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion;", "StatelessNullable")]
+   [InlineData("[AdHocUnion<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T>;", "StatelessTypeParameter")]
+   [InlineData("[AdHocUnion<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T> where T : struct;", "")]
+   [InlineData("[AdHocUnion<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T> where T : class;", "")]
+   [InlineData("[AdHocUnion<TypeParamRef1, int>(T1IsStateless = true)] [System.Runtime.CompilerServices.Union] public partial struct TestUnion<T> where T : notnull;", "StatelessTypeParameter")]
    // Several differences give one diagnostic.
-   [InlineData("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool HasValue => true; }", "ConversionFromValue|HasValue")]
+   [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool HasValue => true; }", "ConversionFromValue|HasValue")]
    // The attribute in another partial declaration.
-   [InlineData("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion; [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
+   [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion; [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
    // A configuration that is error TTRESG085 does not change the list.
-   [InlineData("[Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
-   [InlineData("[Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
+   [InlineData("[AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
+   [InlineData("[AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
    // Without a written attribute the type is no C# union.
-   [InlineData("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion;", "")]
-   [InlineData("[Union<string, int>] public partial class TestUnion { public bool HasValue => true; }", "")]
+   [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion;", "")]
+   [InlineData("[AdHocUnion<string, int>] public partial class TestUnion { public bool HasValue => true; }", "")]
    public void Should_report_differences_only_when_union_attribute_is_written(string declaration, string expectedDifferences)
    {
       var result = Run(declaration);
@@ -99,8 +99,8 @@ public class CSharp15AdHocUnionSemanticsWarningTests
 
    // The warning does not depend on the language version, because a project that uses the union can compile as C# 15.
    [Theory]
-   [InlineData("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
-   [InlineData("[Union<int, string>] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
+   [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
+   [InlineData("[AdHocUnion<int, string>] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
    public void Should_report_differences_when_project_compiles_as_csharp_14(string declaration, string expectedDifferences)
    {
       var result = Run(declaration, LanguageVersion.CSharp14);
@@ -111,7 +111,7 @@ public class CSharp15AdHocUnionSemanticsWarningTests
    [Fact]
    public void Should_report_message_with_type_name_and_all_differences()
    {
-      var result = Run("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool HasValue => true; }");
+      var result = Run("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion { public bool HasValue => true; }");
 
       result.Diagnostics.Should().ContainSingle().Which.GetMessage().Should().Be(
          "The ad hoc union 'TestUnion' has the attribute 'System.Runtime.CompilerServices.UnionAttribute', and the C# compiler treats it differently from its generated members: 'ConversionFromValue' is 'None' (the C# compiler adds an implicit conversion from every member type); the property 'HasValue' of 'TestUnion' is read by the C# compiler for patterns. Change the type, or suppress this warning when the difference is intended.");
@@ -120,7 +120,7 @@ public class CSharp15AdHocUnionSemanticsWarningTests
    [Fact]
    public void Should_report_configurable_warning_at_type_identifier_and_generate_code()
    {
-      var result = Run("[Union<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion; [System.Runtime.CompilerServices.Union] public partial class TestUnion;");
+      var result = Run("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion; [System.Runtime.CompilerServices.Union] public partial class TestUnion;");
 
       var diagnostic = result.Diagnostics.Should().ContainSingle().Which;
       diagnostic.Severity.Should().Be(DiagnosticSeverity.Warning);
@@ -178,7 +178,7 @@ public class CSharp15AdHocUnionSemanticsWarningTests
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions, "TestUnion.cs");
       var references = AppDomain.CurrentDomain.GetAssemblies()
                                 .Where(a => !a.IsDynamic && !String.IsNullOrEmpty(a.Location) && a.FullName?.Contains("Thinktecture") != true)
-                                .Append(typeof(UnionAttribute<,>).Assembly)
+                                .Append(typeof(AdHocUnionAttribute<,>).Assembly)
                                 .Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location));
       var compilation = CSharpCompilation.Create("SourceGeneratorTests", [syntaxTree], references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 

@@ -13,7 +13,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          public partial class TestClass
          {
          }
@@ -21,7 +21,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestClass");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -41,7 +41,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<int, double>]
+         [AdHocUnion<int, double>]
          public partial class TestClass
          {
          }
@@ -49,7 +49,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestClass");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -72,7 +72,7 @@ public class GetComparerTypes : CompilationTestBase
          public class MyType1 { }
          public class MyType2 { }
 
-         [Union<MyType1, MyType2>]
+         [AdHocUnion<MyType1, MyType2>]
          public partial class TestClass
          {
          }
@@ -80,7 +80,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestClass");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -153,7 +153,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int, double>]
+         [AdHocUnion<string, int, double>]
          public partial class TestUnion
          {
          }
@@ -161,7 +161,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestUnion");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 3);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 3);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -179,7 +179,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<UnknownType, string>]
+         [AdHocUnion<UnknownType, string>]
          public partial class TestUnion
          {
          }
@@ -187,7 +187,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source, expectedCompilerErrors: ["The type or namespace name 'UnknownType' could not be found (are you missing a using directive or an assembly reference?)"]);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestUnion");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -205,7 +205,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, UnknownType>]
+         [AdHocUnion<string, UnknownType>]
          public partial class TestUnion
          {
          }
@@ -213,7 +213,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source, expectedCompilerErrors: ["The type or namespace name 'UnknownType' could not be found (are you missing a using directive or an assembly reference?)"]);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestUnion");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -232,7 +232,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<List<string>, List<int>>]
+         [AdHocUnion<List<string>, List<int>>]
          public partial class TestUnion
          {
          }
@@ -240,7 +240,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestUnion");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();
@@ -260,7 +260,7 @@ public class GetComparerTypes : CompilationTestBase
 
          namespace Test;
 
-         [Union<int[], string[]>]
+         [AdHocUnion<int[], string[]>]
          public partial class TestUnion
          {
          }
@@ -268,7 +268,7 @@ public class GetComparerTypes : CompilationTestBase
 
       var compilation = CreateCompilation(source);
       var testClassSymbol = GetTypeSymbol(compilation, "Test.TestUnion");
-      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "UnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
+      var attributeData = testClassSymbol.GetAttributes().First(a => a.AttributeClass?.Name == "AdHocUnionAttribute" && a.AttributeClass!.TypeArguments.Length == 2);
 
       // Act
       var result = attributeData.GetComparerTypes();

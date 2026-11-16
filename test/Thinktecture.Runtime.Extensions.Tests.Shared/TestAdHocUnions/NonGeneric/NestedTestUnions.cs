@@ -37,7 +37,7 @@ public partial record struct ParentRecordStruct
    public partial class ChildClass
    {
       // ReSharper disable once InconsistentNaming
-      [Union<string, int>]
+      [AdHocUnion<string, int>]
       public partial class NestedTestUnion_class_string_int2;
    }
 }

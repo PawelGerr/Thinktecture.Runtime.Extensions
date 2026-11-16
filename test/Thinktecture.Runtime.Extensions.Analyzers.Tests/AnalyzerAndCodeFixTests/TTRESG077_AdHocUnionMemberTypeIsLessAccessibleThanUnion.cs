@@ -20,13 +20,13 @@ public class TTRESG077_AdHocUnionMemberTypeIsLessAccessibleThanUnion
          {
             internal class InternalMember;
 
-            [{|#0:Union<InternalMember, string>|}]
+            [{|#0:AdHocUnion<InternalMember, string>|}]
             public partial class TestUnion;
          }
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("InternalMember", "TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -63,13 +63,13 @@ public class TTRESG077_AdHocUnionMemberTypeIsLessAccessibleThanUnion
          {
             internal class InternalMember;
 
-            [{|#0:Union<List<InternalMember>, string>|}]
+            [{|#0:AdHocUnion<List<InternalMember>, string>|}]
             public partial class TestUnion;
          }
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("List<InternalMember>", "TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -84,12 +84,12 @@ public class TTRESG077_AdHocUnionMemberTypeIsLessAccessibleThanUnion
          {
             internal class InternalMember;
 
-            [Union<InternalMember, string>]
+            [AdHocUnion<InternalMember, string>]
             internal partial class TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -106,12 +106,12 @@ public class TTRESG077_AdHocUnionMemberTypeIsLessAccessibleThanUnion
 
             internal partial class Container
             {
-               [Union<InternalMember, string>]
+               [AdHocUnion<InternalMember, string>]
                public partial class TestUnion;
             }
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 }

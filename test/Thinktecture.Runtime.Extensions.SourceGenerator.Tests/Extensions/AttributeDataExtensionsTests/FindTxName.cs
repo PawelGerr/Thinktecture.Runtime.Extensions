@@ -14,7 +14,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1Name = "TextValue")]
+         [AdHocUnion<string, int>(T1Name = "TextValue")]
          public partial class TestUnion
          {
          }
@@ -40,7 +40,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T2Name = "NumericValue")]
+         [AdHocUnion<string, int>(T2Name = "NumericValue")]
          public partial class TestUnion
          {
          }
@@ -66,7 +66,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1Name = "TextValue", T2Name = "NumericValue")]
+         [AdHocUnion<string, int>(T1Name = "TextValue", T2Name = "NumericValue")]
          public partial class TestUnion
          {
          }
@@ -94,7 +94,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          public partial class TestUnion
          {
          }
@@ -120,7 +120,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T2Name = "NumericValue")]
+         [AdHocUnion<string, int>(T2Name = "NumericValue")]
          public partial class TestUnion
          {
          }
@@ -146,7 +146,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int, double, bool, decimal>(
+         [AdHocUnion<string, int, double, bool, decimal>(
             T1Name = "First",
             T2Name = "Second",
             T3Name = "Third",
@@ -178,7 +178,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1Name = "TextValue")]
+         [AdHocUnion<string, int>(T1Name = "TextValue")]
          public partial class TestUnion
          {
          }
@@ -203,7 +203,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1Name = "")]
+         [AdHocUnion<string, int>(T1Name = "")]
          public partial class TestUnion
          {
          }
@@ -229,7 +229,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1Name = "  TextValue  ")]
+         [AdHocUnion<string, int>(T1Name = "  TextValue  ")]
          public partial class TestUnion
          {
          }
@@ -255,7 +255,7 @@ public class FindTxName : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1Name = "   ")]
+         [AdHocUnion<string, int>(T1Name = "   ")]
          public partial class TestUnion
          {
          }

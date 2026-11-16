@@ -36,7 +36,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
 
    private static Task VerifyAsync(string declaration, params DiagnosticResult[] expected)
    {
-      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(UnionAttribute<,>).Assembly], expected);
+      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    private static DiagnosticResult Expect(string type, string reason, string fix)
@@ -95,7 +95,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_constructors_are_private()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -107,7 +107,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_constructors_are_internal()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Internal)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Internal)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial class {|#1:TestUnion|};
                         """,
@@ -119,7 +119,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_value_property_is_renamed()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ValueMemberName = "Raw")]
+                           [AdHocUnion<int, string>(ValueMemberName = "Raw")]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -131,7 +131,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_value_property_is_not_public()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ValueMemberAccessModifier = AccessModifier.Internal)]
+                           [AdHocUnion<int, string>(ValueMemberAccessModifier = AccessModifier.Internal)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -143,7 +143,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_single_backing_field_type_is_set()
    {
       await VerifyAsync("""
-                           [Union<Cat, Dog>(SingleBackingFieldType = typeof(IPet))]
+                           [AdHocUnion<Cat, Dog>(SingleBackingFieldType = typeof(IPet))]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial class {|#1:TestUnion|};
                         """,
@@ -155,7 +155,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_member_type_is_duplicated()
    {
       await VerifyAsync("""
-                           [Union<string, string, int>(T1Name = "Text", T2Name = "Other")]
+                           [AdHocUnion<string, string, int>(T1Name = "Text", T2Name = "Other")]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial class {|#1:TestUnion|};
                         """,
@@ -180,7 +180,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_stateless_member_of_class_union_is_reference_type()
    {
       await VerifyAsync("""
-                           [Union<None, string>(T1IsStateless = true)]
+                           [AdHocUnion<None, string>(T1IsStateless = true)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial class {|#1:TestUnion|};
                         """,
@@ -192,7 +192,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_stateless_member_of_struct_union_is_reference_type()
    {
       await VerifyAsync("""
-                           [Union<string, None>(T2IsStateless = true)]
+                           [AdHocUnion<string, None>(T2IsStateless = true)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -204,7 +204,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_for_each_member_when_two_stateless_members_are_reference_types()
    {
       await VerifyAsync("""
-                           [Union<None, Cat, int>(T1IsStateless = true, T2IsStateless = true)]
+                           [AdHocUnion<None, Cat, int>(T1IsStateless = true, T2IsStateless = true)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -217,7 +217,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_for_each_reason_when_value_property_is_not_public_and_has_backing_field_type()
    {
       await VerifyAsync("""
-                           [Union<Cat, Dog>(ValueMemberAccessModifier = AccessModifier.Private, SingleBackingFieldType = typeof(IPet))]
+                           [AdHocUnion<Cat, Dog>(ValueMemberAccessModifier = AccessModifier.Private, SingleBackingFieldType = typeof(IPet))]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial class {|#1:TestUnion|};
                         """,
@@ -230,7 +230,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_only_for_name_when_renamed_value_property_is_not_public()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ValueMemberName = "Raw", ValueMemberAccessModifier = AccessModifier.Internal)]
+                           [AdHocUnion<int, string>(ValueMemberName = "Raw", ValueMemberAccessModifier = AccessModifier.Internal)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -242,7 +242,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_for_each_reason_when_constructors_are_private_and_stateless_member_is_reference_type()
    {
       await VerifyAsync("""
-                           [Union<None, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, T1IsStateless = true)]
+                           [AdHocUnion<None, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, T1IsStateless = true)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial class {|#1:TestUnion|};
                         """,
@@ -255,7 +255,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_at_attribute_when_attribute_is_on_another_partial_declaration()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
                            public partial struct {|#1:TestUnion|};
 
                            [{|#0:System.Runtime.CompilerServices.Union|}]
@@ -269,7 +269,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_nested_IUnionMembers_is_internal()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|} : TestUnion.IUnionMembers
                            {
@@ -291,7 +291,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_nested_IUnionMembers_is_a_class()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|}
                            {
@@ -310,7 +310,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_when_nested_IUnionMembers_is_not_implemented()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct {|#1:TestUnion|}
                            {
@@ -330,7 +330,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_trigger_only_for_stateless_member_when_union_has_union_member_provider()
    {
       await VerifyAsync("""
-                           [Union<None, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberAccessModifier = AccessModifier.Internal, T1IsStateless = true)]
+                           [AdHocUnion<None, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberAccessModifier = AccessModifier.Internal, T1IsStateless = true)]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
                            public partial struct TestUnion : TestUnion.IUnionMembers
                            {
@@ -410,7 +410,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_not_trigger_when_struct_union_has_default_settings()
    {
       await VerifyAsync("""
-                           [Union<int, string>]
+                           [AdHocUnion<int, string>]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#1:TestUnion|};
                         """,
@@ -432,31 +432,31 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_not_trigger_when_settings_do_not_affect_constructors_and_value_property()
    {
       await VerifyAsync("""
-                           [Union<Nothing, string>(T1IsStateless = true)]
+                           [AdHocUnion<Nothing, string>(T1IsStateless = true)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#1:WithStatelessStruct|};
 
-                           [Union<Cat, Dog>(T1IsNullableReferenceType = true)]
+                           [AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true)]
                            [System.Runtime.CompilerServices.Union]
                            public partial class {|#2:WithNullableMember|};
 
-                           [Union<int, string>(UseSingleBackingField = true)]
+                           [AdHocUnion<int, string>(UseSingleBackingField = true)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#3:WithSingleBackingField|};
 
-                           [Union<Cat, Dog>(SingleBackingFieldType = typeof(object))]
+                           [AdHocUnion<Cat, Dog>(SingleBackingFieldType = typeof(object))]
                            [System.Runtime.CompilerServices.Union]
                            public partial class {|#4:WithObjectBackingField|};
 
-                           [Union<int, string>(FactoryMethodGeneration = FactoryMethodGeneration.Always, ConversionFromValue = ConversionOperatorsGeneration.None)]
+                           [AdHocUnion<int, string>(FactoryMethodGeneration = FactoryMethodGeneration.Always, ConversionFromValue = ConversionOperatorsGeneration.None)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#5:WithFactoryMethods|};
 
-                           [Union<int, string>(ValueMemberName = "Value", ValueMemberAccessModifier = AccessModifier.Public, ConstructorAccessModifier = UnionConstructorAccessModifier.Public)]
+                           [AdHocUnion<int, string>(ValueMemberName = "Value", ValueMemberAccessModifier = AccessModifier.Public, ConstructorAccessModifier = UnionConstructorAccessModifier.Public)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#6:WithExplicitDefaults|};
 
-                           [Union<int, string>]
+                           [AdHocUnion<int, string>]
                            [System.Runtime.CompilerServices.Union]
                            public ref partial struct {|#7:RefStructUnion|};
                         """,
@@ -474,7 +474,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    {
       // Deliberate limit: a member type that contains TypeParamRef1 to TypeParamRef5 is not resolved.
       await VerifyAsync("""
-                           [Union<TypeParamRef1, string>(T1IsStateless = true)]
+                           [AdHocUnion<TypeParamRef1, string>(T1IsStateless = true)]
                            [System.Runtime.CompilerServices.Union]
                            public partial class {|#1:TestUnion|}<T>
                               where T : class;
@@ -486,13 +486,13 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_not_trigger_when_union_has_no_attribute_of_dotnet()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberName = "Raw")]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberName = "Raw")]
                            public partial struct First;
 
-                           [Union<Cat, Dog>(ValueMemberAccessModifier = AccessModifier.Internal, SingleBackingFieldType = typeof(IPet))]
+                           [AdHocUnion<Cat, Dog>(ValueMemberAccessModifier = AccessModifier.Internal, SingleBackingFieldType = typeof(IPet))]
                            public partial class Second;
 
-                           [Union<string, string, None>(T1Name = "Text", T2Name = "Other", T3IsStateless = true)]
+                           [AdHocUnion<string, string, None>(T1Name = "Text", T2Name = "Other", T3IsStateless = true)]
                            public partial class Third;
 
                            [RegularUnion]
@@ -508,7 +508,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    {
       // The compiler checks the user-declared property 'Value' (CS9386 for a wrong one).
       await VerifyAsync("""
-                           [Union<int, string>(ValueMemberName = "Raw", ValueMemberAccessModifier = AccessModifier.Internal)]
+                           [AdHocUnion<int, string>(ValueMemberName = "Raw", ValueMemberAccessModifier = AccessModifier.Internal)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct {|#1:TestUnion|}
                            {
@@ -522,7 +522,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_not_trigger_when_union_has_union_member_provider()
    {
       await VerifyAsync("""
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberAccessModifier = AccessModifier.Internal)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberAccessModifier = AccessModifier.Internal)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct TestUnion : TestUnion.IUnionMembers
                            {
@@ -542,7 +542,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
    public async Task Should_not_trigger_when_generic_union_has_union_member_provider()
    {
       await VerifyAsync("""
-                           [Union<TypeParamRef1, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberAccessModifier = AccessModifier.Internal)]
+                           [AdHocUnion<TypeParamRef1, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ValueMemberAccessModifier = AccessModifier.Internal)]
                            [System.Runtime.CompilerServices.Union]
                            public partial struct TestUnion<T> : TestUnion<T>.IUnionMembers
                            {
@@ -568,7 +568,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
                               object? TestUnion.IUnionMembers.Value => null;
                            }
 
-                           [Union<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+                           [AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
                            [System.Runtime.CompilerServices.Union]
                            public partial class TestUnion : Base
                            {

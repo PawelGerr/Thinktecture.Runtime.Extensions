@@ -4,7 +4,7 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 // the fixed Switch/Map state parameter. This type exists to make the generated code fail to compile if the generator
 // ever emits that fixed name without avoiding the collision.
 // ReSharper disable once InconsistentNaming
-[Union<CollidingMemberTypes.State, int>(
+[AdHocUnion<CollidingMemberTypes.State, int>(
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
 public partial class TestUnion_class_memberNamedState_int;

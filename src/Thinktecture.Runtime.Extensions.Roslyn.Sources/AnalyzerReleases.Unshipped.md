@@ -15,7 +15,7 @@
  TTRESG109 | ThinktectureRuntimeExtensionsAnalyzer | Warning | 'EmptyStringInFactoryMethodsYieldsNull' has no effect on structs
  TTRESG110 | ThinktectureRuntimeExtensionsAnalyzer | Warning | 'IDisallowDefaultValue' has no effect on reference types
  TTRESG112 | ThinktectureRuntimeExtensionsAnalyzer | Warning | The C# union behaves differently from the ad hoc union
- TTRESG1002 | ThinktectureRuntimeExtensionsAnalyzer | Info | 'RegularUnionAttribute' is recommended instead of the non-generic 'UnionAttribute'
+ TTRESG1002 | ThinktectureRuntimeExtensionsAnalyzer | Info | 'RegularUnionAttribute' and 'AdHocUnionAttribute' are recommended instead of 'UnionAttribute'
 
 ### Removed Rules
 

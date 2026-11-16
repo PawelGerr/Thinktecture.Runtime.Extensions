@@ -1,7 +1,7 @@
 namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 
 // ReSharper disable once InconsistentNaming
-[Union<Foo1, Foo2>(
+[AdHocUnion<Foo1, Foo2>(
    SingleBackingFieldType = typeof(IFoo),
    ValueMemberAccessModifier = AccessModifier.Private,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,

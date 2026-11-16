@@ -19,6 +19,10 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
       IncrementalGeneratorInitializationContext context,
       IncrementalValueProvider<GeneratorOptions> options)
    {
+      InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_AD_HOC_2_TYPES);
+      InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_AD_HOC_3_TYPES);
+      InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_AD_HOC_4_TYPES);
+      InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_AD_HOC_5_TYPES);
       InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_2_TYPES);
       InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_3_TYPES);
       InitializeGenericUnionSourceGen(context, options, Constants.Attributes.Union.FULL_NAME_4_TYPES);

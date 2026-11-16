@@ -26,7 +26,10 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    private const string _GENERATE_TO_VALUE_METHOD = "Generate ToValue method";
    private const string _MAKE_LAMBDA_STATIC = "Make lambdas static";
    private const string _ADD_NOTNULL_CONSTRAINT = "Add 'notnull' constraint";
+
    private const string _USE_REGULAR_UNION_ATTRIBUTE = "Replace with 'RegularUnion'";
+   private const string _USE_AD_HOC_UNION_ATTRIBUTE = "Replace with 'AdHocUnion'";
+   private const string _REPLACE_UNION_ATTRIBUTE = "Replace 'Union' attribute";
 
    /// <inheritdoc />
    public override ImmutableArray<string> FixableDiagnosticIds { get; } =
@@ -51,7 +54,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       DiagnosticsDescriptors.ObjectFactoryMustImplementToValueMethod.Id,
       DiagnosticsDescriptors.UseSwitchMapWithStaticLambda.Id,
       DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint.Id,
-      DiagnosticsDescriptors.UseRegularUnionAttribute.Id,
+      DiagnosticsDescriptors.UseRecommendedUnionAttribute.Id,
    ];
 
    /// <inheritdoc />
@@ -187,56 +190,86 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
                context.RegisterCodeFix(CodeAction.Create(_ADD_NOTNULL_CONSTRAINT, _ => AddNotnullConstraintAsync(context.Document, root, GetCodeFixesContext().TypeDeclaration, typeParamName), _ADD_NOTNULL_CONSTRAINT), diagnostic);
             }
          }
-         else if (diagnostic.Id == DiagnosticsDescriptors.UseRegularUnionAttribute.Id)
+         else if (diagnostic.Id == DiagnosticsDescriptors.UseRecommendedUnionAttribute.Id)
          {
-            // The diagnostic is reported on the name of the attribute: 'Union', 'Thinktecture.Union', 'global::Thinktecture.UnionAttribute' or an alias.
+            // The diagnostic is reported on the name of the attribute: 'Union', 'Union<string, int>', 'Thinktecture.Union', 'global::Thinktecture.UnionAttribute' or an alias.
+            // Both titles share one equivalence key, so that one "fix all" replaces the attributes of regular unions and of ad hoc unions.
             if (root.FindNode(diagnostic.Location.SourceSpan, getInnermostNodeForTie: true) is NameSyntax attributeName)
-               context.RegisterCodeFix(CodeAction.Create(_USE_REGULAR_UNION_ATTRIBUTE, t => UseRegularUnionAttributeAsync(context.Document, root, attributeName, t), _USE_REGULAR_UNION_ATTRIBUTE), diagnostic);
+            {
+               var title = GetSimpleName(attributeName) is GenericNameSyntax ? _USE_AD_HOC_UNION_ATTRIBUTE : _USE_REGULAR_UNION_ATTRIBUTE;
+               context.RegisterCodeFix(CodeAction.Create(title, t => UseRecommendedUnionAttributeAsync(context.Document, root, attributeName, t), _REPLACE_UNION_ATTRIBUTE), diagnostic);
+            }
          }
       }
    }
 
-   private static async Task<Document> UseRegularUnionAttributeAsync(
+   private static SimpleNameSyntax? GetSimpleName(NameSyntax name)
+   {
+      return name switch
+      {
+         QualifiedNameSyntax qualifiedName => qualifiedName.Right,
+         AliasQualifiedNameSyntax aliasQualifiedName => aliasQualifiedName.Name,
+         SimpleNameSyntax simpleName => simpleName,
+         _ => null
+      };
+   }
+
+   private static async Task<Document> UseRecommendedUnionAttributeAsync(
       Document document,
       SyntaxNode root,
       NameSyntax attributeName,
       CancellationToken cancellationToken)
    {
-      var simpleName = attributeName switch
-      {
-         QualifiedNameSyntax qualifiedName => qualifiedName.Right,
-         AliasQualifiedNameSyntax aliasQualifiedName => aliasQualifiedName.Name,
-         SimpleNameSyntax name => name,
-         _ => null
-      };
+      var simpleName = GetSimpleName(attributeName);
 
       if (ReferenceEquals(simpleName, null))
          return document;
 
-      // '[UnionAttribute]' becomes '[RegularUnionAttribute]', every other form gets the short name.
+      // A name with a type argument list is the generic attribute of an ad hoc union, a name without one is the attribute of a regular union.
+      var genericName = simpleName as GenericNameSyntax;
+      var newTypeName = ReferenceEquals(genericName, null) ? Constants.Attributes.Union.NAME_REGULAR : Constants.Attributes.Union.NAME_AD_HOC;
+
+      // The new name keeps the suffix 'Attribute' when the old name had it: '[UnionAttribute]' becomes '[RegularUnionAttribute]', '[Union<string, int>]' becomes '[AdHocUnion<string, int>]'.
       const string suffix = "Attribute";
       var newIdentifier = simpleName.Identifier.ValueText.EndsWith(suffix, StringComparison.Ordinal)
-                             ? Constants.Attributes.Union.NAME_REGULAR
-                             : Constants.Attributes.Union.NAME_REGULAR.Substring(0, Constants.Attributes.Union.NAME_REGULAR.Length - suffix.Length);
+                             ? newTypeName
+                             : newTypeName.Substring(0, newTypeName.Length - suffix.Length);
 
-      NameSyntax newName = SyntaxFactory.IdentifierName(SyntaxFactory.Identifier(newIdentifier).WithTriviaFrom(simpleName.Identifier));
+      var newIdentifierToken = SyntaxFactory.Identifier(newIdentifier).WithTriviaFrom(simpleName.Identifier);
+      NameSyntax newName = ReferenceEquals(genericName, null)
+                              ? SyntaxFactory.IdentifierName(newIdentifierToken)
+                              : genericName.WithIdentifier(newIdentifierToken);
 
-      // A qualified name keeps its qualifier. An unqualified name stays unqualified only if 'RegularUnionAttribute'
+      // A qualified name keeps its qualifier. An unqualified name stays unqualified only if the new attribute
       // is in scope. It is not in scope when 'UnionAttribute' was reachable through a using alias only.
       // In that case the name is fully qualified, and the simplifier reduces it to the shortest name that binds.
-      // The name is also qualified when another type with the name 'RegularUnionAttribute' is in scope,
+      // The name is also qualified when another type with the name and the arity of the new attribute is in scope,
       // because the unqualified name would be ambiguous (CS0104).
       if (ReferenceEquals(simpleName, attributeName))
       {
+         var arity = genericName?.Arity ?? 0;
          var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
-         var candidates = model?.LookupNamespacesAndTypes(attributeName.SpanStart, name: Constants.Attributes.Union.NAME_REGULAR) ?? [];
-         var isInScope = candidates.Length > 0
-                         && candidates.All(static symbol => symbol is INamedTypeSymbol { Arity: 0 } type && type.IsRegularUnionAttribute());
+         var candidates = model?.LookupNamespacesAndTypes(attributeName.SpanStart, name: newTypeName) ?? [];
+         var numberOfCandidates = 0;
+         var isInScope = true;
 
-         if (!isInScope)
+         for (var i = 0; i < candidates.Length; i++)
          {
-            newName = SyntaxFactory.ParseName($"global::{Constants.Attributes.NAMESPACE}.{newIdentifier}")
-                                   .WithTriviaFrom(attributeName)
+            if (candidates[i] is INamedTypeSymbol type && type.Arity != arity)
+               continue;
+
+            numberOfCandidates++;
+            isInScope &= candidates[i] is INamedTypeSymbol attributeType && attributeType.IsAnyUnionAttribute();
+         }
+
+         if (numberOfCandidates == 0 || !isInScope)
+         {
+            var qualifiedName = SyntaxFactory.ParseName($"global::{Constants.Attributes.NAMESPACE}.{newIdentifier}");
+
+            if (!ReferenceEquals(genericName, null))
+               qualifiedName = ((QualifiedNameSyntax)qualifiedName).WithRight(genericName.WithIdentifier(SyntaxFactory.Identifier(newIdentifier)));
+
+            newName = qualifiedName.WithTriviaFrom(attributeName)
                                    .WithAdditionalAnnotations(Simplifier.Annotation);
          }
       }

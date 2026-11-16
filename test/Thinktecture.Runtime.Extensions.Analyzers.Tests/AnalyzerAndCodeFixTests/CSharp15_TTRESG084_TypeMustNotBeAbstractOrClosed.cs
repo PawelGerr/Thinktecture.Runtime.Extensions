@@ -27,7 +27,7 @@ public class CSharp15_TTRESG084_TypeMustNotBeAbstractOrClosed
 
    private static Task VerifyAsync(string declaration, params DiagnosticResult[] expected)
    {
-      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(UnionAttribute<,>).Assembly], expected);
+      return Verifier.VerifyAnalyzerAsync(_HEADER + declaration + _FOOTER, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    private static DiagnosticResult Expect(int location, string type)
@@ -62,7 +62,7 @@ public class CSharp15_TTRESG084_TypeMustNotBeAbstractOrClosed
    public async Task Should_trigger_when_ad_hoc_union_class_is_closed()
    {
       await VerifyAsync("""
-                           [Union<int, string>]
+                           [AdHocUnion<int, string>]
                            public {|#0:closed|} partial class TestUnion;
                         """,
                         Expect(0, "TestUnion"));

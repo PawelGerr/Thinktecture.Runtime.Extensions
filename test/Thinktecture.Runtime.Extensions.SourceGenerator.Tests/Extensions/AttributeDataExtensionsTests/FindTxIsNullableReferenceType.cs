@@ -13,7 +13,7 @@ public class FindTxIsNullableReferenceType : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>(T1IsNullableReferenceType = true)]
+         [AdHocUnion<string, int>(T1IsNullableReferenceType = true)]
          public partial class TestUnion
          {
          }
@@ -39,7 +39,7 @@ public class FindTxIsNullableReferenceType : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          public partial class TestUnion
          {
          }
@@ -65,7 +65,7 @@ public class FindTxIsNullableReferenceType : CompilationTestBase
 
          namespace Test;
 
-         [Union<string, int, double>(T1IsNullableReferenceType = true, T2IsNullableReferenceType = false)]
+         [AdHocUnion<string, int, double>(T1IsNullableReferenceType = true, T2IsNullableReferenceType = false)]
          public partial class TestUnion
          {
          }

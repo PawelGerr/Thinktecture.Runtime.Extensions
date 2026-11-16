@@ -148,13 +148,13 @@ public class TTRESG004_TypeMustBeClassOrStruct
 
             namespace TestNamespace
             {
-               [Union<string, int>]
+               [AdHocUnion<string, int>]
                public partial record {|#0:TestUnion|};
             }
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -167,12 +167,12 @@ public class TTRESG004_TypeMustBeClassOrStruct
 
             namespace TestNamespace
             {
-               [Union<string, int>]
+               [AdHocUnion<string, int>]
                public partial class {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -185,12 +185,12 @@ public class TTRESG004_TypeMustBeClassOrStruct
 
             namespace TestNamespace
             {
-               [Union<string, int>]
+               [AdHocUnion<string, int>]
                public partial struct {|#0:TestUnion|};
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 }

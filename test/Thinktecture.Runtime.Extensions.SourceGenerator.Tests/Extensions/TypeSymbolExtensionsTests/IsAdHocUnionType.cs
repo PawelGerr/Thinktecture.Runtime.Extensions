@@ -7,17 +7,17 @@ namespace Thinktecture.Runtime.Tests.TypeSymbolExtensionsTests;
 public class IsAdHocUnionType : CompilationTestBase
 {
    [Fact]
-   public void Returns_true_for_generic_UnionAttribute()
+   public void Returns_true_for_generic_AdHocUnionAttribute()
    {
       var src = @"
 using Thinktecture;
 
 namespace Test;
 
-[Union<int, string>]
+[AdHocUnion<int, string>]
 public partial class MyUnion;
 ";
-      var compilation = CreateCompilation(src, additionalReferences: [typeof(UnionAttribute<,>).Assembly.Location]);
+      var compilation = CreateCompilation(src, additionalReferences: [typeof(AdHocUnionAttribute<,>).Assembly.Location]);
       var type = GetTypeSymbol(compilation, "Test.MyUnion");
 
       var result = type.IsAdHocUnionType(out var attr);

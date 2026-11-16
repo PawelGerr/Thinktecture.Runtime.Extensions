@@ -5,6 +5,10 @@ namespace Thinktecture;
 /// </summary>
 /// <typeparam name="T1">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T2">One of the types of the discriminated union.</typeparam>
+/// <remarks>
+/// <see cref="AdHocUnionAttribute{T1, T2}"/> has the same settings and is the recommended attribute.
+/// </remarks>
+/// <seealso cref="AdHocUnionAttribute{T1, T2}">Recommended attribute for ad hoc unions.</seealso>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, Inherited = false)]
 public sealed class UnionAttribute<T1, T2> : UnionAttributeBase
 {
@@ -69,6 +73,10 @@ public sealed class UnionAttribute<T1, T2> : UnionAttributeBase
 /// <typeparam name="T1">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T2">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T3">One of the types of the discriminated union.</typeparam>
+/// <remarks>
+/// <see cref="AdHocUnionAttribute{T1, T2, T3}"/> has the same settings and is the recommended attribute.
+/// </remarks>
+/// <seealso cref="AdHocUnionAttribute{T1, T2, T3}">Recommended attribute for ad hoc unions.</seealso>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, Inherited = false)]
 public sealed class UnionAttribute<T1, T2, T3> : UnionAttributeBase
 {
@@ -161,6 +169,10 @@ public sealed class UnionAttribute<T1, T2, T3> : UnionAttributeBase
 /// <typeparam name="T2">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T3">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T4">One of the types of the discriminated union.</typeparam>
+/// <remarks>
+/// <see cref="AdHocUnionAttribute{T1, T2, T3, T4}"/> has the same settings and is the recommended attribute.
+/// </remarks>
+/// <seealso cref="AdHocUnionAttribute{T1, T2, T3, T4}">Recommended attribute for ad hoc unions.</seealso>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, Inherited = false)]
 public sealed class UnionAttribute<T1, T2, T3, T4> : UnionAttributeBase
 {
@@ -281,6 +293,10 @@ public sealed class UnionAttribute<T1, T2, T3, T4> : UnionAttributeBase
 /// <typeparam name="T3">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T4">One of the types of the discriminated union.</typeparam>
 /// <typeparam name="T5">One of the types of the discriminated union.</typeparam>
+/// <remarks>
+/// <see cref="AdHocUnionAttribute{T1, T2, T3, T4, T5}"/> has the same settings and is the recommended attribute.
+/// </remarks>
+/// <seealso cref="AdHocUnionAttribute{T1, T2, T3, T4, T5}">Recommended attribute for ad hoc unions.</seealso>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, Inherited = false)]
 public sealed class UnionAttribute<T1, T2, T3, T4, T5> : UnionAttributeBase
 {

@@ -45,7 +45,7 @@ public class CSharp15NestedInUnionSourceGeneratorTests : SourceGeneratorTestsBas
                public int Upper { get; }
             }
 
-            [Union<string, int>]
+            [AdHocUnion<string, int>]
             public partial class TextOrNumber;
 
             [RegularUnion]

@@ -42,12 +42,12 @@ public class CSharp15SourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-            [Union<NativePet, int>]
+            [AdHocUnion<NativePet, int>]
             public partial struct TestUnion;
          }
          """ + _NATIVE_TYPES;
 
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       outputs.Should().ContainSingle().Which.Key.Should().Contain("Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -63,12 +63,12 @@ public class CSharp15SourceGeneratorTests : SourceGeneratorTestsBase
             public sealed record Cat(string Name);
             public sealed record Dog(string Name);
 
-            [Union<Cat, Dog>]
+            [AdHocUnion<Cat, Dog>]
             public partial union Pet(Cat, Dog);
          }
          """ + CSharp15Polyfills.Source;
 
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       outputs.Should().BeEmpty();
    }

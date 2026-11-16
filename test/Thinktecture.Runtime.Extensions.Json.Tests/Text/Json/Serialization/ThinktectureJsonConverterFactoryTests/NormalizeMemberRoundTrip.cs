@@ -36,7 +36,7 @@ public class NormalizeMemberRoundTrip
    }
 }
 
-[Union<string, int>]
+[AdHocUnion<string, int>]
 [ObjectFactory<string>(UseForSerialization = SerializationFrameworks.All)]
 public partial class NormalizingSerializableUnion
 {

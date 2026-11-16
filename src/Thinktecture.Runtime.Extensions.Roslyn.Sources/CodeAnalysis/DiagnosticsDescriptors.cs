@@ -81,7 +81,7 @@ internal static class DiagnosticsDescriptors
 
    public static readonly DiagnosticDescriptor InternalApiUsage = new("TTRESG1000", "Internal Thinktecture.Runtime.Extensions API usage", "'{0}' is an internal API that supports the Thinktecture.Runtime.Extensions infrastructure and not subject to the same compatibility standards as public APIs. It may be changed or removed without notice in any release.", Constants.INTERNAL_USAGE_ANALYZER_CATEGORY, DiagnosticSeverity.Warning, true);
 
-   public static readonly DiagnosticDescriptor UseRegularUnionAttribute = new("TTRESG1002", $"'{Constants.Attributes.Union.NAME_REGULAR}' is recommended instead of the non-generic '{Constants.Attributes.Union.NAME}'", $"The type '{{0}}' uses the non-generic '{Constants.Attributes.Union.NAME}'. '{Constants.Attributes.Union.NAME_REGULAR}' is recommended.", Constants.ANALYZER_CATEGORY, DiagnosticSeverity.Info, true);
+   public static readonly DiagnosticDescriptor UseRecommendedUnionAttribute = new("TTRESG1002", $"'{Constants.Attributes.Union.NAME_REGULAR}' and '{Constants.Attributes.Union.NAME_AD_HOC}' are recommended instead of '{Constants.Attributes.Union.NAME}'", "The type '{0}' uses '{1}'. '{2}' is recommended.", Constants.ANALYZER_CATEGORY, DiagnosticSeverity.Info, true);
 
    public static readonly DiagnosticDescriptor UseSwitchMapWithStaticLambda = new("TTRESG1001", "Consider using a static lambda", "Lambda passed to '{0}' should be static. Use a static lambda to avoid unnecessary allocations, or use the state overload to pass captured variables explicitly.", Constants.ANALYZER_CATEGORY, DiagnosticSeverity.Info, true);
 }

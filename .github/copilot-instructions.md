@@ -43,14 +43,14 @@ A .NET library providing Smart Enums, Value Objects, and Discriminated Unions vi
 
 ### Type Categories
 
-| Type                 | Attribute                                     | Description                                                                                                      |
-|----------------------|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| Keyed Smart Enum     | `[SmartEnum<TKey>]`                           | Type-safe enum with underlying key value (int, string, Guid, custom). Items are `public static readonly` fields. |
-| Keyless Smart Enum   | `[SmartEnum]`                                 | Type-safe enum without underlying value. Identified by field reference only.                                     |
-| Simple Value Object  | `[ValueObject<TKey>]`                         | Single-value immutable type wrapping one underlying value.                                                       |
-| Complex Value Object | `[ComplexValueObject]`                        | Multi-property immutable type.                                                                                   |
-| Ad-hoc Union         | `[Union<T1, T2, ...>]` or `[AdHocUnion(...)]` | "One of" several types. Up to 5 type parameters. Cannot be generic.                                              |
-| Regular Union        | `[RegularUnion]`                              | Inheritance-based union. Abstract base with sealed derived types.                                                |
+| Type                 | Attribute                                          | Description                                                                                                       |
+|----------------------|----------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| Keyed Smart Enum     | `[SmartEnum<TKey>]`                                | Type-safe enum with underlying key value (int, string, Guid, custom). Items are `public static readonly` fields.  |
+| Keyless Smart Enum   | `[SmartEnum]`                                      | Type-safe enum without underlying value. Identified by field reference only.                                      |
+| Simple Value Object  | `[ValueObject<TKey>]`                              | Single-value immutable type wrapping one underlying value.                                                        |
+| Complex Value Object | `[ComplexValueObject]`                             | Multi-property immutable type.                                                                                    |
+| Ad-hoc Union         | `[AdHocUnion<T1, T2, ...>]` or `[AdHocUnion(...)]` | "One of" several types. Up to 5 type parameters. Can be generic via `TypeParamRef1`–`TypeParamRef5` placeholders. |
+| Regular Union        | `[RegularUnion]`                                   | Inheritance-based union. Abstract base with sealed derived types.                                                 |
 
 All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>` (NET9+), and serialization integration.
 
@@ -76,7 +76,7 @@ All types must be declared as `partial`. Source generators produce: factory meth
 
 - Use `[IgnoreMember]` to exclude properties. Use `[MemberEqualityComparer<...>]` for custom equality.
 
-**Ad-hoc Unions** (`[Union<T1, T2>]` or `[AdHocUnion(...)]`):
+**Ad-hoc Unions** (`[AdHocUnion<T1, T2>]` or `[AdHocUnion(...)]`):
 
 - Stateless types (`TXIsStateless = true`): store only discriminator, not instance. Prefer structs.
 

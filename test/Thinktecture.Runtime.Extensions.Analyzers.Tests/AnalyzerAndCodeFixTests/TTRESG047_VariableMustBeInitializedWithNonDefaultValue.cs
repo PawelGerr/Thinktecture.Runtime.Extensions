@@ -34,7 +34,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -61,7 +61,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -83,7 +83,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -105,7 +105,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -126,7 +126,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly],
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly],
             Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int"),
             Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(1).WithArguments("TestUnion_struct_string_int"));
       }
@@ -154,7 +154,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -181,7 +181,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -206,7 +206,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -233,7 +233,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -262,7 +262,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -286,7 +286,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -312,7 +312,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -337,7 +337,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion_struct_string_int");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(TestUnion_struct_string_int).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
    }
 
@@ -364,7 +364,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(IntBasedStructValueObjectWithAllowDefaultStructs).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(IntBasedStructValueObjectWithAllowDefaultStructs).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -389,7 +389,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -416,7 +416,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -438,7 +438,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -460,7 +460,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -487,7 +487,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -512,7 +512,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -539,7 +539,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -568,7 +568,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -592,7 +592,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -618,7 +618,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -643,7 +643,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -667,7 +667,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(IntBasedStructValueObjectWithAllowDefaultStructs).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(IntBasedStructValueObjectWithAllowDefaultStructs).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -694,7 +694,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -719,7 +719,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -746,7 +746,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -768,7 +768,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -790,7 +790,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -817,7 +817,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -842,7 +842,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -869,7 +869,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -898,7 +898,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -922,7 +922,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -948,7 +948,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -973,7 +973,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("BoundaryStruct");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -997,7 +997,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(BoundaryStruct).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1026,7 +1026,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1051,7 +1051,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1079,7 +1079,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1104,7 +1104,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1128,7 +1128,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1156,7 +1156,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1181,7 +1181,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1207,7 +1207,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
 
          var expected1 = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
          var expected2 = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(1).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected1, expected2);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected1, expected2);
       }
 
       [Fact]
@@ -1231,7 +1231,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1259,7 +1259,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1285,7 +1285,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1309,7 +1309,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1342,7 +1342,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1380,7 +1380,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1409,7 +1409,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1437,7 +1437,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1459,7 +1459,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1483,7 +1483,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1511,7 +1511,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("StructValueObject");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
 
       [Fact]
@@ -1535,7 +1535,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(StructValueObject).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
       }
    }
 
@@ -1640,7 +1640,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             {
                public struct EmptyState;
 
-               [Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+               [AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
                public partial struct MaybeInt;
 
                public class TestClass
@@ -1653,7 +1653,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             }
             """;
 
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
       }
 
       [Fact]
@@ -1670,7 +1670,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             {
                public struct EmptyState;
 
-               [Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+               [AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
                public partial struct MaybeInt : IDisallowDefaultValue;
 
                public class TestClass
@@ -1684,7 +1684,7 @@ public class TTRESG047_VariableMustBeInitializedWithNonDefaultValue
             """;
 
          var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("MaybeInt");
-         await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+         await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
       }
    }
 }

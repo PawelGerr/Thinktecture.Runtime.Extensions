@@ -18,11 +18,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -34,10 +34,10 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          using System;
          using Thinktecture;
 
-         [Union<string, int>]
+         [AdHocUnion<string, int>]
          public partial class TestUnion;
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "TestUnion.AdHocUnion.g.cs");
    }
@@ -54,7 +54,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -71,7 +71,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -84,11 +84,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -101,11 +101,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
          	public ref partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -118,11 +118,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)]
+         	[AdHocUnion<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -135,11 +135,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ConversionFromValue = ConversionOperatorsGeneration.Explicit)]
+         	[AdHocUnion<string, int>(ConversionFromValue = ConversionOperatorsGeneration.Explicit)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -152,11 +152,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ConversionToValue = ConversionOperatorsGeneration.None)]
+         	[AdHocUnion<string, int>(ConversionToValue = ConversionOperatorsGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -169,11 +169,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ConversionToValue = ConversionOperatorsGeneration.Implicit)]
+         	[AdHocUnion<string, int>(ConversionToValue = ConversionOperatorsGeneration.Implicit)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -186,11 +186,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
+         	[AdHocUnion<string, int>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -203,11 +203,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+         	[AdHocUnion<string, int>(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -220,11 +220,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+         	[AdHocUnion<string, int>(MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -237,11 +237,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(MapMethods = SwitchMapMethodsGeneration.None)]
+         	[AdHocUnion<string, int>(MapMethods = SwitchMapMethodsGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -254,11 +254,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(SwitchMethods = SwitchMapMethodsGeneration.None)]
+         	[AdHocUnion<string, int>(SwitchMethods = SwitchMapMethodsGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -271,11 +271,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(SkipToString = true)]
+         	[AdHocUnion<string, int>(SkipToString = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -288,11 +288,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(DefaultStringComparison = StringComparison.Ordinal)]
+         	[AdHocUnion<string, int>(DefaultStringComparison = StringComparison.Ordinal)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -305,11 +305,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int?>(T1IsNullableReferenceType = true)]
+         	[AdHocUnion<string, int?>(T1IsNullableReferenceType = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -322,11 +322,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(T1Name = "Text", T2Name = "Number")]
+         	[AdHocUnion<string, int>(T1Name = "Text", T2Name = "Number")]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -339,11 +339,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, bool, Guid, char>]
+         	[AdHocUnion<string, int, bool, Guid, char>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -356,11 +356,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string[], int>]
+         	[AdHocUnion<string[], int>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -373,13 +373,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, string, string, int?>(
+         	[AdHocUnion<string, int, string, string, int?>(
          	   T1Name = "Text",
          	   T4IsNullableReferenceType = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -393,11 +393,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<List<string>, List<int>>]
+         	[AdHocUnion<List<string>, List<int>>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -413,11 +413,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
             public class _1Test;
 
-         	[Union<int, _1Test>]
+         	[AdHocUnion<int, _1Test>]
             public partial class _1TestUnionWithSpecialChars;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests._1TestUnionWithSpecialChars.AdHocUnion.g.cs");
    }
@@ -431,11 +431,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string>(SwitchMapStateParameterName = "context")]
+         	[AdHocUnion<int, string>(SwitchMapStateParameterName = "context")]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -449,11 +449,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>>]
+         	[AdHocUnion<int, string, List<int>>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -467,11 +467,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int?, string>]
+         	[AdHocUnion<int?, string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -485,11 +485,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>, string>]
+         	[AdHocUnion<int, string, List<int>, string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -503,11 +503,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, string>]
+         	[AdHocUnion<int, string, string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -521,11 +521,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>, bool, int?>]
+         	[AdHocUnion<int, string, List<int>, bool, int?>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -539,11 +539,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>, bool, int?>(UseSingleBackingField = true)]
+         	[AdHocUnion<int, string, List<int>, bool, int?>(UseSingleBackingField = true)]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -562,11 +562,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct EmptyState { }
 
-         	[Union<EmptyState, string>(T1IsStateless = true, UseSingleBackingField = true)]
+         	[AdHocUnion<EmptyState, string>(T1IsStateless = true, UseSingleBackingField = true)]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -584,11 +584,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct EmptyState { }
 
-         	[Union<EmptyState, string>(T1IsStateless = true, UseSingleBackingField = true)]
+         	[AdHocUnion<EmptyState, string>(T1IsStateless = true, UseSingleBackingField = true)]
             public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -608,11 +608,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct EmptyState { }
 
-         	[Union<EmptyState, EmptyState>(T1IsStateless = true, T2IsStateless = true, UseSingleBackingField = true)]
+         	[AdHocUnion<EmptyState, EmptyState>(T1IsStateless = true, T2IsStateless = true, UseSingleBackingField = true)]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -633,14 +633,14 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(
+         	[AdHocUnion<Foo1, Foo2>(
          	   SingleBackingFieldType = typeof(IFoo),
          	   T1IsStateless = true,
          	   T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -654,11 +654,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>, bool, int?>(SkipEqualityComparison = true)]
+         	[AdHocUnion<int, string, List<int>, bool, int?>(SkipEqualityComparison = true)]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -676,7 +676,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -689,11 +689,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, bool>]
+         	[AdHocUnion<string, int, bool>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -706,11 +706,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, bool, Guid>]
+         	[AdHocUnion<string, int, bool, Guid>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -723,11 +723,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
             public partial record TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       outputs.Should().BeEmpty();
    }
@@ -740,11 +740,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
             public partial record struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       outputs.Should().BeEmpty();
    }
@@ -757,11 +757,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
             public readonly partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -774,11 +774,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, string, string>]
+         	[AdHocUnion<string, string, string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -791,11 +791,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, string, int, int>]
+         	[AdHocUnion<string, string, int, int>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -808,11 +808,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, string, bool, string>]
+         	[AdHocUnion<string, int, string, bool, string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -825,11 +825,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, string>(T1Name = "First")]
+         	[AdHocUnion<string, string>(T1Name = "First")]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -843,14 +843,14 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, List<int>, object>(
+         	[AdHocUnion<string, List<int>, object>(
                T1IsNullableReferenceType = true,
                T2IsNullableReferenceType = true,
                T3IsNullableReferenceType = true)]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -864,11 +864,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<Dictionary<string, List<int>>, int>]
+         	[AdHocUnion<Dictionary<string, List<int>>, int>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -881,11 +881,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<(int, string), bool>]
+         	[AdHocUnion<(int, string), bool>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -898,11 +898,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<Func<int, string>, Action<int>>]
+         	[AdHocUnion<Func<int, string>, Action<int>>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -915,11 +915,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int[][], string>]
+         	[AdHocUnion<int[][], string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -932,11 +932,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int[,], string>]
+         	[AdHocUnion<int[,], string>]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -949,7 +949,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, bool, Guid, char>(
+         	[AdHocUnion<string, int, bool, Guid, char>(
                T1Name = "Text",
                T2Name = "Number",
                T3Name = "Flag",
@@ -958,7 +958,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -975,7 +975,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -992,7 +992,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1005,11 +1005,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int?, string, bool?>(T2IsNullableReferenceType = true)]
+         	[AdHocUnion<int?, string, bool?>(T2IsNullableReferenceType = true)]
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1022,7 +1022,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(
+         	[AdHocUnion<string, int>(
                SkipToString = true,
                SwitchMethods = SwitchMapMethodsGeneration.None,
                MapMethods = SwitchMapMethodsGeneration.None,
@@ -1031,7 +1031,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
             public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1046,11 +1046,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<NullValue, string>(T1IsStateless = true)]
+         	[AdHocUnion<NullValue, string>(T1IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1065,11 +1065,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct EmptyState { }
 
-         	[Union<string, EmptyState>(T2IsStateless = true)]
+         	[AdHocUnion<string, EmptyState>(T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1085,11 +1085,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public readonly struct NullValue { }
          	public readonly struct EmptyState { }
 
-         	[Union<NullValue, EmptyState, string>(T1IsStateless = true, T2IsStateless = true)]
+         	[AdHocUnion<NullValue, EmptyState, string>(T1IsStateless = true, T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1108,7 +1108,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1123,11 +1123,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<NullValue, int>(T1IsStateless = true)]
+         	[AdHocUnion<NullValue, int>(T1IsStateless = true)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1144,11 +1144,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public readonly struct EmptyState { }
          	public readonly struct UndefinedValue { }
 
-         	[Union<NullValue, EmptyState, UndefinedValue>(T1IsStateless = true, T2IsStateless = true, T3IsStateless = true)]
+         	[AdHocUnion<NullValue, EmptyState, UndefinedValue>(T1IsStateless = true, T2IsStateless = true, T3IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1163,11 +1163,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<NullValue, string>(T1IsStateless = true, ConversionFromValue = ConversionOperatorsGeneration.None)]
+         	[AdHocUnion<NullValue, string>(T1IsStateless = true, ConversionFromValue = ConversionOperatorsGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1182,11 +1182,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<NullValue, string>(T1IsStateless = true, ConversionFromValue = ConversionOperatorsGeneration.Explicit)]
+         	[AdHocUnion<NullValue, string>(T1IsStateless = true, ConversionFromValue = ConversionOperatorsGeneration.Explicit)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1201,11 +1201,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<NullValue, NullValue, string>(T1IsStateless = true, T2IsStateless = true, T1Name = "NullValue1", T2Name = "NullValue2")]
+         	[AdHocUnion<NullValue, NullValue, string>(T1IsStateless = true, T2IsStateless = true, T1Name = "NullValue1", T2Name = "NullValue2")]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1220,11 +1220,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct EmptyState { }
 
-         	[Union<string, EmptyState, EmptyState>(T2IsStateless = true, T3IsStateless = true, T2Name = "EmptyState1", T3Name = "EmptyState2")]
+         	[AdHocUnion<string, EmptyState, EmptyState>(T2IsStateless = true, T3IsStateless = true, T2Name = "EmptyState1", T3Name = "EmptyState2")]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1239,11 +1239,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public class NullValueClass { }
 
-         	[Union<NullValueClass, NullValueClass, int>(T1IsStateless = true, T2IsStateless = true, T1Name = "NullValueClass1", T2Name = "NullValueClass2")]
+         	[AdHocUnion<NullValueClass, NullValueClass, int>(T1IsStateless = true, T2IsStateless = true, T1Name = "NullValueClass1", T2Name = "NullValueClass2")]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1258,11 +1258,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<NullValue, NullValue, int>(T1IsStateless = true, T2IsStateless = true, T1Name = "NullValue1", T2Name = "NullValue2")]
+         	[AdHocUnion<NullValue, NullValue, int>(T1IsStateless = true, T2IsStateless = true, T1Name = "NullValue1", T2Name = "NullValue2")]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1275,11 +1275,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int, string, string, int?>(T1Name = "Text", T4IsNullableReferenceType = true)]
+         	[AdHocUnion<string, int, string, string, int?>(T1Name = "Text", T4IsNullableReferenceType = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1292,11 +1292,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, int, string>(T1Name = "Value1", T3Name = "Value2")]
+         	[AdHocUnion<int, string, int, string>(T1Name = "Value1", T3Name = "Value2")]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1309,11 +1309,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, int?, string>]
+         	[AdHocUnion<int, int?, string>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1326,11 +1326,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1343,11 +1343,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, TypeParamRef2>]
+         	[AdHocUnion<TypeParamRef1, TypeParamRef2>]
          	public partial class TestUnion<T1, T2>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`2.AdHocUnion.g.cs");
    }
@@ -1361,11 +1361,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, List<TypeParamRef1>>]
+         	[AdHocUnion<TypeParamRef1, List<TypeParamRef1>>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1378,11 +1378,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T> where T : struct;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1395,11 +1395,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef3, string>]
+         	[AdHocUnion<TypeParamRef3, string>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       result.Outputs.Should().BeEmpty();
 
@@ -1415,11 +1415,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion;
          }
          """;
-      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       result.Outputs.Should().BeEmpty();
 
@@ -1436,11 +1436,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T> where T : allows ref struct;
          }
          """;
-      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       result.Outputs.Should().BeEmpty();
 
@@ -1457,11 +1457,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>]
+         	[AdHocUnion<string, int>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var result = GetGeneratedOutputsWithDiagnostics<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       // TTRESG107 is a warning, not an error - code is still generated
       await VerifyAsync(result.Outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
@@ -1483,7 +1483,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1496,11 +1496,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1[], string>]
+         	[AdHocUnion<TypeParamRef1[], string>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1513,11 +1513,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<(TypeParamRef1, string), int>]
+         	[AdHocUnion<(TypeParamRef1, string), int>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1531,11 +1531,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<Dictionary<TypeParamRef1, TypeParamRef2>, string>]
+         	[AdHocUnion<Dictionary<TypeParamRef1, TypeParamRef2>, string>]
          	public partial struct TestUnion<T1, T2>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`2.AdHocUnion.g.cs");
    }
@@ -1553,7 +1553,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T> where T : class;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1570,7 +1570,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T> where T : class;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1588,7 +1588,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T> where T : class;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1606,7 +1606,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T> where T : notnull;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1624,7 +1624,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T> where T : struct;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1637,11 +1637,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, TypeParamRef1>]
+         	[AdHocUnion<TypeParamRef1, TypeParamRef1>]
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1654,11 +1654,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T> where T : notnull;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1676,7 +1676,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial struct TestUnion<T> where T : notnull;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1689,11 +1689,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T> where T : class?;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1706,11 +1706,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T> where T : new();
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1723,11 +1723,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>]
+         	[AdHocUnion<TypeParamRef1, string>]
          	public partial struct TestUnion<T> where T : IComparable<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -1740,11 +1740,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(FactoryMethodGeneration = FactoryMethodGeneration.Always)]
+         	[AdHocUnion<string, int>(FactoryMethodGeneration = FactoryMethodGeneration.Always)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1757,11 +1757,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(FactoryMethodGeneration = FactoryMethodGeneration.None)]
+         	[AdHocUnion<string, int>(FactoryMethodGeneration = FactoryMethodGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1777,11 +1777,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, string>(FactoryMethodGeneration = FactoryMethodGeneration.None)]
+         	[AdHocUnion<int, string, string>(FactoryMethodGeneration = FactoryMethodGeneration.None)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1799,11 +1799,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public interface IFoo { string Bar { get; } }
 
-         	[Union<string, IFoo>]
+         	[AdHocUnion<string, IFoo>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1820,11 +1820,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
+         	[AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1841,11 +1841,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : FooBase { public override string Bar => "foo1"; }
          	public class Foo2 : FooBase { public override string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(SingleBackingFieldType = typeof(FooBase))]
+         	[AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(FooBase))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1858,11 +1858,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, double>(SingleBackingFieldType = typeof(IComparable))]
+         	[AdHocUnion<int, double>(SingleBackingFieldType = typeof(IComparable))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1879,13 +1879,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public readonly struct EmptyState : IFoo { public string Bar => "empty"; }
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
 
-         	[Union<EmptyState, Foo1>(
+         	[AdHocUnion<EmptyState, Foo1>(
          	   SingleBackingFieldType = typeof(IFoo),
          	   T1IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1902,13 +1902,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class NullFoo : IFoo { public string Bar => "null"; }
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
 
-         	[Union<NullFoo, Foo1>(
+         	[AdHocUnion<NullFoo, Foo1>(
          	   SingleBackingFieldType = typeof(IFoo),
          	   T1IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1925,13 +1925,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(
+         	[AdHocUnion<Foo1, Foo2>(
          	   SingleBackingFieldType = typeof(IFoo),
          	   T1IsNullableReferenceType = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -1949,7 +1949,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>, bool, int?>(SingleBackingFieldType = typeof(object), UseSingleBackingField = true)]
+         	[AdHocUnion<int, string, List<int>, bool, int?>(SingleBackingFieldType = typeof(object), UseSingleBackingField = true)]
             public partial class TestUnion;
          }
          """;
@@ -1959,12 +1959,12 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, string, List<int>, bool, int?>(UseSingleBackingField = true)]
+         	[AdHocUnion<int, string, List<int>, bool, int?>(UseSingleBackingField = true)]
             public partial class TestUnion;
          }
          """;
-      var outputsObject = GetGeneratedOutputs<AdHocUnionSourceGenerator>(sourceWithTypeofObject, typeof(UnionAttribute<,>).Assembly);
-      var outputsFlag = GetGeneratedOutputs<AdHocUnionSourceGenerator>(sourceWithUseSingleBackingField, typeof(UnionAttribute<,>).Assembly);
+      var outputsObject = GetGeneratedOutputs<AdHocUnionSourceGenerator>(sourceWithTypeofObject, typeof(AdHocUnionAttribute<,>).Assembly);
+      var outputsFlag = GetGeneratedOutputs<AdHocUnionSourceGenerator>(sourceWithUseSingleBackingField, typeof(AdHocUnionAttribute<,>).Assembly);
 
       outputsObject.Should().HaveCount(outputsFlag.Count);
 
@@ -1988,11 +1988,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
+         	[AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2006,11 +2006,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<List<TypeParamRef1>, TypeParamRef1[]>(SingleBackingFieldType = typeof(IEnumerable<TypeParamRef1>))]
+         	[AdHocUnion<List<TypeParamRef1>, TypeParamRef1[]>(SingleBackingFieldType = typeof(IEnumerable<TypeParamRef1>))]
          	public partial class TestUnion<T> where T : notnull;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -2027,14 +2027,14 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public readonly struct A : IFoo { public string Bar => "a"; }
          	public readonly struct B : IFoo { public string Bar => "b"; }
 
-         	[Union<A, B>(
+         	[AdHocUnion<A, B>(
          	   SingleBackingFieldType = typeof(IFoo),
          	   T1IsStateless = true,
          	   T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2051,11 +2051,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public readonly struct Foo2Struct : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2Struct>(SingleBackingFieldType = typeof(IFoo))]
+         	[AdHocUnion<Foo1, Foo2Struct>(SingleBackingFieldType = typeof(IFoo))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2068,11 +2068,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<int, short>(SingleBackingFieldType = typeof(int?))]
+         	[AdHocUnion<int, short>(SingleBackingFieldType = typeof(int?))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2090,7 +2090,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public class Foo {}
 
-         	[Union<int, Foo>(
+         	[AdHocUnion<int, Foo>(
          	   SingleBackingFieldType = typeof(int),
          	   T2IsNullableReferenceType = true)]
          	public partial class TestUnion;
@@ -2099,7 +2099,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
       // The union member 'Foo' cannot be stored in an 'int' backing field. That is the point of the test,
       // so the generated code is expected not to compile.
       var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source,
-                                                                   [typeof(UnionAttribute<,>).Assembly],
+                                                                   [typeof(AdHocUnionAttribute<,>).Assembly],
                                                                    [
                                                                       "Cannot convert type 'int' to 'Thinktecture.Tests.Foo'",
                                                                       "Cannot implicitly convert type 'Thinktecture.Tests.Foo' to 'int'"
@@ -2124,11 +2124,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
+         	[AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
          	public readonly partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2149,13 +2149,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public readonly struct EmptyState : IFoo { public string Bar => "empty"; }
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
 
-         	[Union<EmptyState, Foo1>(
+         	[AdHocUnion<EmptyState, Foo1>(
          	   SingleBackingFieldType = typeof(IFoo),
          	   T1IsStateless = true)]
          	public readonly partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2176,11 +2176,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { public string Bar => "foo1"; }
          	public class Foo2 : IFoo { public string Bar => "foo2"; }
 
-         	[Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
+         	[AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo))]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2189,7 +2189,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
    public async Task Should_use_typed_backing_field_for_AdHocUnionAttribute_with_SingleBackingFieldType()
    {
       // Non-generic [AdHocUnion(...)] form: SingleBackingFieldType lives on UnionAttributeBase
-      // and must work identically to the generic [Union<...>] form. Snapshot guards parity.
+      // and must work identically to the generic [AdHocUnion<...>] form. Snapshot guards parity.
       var source = """
          using System;
 
@@ -2203,7 +2203,7 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2221,11 +2221,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class NullValue { }
          	public class EmptyState { }
 
-         	[Union<NullValue, EmptyState>(T1IsStateless = true, T2IsStateless = true)]
+         	[AdHocUnion<NullValue, EmptyState>(T1IsStateless = true, T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2242,12 +2242,12 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class NullValue { }
          	public class EmptyState { }
 
-         	[Union<NullValue, EmptyState>(UseSingleBackingField = true, T1IsStateless = true, T2IsStateless = true)]
+         	[AdHocUnion<NullValue, EmptyState>(UseSingleBackingField = true, T1IsStateless = true, T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
 
-      var output = GetGeneratedOutput<AdHocUnionSourceGenerator>(source, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs", typeof(UnionAttribute<,>).Assembly);
+      var output = GetGeneratedOutput<AdHocUnionSourceGenerator>(source, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs", typeof(AdHocUnionAttribute<,>).Assembly);
 
       output.Should().Contain("public object? Value => this._valueIndex switch");
       output.Should().NotContain("_obj");
@@ -2264,12 +2264,12 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class NullValue { }
          	public class EmptyState { }
 
-         	[Union<NullValue, EmptyState>(UseSingleBackingField = true, T1IsStateless = true, T2IsStateless = true)]
+         	[AdHocUnion<NullValue, EmptyState>(UseSingleBackingField = true, T1IsStateless = true, T2IsStateless = true)]
          	public partial struct TestUnion;
          }
          """;
 
-      var output = GetGeneratedOutput<AdHocUnionSourceGenerator>(source, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs", typeof(UnionAttribute<,>).Assembly);
+      var output = GetGeneratedOutput<AdHocUnionSourceGenerator>(source, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs", typeof(AdHocUnionAttribute<,>).Assembly);
 
       output.Should().Contain("public object? Value => this._valueIndex switch");
       output.Should().NotContain("_obj");
@@ -2288,11 +2288,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public readonly struct NullValue { }
 
-         	[Union<string, NullValue>(UseSingleBackingField = true, T2IsStateless = true)]
+         	[AdHocUnion<string, NullValue>(UseSingleBackingField = true, T2IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2308,11 +2308,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, List<int>>]
+         	[AdHocUnion<string, List<int>>]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2327,11 +2327,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, List<int>>]
+         	[AdHocUnion<string, List<int>>]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2349,11 +2349,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public class NullValue { }
 
-         	[Union<NullValue, string, List<int>>(T1IsStateless = true)]
+         	[AdHocUnion<NullValue, string, List<int>>(T1IsStateless = true)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2368,11 +2368,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>(UseSingleBackingField = true, T1IsStateless = true)]
+         	[AdHocUnion<TypeParamRef1, string>(UseSingleBackingField = true, T1IsStateless = true)]
          	public partial class TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -2387,11 +2387,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<TypeParamRef1, string>(UseSingleBackingField = true, T1IsStateless = true)]
+         	[AdHocUnion<TypeParamRef1, string>(UseSingleBackingField = true, T1IsStateless = true)]
          	public partial class TestUnion<T> where T : class;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -2409,11 +2409,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public interface IFoo { }
          	public class Foo : IFoo { }
 
-         	[Union<TypeParamRef1, Foo>(SingleBackingFieldType = typeof(IFoo), T1IsStateless = true)]
+         	[AdHocUnion<TypeParamRef1, Foo>(SingleBackingFieldType = typeof(IFoo), T1IsStateless = true)]
          	public partial class TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -2432,11 +2432,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public interface IFoo { }
          	public class Foo : IFoo { }
 
-         	[Union<TypeParamRef1, Foo>(SingleBackingFieldType = typeof(IFoo), T1IsStateless = true)]
+         	[AdHocUnion<TypeParamRef1, Foo>(SingleBackingFieldType = typeof(IFoo), T1IsStateless = true)]
          	public partial class TestUnion<T> where T : class;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -2449,11 +2449,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ValueMemberAccessModifier = AccessModifier.Private)]
+         	[AdHocUnion<string, int>(ValueMemberAccessModifier = AccessModifier.Private)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2466,11 +2466,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ValueMemberAccessModifier = AccessModifier.Internal)]
+         	[AdHocUnion<string, int>(ValueMemberAccessModifier = AccessModifier.Internal)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2483,11 +2483,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ValueMemberAccessModifier = AccessModifier.Private)]
+         	[AdHocUnion<string, int>(ValueMemberAccessModifier = AccessModifier.Private)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2504,11 +2504,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public class Foo1 : IFoo { }
          	public class Foo2 : IFoo { }
 
-         	[Union<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo), ValueMemberAccessModifier = AccessModifier.Private)]
+         	[AdHocUnion<Foo1, Foo2>(SingleBackingFieldType = typeof(IFoo), ValueMemberAccessModifier = AccessModifier.Private)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2524,13 +2524,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ValueMemberName = "RawValue",
-         	                    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-         	                    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+         	[AdHocUnion<string, int>(ValueMemberName = "RawValue",
+         	                         SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+         	                         MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2543,13 +2543,13 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ValueMemberName = "RawValue",
-         	                    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-         	                    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+         	[AdHocUnion<string, int>(ValueMemberName = "RawValue",
+         	                         SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+         	                         MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2562,12 +2562,12 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
          namespace Thinktecture.Tests
          {
-         	[Union<string, int>(ValueMemberName = "RawValue",
-         	                    ValueMemberAccessModifier = AccessModifier.Private)]
+         	[AdHocUnion<string, int>(ValueMemberName = "RawValue",
+         	                         ValueMemberAccessModifier = AccessModifier.Private)]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2582,11 +2582,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+         	[AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2601,11 +2601,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, UseSingleBackingField = true)]
+         	[AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, UseSingleBackingField = true)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2622,11 +2622,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          	public struct EmptyFoo : IFoo;
          	public class Foo : IFoo;
 
-         	[Union<EmptyFoo, Foo>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, SingleBackingFieldType = typeof(IFoo))]
+         	[AdHocUnion<EmptyFoo, Foo>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, SingleBackingFieldType = typeof(IFoo))]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2641,11 +2641,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, TypeParamRef1>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+         	[AdHocUnion<EmptyState, TypeParamRef1>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
          	public partial struct TestUnion<T>;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
    }
@@ -2662,11 +2662,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, EmptyState, int>(T1IsStateless = true, T2IsStateless = true, T1Name = "First", T2Name = "Second", DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+         	[AdHocUnion<EmptyState, EmptyState, int>(T1IsStateless = true, T2IsStateless = true, T1Name = "First", T2Name = "Second", DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2681,11 +2681,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, SkipEqualityComparison = true)]
+         	[AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, SkipEqualityComparison = true)]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2700,11 +2700,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+         	[AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
          	public ref partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2719,11 +2719,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, EmptyState>(T1IsStateless = true, T1Name = "First", T2Name = "Second")]
+         	[AdHocUnion<EmptyState, EmptyState>(T1IsStateless = true, T1Name = "First", T2Name = "Second")]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2738,11 +2738,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public class EmptyState;
 
-         	[Union<EmptyState, EmptyState>(T1IsStateless = true, T1Name = "First", T2Name = "Second")]
+         	[AdHocUnion<EmptyState, EmptyState>(T1IsStateless = true, T1Name = "First", T2Name = "Second")]
          	public partial class TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2757,11 +2757,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, EmptyState>(T2IsStateless = true, T1Name = "First", T2Name = "Second")]
+         	[AdHocUnion<EmptyState, EmptyState>(T2IsStateless = true, T1Name = "First", T2Name = "Second")]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2776,11 +2776,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, EmptyState>(T1IsStateless = true, UseSingleBackingField = true, T1Name = "First", T2Name = "Second")]
+         	[AdHocUnion<EmptyState, EmptyState>(T1IsStateless = true, UseSingleBackingField = true, T1Name = "First", T2Name = "Second")]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2795,11 +2795,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, EmptyState>(T2IsStateless = true, UseSingleBackingField = true, T1Name = "First", T2Name = "Second")]
+         	[AdHocUnion<EmptyState, EmptyState>(T2IsStateless = true, UseSingleBackingField = true, T1Name = "First", T2Name = "Second")]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
@@ -2814,11 +2814,11 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
          {
          	public struct EmptyState;
 
-         	[Union<EmptyState, EmptyState>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, T1Name = "First", T2Name = "Second")]
+         	[AdHocUnion<EmptyState, EmptyState>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember, T1Name = "First", T2Name = "Second")]
          	public partial struct TestUnion;
          }
          """;
-      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(UnionAttribute<,>).Assembly);
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }

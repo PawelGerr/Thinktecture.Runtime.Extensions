@@ -18,13 +18,13 @@ public class TTRESG082_DefaultValueHandlingMapToFirstMemberRequiresStatelessFirs
 
          namespace TestNamespace
          {
-            [Union<string, int>({|#0:DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember|})]
+            [AdHocUnion<string, int>({|#0:DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember|})]
             public partial struct TestUnion;
          }
          """;
 
       var expected = Verifier.Diagnostic(_DIAGNOSTIC_ID).WithLocation(0).WithArguments("TestUnion");
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly], expected);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly], expected);
    }
 
    [Fact]
@@ -39,12 +39,12 @@ public class TTRESG082_DefaultValueHandlingMapToFirstMemberRequiresStatelessFirs
          {
             public struct EmptyState;
 
-            [Union<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+            [AdHocUnion<EmptyState, int>(T1IsStateless = true, DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
             public partial struct TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 
    [Fact]
@@ -57,11 +57,11 @@ public class TTRESG082_DefaultValueHandlingMapToFirstMemberRequiresStatelessFirs
 
          namespace TestNamespace
          {
-            [Union<string, int>(DefaultValueHandling = UnionDefaultValueHandling.Disallow)]
+            [AdHocUnion<string, int>(DefaultValueHandling = UnionDefaultValueHandling.Disallow)]
             public partial struct TestUnion;
          }
          """;
 
-      await Verifier.VerifyAnalyzerAsync(code, [typeof(UnionAttribute<,>).Assembly]);
+      await Verifier.VerifyAnalyzerAsync(code, [typeof(AdHocUnionAttribute<,>).Assembly]);
    }
 }
