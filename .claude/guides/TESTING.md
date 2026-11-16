@@ -116,7 +116,7 @@ The test suite is organized into multiple projects, each with a specific purpose
 1. **`Thinktecture.Runtime.Extensions.SourceGenerator.Tests`**: Tests for the source generators themselves. Analyzer and code fix tests are in `Thinktecture.Runtime.Extensions.Analyzers.Tests`, refactoring tests in `Thinktecture.Runtime.Extensions.Refactorings.Tests`
 2. **`Thinktecture.Runtime.Extensions.Tests.Shared`**: Compilation smoke tests
 3. **`Thinktecture.Runtime.Extensions.Tests`**: Core runtime functionality tests
-4. **Framework integration test projects**: Tests for specific framework integrations (JSON, MessagePack, Newtonsoft.Json, EF Core 8/9/10, ASP.NET Core, Swashbuckle including 3.0 and 3.1 variants)
+4. **Framework integration test projects**: Tests for specific framework integrations (JSON, MessagePack, Newtonsoft.Json, EF Core 8/9/10/11, ASP.NET Core, Swashbuckle including 3.0 and 3.1 variants)
 5. **`Thinktecture.Runtime.Extensions.CSharp15.Tests`**: Runtime tests that need C# 15 (`union`, `closed`). All other runtime test projects stay on C# 14.
 
 ### Thinktecture.Runtime.Extensions.Tests.Shared

@@ -12,7 +12,7 @@ Every new feature must align with these principles. If a design conflicts with a
 
 **Immutability by default**: Smart Enums, Value Objects, and Ad-hoc Unions enforce immutability in generated code (readonly fields, no setters). Note: this does not apply to the ad-hoc union's type members themselves (those are user-defined types), nor to Regular Unions (derived types are fully user-controlled).
 
-**Framework integration from the start**: Consider serialization (System.Text.Json, MessagePack, Newtonsoft.Json), EF Core (versions 8/9/10), ASP.NET Core model binding, and Swashbuckle/OpenAPI from the initial design. Retrofitting integration is expensive and error-prone.
+**Framework integration from the start**: Consider serialization (System.Text.Json, MessagePack, Newtonsoft.Json), EF Core (versions 8/9/10/11), ASP.NET Core model binding, and Swashbuckle/OpenAPI from the initial design. Retrofitting integration is expensive and error-prone.
 
 **Zero-allocation where possible**: On NET9+, prefer span-based and stack-allocated patterns. Use `ISpanParsable<T>`, `ReadOnlySpan<char>`, and `Utf8JsonReaderHelper` for zero-allocation deserialization paths. Older frameworks get the allocating path.
 

@@ -31,10 +31,10 @@ This file is organized in tiers:
 
 ### Development Requirements
 
-- .NET 11 SDK. `global.json` requires 11.0.100 with `rollForward: latestMajor`, so the newest installed SDK builds the solution. An older SDK cannot build the solution, because `CSharp15.Tests` compiles as C# 15. Without the .NET 11 SDK every SDK command (restore, build, test, pack) fails with the message "A compatible .NET SDK was not found", also on GitHub Actions.
+- .NET 11 SDK. `global.json` requires 11.0.100 with `rollForward: latestMajor`, so the newest installed SDK builds the solution. An older SDK cannot build the solution, because `CSharp15.Tests` compiles as C# 15 and the two `EntityFrameworkCore11` projects target net11.0. Without the .NET 11 SDK every SDK command (restore, build, test, pack) fails with the message "A compatible .NET SDK was not found", also on GitHub Actions.
 - C# 14.0 (as specified in Directory.Build.props). Only the project `test/Thinktecture.Runtime.Extensions.CSharp15.Tests` is compiled as C# 15.
 - Roslyn: the product projects (SourceGenerator, Analyzers, Refactorings) compile against `Microsoft.CodeAnalysis.CSharp.Workspaces` 5.0.0 (`Directory.Packages.props`). The Roslyn test projects load them into 5.12.0 (`test/Directory.Packages.props`), therefore their in-memory test compilations use C# 15. Product code must detect C# 15 syntax by text, because the `SyntaxKind` members and symbol APIs for it do not exist in 5.0.0.
-- Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing; `CSharp15.Tests` also runs on 11.0.
+- Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing; `CSharp15.Tests` also runs on 11.0, and `EntityFrameworkCore11.Tests` runs on 11.0 only.
 - IDE: The user primarily works in JetBrains Rider, but all IDE features (refactorings, code fixes) must work in both Rider and Visual Studio
 
 ---
@@ -144,7 +144,7 @@ Additionally per type:
 ### Framework Integration Quick Reference
 
 - **Serialization** (System.Text.Json, MessagePack, Newtonsoft.Json): Reference integration package for auto-generation. NET9+ string-based Smart Enums use zero-allocation span-based JSON by default.
-- **Entity Framework Core**: Version-specific packages (8/9/10). Registration levels: `DbContextOptionsBuilder.UseThinktectureValueConverters()` (recommended), `ModelBuilder.AddThinktectureValueConverters()`, `EntityTypeBuilder.AddThinktectureValueConverters()`, `PropertyBuilder.HasThinktectureValueConverter()`.
+- **Entity Framework Core**: Version-specific packages (8/9/10/11). Registration levels: `DbContextOptionsBuilder.UseThinktectureValueConverters()` (recommended), `ModelBuilder.AddThinktectureValueConverters()`, `EntityTypeBuilder.AddThinktectureValueConverters()`, `PropertyBuilder.HasThinktectureValueConverter()`.
 - **ASP.NET Core**: Model binding via auto-generated `IParsable<T>`. Custom parsing via `[ObjectFactory<string>]`.
 - **Swashbuckle/OpenAPI**: Schema and operation filters for proper documentation.
 
@@ -197,7 +197,8 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 - **`src/Thinktecture.Runtime.Extensions.Analyzers`** -- Roslyn diagnostic analyzers and code fix provider
 - **`src/Thinktecture.Runtime.Extensions.Refactorings`** -- Roslyn code refactorings (IDE light-bulb actions)
 - **`src/Thinktecture.Runtime.Extensions.Roslyn.Sources`** -- Shared Roslyn source files compiled into SourceGenerator, Analyzers, and Refactorings (via `<Compile Include>`, not a project reference)
-- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10`, `.AspNetCore`, `.Swashbuckle`
+- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10/11`, `.AspNetCore`, `.Swashbuckle`
+- **`src/Thinktecture.Runtime.Extensions.EntityFrameworkCore.Sources`** -- Shared sources of all `EntityFrameworkCore` packages (via `<Compile Include>`, not a project reference). A difference between EF Core versions is a feature constant that the csproj defines: `USE_FIND_COMPLEX_PROPERTY_FIX` (all supported versions), `USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION` (all versions before EF Core 11) and `USE_ENTITY_FRAMEWORK_MEMBER_INFO_EXTENSIONS` (EF Core 11 and later). Before EF Core 11 the element type of a primitive collection is set after the property is added. Since EF Core 11 the property has the element type when it is added. In `ThinktectureConventionsPlugin.ProcessProperty` the conversion of the property type wins over the element type, because a type with an object factory can be a collection itself. A property that the user configured explicitly as a primitive collection stays a primitive collection. `PropertyInfoExtensions.IsCandidateProperty` calls the internal EF Core method `IsCandidateProperty(MemberInfo, bool needsWrite, bool publicOnly)` by reflection, so that the library adds exactly the properties that the loaded EF Core version discovers by convention. This is the only EF Core API that the sources call by reflection. EF Core 8 to 10 declare the method in `System.Reflection.PropertyInfoExtensions`, EF Core 11 declares it in `System.Reflection.EntityFrameworkMemberInfoExtensions`; both type names exist in all four versions, so only the lookup of the method shows which type declares it. The EF11 csproj defines `USE_ENTITY_FRAMEWORK_MEMBER_INFO_EXTENSIONS`, which selects `System.Reflection.EntityFrameworkMemberInfoExtensions`; without the constant the lookup uses `System.Reflection.PropertyInfoExtensions`. When the method is missing, the first call throws an `InvalidOperationException` that names the expected type and method and the version of the loaded EF Core assembly; do not replace the call by a local copy of the rule. The guard tests `UseThinktectureValueConverters_PropertyDiscovery` and `InternalEntityFrameworkCoreApiTests` run in every `EntityFrameworkCore*.Tests` project.
 - **`test/Thinktecture.Runtime.Extensions.Tests.Shared`** -- Shared test types (Smart Enums, Value Objects, Unions) and string utilities, referenced by all test projects
 - **`test/Thinktecture.Runtime.Extensions.RoslynTests.Shared`** -- Shared Roslyn test infrastructure (nullable warning handling, `CSharp15Polyfills` source for tests that use `union` or `closed`), referenced by SourceGenerator.Tests, Analyzers.Tests, and Refactorings.Tests
 - **`test/Thinktecture.Runtime.Extensions.CSharp15.Tests`** -- Runtime tests that need C# 15 (`union`, `closed`). `LangVersion` 15, targets net8.0 to net11.0, internal polyfills of the compiler support types below net11.0.
@@ -212,6 +213,7 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 - `Directory.Packages.props` -- Centralized NuGet package version management (all versions here; `test/Directory.Packages.props` imports it and overrides only the Roslyn version of the test projects)
 - `global.json` -- .NET SDK version specification
 - `.editorconfig` -- Code style configuration (especially `src/.editorconfig`)
+- `.github/workflows/ci.ps1` -- Sets the version suffix of a CI build and of a prerelease tag. It appends `VersionSuffix` to the `PropertyGroup` of every csproj under `src`, therefore every csproj under `src` must have exactly one `PropertyGroup`. With a second `PropertyGroup` the script reports no error and writes the suffix only into the last `PropertyGroup`; when that group has a condition, the build can lose the suffix.
 
 ### Documentation (Dual-Audience)
 
@@ -364,6 +366,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 **Multi-Target Framework**:
 
 - Core library targets net8.0 as base; integration packages are multi-targeted (net8.0, net9.0, net10.0)
+- Each `EntityFrameworkCore` package targets one framework: `EntityFrameworkCore8` and `EntityFrameworkCore9` net8.0, `EntityFrameworkCore10` net10.0, `EntityFrameworkCore11` net11.0
 - Use `#if NET9_0_OR_GREATER` for span-based features, `allows ref struct`, `ISpanParsable<T>`
 - Always test on all target frameworks
 

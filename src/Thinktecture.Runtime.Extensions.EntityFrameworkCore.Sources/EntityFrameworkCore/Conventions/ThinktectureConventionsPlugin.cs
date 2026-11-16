@@ -14,8 +14,10 @@ internal sealed class ThinktectureConventionsPlugin(
    Action<IConventionProperty>? configureSmartEnumsAndKeyedValueObjects)
    : INavigationAddedConvention,
      IPropertyAddedConvention,
-     IEntityTypeAddedConvention,
-     IPropertyElementTypeChangedConvention
+     IEntityTypeAddedConvention
+#if USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION
+     , IPropertyElementTypeChangedConvention
+#endif
 {
    public void ProcessEntityTypeAdded(IConventionEntityTypeBuilder entityTypeBuilder, IConventionContext<IConventionEntityTypeBuilder> context)
    {
@@ -92,17 +94,20 @@ internal sealed class ThinktectureConventionsPlugin(
       ProcessProperty(propertyBuilder.Metadata);
    }
 
+#if USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION
    public void ProcessPropertyElementTypeChanged(
       IConventionPropertyBuilder propertyBuilder,
       IElementType? newElementType,
       IElementType? oldElementType,
       IConventionContext<IElementType> context)
    {
-      var elementType = propertyBuilder.Metadata.GetElementType();
+      if (propertyBuilder.Metadata.GetElementType() is { } elementType)
+         ProcessElementType(propertyBuilder.Metadata, elementType);
+   }
+#endif
 
-      if (ReferenceEquals(elementType, null))
-         return;
-
+   private void ProcessElementType(IConventionProperty property, IConventionElementType elementType)
+   {
       var valueConverter = elementType.GetValueConverter();
 
       if (!ReferenceEquals(valueConverter, null))
@@ -119,7 +124,7 @@ internal sealed class ThinktectureConventionsPlugin(
       new MaxLengthTarget(elementType).ApplyMaxLengthFromStrategy(configuration, metadata);
 
       // Apply legacy callback if present. It operates on the collection property, matching the previous behavior.
-      configureSmartEnumsAndKeyedValueObjects?.Invoke(propertyBuilder.Metadata);
+      configureSmartEnumsAndKeyedValueObjects?.Invoke(property);
    }
 
    private void ProcessNavigation(IConventionNavigation navigation)
@@ -146,10 +151,31 @@ internal sealed class ThinktectureConventionsPlugin(
       if (!ReferenceEquals(valueConverter, null))
          return;
 
-      if (property.ClrType.FindMetadataForValueConverter() is not { } metadata)
-         return;
+      // The conversion of the property type wins over the element type: a type with an object factory can be a collection itself.
+      if (property.ClrType.FindMetadataForValueConverter() is { } metadata)
+      {
+#if !USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION
+         // Entity Framework Core 11 reads a property with an element type as a JSON collection, also when the property has a value converter.
+         // Therefore the property is added again as a non-collection property. The convention runs again for the new property.
+         if (property.GetElementType() is { } existingElementType)
+         {
+            var nonCollection = property.DeclaringType.Builder.Property(property.ClrType, property.Name, setTypeConfigurationSource: false);
 
-      SetConverterAndExecuteCallback(property, metadata);
+            // Entity Framework Core keeps a collection that the user configured explicitly. The property then stays a primitive collection.
+            if (ReferenceEquals(nonCollection, null) || nonCollection.Metadata == property)
+               ProcessElementType(property, existingElementType);
+
+            return;
+         }
+#endif
+
+         SetConverterAndExecuteCallback(property, metadata);
+         return;
+      }
+
+      // Since Entity Framework Core 11 a primitive collection has its element type when the property is added. Before Entity Framework Core 11 this is the case when the convention runs late, so the statement must stay for all versions. `ProcessElementType` does nothing when the element already has a converter.
+      if (property.GetElementType() is { } elementType)
+         ProcessElementType(property, elementType);
    }
 
    private void SetConverterAndExecuteCallback(IConventionProperty property, ConversionMetadata metadata)

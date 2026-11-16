@@ -94,7 +94,7 @@ You are a code reviewer specializing in the Thinktecture.Runtime.Extensions libr
 - [ ] Round-trip tests: serialize then deserialize, verify equality
 - [ ] Null handling correct for nullable types
 - [ ] `ValidationErrorType` checked for validation failures during deserialization
-- [ ] Version-specific EF Core packages (8/9/10) updated consistently
+- [ ] Version-specific EF Core packages (8/9/10/11) updated consistently
 
 **Span-Based JSON (NET9+):**
 

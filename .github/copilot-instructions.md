@@ -98,7 +98,7 @@ Additionally per type:
 ### Framework Integration Quick Reference
 
 - **Serialization** (System.Text.Json, MessagePack, Newtonsoft.Json): Reference integration package for auto-generation. NET9+ string-based Smart Enums use zero-allocation span-based JSON by default.
-- **Entity Framework Core**: Version-specific packages (8/9/10). Call `.UseThinktectureValueConverters()`.
+- **Entity Framework Core**: Version-specific packages (8/9/10/11). Call `.UseThinktectureValueConverters()`.
 - **ASP.NET Core**: Model binding via auto-generated `IParsable<T>`. Custom parsing via `[ObjectFactory<string>]`.
 - **Swashbuckle/OpenAPI**: Schema and operation filters for proper documentation.
 
@@ -145,7 +145,7 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 
 - **`src/Thinktecture.Runtime.Extensions`** -- Core library (interfaces, attributes, runtime helpers)
 - **`src/Thinktecture.Runtime.Extensions.SourceGenerator`** -- Source Generators and Analyzers
-- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10`, `.AspNetCore`, `.Swashbuckle`
+- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10/11`, `.AspNetCore`, `.Swashbuckle`
 
 ### Key Files
 

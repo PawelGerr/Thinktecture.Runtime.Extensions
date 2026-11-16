@@ -42,4 +42,41 @@ public class UseThinktectureValueConverters_ConventionDiscovery
       valueConverter.ModelClrType.Should().Be(typeof(SmartEnum_StringBased));
       valueConverter.ProviderClrType.Should().Be(typeof(string));
    }
+
+   // The property exists as a non-collection property before it becomes a primitive collection.
+   // Entity Framework Core 8 to 10 set the element type of the existing property.
+   // Entity Framework Core 11 removes the property and adds it again with the element type.
+   [Fact]
+   public void Should_apply_element_converter_when_existing_property_becomes_primitive_collection()
+   {
+      var options = new DbContextOptionsBuilder<ReconfiguredCollectionDbContext>()
+                    .UseSqlite("DataSource=:memory:")
+                    .EnableServiceProviderCaching(false)
+                    .UseThinktectureValueConverters()
+                    .Options;
+
+      using var ctx = new ReconfiguredCollectionDbContext(options);
+      var entityType = ctx.Model.FindEntityType(typeof(EntityWithStringSmartEnumCollection));
+      var elementType = entityType.FindProperty(nameof(EntityWithStringSmartEnumCollection.Items)).GetElementType();
+
+      var valueConverter = elementType.GetValueConverter();
+      valueConverter.Should().NotBeNull();
+      valueConverter.ModelClrType.Should().Be(typeof(SmartEnum_StringBased));
+      valueConverter.ProviderClrType.Should().Be(typeof(string));
+      elementType.GetMaxLength().Should().Be(10);
+   }
+
+   public class ReconfiguredCollectionDbContext(DbContextOptions<ReconfiguredCollectionDbContext> options) : DbContext(options)
+   {
+      protected override void OnModelCreating(ModelBuilder modelBuilder)
+      {
+         base.OnModelCreating(modelBuilder);
+
+         modelBuilder.Entity<EntityWithStringSmartEnumCollection>(builder =>
+         {
+            builder.Property(e => e.Items);
+            builder.PrimitiveCollection(e => e.Items);
+         });
+      }
+   }
 }

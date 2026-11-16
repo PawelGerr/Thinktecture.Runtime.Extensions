@@ -123,7 +123,7 @@ Key items the reviewer should verify after implementation.
 - **Consider multi-target framework compatibility**: .NET 8.0, 9.0, 10.0 with conditional compilation
 - **Anticipate breaking changes**: flag them early with migration strategies
 - **Think about all serialization frameworks**: System.Text.Json, MessagePack, Newtonsoft.Json
-- **Plan for EF Core version-specific implementations**: versions 8, 9, 10
+- **Plan for EF Core version-specific implementations**: versions 8, 9, 10, 11
 - **Break complex features into testable chunks**: each step should be independently verifiable
 - **Follow existing patterns**: align with state object / code generator / pipeline patterns already in the codebase
 

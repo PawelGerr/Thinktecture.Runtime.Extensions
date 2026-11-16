@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.EntityFrameworkCore9\Thinktecture.Runtime.Extensions.EntityFrameworkCore9.csproj" />
+    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.EntityFrameworkCore10\Thinktecture.Runtime.Extensions.EntityFrameworkCore10.csproj" />
     <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.Json\Thinktecture.Runtime.Extensions.Json.csproj" />
   </ItemGroup>
 

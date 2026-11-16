@@ -93,7 +93,7 @@ public partial record Result<T>
 All generated types integrate with the .NET ecosystem out of the box:
 
 - **System.Text.Json** -- zero-allocation span-based serialization on .NET 9+
-- **Entity Framework Core** -- value converters for EF Core 8, 9, and 10
+- **Entity Framework Core** -- value converters for EF Core 8, 9, 10, and 11 (one package per major version of EF Core)
 - **ASP.NET Core** -- model binding and Minimal API parameter binding via `IParsable<T>`
 - **MessagePack** -- binary serialization support
 - **Newtonsoft.Json** -- `JsonConverter` support
@@ -129,6 +129,7 @@ If you installed the skill from `PawelGerr/Thinktecture.Runtime.Extensions`, rei
 | Thinktecture.Runtime.Extensions.EntityFrameworkCore8 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore8.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore8/) |
 | Thinktecture.Runtime.Extensions.EntityFrameworkCore9 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore9.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore9/) |
 | Thinktecture.Runtime.Extensions.EntityFrameworkCore10 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore10.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore10/) |
+| Thinktecture.Runtime.Extensions.EntityFrameworkCore11 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore11.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore11/) |
 | Thinktecture.Runtime.Extensions.AspNetCore | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.AspNetCore.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.AspNetCore/) |
 | Thinktecture.Runtime.Extensions.Swashbuckle | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.Swashbuckle.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.Swashbuckle/) |
 | Thinktecture.Runtime.Extensions.Serilog | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.Serilog.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.Serilog/) |

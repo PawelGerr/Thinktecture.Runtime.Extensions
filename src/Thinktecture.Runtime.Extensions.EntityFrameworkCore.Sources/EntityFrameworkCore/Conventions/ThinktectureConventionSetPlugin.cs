@@ -22,7 +22,9 @@ internal sealed class ThinktectureConventionSetPlugin : IConventionSetPlugin
          conventionSet.NavigationAddedConventions.Add(convention);
          conventionSet.PropertyAddedConventions.Add(convention);
          conventionSet.EntityTypeAddedConventions.Add(convention);
+#if USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION
          conventionSet.PropertyElementTypeChangedConventions.Add(convention);
+#endif
       }
 
       return conventionSet;
