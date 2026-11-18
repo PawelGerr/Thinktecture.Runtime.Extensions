@@ -3450,7 +3450,6 @@ public class SmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
                         "Thinktecture.Tests.Outer`1.TestEnum.Formattable.g.cs");
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_generate_for_string_based_enum_with_reaonlyspan_of_char_based_object_factory()
    {
@@ -3582,7 +3581,6 @@ public class SmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
                         "Thinktecture.Tests.TestEnum.ComparisonOperators.g.cs",
                         "Thinktecture.Tests.TestEnum.EqualityComparisonOperators.g.cs");
    }
-#endif
 
    [Fact]
    public async Task Should_generate_for_unconstrained_generic_key_type()

@@ -3,8 +3,8 @@
   <PropertyGroup>
     <Description>Provides an easy way to implement Smart Enums, Value Objects and Discriminated Unions.</Description>
     <PackageTags>smart-enum;value-object;discriminated-union;</PackageTags>
-    <TargetFramework></TargetFramework>
-    <TargetFrameworks>net8.0;net9.0;</TargetFrameworks>
+    <!-- NU5129: the props files below must be in a target framework folder. With "TargetFrameworks" the property "TargetFramework" is empty at pack time, and the package would restore in a project with an older target framework. -->
+    <WarningsAsErrors>$(WarningsAsErrors);NU5129</WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,8 +18,9 @@
                       Include="..\Thinktecture.Runtime.Extensions.Refactorings\Thinktecture.Runtime.Extensions.Refactorings.csproj"
                       PrivateAssets="compile;runtime;contentfiles;build" />
 
-    <None Include="Thinktecture.Runtime.Extensions.props" Pack="true" PackagePath="build/$(PackageId).props" />
-    <None Include="Thinktecture.Runtime.Extensions.props" Pack="true" PackagePath="buildTransitive/$(PackageId).props" />
+    <!-- The props files are in a target framework folder, so that NuGet rejects a project with an older target framework (NU1202). A file directly under "build/" would make the package compatible with every framework. -->
+    <None Include="Thinktecture.Runtime.Extensions.props" Pack="true" PackagePath="build/$(TargetFramework)/$(PackageId).props" />
+    <None Include="Thinktecture.Runtime.Extensions.props" Pack="true" PackagePath="buildTransitive/$(TargetFramework)/$(PackageId).props" />
 
     <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.SourceGenerator\Thinktecture.Runtime.Extensions.SourceGenerator.csproj"
                       SetTargetFramework="TargetFramework=netstandard2.0"

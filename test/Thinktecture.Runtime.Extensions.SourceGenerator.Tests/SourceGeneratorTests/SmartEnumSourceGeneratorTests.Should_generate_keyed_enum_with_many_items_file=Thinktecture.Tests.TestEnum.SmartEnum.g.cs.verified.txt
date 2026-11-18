@@ -328,9 +328,7 @@ namespace Thinktecture.Tests
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item8,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item9,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item10)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -397,9 +395,7 @@ namespace Thinktecture.Tests
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item8,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item9,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item10)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -458,10 +454,8 @@ namespace Thinktecture.Tests
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item8,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item9,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item10)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -517,9 +511,7 @@ namespace Thinktecture.Tests
          TResult @item8,
          TResult @item9,
          TResult @item10)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -579,12 +571,8 @@ namespace Thinktecture.Tests
          AddItem(@Item9, nameof(@Item9));
          AddItem(@Item10, nameof(@Item10));
 
-#if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup);
          return new Lookups(frozenDictionary, list.AsReadOnly());
-#else
-         return new Lookups(lookup, list.AsReadOnly());
-#endif
       }
 
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]

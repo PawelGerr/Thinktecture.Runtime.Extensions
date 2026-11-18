@@ -6,12 +6,9 @@ namespace Thinktecture.Tests;
 partial class OuterClass
 {
 partial class TestEnum1
-#if NET9_0_OR_GREATER
    : global::System.ISpanParsable<global::Thinktecture.Tests.OuterClass.TestEnum1>
-#endif
 {
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static global::Thinktecture.Tests.OuterClass.TestEnum1 Parse(global::System.ReadOnlySpan<char> s, global::System.IFormatProvider? provider)
@@ -23,9 +20,7 @@ partial class TestEnum1
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"TestEnum1\".");
    }
-#endif
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static bool TryParse(
@@ -36,6 +31,5 @@ partial class TestEnum1
       var validationError = global::Thinktecture.Tests.OuterClass.TestEnum1.Validate(s, provider, out result!);
       return global::System.Object.ReferenceEquals(validationError, null);
    }
-#endif
 }
 }

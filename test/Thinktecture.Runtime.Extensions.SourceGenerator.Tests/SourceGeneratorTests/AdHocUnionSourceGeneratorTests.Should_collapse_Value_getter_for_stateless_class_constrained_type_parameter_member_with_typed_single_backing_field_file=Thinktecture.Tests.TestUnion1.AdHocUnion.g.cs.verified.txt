@@ -158,9 +158,7 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, T?> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Foo> @foo)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -187,9 +185,7 @@ namespace Thinktecture.Tests
       public TResult Switch<TResult>(
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<T?, TResult> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Foo, TResult> @foo)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -216,10 +212,8 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, T?, TResult> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Foo, TResult> @foo)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -243,9 +237,7 @@ namespace Thinktecture.Tests
       public TResult Map<TResult>(
          TResult @t,
          TResult @foo)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {

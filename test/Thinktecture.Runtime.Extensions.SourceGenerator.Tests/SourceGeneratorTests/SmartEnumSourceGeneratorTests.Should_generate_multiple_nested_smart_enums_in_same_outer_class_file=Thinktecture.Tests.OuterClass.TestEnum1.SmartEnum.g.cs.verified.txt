@@ -10,10 +10,8 @@ partial class OuterClass
    sealed partial class TestEnum1 :
       global::Thinktecture.Internal.IMetadataOwner,
       global::Thinktecture.ISmartEnum<string, global::Thinktecture.Tests.OuterClass.TestEnum1, global::Thinktecture.ValidationError>,
-#if NET9_0_OR_GREATER
       global::Thinktecture.IObjectFactory<global::Thinktecture.Tests.OuterClass.TestEnum1, global::System.ReadOnlySpan<char>, global::Thinktecture.ValidationError>,
       global::Thinktecture.IConvertible<global::System.ReadOnlySpan<char>>,
-#endif
       global::System.IEquatable<global::Thinktecture.Tests.OuterClass.TestEnum1?>
    {
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
@@ -114,7 +112,6 @@ partial class OuterClass
          return this.Key;
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets the identifier of the item.
       /// </summary>
@@ -125,7 +122,6 @@ partial class OuterClass
       {
          return this.Key;
       }
-#endif
 
       /// <summary>
       /// Gets an enumeration item for provided <paramref name="key"/>.
@@ -148,7 +144,6 @@ partial class OuterClass
          return item;
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets an enumeration item for provided <paramref name="key"/>.
       /// </summary>
@@ -165,7 +160,6 @@ partial class OuterClass
 
          return item;
       }
-#endif
 
       /// <summary>
       /// Gets a valid enumeration item for provided <paramref name="key"/> if a valid item exists.
@@ -185,7 +179,6 @@ partial class OuterClass
          return _lookups.Value.Lookup.TryGetValue(@key, out item);
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets a valid enumeration item for provided <paramref name="key"/> if a valid item exists.
       /// </summary>
@@ -197,7 +190,6 @@ partial class OuterClass
       {
          return _lookups.Value.AlternateLookup.TryGetValue(@key, out item);
       }
-#endif
 
       /// <summary>
       /// Validates the provided <paramref name="key"/> and returns a valid enumeration item if found.
@@ -219,7 +211,6 @@ partial class OuterClass
          }
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Validates the provided <paramref name="key"/> and returns a valid enumeration item if found.
       /// </summary>
@@ -239,7 +230,6 @@ partial class OuterClass
             return global::Thinktecture.Internal.ValidationErrorCreator.CreateValidationError<global::Thinktecture.ValidationError>($"There is no item of type 'TestEnum1' with the identifier '{@key}'.");
          }
       }
-#endif
 
       /// <summary>
       /// Implicit conversion to the type <see cref="string"/>.
@@ -352,9 +342,7 @@ partial class OuterClass
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item2)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -381,9 +369,7 @@ partial class OuterClass
       public TResult Switch<TResult>(
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -410,10 +396,8 @@ partial class OuterClass
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -437,9 +421,7 @@ partial class OuterClass
       public TResult Map<TResult>(
          TResult @item1,
          TResult @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -478,25 +460,15 @@ partial class OuterClass
          AddItem(@Item1, nameof(@Item1));
          AddItem(@Item2, nameof(@Item2));
 
-#if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup, global::System.StringComparer.OrdinalIgnoreCase);
-#if NET9_0_OR_GREATER
          return new Lookups(frozenDictionary, frozenDictionary.GetAlternateLookup<global::System.ReadOnlySpan<char>>(), list.AsReadOnly());
-#else
-         return new Lookups(frozenDictionary, list.AsReadOnly());
-#endif
-#else
-         return new Lookups(lookup, list.AsReadOnly());
-#endif
       }
 
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       private readonly record struct Lookups(
          global::System.Collections.Generic.IReadOnlyDictionary<string, global::Thinktecture.Tests.OuterClass.TestEnum1> Lookup,
-#if NET9_0_OR_GREATER
          global::System.Collections.Frozen.FrozenDictionary<string, global::Thinktecture.Tests.OuterClass.TestEnum1>.AlternateLookup<global::System.ReadOnlySpan<char>> AlternateLookup,
-#endif
          global::System.Collections.Generic.IReadOnlyList<global::Thinktecture.Tests.OuterClass.TestEnum1> List);
    }
 }

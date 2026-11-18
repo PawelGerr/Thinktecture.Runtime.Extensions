@@ -184,9 +184,7 @@ abstract partial class PlaceId :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.PlaceId.CountryId> @countryId,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.PlaceId.RegionId> @regionId,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId> @regionIdInnerPlaceId)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -237,9 +235,7 @@ abstract partial class PlaceId :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.PlaceId.CountryId>? @countryId = null,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.PlaceId.RegionId>? @regionId = null,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId>? @regionIdInnerPlaceId = null)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -323,9 +319,7 @@ abstract partial class PlaceId :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.PlaceId.CountryId, TResult> @countryId,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.PlaceId.RegionId, TResult> @regionId,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId, TResult> @regionIdInnerPlaceId)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -368,9 +362,7 @@ abstract partial class PlaceId :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.PlaceId.CountryId, TResult>? @countryId = null,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.PlaceId.RegionId, TResult>? @regionId = null,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId, TResult>? @regionIdInnerPlaceId = null)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -449,10 +441,8 @@ abstract partial class PlaceId :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.PlaceId.CountryId, TResult> @countryId,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.PlaceId.RegionId, TResult> @regionId,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId, TResult> @regionIdInnerPlaceId)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -497,10 +487,8 @@ abstract partial class PlaceId :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.PlaceId.CountryId, TResult>? @countryId = null,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.PlaceId.RegionId, TResult>? @regionId = null,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId, TResult>? @regionIdInnerPlaceId = null)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -577,9 +565,7 @@ abstract partial class PlaceId :
       TResult @countryId,
       TResult @regionId,
       TResult @regionIdInnerPlaceId)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -622,9 +608,7 @@ abstract partial class PlaceId :
       global::Thinktecture.Argument<TResult> @countryId = default,
       global::Thinktecture.Argument<TResult> @regionId = default,
       global::Thinktecture.Argument<TResult> @regionIdInnerPlaceId = default)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

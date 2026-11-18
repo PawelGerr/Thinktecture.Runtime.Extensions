@@ -90,9 +90,7 @@ abstract partial class TestUnion :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.Child3> @child3,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.Child4> @child4,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.Child5> @child5)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -134,9 +132,7 @@ abstract partial class TestUnion :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.Child3, TResult> @child3,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.Child4, TResult> @child4,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.Child5, TResult> @child5)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -175,10 +171,8 @@ abstract partial class TestUnion :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.Child3, TResult> @child3,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.Child4, TResult> @child4,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.Child5, TResult> @child5)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -215,9 +209,7 @@ abstract partial class TestUnion :
       TResult @child3,
       TResult @child4,
       TResult @child5)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

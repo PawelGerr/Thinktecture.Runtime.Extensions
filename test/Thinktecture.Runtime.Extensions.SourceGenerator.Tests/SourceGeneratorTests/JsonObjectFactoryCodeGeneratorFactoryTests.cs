@@ -779,7 +779,6 @@ public class JsonObjectFactoryCodeGeneratorFactoryTests : SourceGeneratorTestsBa
       await VerifyAsync(output);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_generate_Json_converter_for_value_object_with_ReadOnlySpan_ObjectFactory()
    {
@@ -896,9 +895,6 @@ public class JsonObjectFactoryCodeGeneratorFactoryTests : SourceGeneratorTestsBa
       await VerifyAsync(output);
    }
 
-#endif
-
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_generate_Json_converter_for_complex_value_object_with_ReadOnlySpan_ObjectFactory()
    {
@@ -940,7 +936,6 @@ public class JsonObjectFactoryCodeGeneratorFactoryTests : SourceGeneratorTestsBa
 
       await VerifyAsync(output);
    }
-#endif
 
    [Fact]
    public async Task Should_generate_Json_converter_for_regular_union_with_ObjectFactory()

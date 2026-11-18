@@ -217,7 +217,7 @@ public class IsSpanParsable : CompilationTestBase
 
       // Assert
       p.Type.SpecialType.Should().Be(SpecialType.System_String);
-      state.IsSpanParsable.Should().BeTrue("string implements ISpanParsable<string> in .NET 8+");
+      state.IsSpanParsable.Should().BeTrue("string implements ISpanParsable<string>");
    }
 
    [Fact]

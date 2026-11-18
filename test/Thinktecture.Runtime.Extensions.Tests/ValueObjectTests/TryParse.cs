@@ -21,7 +21,6 @@ public class TryParse
       StringBasedReferenceValueObject_With_StringBasedObjectFactory.TryParse("test", null, out var stringItemWithFactory).Should().BeTrue();
       stringItemWithFactory.Should().Be(StringBasedReferenceValueObject_With_StringBasedObjectFactory.Create("test"));
 
-#if NET9_0_OR_GREATER
       IntBasedReferenceValueObject_With_ReadOnlySpanOfCharBasedObjectFactory.TryParse("1", null, out var intItemWithSpanFactory).Should().BeTrue();
       intItemWithSpanFactory.Should().Be(IntBasedReferenceValueObject_With_ReadOnlySpanOfCharBasedObjectFactory.Create(1));
 
@@ -33,7 +32,6 @@ public class TryParse
 
       StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory.TryParse("test", null, out var stringItemWithBothFactories).Should().BeTrue();
       stringItemWithBothFactories.Should().Be(StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory.Create("test"));
-#endif
 
       DecimalBasedClassValueObject.TryParse("1", null, out var item).Should().BeTrue();
       item.Should().Be(DecimalBasedClassValueObject.Create(1));
@@ -87,7 +85,6 @@ public class TryParse
       obj!.Value.Should().Be("test");
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_try_parse_ReadOnlySpanOfChar()
    {
@@ -121,7 +118,6 @@ public class TryParse
       DecimalBasedClassValueObject.TryParse("1.0".AsSpan(), CultureInfo.InvariantCulture, out item).Should().BeTrue();
       item.Should().Be(DecimalBasedClassValueObject.Create(1));
    }
-#endif
 
    [Theory]
    [InlineData("en-US", "1234.56")]
@@ -179,7 +175,6 @@ public class TryParse
       result.Should().Be(expected);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_try_parse_span_with_custom_ISpanParsable_key()
    {
@@ -278,7 +273,6 @@ public class TryParse
       success.Should().BeFalse();
       result.Should().BeNull();
    }
-#endif
 
    [Fact]
    public void Should_try_parse_return_false_for_malformed_decimal()
@@ -347,7 +341,6 @@ public class TryParse
       result.Should().BeNull();
    }
 
-#if NET9_0_OR_GREATER
    [Theory]
    [InlineData("")]
    [InlineData(" ")]
@@ -369,7 +362,6 @@ public class TryParse
       success.Should().BeTrue();
       result.Should().Be(StringBasedReferenceValueObjectWithEmptyStringInFactoryMethodsYieldsNull.Create("value"));
    }
-#endif
 
    [Fact]
    public void Should_try_parse_valid_timespan_string()

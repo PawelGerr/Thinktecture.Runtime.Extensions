@@ -102,7 +102,6 @@ public class SwitchPartially
          calledActionOn.Should().Be(SmartEnum_StringBased_SwitchMapPartially.Item1);
       }
 
-#if NET9_0_OR_GREATER
       [Fact]
       public void Should_pass_state_having_ref_struct()
       {
@@ -126,7 +125,6 @@ public class SwitchPartially
 
          calledActionOn.Should().Be(SmartEnum_StringBased_SwitchMapPartially.Item1);
       }
-#endif
 
       [Fact]
       public void Should_pass_state_to_default()
@@ -267,7 +265,6 @@ public class SwitchPartially
                                                  .Should().Be(SmartEnum_StringBased_SwitchMapPartially.Item1);
       }
 
-#if NET9_0_OR_GREATER
       [Fact]
       public void Should_pass_state_having_ref_struct()
       {
@@ -294,7 +291,6 @@ public class SwitchPartially
                                                                         })
                                                  .Value.Should().Be(1);
       }
-#endif
 
       [Fact]
       public void Should_pass_state_to_default()

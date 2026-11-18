@@ -21,9 +21,7 @@ public sealed class SpanParsableCodeGenerator : IInterfaceCodeGenerator<SpanPars
    public void GenerateBaseTypes(StringBuilder sb, SpanParsableGeneratorState state)
    {
       sb.Append(@"
-#if NET9_0_OR_GREATER
-   : global::System.ISpanParsable<").AppendTypeFullyQualified(state.Type).Append(@">
-#endif");
+   : global::System.ISpanParsable<").AppendTypeFullyQualified(state.Type).Append(@">");
    }
 
    public void GenerateImplementation(StringBuilder sb, SpanParsableGeneratorState state)
@@ -36,7 +34,6 @@ public sealed class SpanParsableCodeGenerator : IInterfaceCodeGenerator<SpanPars
    {
       sb.Append(@"
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    ").Append(CodeGeneratorBase.GENERATED_CODE_ATTRIBUTE).Append(@"
    public static ").AppendTypeFullyQualified(state.Type).Append(@" Parse(global::System.ReadOnlySpan<char> s, global::System.IFormatProvider? provider)
@@ -76,15 +73,13 @@ public sealed class SpanParsableCodeGenerator : IInterfaceCodeGenerator<SpanPars
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? ""Unable to parse \""").Append(state.Type.Name).Append(@"\""."");
-   }
-#endif");
+   }");
    }
 
    private static void GenerateTryParseForReadOnlySpanOfChar(StringBuilder sb, SpanParsableGeneratorState state)
    {
       sb.Append(@"
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    ").Append(CodeGeneratorBase.GENERATED_CODE_ATTRIBUTE).Append(@"
    public static bool TryParse(
@@ -130,8 +125,7 @@ public sealed class SpanParsableCodeGenerator : IInterfaceCodeGenerator<SpanPars
 
       sb.Append(@"
       return global::System.Object.ReferenceEquals(validationError, null);
-   }
-#endif");
+   }");
    }
 
    public override bool Equals(object? obj)

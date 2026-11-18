@@ -68,9 +68,7 @@ abstract partial record Result :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Container.Result.Success> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Container.Result.Failure> @failure)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -97,9 +95,7 @@ abstract partial record Result :
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Container.Result.Success, TResult> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Container.Result.Failure, TResult> @failure)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -126,10 +122,8 @@ abstract partial record Result :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Container.Result.Success, TResult> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Container.Result.Failure, TResult> @failure)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -154,9 +148,7 @@ abstract partial record Result :
    public TResult Map<TResult>(
       TResult @success,
       TResult @failure)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

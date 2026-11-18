@@ -66,9 +66,7 @@ abstract partial class TestUnion :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.InternalChild> @internalChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.PublicChild> @publicChild)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -95,9 +93,7 @@ abstract partial class TestUnion :
    internal TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.InternalChild, TResult> @internalChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.PublicChild, TResult> @publicChild)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -124,10 +120,8 @@ abstract partial class TestUnion :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.InternalChild, TResult> @internalChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.PublicChild, TResult> @publicChild)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -152,9 +146,7 @@ abstract partial class TestUnion :
    internal TResult Map<TResult>(
       TResult @internalChild,
       TResult @publicChild)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

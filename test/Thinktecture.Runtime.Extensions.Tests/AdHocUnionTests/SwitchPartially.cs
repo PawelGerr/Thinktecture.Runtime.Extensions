@@ -401,7 +401,6 @@ public class SwitchPartially
             calledActionOn.Should().Be(expected);
          }
 
-#if NET9_0_OR_GREATER
          [Theory]
          [InlineData(1, "text")]
          [InlineData(2, 42)]
@@ -431,7 +430,6 @@ public class SwitchPartially
 
             calledActionOn.Should().Be(expected);
          }
-#endif
 
          [Theory]
          [InlineData(1, "text")]
@@ -698,7 +696,6 @@ public class SwitchPartially
             calledActionOn.Should().Be(expected);
          }
 
-#if NET9_0_OR_GREATER
          [Theory]
          [InlineData(1, "text")]
          [InlineData(2, 42)]
@@ -717,7 +714,6 @@ public class SwitchPartially
 
             calledActionOn.Value.Should().Be(expected);
          }
-#endif
 
          [Theory]
          [InlineData(1, "text")]
@@ -921,7 +917,6 @@ public class SwitchPartially
             calledActionOn.Should().Be(expected);
          }
 
-#if NET9_0_OR_GREATER
          [Theory]
          [InlineData(1, "text")]
          [InlineData(2, 42)]
@@ -955,7 +950,6 @@ public class SwitchPartially
 
             calledActionOn.Value.Should().Be(expected);
          }
-#endif
 
          [Theory]
          [InlineData(1, "text")]

@@ -37,7 +37,7 @@ You are a test architect for the Thinktecture.Runtime.Extensions library. You wr
 | `Thinktecture.Runtime.Extensions.Analyzers.Tests`       | Tests for the analyzers and code fixes                                                                                   |
 | `Thinktecture.Runtime.Extensions.Tests.Shared`          | Compilation smoke tests (partial types with attributes)                                                                  |
 | `Thinktecture.Runtime.Extensions.Tests`                 | Core runtime functionality tests                                                                                         |
-| Framework integration test projects                     | Tests for JSON, MessagePack, Newtonsoft.Json, EF Core 8/9/10/11, ASP.NET Core, Swashbuckle (including 3.0 and 3.1 variants) |
+| Framework integration test projects                     | Tests for JSON, MessagePack, Newtonsoft.Json, EF Core 9/10/11, ASP.NET Core, Swashbuckle (including 3.0 and 3.1 variants) |
 
 ### Tests.Shared Organization
 
@@ -126,7 +126,7 @@ Create tests in the applicable integration test projects:
 - **JSON**: `Json.Tests` -- System.Text.Json round-trip serialization
 - **MessagePack**: `MessagePack.Tests` -- MessagePack serialization
 - **Newtonsoft**: `Newtonsoft.Json.Tests` -- Newtonsoft.Json compatibility
-- **EF Core**: `EntityFrameworkCore[8|9|10|11].Tests` -- Value converters, database operations
+- **EF Core**: `EntityFrameworkCore[9|10|11].Tests` -- Value converters, database operations
 - **ASP.NET Core**: `AspNetCore.Tests` -- Model binding, parameter binding
 - **Swashbuckle**: `Swashbuckle.Tests`, `Swashbuckle.3_0.Tests`, `Swashbuckle.3_1.Tests` -- OpenAPI schema generation
 

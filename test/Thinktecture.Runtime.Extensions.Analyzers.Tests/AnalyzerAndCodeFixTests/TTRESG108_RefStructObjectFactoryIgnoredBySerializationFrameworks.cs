@@ -8,7 +8,6 @@ public class TTRESG108_RefStructObjectFactoryIgnoredBySerializationFrameworks
 {
    private const string _DIAGNOSTIC_ID = "TTRESG108";
 
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_trigger_when_span_factory_is_used_for_MessagePack()
    {
@@ -157,7 +156,6 @@ public class TTRESG108_RefStructObjectFactoryIgnoredBySerializationFrameworks
 
       await Verifier.VerifyAnalyzerAsync(code, [typeof(ObjectFactoryAttribute<>).Assembly]);
    }
-#endif
 
    [Fact]
    public async Task Should_not_trigger_when_value_type_is_not_a_ref_struct()

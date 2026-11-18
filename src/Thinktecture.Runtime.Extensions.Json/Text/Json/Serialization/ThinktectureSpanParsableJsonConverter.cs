@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Thinktecture.Internal;
@@ -79,4 +78,3 @@ public class ThinktectureSpanParsableJsonConverter<T, TValidationError> : JsonCo
       writer.WritePropertyName(value.ToValue());
    }
 }
-#endif

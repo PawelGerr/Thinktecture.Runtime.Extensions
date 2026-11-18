@@ -82,9 +82,7 @@ partial class ApiResponse :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Failure.NotFound> @failureNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Success> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Failure> @failure)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -121,9 +119,7 @@ partial class ApiResponse :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @failureNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Success, TResult> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure, TResult> @failure)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -158,10 +154,8 @@ partial class ApiResponse :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @failureNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Success, TResult> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Failure, TResult> @failure)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -194,9 +188,7 @@ partial class ApiResponse :
       TResult @failureNotFound,
       TResult @success,
       TResult @failure)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

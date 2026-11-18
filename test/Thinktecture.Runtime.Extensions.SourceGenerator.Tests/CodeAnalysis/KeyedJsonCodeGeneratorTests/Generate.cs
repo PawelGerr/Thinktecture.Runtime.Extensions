@@ -541,7 +541,7 @@ public class Generate
    }
 
    [Fact]
-   public void Should_generate_span_converter_with_ifdef_for_string_key()
+   public void Should_generate_span_converter_for_string_key()
    {
       // Arrange
       var state = new KeyedJsonCodeGeneratorStateBuilder()
@@ -557,11 +557,10 @@ public class Generate
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("#if NET9_0_OR_GREATER");
       result.Should().Contain("ThinktectureSpanParsableJsonConverterFactory");
-      result.Should().Contain("#else");
-      result.Should().Contain("ThinktectureJsonConverterFactory");
-      result.Should().Contain("#endif");
+      result.Should().NotContain("ThinktectureJsonConverterFactory<");
+      result.Should().NotContain("#if");
+      result.Should().NotContain("#else");
    }
 
    [Fact]
@@ -582,9 +581,9 @@ public class Generate
 
       // Assert
       var result = sb.ToString();
-      // The ValueObjectJsonConverterFactory.CreateConverter should use span converter on NET9+
-      result.Should().Contain("ThinktectureSpanParsableJsonConverter<,>").And.Contain("#if NET9_0_OR_GREATER");
-      result.Should().Contain("ThinktectureJsonConverter<,>").And.Contain("#else");
+      // The ValueObjectJsonConverterFactory.CreateConverter should use the span converter
+      result.Should().Contain("ThinktectureSpanParsableJsonConverter<,>");
+      result.Should().NotContain("ThinktectureJsonConverter<,>");
    }
 
    [Fact]
@@ -626,7 +625,7 @@ public class Generate
 
       // Assert
       var result = sb.ToString();
-      result.Should().NotContain("#if NET9_0_OR_GREATER");
+      result.Should().NotContain("#if");
       result.Should().NotContain("ThinktectureSpanParsableJsonConverterFactory");
       result.Should().Contain("ThinktectureJsonConverterFactory");
    }

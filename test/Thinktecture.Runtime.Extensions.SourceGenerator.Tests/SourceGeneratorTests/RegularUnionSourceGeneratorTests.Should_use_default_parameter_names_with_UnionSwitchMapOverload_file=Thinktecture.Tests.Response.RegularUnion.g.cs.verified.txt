@@ -93,9 +93,7 @@ abstract partial class Response :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound> @errorCategoryClientErrorNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest> @errorCategoryClientErrorBadRequest,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.Success> @success)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -137,9 +135,7 @@ abstract partial class Response :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound, TResult> @errorCategoryClientErrorNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest, TResult> @errorCategoryClientErrorBadRequest,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.Success, TResult> @success)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -178,10 +174,8 @@ abstract partial class Response :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound, TResult> @errorCategoryClientErrorNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest, TResult> @errorCategoryClientErrorBadRequest,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.Success, TResult> @success)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -218,9 +212,7 @@ abstract partial class Response :
       TResult @errorCategoryClientErrorNotFound,
       TResult @errorCategoryClientErrorBadRequest,
       TResult @success)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -279,9 +271,7 @@ abstract partial class Response :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.Success> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory> @errorCategory)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -308,9 +298,7 @@ abstract partial class Response :
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.Success, TResult> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory, TResult> @errorCategory)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -337,10 +325,8 @@ abstract partial class Response :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.Success, TResult> @success,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory, TResult> @errorCategory)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -365,9 +351,7 @@ abstract partial class Response :
    public TResult Map<TResult>(
       TResult @success,
       TResult @errorCategory)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

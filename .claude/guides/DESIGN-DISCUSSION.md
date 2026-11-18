@@ -12,9 +12,9 @@ Every new feature must align with these principles. If a design conflicts with a
 
 **Immutability by default**: Smart Enums, Value Objects, and Ad-hoc Unions enforce immutability in generated code (readonly fields, no setters). Note: this does not apply to the ad-hoc union's type members themselves (those are user-defined types), nor to Regular Unions (derived types are fully user-controlled).
 
-**Framework integration from the start**: Consider serialization (System.Text.Json, MessagePack, Newtonsoft.Json), EF Core (versions 8/9/10/11), ASP.NET Core model binding, and Swashbuckle/OpenAPI from the initial design. Retrofitting integration is expensive and error-prone.
+**Framework integration from the start**: Consider serialization (System.Text.Json, MessagePack, Newtonsoft.Json), EF Core (versions 9/10/11), ASP.NET Core model binding, and Swashbuckle/OpenAPI from the initial design. Retrofitting integration is expensive and error-prone.
 
-**Zero-allocation where possible**: On NET9+, prefer span-based and stack-allocated patterns. Use `ISpanParsable<T>`, `ReadOnlySpan<char>`, and `Utf8JsonReaderHelper` for zero-allocation deserialization paths. Older frameworks get the allocating path.
+**Zero-allocation where possible**: Prefer span-based and stack-allocated patterns. Use `ISpanParsable<T>`, `ReadOnlySpan<char>`, and `Utf8JsonReaderHelper` for zero-allocation deserialization paths.
 
 **Backward compatibility**: Existing generated code must not break when the library is updated. If a change alters generated code shape, it needs a clear migration path and must be flagged as breaking.
 
@@ -63,12 +63,9 @@ When designing a new feature, systematically evaluate each of these areas.
 - **ASP.NET Core**: Model binding changes? New `IParsable<T>` behavior?
 - **Swashbuckle/OpenAPI**: Schema changes? New operation filters?
 
-### Multi-Target Considerations
+### Target Framework
 
-- Does this feature work on all target frameworks (net8.0, net9.0, net10.0)?
-- Does it need `#if` conditional compilation?
-- Are there NET9+-only features involved (e.g., `ISpanParsable`, `allows ref struct`)?
-- Does the generated code need different paths per target framework?
+- Does this feature need a framework newer than net9.0? If yes, it needs a design decision first: a guard in the emitted code plus a matching target of the runtime library.
 
 ## 3. Evaluating Alternatives
 

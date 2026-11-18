@@ -1,4 +1,2 @@
 ﻿
-#if NET9_0_OR_GREATER
    : global::System.ISpanParsable<global::Thinktecture.Tests.DecimalValueObject>
-#endif

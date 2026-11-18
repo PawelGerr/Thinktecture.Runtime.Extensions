@@ -60,9 +60,7 @@ public class ThinktectureJsonConverterFactory<T, TValidationError> : JsonConvert
 public class ThinktectureJsonConverterFactory : JsonConverterFactory
 {
    private readonly bool _skipObjectsWithJsonConverterAttribute;
-#if NET9_0_OR_GREATER
    private readonly Func<Type, bool>? _skipSpanBasedDeserialization;
-#endif
 
    /// <summary>
    /// Initializes new instance of <see cref="ThinktectureJsonConverterFactory"/>.
@@ -80,7 +78,6 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
    /// </param>
    public ThinktectureJsonConverterFactory(
       bool skipObjectsWithJsonConverterAttribute)
-#if NET9_0_OR_GREATER
       : this(skipObjectsWithJsonConverterAttribute, null)
    {
    }
@@ -106,11 +103,6 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
       _skipObjectsWithJsonConverterAttribute = skipObjectsWithJsonConverterAttribute;
       _skipSpanBasedDeserialization = skipSpanBasedDeserialization;
    }
-#else
-   {
-      _skipObjectsWithJsonConverterAttribute = skipObjectsWithJsonConverterAttribute;
-   }
-#endif
 
    /// <inheritdoc />
    public override bool CanConvert(Type typeToConvert)
@@ -151,7 +143,6 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
 
       Type converterType;
 
-#if NET9_0_OR_GREATER
       // Use zero-allocation span-based converter if the type supports IObjectFactory<T, ReadOnlySpan<char>, TValidationError>
       // unless the user opted out via the skipSpanBasedDeserialization callback. The opt-out is ignored when the type
       // cannot be handled by the regular converter (e.g. a type whose only mechanism is a ReadOnlySpan<char> object
@@ -162,7 +153,6 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
          converterType = typeof(ThinktectureSpanParsableJsonConverter<,>).MakeGenericType(metadata.Value.Type, metadata.Value.ValidationErrorType);
       }
       else
-#endif
       {
          converterType = metadata.Value.KeyType == typeof(string) || metadata.Value.KeyType == typeof(ReadOnlySpan<char>)
                             ? typeof(ThinktectureJsonConverter<,>).MakeGenericType(metadata.Value.Type, metadata.Value.ValidationErrorType)
@@ -180,13 +170,12 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
          typeToConvert,
          // Object factories with a ref struct value type are excluded because a ref struct cannot be used as the
          // generic key argument of ThinktectureJsonConverter. ReadOnlySpan<char> is the exception: the span-based
-         // converter handles it on NET9+, and on net8.0 CreateConverter falls back to the string-based converter.
-         // Every other ref-struct factory falls back to the key-based metadata.
+         // converter handles it, and CreateConverter falls back to the string-based converter when the span-based
+         // converter cannot be used. Every other ref-struct factory falls back to the key-based metadata.
          f => (!f.ValueType.IsByRefLike || f.ValueType == typeof(ReadOnlySpan<char>)) && f.UseForSerialization.HasSerializationFramework(SerializationFrameworks.SystemTextJson),
          _ => true);
    }
 
-#if NET9_0_OR_GREATER
    private static bool CanUseSpanParsableConverter(ConversionMetadata conversionMetadata)
    {
       // ThinktectureSpanParsableJsonConverter requires:
@@ -204,12 +193,12 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
       if (conversionMetadata.KeyType != typeof(string) && conversionMetadata.KeyType != typeof(ReadOnlySpan<char>))
          return false;
 
-      // The span interfaces are generated inside #if NET9_0_OR_GREATER using the target framework of the DEFINING
-      // assembly, but the metadata (e.g. DisableSpanBasedJsonConversion, object-factory value type) is emitted
-      // unconditionally. A type compiled for net8.0 but consumed by a net9.0+ application therefore reports span
-      // capability in its metadata without implementing the interfaces. Verify the concrete type actually implements
-      // IConvertible<ReadOnlySpan<char>> (emitted together with IObjectFactory<T, ReadOnlySpan<char>, TValidationError>),
-      // otherwise constructing the span-based converter would throw an ArgumentException.
+      // The metadata (e.g. DisableSpanBasedJsonConversion, object-factory value type) does not prove that the type
+      // implements the span interfaces: an assembly that was built with an older version of this library for a
+      // target framework without span support reports span capability in its metadata without implementing them.
+      // Verify the concrete type actually implements IConvertible<ReadOnlySpan<char>> (emitted together with
+      // IObjectFactory<T, ReadOnlySpan<char>, TValidationError>), otherwise constructing the span-based converter
+      // would throw an ArgumentException.
       if (!typeof(IConvertible<ReadOnlySpan<char>>).IsAssignableFrom(conversionMetadata.Type))
          return false;
 
@@ -264,5 +253,4 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
 
       return true;
    }
-#endif
 }

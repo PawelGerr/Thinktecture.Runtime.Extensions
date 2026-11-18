@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System.Buffers;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -185,4 +184,3 @@ public static class Utf8JsonReaderHelper
       }
    }
 }
-#endif

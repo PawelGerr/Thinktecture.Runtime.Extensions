@@ -13,11 +13,9 @@ public class Parse
 
       SmartEnum_IntBased_WithStringObjectFactory.Parse(SmartEnum_IntBased_WithStringObjectFactory.Item1.Key.ToString(), null).Should().Be(SmartEnum_IntBased_WithStringObjectFactory.Item1);
 
-#if NET9_0_OR_GREATER
       SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory.Parse(SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory.Item1.Key.ToString(), null).Should().Be(SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory.Item1);
 
       SmartEnum_IntBased_WithStringAndReadOnlySpanOfCharObjectFactory.Parse(SmartEnum_IntBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1.Key.ToString(), null).Should().Be(SmartEnum_IntBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1);
-#endif
 
       SmartEnum_DecimalBased.Parse("1", null).Should().Be(SmartEnum_DecimalBased.Value1);
       SmartEnum_DecimalBased.Parse("1.0", CultureInfo.InvariantCulture).Should().Be(SmartEnum_DecimalBased.Value1);
@@ -32,7 +30,6 @@ public class Parse
                                                                         .Should().Be(SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_parse_ReadOnlySpanOfChar()
    {
@@ -56,7 +53,6 @@ public class Parse
       SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.Parse(SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1.Key.AsSpan(), null)
                                                                         .Should().Be(SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1);
    }
-#endif
 
    [Fact]
    public void Should_use_format_provider_parse_valid_value()
@@ -153,7 +149,6 @@ public class Parse
       action.Should().Throw<FormatException>();
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_parse_span_with_custom_ISpanParsable_key()
    {
@@ -300,7 +295,6 @@ public class Parse
       success.Should().BeFalse();
       result.Should().BeNull();
    }
-#endif
 
    [Fact]
    public void Should_parse_throw_FormatException_for_valid_key_not_in_enum()

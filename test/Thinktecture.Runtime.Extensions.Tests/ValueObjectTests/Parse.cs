@@ -15,19 +15,16 @@ public class Parse
       StringBasedReferenceValueObject.Parse("test", null).Should().Be(StringBasedReferenceValueObject.Create("test"));
       StringBasedReferenceValueObject_With_StringBasedObjectFactory.Parse("test", null).Should().Be(StringBasedReferenceValueObject_With_StringBasedObjectFactory.Create("test"));
 
-#if NET9_0_OR_GREATER
       IntBasedReferenceValueObject_With_ReadOnlySpanOfCharBasedObjectFactory.Parse("1", null).Should().Be(IntBasedReferenceValueObject_With_ReadOnlySpanOfCharBasedObjectFactory.Create(1));
       IntBasedReferenceValueObject_With_StringAndReadOnlySpanOfCharBasedObjectFactory.Parse("1", null).Should().Be(IntBasedReferenceValueObject_With_StringAndReadOnlySpanOfCharBasedObjectFactory.Create(1));
 
       StringBasedReferenceValueObject_With_ReadOnlyBasedObjectFactory.Parse("test", null).Should().Be(StringBasedReferenceValueObject_With_ReadOnlyBasedObjectFactory.Create("test"));
       StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory.Parse("test", null).Should().Be(StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory.Create("test"));
-#endif
       DecimalBasedClassValueObject.Parse("1", null).Should().Be(DecimalBasedClassValueObject.Create(1));
 
       DecimalBasedClassValueObject.Parse("1.0", CultureInfo.InvariantCulture).Should().Be(DecimalBasedClassValueObject.Create(1));
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_parse_ReadOnlySpanOfChar()
    {
@@ -45,7 +42,6 @@ public class Parse
 
       DecimalBasedClassValueObject.Parse("1.0".AsSpan(), CultureInfo.InvariantCulture).Should().Be(DecimalBasedClassValueObject.Create(1));
    }
-#endif
 
    [Fact]
    public void Should_parse_valid_value_having_custom_factory_method()
@@ -139,7 +135,6 @@ public class Parse
       obj.Value.Should().Be("test");
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_parse_span_with_custom_ISpanParsable_key()
    {
@@ -292,7 +287,6 @@ public class Parse
       success.Should().BeFalse();
       result.Should().BeNull();
    }
-#endif
 
    [Fact]
    public void Should_parse_throw_FormatException_for_malformed_decimal_multiple_separators()
@@ -370,7 +364,6 @@ public class Parse
                    .WithMessage("Property cannot be empty.");
    }
 
-#if NET9_0_OR_GREATER
    [Theory]
    [InlineData("")]
    [InlineData(" ")]
@@ -389,7 +382,6 @@ public class Parse
       StringBasedReferenceValueObjectWithEmptyStringInFactoryMethodsYieldsNull.Parse("value".AsSpan(), null)
                                                                              .Should().Be(StringBasedReferenceValueObjectWithEmptyStringInFactoryMethodsYieldsNull.Create("value"));
    }
-#endif
 
    [Fact]
    public void Should_parse_timespan_from_string()

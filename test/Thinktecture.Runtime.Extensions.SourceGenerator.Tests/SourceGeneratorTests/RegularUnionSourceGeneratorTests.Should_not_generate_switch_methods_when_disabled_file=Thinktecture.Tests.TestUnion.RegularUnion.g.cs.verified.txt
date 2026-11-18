@@ -38,9 +38,7 @@ abstract partial class TestUnion :
    public TResult Map<TResult>(
       TResult @child1,
       TResult @child2)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

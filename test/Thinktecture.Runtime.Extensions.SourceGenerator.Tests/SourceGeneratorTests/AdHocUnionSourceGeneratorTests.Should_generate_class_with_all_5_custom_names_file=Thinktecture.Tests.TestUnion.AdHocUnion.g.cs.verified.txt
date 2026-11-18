@@ -253,9 +253,7 @@ namespace Thinktecture.Tests
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, bool> @flag,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::System.Guid> @id,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, char> @character)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -297,9 +295,7 @@ namespace Thinktecture.Tests
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<bool, TResult> @flag,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::System.Guid, TResult> @id,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<char, TResult> @character)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -338,10 +334,8 @@ namespace Thinktecture.Tests
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, bool, TResult> @flag,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::System.Guid, TResult> @id,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, char, TResult> @character)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -377,9 +371,7 @@ namespace Thinktecture.Tests
          TResult @flag,
          TResult @id,
          TResult @character)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {

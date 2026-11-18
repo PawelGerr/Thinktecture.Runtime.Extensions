@@ -74,9 +74,7 @@ abstract partial class TestUnion :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.NonSealedChild.GrandChild> @nonSealedChildGrandChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.SealedChild> @sealedChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.TestUnion.NonSealedChild> @nonSealedChild)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -108,9 +106,7 @@ abstract partial class TestUnion :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.NonSealedChild.GrandChild, TResult> @nonSealedChildGrandChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.SealedChild, TResult> @sealedChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.TestUnion.NonSealedChild, TResult> @nonSealedChild)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -141,10 +137,8 @@ abstract partial class TestUnion :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.NonSealedChild.GrandChild, TResult> @nonSealedChildGrandChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.SealedChild, TResult> @sealedChild,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.TestUnion.NonSealedChild, TResult> @nonSealedChild)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -173,9 +167,7 @@ abstract partial class TestUnion :
       TResult @nonSealedChildGrandChild,
       TResult @sealedChild,
       TResult @nonSealedChild)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

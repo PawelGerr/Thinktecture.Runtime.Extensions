@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System;
 
 namespace Thinktecture.Runtime.Tests.TestValueObjects;
@@ -20,4 +19,3 @@ public partial struct StringBasedStructValueObject_With_ReadOnlyBasedObjectFacto
       return _value;
    }
 }
-#endif

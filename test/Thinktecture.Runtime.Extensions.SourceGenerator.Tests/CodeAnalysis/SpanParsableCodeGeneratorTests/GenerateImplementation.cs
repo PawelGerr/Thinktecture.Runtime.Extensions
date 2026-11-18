@@ -264,7 +264,6 @@ public class GenerateImplementation
       var result = sb.ToString();
       result.Should().Contain("Parse(global::System.ReadOnlySpan<char> s");
       result.Should().Contain("TryParse(");
-      result.Should().Contain("#if NET9_0_OR_GREATER"); // String-based enums have special NET9+ handling
       await Verifier.Verify(result);
    }
 
@@ -487,7 +486,7 @@ public class GenerateImplementation
    }
 
    [Fact]
-   public async Task Parse_WithNET9Conditionals_GeneratesCorrectly()
+   public async Task Parse_GeneratesNoConditionalCompilation()
    {
       // Arrange
       var state = new SpanParsableStateBuilder()
@@ -502,13 +501,12 @@ public class GenerateImplementation
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("#if NET9_0_OR_GREATER");
-      result.Should().Contain("#endif");
+      result.Should().NotContain("#if");
       await Verifier.Verify(result);
    }
 
    [Fact]
-   public async Task TryParse_WithNET9Conditionals_GeneratesCorrectly()
+   public async Task TryParse_GeneratesNoConditionalCompilation()
    {
       // Arrange
       var state = new SpanParsableStateBuilder()
@@ -523,7 +521,7 @@ public class GenerateImplementation
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("#if NET9_0_OR_GREATER");
+      result.Should().NotContain("#if");
       await Verifier.Verify(result);
    }
 }

@@ -3359,7 +3359,6 @@ public class ValueObjectSourceGeneratorTests : SourceGeneratorTestsBase
                         "Thinktecture.Tests.TestValueObject.SubtractionOperators.g.cs");
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_generate_string_value_object_with_readonlyspan_of_char_object_factory()
    {
@@ -3519,7 +3518,6 @@ public class ValueObjectSourceGeneratorTests : SourceGeneratorTestsBase
                         "Thinktecture.Tests.TestValueObject.MultiplyOperators.g.cs",
                         "Thinktecture.Tests.TestValueObject.DivisionOperators.g.cs");
    }
-#endif
 
    [Fact]
    public async Task Should_generate_code_for_keyed_class_with_unconstrained_generic_key()

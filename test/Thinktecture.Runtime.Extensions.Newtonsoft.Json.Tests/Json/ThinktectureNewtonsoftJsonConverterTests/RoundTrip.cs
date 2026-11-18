@@ -444,7 +444,6 @@ public class RoundTrip : JsonTestsBase
       factory.CanConvert(type).Should().BeFalse();
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_fall_back_to_key_based_conversion_for_span_object_factory_flagged_for_newtonsoft()
    {
@@ -472,7 +471,6 @@ public class RoundTrip : JsonTestsBase
 
       deserialized.Should().BeEquivalentTo(original);
    }
-#endif
 
    private struct TestStruct<T>
    {

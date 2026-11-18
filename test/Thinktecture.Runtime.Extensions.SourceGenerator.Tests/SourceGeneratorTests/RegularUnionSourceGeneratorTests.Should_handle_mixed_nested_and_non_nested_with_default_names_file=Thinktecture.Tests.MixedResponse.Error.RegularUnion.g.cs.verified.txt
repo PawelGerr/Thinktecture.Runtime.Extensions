@@ -62,9 +62,7 @@ partial class Error :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.MixedResponse.Error.NotFound> @notFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.MixedResponse.Error.Timeout> @timeout)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -91,9 +89,7 @@ partial class Error :
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.MixedResponse.Error.NotFound, TResult> @notFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.MixedResponse.Error.Timeout, TResult> @timeout)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -120,10 +116,8 @@ partial class Error :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.MixedResponse.Error.NotFound, TResult> @notFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.MixedResponse.Error.Timeout, TResult> @timeout)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -148,9 +142,7 @@ partial class Error :
    public TResult Map<TResult>(
       TResult @notFound,
       TResult @timeout)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

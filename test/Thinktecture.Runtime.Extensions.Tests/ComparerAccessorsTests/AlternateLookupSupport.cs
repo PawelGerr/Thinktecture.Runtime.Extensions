@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
@@ -54,4 +53,3 @@ public class AlternateLookupSupport
                               + nameof(Should_support_span_alternate_lookup_when_comparer_comes_from_ComparerAccessors));
    }
 }
-#endif

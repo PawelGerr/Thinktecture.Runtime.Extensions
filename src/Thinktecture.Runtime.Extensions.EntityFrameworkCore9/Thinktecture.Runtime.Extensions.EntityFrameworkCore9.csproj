@@ -4,7 +4,7 @@
     <Description>Extends Entity Framework Core to support some components from Thinktecture.Runtime.Extensions.</Description>
     <PackageTags>smart-enum;value-object;discriminated-union;EntityFrameworkCore</PackageTags>
     <DefineConstants>$(DefineConstants);USE_FIND_COMPLEX_PROPERTY_FIX;USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION;</DefineConstants>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <!-- NuGet reports "-a" in the upper bound of the Entity Framework Core references as a prerelease dependency. -->
     <NoWarn>$(NoWarn);NU5104</NoWarn>
   </PropertyGroup>

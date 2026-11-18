@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 #nullable enable
 
 using System;
@@ -13,7 +12,7 @@ namespace Thinktecture.Runtime.Tests.Text.Json.Serialization.ThinktectureJsonCon
 /// <summary>
 /// Tests for zero-allocation JSON deserialization using <see cref="ThinktectureSpanParsableJsonConverter{T,TValidationError}"/>.
 /// These tests verify that types with <see cref="ObjectFactoryAttribute{TInput}"/> for <see cref="System.ReadOnlySpan{T}"/> of char
-/// correctly use the span-based converter on NET9+.
+/// correctly use the span-based converter.
 /// </summary>
 public class SpanParsableJsonConverterTests : JsonTestsBase
 {
@@ -151,7 +150,7 @@ public class SpanParsableJsonConverterTests : JsonTestsBase
 
       var converter = factory.CreateConverter(typeof(SmartEnum_StringBased), options);
 
-      // The converter should be ThinktectureSpanParsableJsonConverter on NET9+
+      // The converter should be ThinktectureSpanParsableJsonConverter
       converter.Should().BeOfType<ThinktectureSpanParsableJsonConverter<SmartEnum_StringBased, ValidationError>>();
    }
 
@@ -166,7 +165,7 @@ public class SpanParsableJsonConverterTests : JsonTestsBase
 
       var converter = factory.CreateConverter(typeof(StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory), options);
 
-      // The converter should be ThinktectureSpanParsableJsonConverter on NET9+
+      // The converter should be ThinktectureSpanParsableJsonConverter
       converter.Should().BeOfType<ThinktectureSpanParsableJsonConverter<StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory, ValidationError>>();
    }
 
@@ -377,7 +376,7 @@ public class SpanParsableJsonConverterTests : JsonTestsBase
    public void Should_throw_JsonException_for_non_string_token()
    {
       // A JSON number is not a string token. Without a token-type check the raw bytes ("123") would be
-      // transcoded and silently accepted as the string value object "123", diverging from the net8.0 path.
+      // transcoded and silently accepted as the string value object "123", diverging from the string-based converter.
       var act = () => Deserialize<StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory>("123");
 
       act.Should().Throw<JsonException>()
@@ -570,7 +569,7 @@ public class SpanParsableJsonConverterTests : JsonTestsBase
    public void Should_deserialize_generic_string_based_smart_enum_using_span_converter()
    {
       // SmartEnum_Generic_StringBased<T> uses a generated ValueObjectJsonConverterFactory (file class)
-      // which should create ThinktectureSpanParsableJsonConverter on NET9+.
+      // which should create ThinktectureSpanParsableJsonConverter.
       var value = Deserialize<SmartEnum_Generic_StringBased<int>>("\"item1\"");
 
       value.Should().NotBeNull();
@@ -613,4 +612,3 @@ public class SpanParsableJsonConverterTests : JsonTestsBase
       valueObjectConverter.Should().BeOfType<ThinktectureSpanParsableJsonConverter<StringBasedReferenceValueObject_With_StringAndReadOnlyBasedObjectFactory, ValidationError>>();
    }
 }
-#endif

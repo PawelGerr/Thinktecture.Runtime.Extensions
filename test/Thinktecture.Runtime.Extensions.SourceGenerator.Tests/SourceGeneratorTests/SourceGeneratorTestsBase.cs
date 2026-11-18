@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -25,24 +24,6 @@ public abstract class SourceGeneratorTestsBase
    // The input compilation is incomplete by definition: the constructor of a Smart Enum is generated, so a
    // derived item calling ": base(key)" cannot bind before generation. Same category as CS8795.
    private const string _CONSTRUCTOR_NOT_FOUND = "CS1729";
-
-   // The generated code branches on the target framework. Without these symbols only the pre-NET9 branch of
-   // every "#if NET9_0_OR_GREATER" would ever be compiled, so half of the generated code stays unchecked.
-   // The list is derived from the framework this test assembly was compiled for, so a new target framework
-   // needs no change here.
-   private static readonly CSharpParseOptions _parseOptions =
-      CSharpParseOptions.Default.WithPreprocessorSymbols(
-         Enumerable.Range(8, GetTargetFrameworkMajorVersion() - 7).Select(version => $"NET{version}_0_OR_GREATER"));
-
-   private static int GetTargetFrameworkMajorVersion()
-   {
-      var frameworkName = typeof(SourceGeneratorTestsBase).Assembly
-                                                          .GetCustomAttribute<TargetFrameworkAttribute>()
-                                                          ?.FrameworkName
-                          ?? throw new InvalidOperationException("The test assembly has no TargetFrameworkAttribute.");
-
-      return new FrameworkName(frameworkName).Version.Major;
-   }
 
    private readonly ITestOutputHelper _output;
    private readonly int _maxOutputSize;
@@ -310,7 +291,7 @@ public abstract class SourceGeneratorTestsBase
       bool assertNoUnexpectedGeneratorErrors)
       where T : IIncrementalGenerator, new()
    {
-      var syntaxTree = CSharpSyntaxTree.ParseText(source, _parseOptions);
+      var syntaxTree = CSharpSyntaxTree.ParseText(source);
       var assemblies = new HashSet<Assembly>(AppDomain.CurrentDomain.GetAssemblies().Where(a => a.FullName?.Contains("Thinktecture") != true))
                        {
                           typeof(T).Assembly,
@@ -340,7 +321,7 @@ public abstract class SourceGeneratorTestsBase
 
       IIncrementalGenerator[] generators = [generator, .. CompanionGenerators<T>()];
 
-      var driver = CSharpGeneratorDriver.Create(generators.Select(g => g.AsSourceGenerator()), parseOptions: _parseOptions)
+      var driver = CSharpGeneratorDriver.Create(generators.Select(g => g.AsSourceGenerator()))
                                         .RunGeneratorsAndUpdateCompilation(compilation, out var outputCompilation, out var generateDiagnostics);
 
       if (assertNoUnexpectedGeneratorErrors)
@@ -350,6 +331,13 @@ public abstract class SourceGeneratorTestsBase
       }
 
       AssertGeneratedCodeCompiles(compilation, outputCompilation, expectedCompilerErrors);
+
+      // Generated code assumes the minimum target framework and contains no conditional compilation.
+      driver.GetRunResult().Results
+            .SelectMany(r => r.GeneratedSources)
+            .Where(s => s.SyntaxTree.ToString().Contains("#if"))
+            .Select(s => s.SyntaxTree.FilePath)
+            .Should().BeEmpty();
 
       var outputs = driver.GetRunResult().Results
                           .Where(r => r.Generator.GetGeneratorType() == typeof(T))

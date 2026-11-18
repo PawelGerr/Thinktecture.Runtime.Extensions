@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Thinktecture.Runtime.Tests.TestEnums;
 
-// Regression type for the FrozenDictionary.GetAlternateLookup issue on net9.0/net10.0.
+// Regression type for the FrozenDictionary.GetAlternateLookup issue.
 //
 // The key equality comparer is a hand-written IEqualityComparer<string> that deliberately does NOT implement
 // IAlternateEqualityComparer<ReadOnlySpan<char>, string>. Unlike the BCL StringComparer instances, such a

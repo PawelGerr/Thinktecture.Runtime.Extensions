@@ -68,9 +68,7 @@ partial class Failure :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Failure.NotFound> @notFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Failure.Unauthorized> @unauthorized)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -97,9 +95,7 @@ partial class Failure :
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @notFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure.Unauthorized, TResult> @unauthorized)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -126,10 +122,8 @@ partial class Failure :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @notFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Failure.Unauthorized, TResult> @unauthorized)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -154,9 +148,7 @@ partial class Failure :
    public TResult Map<TResult>(
       TResult @notFound,
       TResult @unauthorized)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

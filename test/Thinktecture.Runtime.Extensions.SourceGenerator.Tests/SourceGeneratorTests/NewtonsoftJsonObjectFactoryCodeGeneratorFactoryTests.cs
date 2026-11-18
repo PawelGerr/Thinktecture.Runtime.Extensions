@@ -827,7 +827,6 @@ public class NewtonsoftJsonObjectFactoryCodeGeneratorFactoryTests : SourceGenera
       await VerifyAsync(output);
    }
 
-#if NET9_0_OR_GREATER
    // A ReadOnlySpan<char> object factory has no Newtonsoft.Json converter path. Even when it is flagged
    // for Newtonsoft.Json serialization, the generator must fall back to the key member instead of emitting
    // ReadOnlySpan<char> as the converter's key type argument, which cannot compile.
@@ -905,5 +904,4 @@ public class NewtonsoftJsonObjectFactoryCodeGeneratorFactoryTests : SourceGenera
 
       await VerifyAsync(output);
    }
-#endif
 }

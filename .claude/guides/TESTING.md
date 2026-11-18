@@ -116,14 +116,14 @@ The test suite is organized into multiple projects, each with a specific purpose
 1. **`Thinktecture.Runtime.Extensions.SourceGenerator.Tests`**: Tests for the source generators themselves. Analyzer and code fix tests are in `Thinktecture.Runtime.Extensions.Analyzers.Tests`, refactoring tests in `Thinktecture.Runtime.Extensions.Refactorings.Tests`
 2. **`Thinktecture.Runtime.Extensions.Tests.Shared`**: Compilation smoke tests
 3. **`Thinktecture.Runtime.Extensions.Tests`**: Core runtime functionality tests
-4. **Framework integration test projects**: Tests for specific framework integrations (JSON, MessagePack, Newtonsoft.Json, EF Core 8/9/10/11, ASP.NET Core, Swashbuckle including 3.0 and 3.1 variants)
-5. **`Thinktecture.Runtime.Extensions.CSharp15.Tests`**: Runtime tests that need C# 15 (`union`, `closed`). All other runtime test projects stay on C# 14.
+4. **Framework integration test projects**: Tests for specific framework integrations (JSON, MessagePack, Newtonsoft.Json, EF Core 9/10/11, ASP.NET Core, Swashbuckle including 3.0 and 3.1 variants)
+5. **`Thinktecture.Runtime.Extensions.CSharp15.Tests`**: Runtime tests that need C# 15 (`union`, `closed`). All other test projects compile with the default language version of each target framework (C# 13 on net9.0, C# 14 on net10.0, C# 15 on net11.0).
 
 ### Thinktecture.Runtime.Extensions.Tests.Shared
 
 **Purpose**: Compilation smoke testing - simple type declarations that verify source generators produce compilable code.
 
-**CRITICAL FOR NEW FEATURES**: When adding a new feature, **always create new test types in this project** that exercise the new feature configuration. Test types that need C# 15 syntax go into `Thinktecture.Runtime.Extensions.CSharp15.Tests` instead, because this project uses C# 14 (see "C# 15 Test Sources").
+**CRITICAL FOR NEW FEATURES**: When adding a new feature, **always create new test types in this project** that exercise the new feature configuration. Test types that need C# 15 syntax go into `Thinktecture.Runtime.Extensions.CSharp15.Tests` instead, because this project compiles with the default language version of each target framework, C# 13 on net9.0 and C# 14 on net10.0 (see "C# 15 Test Sources"). Test types and test code outside `CSharp15.Tests` must therefore compile as C# 13.
 
 **Key characteristics**:
 
@@ -268,7 +268,7 @@ The Roslyn test harnesses `SourceGeneratorTestsBase`, `AnalyzerVerifier`, `CodeF
 
 A test source that uses `union` or `closed` follows these rules:
 
-- Append `CSharp15Polyfills.Source` to the source. The test target frameworks (net8.0 to net10.0) lack the compiler support types `UnionAttribute`, `IUnion` and `IsClosedTypeAttribute` in `System.Runtime.CompilerServices`. These types come only from that constant. Do not declare them by hand in a test source.
+- Append `CSharp15Polyfills.Source` to the source. The test target frameworks net9.0 and net10.0 lack the compiler support types `UnionAttribute`, `IUnion` and `IsClosedTypeAttribute` in `System.Runtime.CompilerServices`. These types come only from that constant. Do not declare them by hand in a test source.
 - Use a block-scoped namespace in the source. The constant contains a block-scoped namespace, and a file cannot mix both forms (CS8955).
 - A code fix test and a refactoring test append the constant to the input and to the expected text.
 - A source whose namespace is outside `Thinktecture` and that contains `using Thinktecture;`, `using System.Runtime.CompilerServices;` and the unqualified attribute `[Union]` does not compile (CS0104), the same as on .NET 11. Inside `namespace Thinktecture.Tests` the unqualified `[Union]` binds to `Thinktecture.UnionAttribute` without a diagnostic, because the enclosing namespace is searched before the `using` directives. Therefore write `[System.Runtime.CompilerServices.Union]` in full when the test means the attribute of .NET. `[AdHocUnion<T1, T2>]` is not affected.
@@ -289,7 +289,7 @@ var source = """
 
 Test code may use Roslyn 5.12 API. Product code must not use it; product code detects C# 15 syntax by text (keyword text `union`, modifier text `closed`).
 
-Runtime behavior under C# 15 is tested in `Thinktecture.Runtime.Extensions.CSharp15.Tests`. Declare test types that need C# 15 syntax in that project and not in `Tests.Shared`, because `Tests.Shared` is compiled as C# 14. The .NET 11 SDK compiles that project with `LangVersion` 15, and it runs on net8.0 to net11.0. Its internal polyfills of the compiler support types are in `CompilerSupportTypes.cs`.
+Runtime behavior under C# 15 is tested in `Thinktecture.Runtime.Extensions.CSharp15.Tests`. Declare test types that need C# 15 syntax in that project and not in `Tests.Shared`, because `Tests.Shared` is compiled as C# 13 on net9.0 and as C# 14 on net10.0. The .NET 11 SDK compiles that project with `LangVersion` 15, and it runs on net9.0, net10.0 and net11.0. Its internal polyfills of the compiler support types are in `CompilerSupportTypes.cs`.
 
 ## Testing Analyzers
 
@@ -475,10 +475,9 @@ public void Should_throw_when_parsing_invalid_string(string input)
 }
 ```
 
-### ISpanParsable Tests (NET9+)
+### ISpanParsable Tests
 
 ```csharp
-#if NET9_0_OR_GREATER
 [Theory]
 [InlineData("1", 1)]
 [InlineData("42", 42)]
@@ -504,7 +503,6 @@ public void Should_try_parse_from_span()
     success.Should().BeTrue();
     result.Key.Should().Be(42);
 }
-#endif
 ```
 
 ### Culture-Specific Tests

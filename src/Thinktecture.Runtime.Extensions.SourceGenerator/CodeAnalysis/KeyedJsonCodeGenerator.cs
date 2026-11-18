@@ -55,11 +55,7 @@ namespace ").Append(_state.Namespace).Append(@";
       else if (_state.UseSpanBasedJsonConverter)
       {
          _sb.Append(@"
-#if NET9_0_OR_GREATER
-[global::System.Text.Json.Serialization.JsonConverterAttribute(typeof(global::Thinktecture.Text.Json.Serialization.ThinktectureSpanParsableJsonConverterFactory<").AppendTypeFullyQualified(_state.Type).Append(", ").AppendTypeFullyQualified(_state.AttributeInfo.ValidationError).Append(@">))]
-#else
-[global::System.Text.Json.Serialization.JsonConverterAttribute(typeof(global::Thinktecture.Text.Json.Serialization.ThinktectureJsonConverterFactory<").AppendTypeFullyQualified(_state.Type).Append(", ").AppendTypeFullyQualified(_state.AttributeInfo.ValidationError).Append(@">))]
-#endif");
+[global::System.Text.Json.Serialization.JsonConverterAttribute(typeof(global::Thinktecture.Text.Json.Serialization.ThinktectureSpanParsableJsonConverterFactory<").AppendTypeFullyQualified(_state.Type).Append(", ").AppendTypeFullyQualified(_state.AttributeInfo.ValidationError).Append(@">))]");
       }
       else
       {
@@ -118,11 +114,7 @@ file class ValueObjectJsonConverterFactory : global::System.Text.Json.Serializat
       if (_state.UseSpanBasedJsonConverter)
       {
          _sb.Append(@"
-#if NET9_0_OR_GREATER
-      var converterType = typeof(global::Thinktecture.Text.Json.Serialization.ThinktectureSpanParsableJsonConverter<,>).MakeGenericType(typeToConvert, typeof(").AppendTypeFullyQualified(_state.AttributeInfo.ValidationError).Append(@"));
-#else
-      var converterType = typeof(global::Thinktecture.Text.Json.Serialization.ThinktectureJsonConverter<,>).MakeGenericType(typeToConvert, typeof(").AppendTypeFullyQualified(_state.AttributeInfo.ValidationError).Append(@"));
-#endif");
+      var converterType = typeof(global::Thinktecture.Text.Json.Serialization.ThinktectureSpanParsableJsonConverter<,>).MakeGenericType(typeToConvert, typeof(").AppendTypeFullyQualified(_state.AttributeInfo.ValidationError).Append(@"));");
       }
       else
       {

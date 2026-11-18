@@ -32,9 +32,9 @@ This file is organized in tiers:
 ### Development Requirements
 
 - .NET 11 SDK. `global.json` requires 11.0.100 with `rollForward: latestMajor`, so the newest installed SDK builds the solution. An older SDK cannot build the solution, because `CSharp15.Tests` compiles as C# 15 and the two `EntityFrameworkCore11` projects target net11.0. Without the .NET 11 SDK every SDK command (restore, build, test, pack) fails with the message "A compatible .NET SDK was not found", also on GitHub Actions.
-- C# 14.0 (as specified in Directory.Build.props). Only the project `test/Thinktecture.Runtime.Extensions.CSharp15.Tests` is compiled as C# 15.
+- C# 14.0 (as specified in Directory.Build.props). Test projects compile with the default language version of each target framework (C# 13 on net9.0, C# 14 on net10.0, C# 15 on net11.0); `CSharp15.Tests` compiles as C# 15.
 - Roslyn: the product projects (SourceGenerator, Analyzers, Refactorings) compile against `Microsoft.CodeAnalysis.CSharp.Workspaces` 5.0.0 (`Directory.Packages.props`). The Roslyn test projects load them into 5.12.0 (`test/Directory.Packages.props`), therefore their in-memory test compilations use C# 15. Product code must detect C# 15 syntax by text, because the `SyntaxKind` members and symbol APIs for it do not exist in 5.0.0.
-- Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing; `CSharp15.Tests` also runs on 11.0, and `EntityFrameworkCore11.Tests` runs on 11.0 only.
+- .NET 9 and .NET 10 runtimes for the tests; `CSharp15.Tests` also runs on 11.0, and `EntityFrameworkCore11.Tests` runs on 11.0 only.
 - IDE: The user primarily works in JetBrains Rider, but all IDE features (refactorings, code fixes) must work in both Rider and Visual Studio
 
 ---
@@ -54,7 +54,7 @@ A .NET library providing Smart Enums, Value Objects, and Discriminated Unions vi
 | Ad-hoc Union         | `[AdHocUnion<T1, T2, ...>]` or `[AdHocUnion(...)]` | "One of" several types. Up to 5 type parameters. Can be generic via `TypeParamRef1`–`TypeParamRef5` placeholders. |
 | Regular Union        | `[RegularUnion]`                                   | Inheritance-based union. Abstract base with sealed derived types.                                                |
 
-All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>` (NET9+), and serialization integration.
+All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>`, and serialization integration.
 
 A Thinktecture type attribute or `[ObjectFactory<T>]` on a C# 15 `union` declaration (`public partial union Pet(Cat, Dog);`) is error TTRESG083. No generator emits code for a union declaration that carries such an attribute, and the analyzer skips all its other rules for such a type. Product code detects the declaration by the text of its keyword (`NamedTypeSymbolExtensions.IsUnionDeclaration`). A struct or class with `[System.Runtime.CompilerServices.Union]` is not a union declaration. A Thinktecture type that is nested in a `partial union` is supported. `ContainingTypeState.IsUnionDeclaration` (filled by `NamedTypeSymbolExtensions.GetContainingTypes` through `IsUnionDeclaration`) makes all generators render the container as `partial union`.
 
@@ -65,8 +65,8 @@ A value object class, an ad-hoc union class, or a Smart Enum without derived typ
 **Keyed Smart Enums** (`[SmartEnum<TKey>]`):
 
 - Items are `public static readonly` fields. No on-demand creation.
-- Interface implementations depend on key type capabilities: `IParsable<T>`, `ISpanParsable<T>` (NET9+), `IComparable<T>`, `IFormattable`
-- Span-based JSON deserialization (NET9+, string keys): automatic, opt out via `DisableSpanBasedJsonConversion = true`
+- Interface implementations depend on key type capabilities: `IParsable<T>`, `ISpanParsable<T>`, `IComparable<T>`, `IFormattable`
+- Span-based JSON deserialization (string keys): automatic, opt out via `DisableSpanBasedJsonConversion = true`
 - Inheritance: derived classes must be nested inner classes; first-level must be `private` (TTRESG014), deeper-level must be `public` (TTRESG015); prefer `sealed` unless further derived. The source generator auto-seals only the **top-level** enum's generated `partial` part when it has no derived types (so the root never needs a manual `sealed`); it does **not** seal the inner derived classes (they aren't `partial`). Each leaf derived item must be `sealed` by the user — enforced by TTRESG037, which is an **Error** (with a code-fix), not a warning.
 
 **Keyless Smart Enums** (`[SmartEnum]`):
@@ -91,7 +91,7 @@ A value object class, an ad-hoc union class, or a Smart Enum without derived typ
 
 - String keys MUST specify `[KeyMemberEqualityComparer<...>]`
 - Validation: prefer `ValidateFactoryArguments` over `ValidateConstructorArguments`
-- Zero-allocation JSON (NET9+): opt-in via `[ObjectFactory<ReadOnlySpan<char>>(UseForSerialization = SerializationFrameworks.SystemTextJson)]`
+- Zero-allocation JSON: opt-in via `[ObjectFactory<ReadOnlySpan<char>>(UseForSerialization = SerializationFrameworks.SystemTextJson)]`
 
 **Complex Value Objects** (`[ComplexValueObject]`):
 
@@ -145,8 +145,8 @@ Additionally per type:
 
 ### Framework Integration Quick Reference
 
-- **Serialization** (System.Text.Json, MessagePack, Newtonsoft.Json): Reference integration package for auto-generation. NET9+ string-based Smart Enums use zero-allocation span-based JSON by default.
-- **Entity Framework Core**: Version-specific packages (8/9/10/11). Registration levels: `DbContextOptionsBuilder.UseThinktectureValueConverters()` (recommended), `ModelBuilder.AddThinktectureValueConverters()`, `EntityTypeBuilder.AddThinktectureValueConverters()`, `PropertyBuilder.HasThinktectureValueConverter()`.
+- **Serialization** (System.Text.Json, MessagePack, Newtonsoft.Json): Reference integration package for auto-generation. String-based Smart Enums use zero-allocation span-based JSON by default.
+- **Entity Framework Core**: Version-specific packages (9/10/11). Registration levels: `DbContextOptionsBuilder.UseThinktectureValueConverters()` (recommended), `ModelBuilder.AddThinktectureValueConverters()`, `EntityTypeBuilder.AddThinktectureValueConverters()`, `PropertyBuilder.HasThinktectureValueConverter()`.
 - **ASP.NET Core**: Model binding via auto-generated `IParsable<T>`. Custom parsing via `[ObjectFactory<string>]`.
 - **Swashbuckle/OpenAPI**: Schema and operation filters for proper documentation.
 
@@ -186,7 +186,6 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 | Pattern                                                                                                                                                    | Where to Look                                                                                                                            |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | State equality staleness -- `Equals`/`GetHashCode` not updated after adding new field                                                                      | State object classes                                                                                                                     |
-| Missing `#if` block -- NET9+ feature generated without conditional compilation                                                                             | Code generators                                                                                                                          |
 | Attribute property not extracted -- new property added but not read                                                                                        | `AttributeDataExtensions`, settings classes                                                                                              |
 | Nullable warning in generated code -- a new emission site passes a value that can be `null` to a non-nullable target, or names an annotated type where the annotation is not allowed | `AdHocUnionCodeGenerator`; the build of `Tests.Shared` fails, because the project treats nullable warnings as errors |
 | Object factory priority -- factory overrides key-based metadata unexpectedly                                                                               | `MetadataLookup.FindMetadataForConversion`                                                                                               |
@@ -200,11 +199,11 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 - **`src/Thinktecture.Runtime.Extensions.Analyzers`** -- Roslyn diagnostic analyzers and code fix provider
 - **`src/Thinktecture.Runtime.Extensions.Refactorings`** -- Roslyn code refactorings (IDE light-bulb actions)
 - **`src/Thinktecture.Runtime.Extensions.Roslyn.Sources`** -- Shared Roslyn source files compiled into SourceGenerator, Analyzers, and Refactorings (via `<Compile Include>`, not a project reference)
-- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10/11`, `.AspNetCore`, `.Swashbuckle`
-- **`src/Thinktecture.Runtime.Extensions.EntityFrameworkCore.Sources`** -- Shared sources of all `EntityFrameworkCore` packages (via `<Compile Include>`, not a project reference). A difference between EF Core versions is a feature constant that the csproj defines: `USE_FIND_COMPLEX_PROPERTY_FIX` (all supported versions), `USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION` (all versions before EF Core 11) and `USE_ENTITY_FRAMEWORK_MEMBER_INFO_EXTENSIONS` (EF Core 11 and later). Before EF Core 11 the element type of a primitive collection is set after the property is added. Since EF Core 11 the property has the element type when it is added. In `ThinktectureConventionsPlugin.ProcessProperty` the conversion of the property type wins over the element type, because a type with an object factory can be a collection itself. A property that the user configured explicitly as a primitive collection stays a primitive collection. `PropertyInfoExtensions.IsCandidateProperty` calls the internal EF Core method `IsCandidateProperty(MemberInfo, bool needsWrite, bool publicOnly)` by reflection, so that the library adds exactly the properties that the loaded EF Core version discovers by convention. This is the only EF Core API that the sources call by reflection. EF Core 8 to 10 declare the method in `System.Reflection.PropertyInfoExtensions`, EF Core 11 declares it in `System.Reflection.EntityFrameworkMemberInfoExtensions`; both type names exist in all four versions, so only the lookup of the method shows which type declares it. The EF11 csproj defines `USE_ENTITY_FRAMEWORK_MEMBER_INFO_EXTENSIONS`, which selects `System.Reflection.EntityFrameworkMemberInfoExtensions`; without the constant the lookup uses `System.Reflection.PropertyInfoExtensions`. When the method is missing, the first call throws an `InvalidOperationException` that names the expected type and method and the version of the loaded EF Core assembly; do not replace the call by a local copy of the rule. The guard tests `UseThinktectureValueConverters_PropertyDiscovery` and `InternalEntityFrameworkCoreApiTests` run in every `EntityFrameworkCore*.Tests` project. Each `EntityFrameworkCore` csproj references `Microsoft.EntityFrameworkCore` and `Microsoft.EntityFrameworkCore.Relational` with a `VersionOverride` range `[<lower bound>, <next major>.0.0-a)`, so that the package accepts one EF Core major version only. `-a` also excludes the preview and release candidate versions of the next major version, and each of these projects suppresses the pack warning NU5104 for it. `Directory.Packages.props` has no entry for these two packages; its EF Core entries are the provider versions of the tests and samples.
+- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore9/10/11`, `.AspNetCore`, `.Swashbuckle`
+- **`src/Thinktecture.Runtime.Extensions.EntityFrameworkCore.Sources`** -- Shared sources of all `EntityFrameworkCore` packages (via `<Compile Include>`, not a project reference). A difference between EF Core versions is a feature constant that the csproj defines: `USE_FIND_COMPLEX_PROPERTY_FIX` (all supported versions), `USE_PROPERTY_ELEMENT_TYPE_CHANGED_CONVENTION` (all versions before EF Core 11) and `USE_ENTITY_FRAMEWORK_MEMBER_INFO_EXTENSIONS` (EF Core 11 and later). Before EF Core 11 the element type of a primitive collection is set after the property is added. Since EF Core 11 the property has the element type when it is added. In `ThinktectureConventionsPlugin.ProcessProperty` the conversion of the property type wins over the element type, because a type with an object factory can be a collection itself. A property that the user configured explicitly as a primitive collection stays a primitive collection. `PropertyInfoExtensions.IsCandidateProperty` calls the internal EF Core method `IsCandidateProperty(MemberInfo, bool needsWrite, bool publicOnly)` by reflection, so that the library adds exactly the properties that the loaded EF Core version discovers by convention. This is the only EF Core API that the sources call by reflection. EF Core 9 and 10 declare the method in `System.Reflection.PropertyInfoExtensions`, EF Core 11 declares it in `System.Reflection.EntityFrameworkMemberInfoExtensions`; both type names exist in all three versions, so only the lookup of the method shows which type declares it. The EF11 csproj defines `USE_ENTITY_FRAMEWORK_MEMBER_INFO_EXTENSIONS`, which selects `System.Reflection.EntityFrameworkMemberInfoExtensions`; without the constant the lookup uses `System.Reflection.PropertyInfoExtensions`. When the method is missing, the first call throws an `InvalidOperationException` that names the expected type and method and the version of the loaded EF Core assembly; do not replace the call by a local copy of the rule. The guard tests `UseThinktectureValueConverters_PropertyDiscovery` and `InternalEntityFrameworkCoreApiTests` run in every `EntityFrameworkCore*.Tests` project. Each `EntityFrameworkCore` csproj references `Microsoft.EntityFrameworkCore` and `Microsoft.EntityFrameworkCore.Relational` with a `VersionOverride` range `[<lower bound>, <next major>.0.0-a)`, so that the package accepts one EF Core major version only. `-a` also excludes the preview and release candidate versions of the next major version, and each of these projects suppresses the pack warning NU5104 for it. `Directory.Packages.props` has no entry for these two packages; its EF Core entries are the provider versions of the tests and samples.
 - **`test/Thinktecture.Runtime.Extensions.Tests.Shared`** -- Shared test types (Smart Enums, Value Objects, Unions) and string utilities, referenced by all test projects
 - **`test/Thinktecture.Runtime.Extensions.RoslynTests.Shared`** -- Shared Roslyn test infrastructure (nullable warning handling, `CSharp15Polyfills` source for tests that use `union` or `closed`), referenced by SourceGenerator.Tests, Analyzers.Tests, and Refactorings.Tests
-- **`test/Thinktecture.Runtime.Extensions.CSharp15.Tests`** -- Runtime tests that need C# 15 (`union`, `closed`). `LangVersion` 15, targets net8.0 to net11.0, internal polyfills of the compiler support types below net11.0.
+- **`test/Thinktecture.Runtime.Extensions.CSharp15.Tests`** -- Runtime tests that need C# 15 (`union`, `closed`). `LangVersion` 15, targets net9.0, net10.0 and net11.0, internal polyfills of the compiler support types on net9.0 and net10.0.
 - **`agent-skills/`** -- Git submodule of https://github.com/PawelGerr/agent-skills. The AI agent skill of this library lives in `agent-skills/skills/thinktecture-runtime-extensions/` (`SKILL.md` plus `references/*.md`). Other folders under `agent-skills/skills/` belong to other libraries and must never be edited from this repository.
 - **`skills/`** -- Holds only the redirect stub `skills/thinktecture-runtime-extensions/SKILL.md` for users who installed the skill from this repository. Do not edit it as the skill. The stub is removed after one or two releases.
 
@@ -214,6 +213,7 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 - `Directory.Build.props` -- Global MSBuild properties (version, framework targets)
   - **Version bump** (`VersionPrefix`): the source generator writes its assembly version into every generated file (`[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "X.Y.Z.0")]`). In the same commit, replace the old `"X.Y.Z.0"` with the new one in all `*.verified.txt` files under `test/` (about 2,000 files); otherwise all snapshot tests fail.
 - `Directory.Packages.props` -- Centralized NuGet package version management (central versions here; a project that needs another version states it with `VersionOverride`, and the `EntityFrameworkCore` projects state their EF Core version ranges this way; `test/Directory.Packages.props` imports it and overrides only the Roslyn version of the test projects)
+- `src/Thinktecture.Runtime.Extensions/Thinktecture.Runtime.Extensions.csproj` -- packs `Thinktecture.Runtime.Extensions.props` into `build/$(TargetFramework)/` and `buildTransitive/$(TargetFramework)/`. The target framework folder makes NuGet reject a project with an older target framework (NU1202). A file directly under `build/` would make the package compatible with every framework; such a project would restore and then fail with CS0246. `$(TargetFramework)` has a value only while the project has the singular `TargetFramework` property. With `TargetFrameworks` the path is wrong and pack fails with NU5129, which this project treats as an error. A second target framework needs one entry per framework.
 - `global.json` -- .NET SDK version specification
 - `.editorconfig` -- Code style configuration (especially `src/.editorconfig`)
 - `.github/workflows/ci.ps1` -- Sets the version suffix of a CI build and of a prerelease tag. It appends `VersionSuffix` to the `PropertyGroup` of every csproj under `src`, therefore every csproj under `src` must have exactly one `PropertyGroup`. With a second `PropertyGroup` the script reports no error and writes the suffix only into the last `PropertyGroup`; when that group has a condition, the build can lose the suffix.
@@ -230,7 +230,7 @@ The following documentation files in `docs/` are read by both humans and AI agen
 - `Serilog.md` -- Serilog destructuring policy for structured logging
 - `Source-Generator-Configuration.md` -- Source generator configuration options
 - `AI-Coding-Assistants.md` -- The agent skill (`npx skills` CLI and Claude Code plugin from the `agent-skills` submodule) and Context7 (MCP) support for AI coding assistants
-- `Migrations.md`, `Migration-from-v6-to-v7.md`, `Migration-from-v7-to-v8.md`, `Migration-from-v8-to-v9.md`, `Migration-from-v9-to-v10.md` -- Migration guides
+- `Migrations.md`, `Migration-from-v6-to-v7.md`, `Migration-from-v7-to-v8.md`, `Migration-from-v8-to-v9.md`, `Migration-from-v9-to-v10.md`, `Migration-from-v10-to-v11.md` -- Migration guides
 - `Home.md`, `_Sidebar.md` -- Wiki navigation
 - `Empty-....md`, `SingleItem.md`, `ToReadOnlyCollection.md`, `TrimOrNullify.md` -- Utility/helper documentation
 - `articles/` -- In-depth articles on Smart Enums, Value Objects, and Discriminated Unions
@@ -242,7 +242,7 @@ The following documentation files in `docs/` are read by both humans and AI agen
 
 **The AI skill mirrors the docs.** Whenever you change anything under `docs/`, you MUST apply the corresponding update to `agent-skills/skills/thinktecture-runtime-extensions/` (the matching `references/*.md` page, and `SKILL.md` if the package list or routing table is affected). Docs and skill must never drift. The skill lives in the git submodule `agent-skills/`: change the files in the submodule, commit in `agent-skills`, then commit the updated submodule pointer in this repository. Push `agent-skills` before this repository; the local git config `push.recurseSubmodules on-demand` does this automatically. Never edit folders of other libraries under `agent-skills/skills/`.
 
-**Legacy documentation is frozen.** The `docs/version-7/`, `docs/version-8/` directories and `docs/Version-7.x.x.md`, `docs/Version-8.x.x.md` files are archived and must NEVER be read, updated, or modified. Ignore them completely -- they do not exist for the purposes of any task.
+**Legacy documentation is frozen.** The `docs/version-7/`, `docs/version-8/`, `docs/version-10/` directories and `docs/Version-7.x.x.md`, `docs/Version-8.x.x.md`, `docs/Version-10.x.x.md` files are archived and must NEVER be read, updated, or modified. Ignore them completely -- they do not exist for the purposes of any task.
 
 ---
 
@@ -270,7 +270,7 @@ Before declaring any implementation task done, verify:
 - Affected tests pass: `dotnet test --filter "FullyQualifiedName~RelevantTest"`
 - For source generator changes: state object `Equals`/`GetHashCode` includes all new fields
 - No unintended files were modified (check `git diff --stat`)
-- Generated code follows the Code Style Policy (fully qualified names, `#if` guards, no `using` directives)
+- Generated code follows the Code Style Policy (fully qualified names, no conditional compilation, no `using` directives)
 - Check for inconsistent naming and unhandled edge cases that the compiler won't catch
 - Final gut-check: "Would a staff engineer approve this?" — if anything feels over-engineered,
   unnecessarily clever, or under-justified, simplify before presenting.
@@ -340,7 +340,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Use `unchecked` blocks in `GetHashCode` implementations with the `(hashCode * 397) ^ ...` pattern
 - Code generators use `StringBuilder` for output construction
 - Use Fully Qualified Names: Use `global::` prefix for type references (e.g., `global::System.ArgumentException`) -- do not generate using directives. Exception: C# language keywords (`string`, `int`, `bool`, etc.) are used as-is
-- Use `#if NET9_0_OR_GREATER` conditional compilation in generated code for NET9+-only features
+- Generated code assumes net9.0, the minimum target framework of the runtime library, and contains no conditional compilation. It compiles as C# 13, the default language version of net9.0. Syntax of a newer language version is emitted only when the generator finds that the compilation supports it. A feature that needs a newer framework needs a design decision first (guard in the emitted code plus a matching target of the runtime library).
 - Generated files use file-scoped namespaces
 - Use constants from `Thinktecture.CodeAnalysis.Constants` for well-known names (method names, type names, etc.) -- do not use hardcoded strings or local constants for values already defined there
 
@@ -366,18 +366,17 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Use Verify.XunitV3 for snapshot testing generated code
 - Test naming: `Should_[ExpectedBehavior]_when_[Condition]`
 
-**Multi-Target Framework**:
+**Target Frameworks**:
 
-- Core library targets net8.0 as base; integration packages are multi-targeted (net8.0, net9.0, net10.0)
-- Each `EntityFrameworkCore` package targets one framework: `EntityFrameworkCore8` and `EntityFrameworkCore9` net8.0, `EntityFrameworkCore10` net10.0, `EntityFrameworkCore11` net11.0
-- Use `#if NET9_0_OR_GREATER` for span-based features, `allows ref struct`, `ISpanParsable<T>`
-- Always test on all target frameworks
+- Runtime packages target net9.0, including `EntityFrameworkCore9`; `EntityFrameworkCore10` targets net10.0 and `EntityFrameworkCore11` targets net11.0; the source generator, the analyzers and the refactorings target netstandard2.0
+- Test projects run on net9.0 and net10.0; `CSharp15.Tests` runs on net9.0, net10.0 and net11.0; `EntityFrameworkCore9.Tests` runs on net9.0; `EntityFrameworkCore10.Tests` runs on net10.0; `EntityFrameworkCore11.Tests` runs on net11.0
+- Run the affected test projects on each of their target frameworks
 
 **Generated Code Patterns** (rules for what source generators emit):
 
 - Generated arithmetic operators: implement both checked and unchecked versions
 - Thread `IFormatProvider` through all generated parsing/formatting methods
-- Use `StaticAbstractInvoker.ParseValue<TKey>` for zero-allocation span-based parsing on NET9+
+- Use `StaticAbstractInvoker.ParseValue<TKey>` for zero-allocation span-based parsing
 - A null check in generated code follows the same rule with `global::System.Object.ReferenceEquals(x, null)`. A template whose operand type is known only at generation time uses `AppendNullCheckPrefix` / `AppendNullCheckSuffix` with `IsReferenceType` and `IsNullableStruct` of the operand's state. The helpers write `global::System.Object.ReferenceEquals(x, null)` for a reference type, `!x.HasValue` or `x.HasValue` for a `Nullable<T>`, and `x is null` or `x is not null` for any other operand.
 - Exception to the null check rule for a type parameter: the `HasValue` of an ad-hoc union with `[System.Runtime.CompilerServices.Union]` (`AdHocUnionCodeGenerator.GenerateHasValue`) tests a type parameter member with `global::System.Object.ReferenceEquals` and not with a pattern: in the arm of a stateful member and in the `default(T)` arm of a stateless member. The arm of a stateful member has one text for a reference type member and for a type parameter member, and the boxed value is `null` only when the value is `null`, so the result equals the pattern. A value type argument of the type parameter is boxed in these arms. Do not replace these two texts by `AppendNullCheckPrefix` / `AppendNullCheckSuffix`.
 - Generated ad-hoc union code has no nullable warning. A value that can be `null` gets an annotated type and no suppression: a stateless type parameter member is `T?` (see "Setting Interdependencies"), and the cached boxed default of a stateless `Nullable<T>` member is declared nullable. For the remaining cases the generator adds the null suppression `!` only where it knows that the value is not `null` or that the value is never read: the arm of a stateful member in `Value` that reads the untyped shared field, the assignment of the null-annotated parameter of the indexed constructor to a typed single backing field of a reference type, and the initializer `= null!` of such a field when a stateless member assigns nothing to it (`HasNonNullableTypedSharedField`). `AppendTypeFullyQualifiedWithoutNullAnnotation` removes the `?` of an annotated type parameter as well, so that `typeof` has one text for every annotated member (`typeof(T)`); `typeof(T?)` would be legal as well.

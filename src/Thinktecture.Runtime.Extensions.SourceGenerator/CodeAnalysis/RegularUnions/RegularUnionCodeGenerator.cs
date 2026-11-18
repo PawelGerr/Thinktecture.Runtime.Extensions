@@ -349,9 +349,7 @@ namespace ").Append(_state.Namespace).Append(@";
       if (withState)
       {
          _sb.Append(@"
-#if NET9_0_OR_GREATER
-		where TState : allows ref struct
-#endif");
+		where TState : allows ref struct");
       }
 
       _sb.Append(@"
@@ -507,7 +505,6 @@ namespace ").Append(_state.Namespace).Append(@";
       }
 
       _sb.Append(@")
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct");
 
       if (withState)
@@ -517,7 +514,6 @@ namespace ").Append(_state.Namespace).Append(@";
       }
 
       _sb.Append(@"
-#endif
    {");
 
       GenerateIndexBasedFuncSwitchBody(withState, isPartially, typeMembers);
@@ -646,9 +642,7 @@ namespace ").Append(_state.Namespace).Append(@";
       }
 
       _sb.Append(@")
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {");
 
       GenerateIndexBasedMapSwitchBody(isPartially, typeMembers);

@@ -75,9 +75,7 @@ abstract partial class ApiResponse :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Failure.Unauthorized> @failureUnauthorized,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Failure.NotFound> @failureNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.ApiResponse.Success> @success)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -109,9 +107,7 @@ abstract partial class ApiResponse :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure.Unauthorized, TResult> @failureUnauthorized,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @failureNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Success, TResult> @success)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -142,10 +138,8 @@ abstract partial class ApiResponse :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Failure.Unauthorized, TResult> @failureUnauthorized,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @failureNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.ApiResponse.Success, TResult> @success)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -174,9 +168,7 @@ abstract partial class ApiResponse :
       TResult @failureUnauthorized,
       TResult @failureNotFound,
       TResult @success)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

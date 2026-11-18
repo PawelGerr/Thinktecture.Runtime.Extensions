@@ -35,7 +35,7 @@ Before starting any implementation, read the relevant docs (paths relative to `.
 
 - Use `global::` prefix for all type references (e.g., `global::System.ArgumentException`) -- no `using` directives
 - Exception: C# keywords (`string`, `int`, `bool`) used as-is
-- Use `#if NET9_0_OR_GREATER` for NET9+-only features
+- Generated code assumes net9.0 and contains no conditional compilation for target frameworks
 - File-scoped namespaces
 - `StringBuilder` for output construction
 
@@ -50,7 +50,7 @@ Verify all items before writing code generator output:
 3. **Generate Readable Code**: Include comments and proper formatting in generated output
 4. **Handle Nullability**: Emit nullable annotations (`?`) where appropriate
 5. **XML Documentation**: Generate XML docs for public members
-6. **Conditional Compilation**: Use `#if NET9_0_OR_GREATER` for version-specific code
+6. **No conditional compilation**: Generated code assumes net9.0
 7. **Attribute Lists**: Combine multiple attributes when possible
 8. **Fully Qualified Names**: Use `global::` prefix for type references to avoid namespace conflicts -- do NOT generate `using` directives. Exception: C# language keywords (`string`, `int`, `bool`, etc.) are used as-is
 9. **File-Scoped Namespaces**: Use file-scoped namespaces for generated code (C# 10+)
@@ -109,5 +109,5 @@ using System;  // DO NOT generate this
 - Nullable reference types are handled properly throughout
 - Code compiles (mentally verify syntax and types)
 - Patterns are consistent with existing codebase (check neighboring files when uncertain)
-- Multi-target framework support is maintained where needed (`#if` directives)
+- No conditional compilation for target frameworks in generated code
 - Integration points match the plan and existing code expectations

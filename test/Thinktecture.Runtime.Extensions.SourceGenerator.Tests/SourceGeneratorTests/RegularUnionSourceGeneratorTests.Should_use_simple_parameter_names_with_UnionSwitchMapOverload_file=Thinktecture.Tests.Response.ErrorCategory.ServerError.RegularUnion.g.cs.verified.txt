@@ -64,9 +64,7 @@ partial class ServerError :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ServerError.InternalError> @internalError,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ServerError.ServiceUnavailable> @serviceUnavailable)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -93,9 +91,7 @@ partial class ServerError :
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ServerError.InternalError, TResult> @internalError,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ServerError.ServiceUnavailable, TResult> @serviceUnavailable)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -122,10 +118,8 @@ partial class ServerError :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ServerError.InternalError, TResult> @internalError,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ServerError.ServiceUnavailable, TResult> @serviceUnavailable)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -150,9 +144,7 @@ partial class ServerError :
    public TResult Map<TResult>(
       TResult @internalError,
       TResult @serviceUnavailable)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

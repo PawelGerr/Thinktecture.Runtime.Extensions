@@ -90,9 +90,7 @@ abstract partial class DeepNested :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.DeepNested.Level1.Level2> @level2,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.DeepNested.Level1> @level1,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.DeepNested.TopLevel> @topLevel)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -134,9 +132,7 @@ abstract partial class DeepNested :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.DeepNested.Level1.Level2, TResult> @level2,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.DeepNested.Level1, TResult> @level1,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.DeepNested.TopLevel, TResult> @topLevel)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -175,10 +171,8 @@ abstract partial class DeepNested :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.DeepNested.Level1.Level2, TResult> @level2,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.DeepNested.Level1, TResult> @level1,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.DeepNested.TopLevel, TResult> @topLevel)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -215,9 +209,7 @@ abstract partial class DeepNested :
       TResult @level2,
       TResult @level1,
       TResult @topLevel)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

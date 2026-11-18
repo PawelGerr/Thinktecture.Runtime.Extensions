@@ -139,9 +139,7 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::System.Collections.Generic.List<T>> @listOfT,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, T[]> @tArray)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -168,9 +166,7 @@ namespace Thinktecture.Tests
       public TResult Switch<TResult>(
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::System.Collections.Generic.List<T>, TResult> @listOfT,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<T[], TResult> @tArray)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -197,10 +193,8 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::System.Collections.Generic.List<T>, TResult> @listOfT,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, T[], TResult> @tArray)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {
@@ -224,9 +218,7 @@ namespace Thinktecture.Tests
       public TResult Map<TResult>(
          TResult @listOfT,
          TResult @tArray)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {

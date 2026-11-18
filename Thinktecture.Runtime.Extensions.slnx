@@ -53,7 +53,6 @@
     <Folder Name="/src/">
         <Project Path="src/Thinktecture.Runtime.Extensions.Analyzers/Thinktecture.Runtime.Extensions.Analyzers.csproj" />
         <Project Path="src/Thinktecture.Runtime.Extensions.AspNetCore/Thinktecture.Runtime.Extensions.AspNetCore.csproj" />
-        <Project Path="src/Thinktecture.Runtime.Extensions.EntityFrameworkCore8/Thinktecture.Runtime.Extensions.EntityFrameworkCore8.csproj" />
         <Project Path="src/Thinktecture.Runtime.Extensions.EntityFrameworkCore9/Thinktecture.Runtime.Extensions.EntityFrameworkCore9.csproj" />
         <Project Path="src/Thinktecture.Runtime.Extensions.EntityFrameworkCore10/Thinktecture.Runtime.Extensions.EntityFrameworkCore10.csproj" />
         <Project Path="src/Thinktecture.Runtime.Extensions.EntityFrameworkCore11/Thinktecture.Runtime.Extensions.EntityFrameworkCore11.csproj" />
@@ -72,7 +71,6 @@
         <Project Path="test/Thinktecture.Runtime.Extensions.Analyzers.Tests/Thinktecture.Runtime.Extensions.Analyzers.Tests.csproj" />
         <Project Path="test/Thinktecture.Runtime.Extensions.AspNetCore.Tests/Thinktecture.Runtime.Extensions.AspNetCore.Tests.csproj" />
         <Project Path="test/Thinktecture.Runtime.Extensions.CSharp15.Tests/Thinktecture.Runtime.Extensions.CSharp15.Tests.csproj" />
-        <Project Path="test/Thinktecture.Runtime.Extensions.EntityFrameworkCore8.Tests/Thinktecture.Runtime.Extensions.EntityFrameworkCore8.Tests.csproj" />
         <Project Path="test/Thinktecture.Runtime.Extensions.EntityFrameworkCore9.Tests/Thinktecture.Runtime.Extensions.EntityFrameworkCore9.Tests.csproj" />
         <Project Path="test/Thinktecture.Runtime.Extensions.EntityFrameworkCore10.Tests/Thinktecture.Runtime.Extensions.EntityFrameworkCore10.Tests.csproj" />
         <Project Path="test/Thinktecture.Runtime.Extensions.EntityFrameworkCore11.Tests/Thinktecture.Runtime.Extensions.EntityFrameworkCore11.Tests.csproj" />

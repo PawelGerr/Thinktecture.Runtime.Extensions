@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System;
 
 namespace Thinktecture.Runtime.Tests.TestValueObjects;
@@ -21,4 +20,3 @@ public partial class StringBasedReferenceValueObject_With_StringAndReadOnlyBased
       return _value;
    }
 }
-#endif

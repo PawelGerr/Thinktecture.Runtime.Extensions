@@ -264,9 +264,7 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item2)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -293,9 +291,7 @@ namespace Thinktecture.Tests
       public TResult Switch<TResult>(
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -322,10 +318,8 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -349,9 +343,7 @@ namespace Thinktecture.Tests
       public TResult Map<TResult>(
          TResult @item1,
          TResult @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -387,12 +379,8 @@ namespace Thinktecture.Tests
          AddItem(@Item1, nameof(@Item1));
          AddItem(@Item2, nameof(@Item2));
 
-#if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup);
          return new Lookups(frozenDictionary, list.AsReadOnly());
-#else
-         return new Lookups(lookup, list.AsReadOnly());
-#endif
       }
 
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]

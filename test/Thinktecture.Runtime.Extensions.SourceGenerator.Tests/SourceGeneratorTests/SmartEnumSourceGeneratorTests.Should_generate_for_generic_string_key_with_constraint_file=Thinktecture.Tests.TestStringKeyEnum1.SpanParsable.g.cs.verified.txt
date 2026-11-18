@@ -4,12 +4,9 @@
 namespace Thinktecture.Tests;
 
 partial class TestStringKeyEnum<T>
-#if NET9_0_OR_GREATER
    : global::System.ISpanParsable<global::Thinktecture.Tests.TestStringKeyEnum<T>>
-#endif
 {
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static global::Thinktecture.Tests.TestStringKeyEnum<T> Parse(global::System.ReadOnlySpan<char> s, global::System.IFormatProvider? provider)
@@ -21,9 +18,7 @@ partial class TestStringKeyEnum<T>
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"TestStringKeyEnum\".");
    }
-#endif
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static bool TryParse(
@@ -34,5 +29,4 @@ partial class TestStringKeyEnum<T>
       var validationError = global::Thinktecture.Tests.TestStringKeyEnum<T>.Validate(s, provider, out result!);
       return global::System.Object.ReferenceEquals(validationError, null);
    }
-#endif
 }

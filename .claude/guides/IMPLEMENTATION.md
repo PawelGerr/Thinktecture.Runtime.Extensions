@@ -73,7 +73,7 @@ Code generation is separated into specialized generators for maintainability:
     - `Parse(string, IFormatProvider?)` and `TryParse(string, IFormatProvider?, out T?)`
     - Uses key member parsing or custom object factory
 
-- **`SpanParsableCodeGenerator`**: Generates `ISpanParsable<T>` implementation (NET9+)
+- **`SpanParsableCodeGenerator`**: Generates `ISpanParsable<T>` implementation
     - `Parse(ReadOnlySpan<char>, IFormatProvider?)` and `TryParse(ReadOnlySpan<char>, IFormatProvider?, out T?)`
     - Zero-allocation parsing via `StaticAbstractInvoker.ParseValue<TKey>`
 
@@ -106,7 +106,7 @@ Separate code generator factories for each serialization framework:
 
 **Pattern**: Each factory checks if the corresponding serialization package is referenced, then generates appropriate converter/formatter registration code.
 
-- **`KeyedJsonCodeGenerator`**: Generates JSON converter attributes on the type. On NET9+, when `UseSpanBasedJsonConverter` is true, it emits `#if NET9_0_OR_GREATER` blocks that register `ThinktectureSpanParsableJsonConverterFactory<T, TValidationError>` for zero-allocation deserialization, with a fallback to the regular `ThinktectureJsonConverterFactory<T, TValidationError>` on older target frameworks.
+- **`KeyedJsonCodeGenerator`**: Generates JSON converter attributes on the type. When `UseSpanBasedJsonConverter` is true, it registers `ThinktectureSpanParsableJsonConverterFactory<T, TValidationError>` for zero-allocation deserialization.
 
 ## Type Information System
 
@@ -192,7 +192,7 @@ Switch/Map methods are generated for Smart Enums, Regular Unions, and Ad-hoc Uni
 - **`SwitchMapMethodsGeneration`**: Controls which overloads to generate (`Default`, `DefaultWithPartialOverloads`, `None`)
 - **`SwitchMapStateParameterName`**: Name of the state parameter in state overloads (default: `"state"`)
 
-## StaticAbstractInvoker Pattern (NET9+)
+## StaticAbstractInvoker Pattern
 
 Used for generic parsing with `ISpanParsable<T>`:
 
@@ -213,7 +213,7 @@ internal static class StaticAbstractInvoker
 **Key points**:
 
 - Uses C# 11 static abstract interface members (SAIM)
-- `allows ref struct` constraint (NET9+) supports `ReadOnlySpan<char>`
+- `allows ref struct` constraint supports `ReadOnlySpan<char>`
 - Marked with `AggressiveInlining` for performance
 - Enables zero-allocation parsing for any `ISpanParsable<T>` key type
 
@@ -261,11 +261,11 @@ The `ObjectFactorySourceGenerator` detects the attribute and generates:
 - Serializer integration code (JSON converter attributes, etc.) based on `UseForSerialization`
 - Adds `IConvertible<T>` to the type's interface list (the user's `ToValue` method satisfies the interface contract)
 
-### Zero-Allocation JSON via ObjectFactory (NET9+)
+### Zero-Allocation JSON via ObjectFactory
 
-When `[ObjectFactory<ReadOnlySpan<char>>]` is present with `UseForSerialization = SerializationFrameworks.SystemTextJson`, the source generator sets `UseSpanBasedJsonConverter = true` for the type. This causes the generated JSON converter attribute to use `ThinktectureSpanParsableJsonConverterFactory` on NET9+, enabling zero-allocation deserialization by transcoding UTF-8 JSON bytes directly to `ReadOnlySpan<char>` without allocating a `string`. This is the opt-in mechanism for Value Objects (unlike Smart Enums with string keys, where it is automatic).
+When `[ObjectFactory<ReadOnlySpan<char>>]` is present with `UseForSerialization = SerializationFrameworks.SystemTextJson`, the source generator sets `UseSpanBasedJsonConverter = true` for the type. This causes the generated JSON converter attribute to use `ThinktectureSpanParsableJsonConverterFactory`, enabling zero-allocation deserialization by transcoding UTF-8 JSON bytes directly to `ReadOnlySpan<char>` without allocating a `string`. This is the opt-in mechanism for Value Objects (unlike Smart Enums with string keys, where it is automatic).
 
-## Span-Based Zero-Allocation JSON Deserialization (NET9+)
+## Span-Based Zero-Allocation JSON Deserialization
 
 This feature enables zero-allocation JSON deserialization for string-keyed Smart Enums and Value Objects with `ReadOnlySpan<char>` object factories, by converting UTF-8 JSON bytes directly to `ReadOnlySpan<char>` instead of allocating an intermediate `string`.
 
@@ -273,16 +273,16 @@ This feature enables zero-allocation JSON deserialization for string-keyed Smart
 
 The feature spans three layers:
 
-1. **`Utf8JsonReaderHelper`** (internal, `Thinktecture.Internal` namespace, NET9+ only): The low-level engine that converts UTF-8 JSON bytes to `ReadOnlySpan<char>` without string allocation.
+1. **`Utf8JsonReaderHelper`** (internal, `Thinktecture.Internal` namespace): The low-level engine that converts UTF-8 JSON bytes to `ReadOnlySpan<char>` without string allocation.
     - **Fast path**: When the JSON value is contiguous in the buffer and unescaped, it transcodes the raw UTF-8 bytes directly via `Encoding.UTF8.GetChars(ReadOnlySpan<byte>, Span<char>)`.
     - **Slow path**: When the value is escaped or fragmented across buffer segments, it uses `Utf8JsonReader.CopyString(Span<byte>)` to get unescaped UTF-8 bytes, then transcodes.
     - **Memory strategy**: Uses `stackalloc` for values up to 128 chars; rents from `ArrayPool<char>.Shared` for larger values and returns the buffer after use.
 
-2. **`ThinktectureSpanParsableJsonConverter<T, TValidationError>`** (NET9+ only): A `System.Text.Json` converter that uses `Utf8JsonReaderHelper` to obtain a `ReadOnlySpan<char>` from the JSON reader. For deserialization, it calls `IObjectFactory<T, ReadOnlySpan<char>, TValidationError>.Validate()` to create the instance. For serialization, it calls `IConvertible<ReadOnlySpan<char>>.ToValue()` to get the value back.
+2. **`ThinktectureSpanParsableJsonConverter<T, TValidationError>`**: A `System.Text.Json` converter that uses `Utf8JsonReaderHelper` to obtain a `ReadOnlySpan<char>` from the JSON reader. For deserialization, it calls `IObjectFactory<T, ReadOnlySpan<char>, TValidationError>.Validate()` to create the instance. For serialization, it calls `IConvertible<ReadOnlySpan<char>>.ToValue()` to get the value back.
     - **Type constraints**: `T : IObjectFactory<T, ReadOnlySpan<char>, TValidationError>, IConvertible<ReadOnlySpan<char>>`
     - Paired with `ThinktectureSpanParsableJsonConverterFactory<T, TValidationError>` for registration.
 
-3. **`ThinktectureJsonConverterFactory`** (runtime detection): Updated with a NET9+-only constructor accepting `Func<Type, bool>? skipSpanBasedDeserialization`. At runtime, it inspects metadata via its internal `CanUseSpanParsableConverter()` method to decide whether to return the span-based converter or the regular converter for a given type.
+3. **`ThinktectureJsonConverterFactory`** (runtime detection): Has a constructor accepting `Func<Type, bool>? skipSpanBasedDeserialization`. At runtime, it inspects metadata via its internal `CanUseSpanParsableConverter()` method to decide whether to return the span-based converter or the regular converter for a given type.
 
 ### Runtime Converter Selection (`CanUseSpanParsableConverter`)
 
@@ -339,13 +339,8 @@ The `ObjectFactorySourceGenerator` detects the `ReadOnlySpan<char>` object facto
 
 ```csharp
 // When UseSpanBasedJsonConverter = true
-#if NET9_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(
     global::Thinktecture.Text.Json.Serialization.ThinktectureSpanParsableJsonConverterFactory<MyType, ValidationError>))]
-#else
-[System.Text.Json.Serialization.JsonConverter(typeof(
-    global::Thinktecture.Text.Json.Serialization.ThinktectureJsonConverterFactory<MyType, string, ValidationError>))]
-#endif
 partial class MyType { }
 ```
 
@@ -356,7 +351,7 @@ partial class MyType { }
 - `Constants.DISABLE_SPAN_BASED_JSON_CONVERSION`: String constant for attribute property lookup
 - `AttributeDataExtensions.FindDisableSpanBasedJsonConversion()`: Extension method to extract the setting from attribute data
 
-**`IConvertible<T>` update**: On NET9+, the interface uses `allows ref struct` constraint to support `ReadOnlySpan<char>` as the type parameter.
+**`IConvertible<T>`**: The interface uses the `allows ref struct` constraint to support `ReadOnlySpan<char>` as the type parameter.
 
 ## Runtime Metadata System
 
@@ -583,7 +578,7 @@ public override void Initialize(AnalysisContext context)
 3. **Generate Readable Code**: Include comments and proper formatting
 4. **Handle Nullability**: Emit nullable annotations (`?`) where appropriate
 5. **XML Documentation**: Generate XML docs for public members
-6. **Conditional Compilation**: Use `#if NET9_0_OR_GREATER` for version-specific code
+6. **No conditional compilation**: Generated code assumes net9.0 and contains no `#if` for target frameworks
 7. **Attribute Lists**: Combine multiple attributes when possible
 8. **Fully Qualified Names**: Use `global::` prefix for type references (e.g., `global::System.ArgumentException`) to avoid namespace conflicts -- do not generate `using` directives. Exception: C# language keywords (`string`, `int`, `bool`, etc.) are used as-is without `global::`
 9. **File-Scoped Namespaces**: Use file-scoped namespaces for generated code (C# 10+)

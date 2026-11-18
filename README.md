@@ -92,8 +92,8 @@ public partial record Result<T>
 
 All generated types integrate with the .NET ecosystem out of the box:
 
-- **System.Text.Json** -- zero-allocation span-based serialization on .NET 9+
-- **Entity Framework Core** -- value converters for EF Core 8, 9, 10, and 11 (one package per major version of EF Core)
+- **System.Text.Json** -- zero-allocation span-based serialization
+- **Entity Framework Core** -- value converters for EF Core 9, 10, and 11 (one package per major version of EF Core)
 - **ASP.NET Core** -- model binding and Minimal API parameter binding via `IParsable<T>`
 - **MessagePack** -- binary serialization support
 - **Newtonsoft.Json** -- `JsonConverter` support
@@ -126,7 +126,6 @@ If you installed the skill from `PawelGerr/Thinktecture.Runtime.Extensions`, rei
 | Thinktecture.Runtime.Extensions.Json | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.Json.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.Json/) |
 | Thinktecture.Runtime.Extensions.Newtonsoft.Json | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.Newtonsoft.Json.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.Newtonsoft.Json/) |
 | Thinktecture.Runtime.Extensions.MessagePack | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.MessagePack.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.MessagePack/) |
-| Thinktecture.Runtime.Extensions.EntityFrameworkCore8 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore8.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore8/) |
 | Thinktecture.Runtime.Extensions.EntityFrameworkCore9 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore9.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore9/) |
 | Thinktecture.Runtime.Extensions.EntityFrameworkCore10 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore10.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore10/) |
 | Thinktecture.Runtime.Extensions.EntityFrameworkCore11 | [![NuGet](https://img.shields.io/nuget/v/Thinktecture.Runtime.Extensions.EntityFrameworkCore11.svg?maxAge=60)](https://www.nuget.org/packages/Thinktecture.Runtime.Extensions.EntityFrameworkCore11/) |
@@ -136,8 +135,9 @@ If you installed the skill from `PawelGerr/Thinktecture.Runtime.Extensions`, rei
 
 ## Requirements
 
-- C# 11 (or higher) for generated code
-- SDK 8.0.416 (or higher) for building projects
+- C# 13 (or higher) for generated code
+- .NET 10 SDK (or higher) for building projects
+- Target framework net9.0 (or higher)
 
 ## Documentation
 
@@ -178,5 +178,6 @@ If you installed the skill from `PawelGerr/Thinktecture.Runtime.Extensions`, rei
 
 ## Migrations
 
+- [Migration from v10 to v11](https://github.com/PawelGerr/Thinktecture.Runtime.Extensions/wiki/Migration-from-v10-to-v11)
 - [Migration from v9 to v10](https://github.com/PawelGerr/Thinktecture.Runtime.Extensions/wiki/Migration-from-v9-to-v10)
 - [Migration from v8 to v9](https://github.com/PawelGerr/Thinktecture.Runtime.Extensions/wiki/Migration-from-v8-to-v9)

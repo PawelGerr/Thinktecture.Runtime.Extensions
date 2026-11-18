@@ -19,14 +19,12 @@ public class TryGet
       item.Should().BeNull();
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_return_item_having_ReadOnlySpanOfChar()
    {
       SmartEnum_StringBased.TryGet(SmartEnum_StringBased.Item1.Key.AsSpan(), out var item).Should().BeTrue();
       item.Should().Be(SmartEnum_StringBased.Item1);
    }
-#endif
 
    [Fact]
    public void Should_return_true_if_item_with_provided_key_exists()

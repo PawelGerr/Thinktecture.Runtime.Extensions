@@ -106,10 +106,8 @@ namespace ").Append(_state.Namespace).Append(@"
          if (_state.KeyMember.IsString())
          {
             _sb.Append(@"
-#if NET9_0_OR_GREATER
       global::Thinktecture.IObjectFactory<").AppendTypeFullyQualified(_state).Append(", global::System.ReadOnlySpan<char>, ").AppendTypeFullyQualified(_state.ValidationError).Append(@">,
-      global::Thinktecture.IConvertible<global::System.ReadOnlySpan<char>>,
-#endif");
+      global::Thinktecture.IConvertible<global::System.ReadOnlySpan<char>>,");
          }
       }
 
@@ -552,9 +550,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (withState)
       {
          _sb.Append(@"
-#if NET9_0_OR_GREATER
-		where TState : allows ref struct
-#endif");
+		where TState : allows ref struct");
       }
 
       _sb.Append(@"
@@ -696,7 +692,6 @@ namespace ").Append(_state.Namespace).Append(@"
       }
 
       _sb.Append(@")
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct");
 
       if (withState)
@@ -706,7 +701,6 @@ namespace ").Append(_state.Namespace).Append(@"
       }
 
       _sb.Append(@"
-#endif
       {");
 
       GenerateIndexBasedFuncSwitchBody(withState, isPartially);
@@ -818,9 +812,7 @@ namespace ").Append(_state.Namespace).Append(@"
       }
 
       _sb.Append(@")
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {");
 
       GenerateIndexBasedMapSwitchBody(isPartially);
@@ -921,7 +913,6 @@ namespace ").Append(_state.Namespace).Append(@"
 
       _sb.Append(@"
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets a valid enumeration item for provided <paramref name=""").AppendArgumentName(keyProperty.ArgumentName).Append(@"""/> if a valid item exists.
       /// </summary>
@@ -952,8 +943,7 @@ namespace ").Append(_state.Namespace).Append(@"
       }
 
       _sb.Append(@"
-      }
-#endif");
+      }");
    }
 
    private void GenerateValidate(KeyMemberState keyProperty)
@@ -995,7 +985,6 @@ namespace ").Append(_state.Namespace).Append(@"
 
       _sb.Append(@"
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Validates the provided <paramref name=""").AppendArgumentName(keyProperty.ArgumentName).Append(@"""/> and returns a valid enumeration item if found.
       /// </summary>
@@ -1014,8 +1003,7 @@ namespace ").Append(_state.Namespace).Append(@"
          {
             return global::Thinktecture.Internal.ValidationErrorCreator.CreateValidationError<").AppendTypeFullyQualified(_state.ValidationError).Append(@">($""There is no item of type '").AppendTypeMinimallyQualified(_state).Append("' with the identifier '{").AppendEscaped(keyProperty.ArgumentName).Append(@"}'."");
          }
-      }
-#endif");
+      }");
    }
 
    private void GenerateConversionToKeyType(KeyMemberState keyProperty)
@@ -1147,7 +1135,6 @@ namespace ").Append(_state.Namespace).Append(@"
 
       _sb.Append(@"
 
-#if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup");
 
       if (!ReferenceEquals(_state.Settings.KeyMemberEqualityComparerAccessor, null))
@@ -1164,17 +1151,13 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyMember.IsString())
       {
          _sb.Append(@"
-#if NET9_0_OR_GREATER
          return new Lookups(frozenDictionary, ");
 
          _sb.Append(_keyComparerIsKnownToSupportAlternateLookup
                        ? "frozenDictionary.GetAlternateLookup<global::System.ReadOnlySpan<char>>()"
                        : "frozenDictionary.TryGetAlternateLookup<global::System.ReadOnlySpan<char>>(out var alternateLookup) ? alternateLookup : null");
 
-         _sb.Append(@", list.AsReadOnly());
-#else
-         return new Lookups(frozenDictionary, list.AsReadOnly());
-#endif");
+         _sb.Append(@", list.AsReadOnly());");
       }
       else
       {
@@ -1183,9 +1166,6 @@ namespace ").Append(_state.Namespace).Append(@"
       }
 
       _sb.Append(@"
-#else
-         return new Lookups(lookup, list.AsReadOnly());
-#endif
       }
 
       ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
@@ -1196,14 +1176,12 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyMember.IsString())
       {
          _sb.Append(@"
-#if NET9_0_OR_GREATER
          global::System.Collections.Frozen.FrozenDictionary<string, ").AppendTypeFullyQualified(_state).Append(">.AlternateLookup<global::System.ReadOnlySpan<char>>");
 
          if (!_keyComparerIsKnownToSupportAlternateLookup)
             _sb.Append("?");
 
-         _sb.Append(@" AlternateLookup,
-#endif");
+         _sb.Append(@" AlternateLookup,");
       }
 
       _sb.Append(@"
@@ -1271,7 +1249,6 @@ namespace ").Append(_state.Namespace).Append(@"
    {
       _sb.Append(@"
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets the identifier of the item.
       /// </summary>
@@ -1281,8 +1258,7 @@ namespace ").Append(_state.Namespace).Append(@"
       global::System.ReadOnlySpan<char> global::Thinktecture.IConvertible<global::System.ReadOnlySpan<char>>.ToValue()
       {
          return this.").AppendIdentifier(keyProperty.Name).Append(@";
-      }
-#endif");
+      }");
    }
 
    private void GenerateGet(KeyMemberState keyProperty)
@@ -1333,7 +1309,6 @@ namespace ").Append(_state.Namespace).Append(@"
 
       _sb.Append(@"
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets an enumeration item for provided <paramref name=""").AppendArgumentName(keyProperty.ArgumentName).Append(@"""/>.
       /// </summary>
@@ -1361,8 +1336,7 @@ namespace ").Append(_state.Namespace).Append(@"
          }
 
          return ").Append(itemArgName).Append(@";
-      }
-#endif");
+      }");
    }
 
    private void GenerateConstructors()

@@ -17,7 +17,7 @@ Quickly categorize the bug to focus your investigation:
 Generated code is incorrect, missing, or does not compile.
 
 - **Symptoms**: Build errors in generated files, unexpected output in `*.verified.txt` snapshots, missing members or interfaces on generated types.
-- **Root cause area**: State objects, code generators, code generator factories, conditional compilation.
+- **Root cause area**: State objects, code generators, code generator factories.
 
 #### Analyzer Bug
 
@@ -63,7 +63,7 @@ Determine if the bug is specific to certain configurations:
 - **keyed vs keyless** (e.g., `[SmartEnum<int>]` vs `[SmartEnum]`)
 - **generic vs non-generic** type parameters
 - **key type** (string, int, Guid, custom)
-- **target framework** (net8.0 vs net9.0 vs net10.0)
+- **target framework** (net9.0, net10.0 or net11.0)
 - **sealed vs non-sealed**
 - **nested vs top-level** type
 
@@ -121,7 +121,6 @@ Attribute on type
 
 - Missing condition in state extraction (attribute property not read).
 - Incorrect type check (e.g., checking `IsReferenceType` when it should check `IsSealed`).
-- Wrong conditional compilation (`#if NET9_0_OR_GREATER` missing or misplaced).
 - State object equality not updated, causing incremental generation cache staleness.
 - Code generator factory not selecting the right specialized generator.
 
@@ -175,8 +174,7 @@ Add a test in the `Thinktecture.Runtime.Extensions.Tests` project using the repr
 
 **Framework-version-specific bugs:**
 
-- Run tests targeting `net8.0`, `net9.0`, and `net10.0` separately.
-- Check for `#if` directive issues in generated code that cause different behavior per framework.
+- Run the tests of the affected project on each of its target frameworks.
 
 #### Integration Bugs
 
@@ -277,7 +275,6 @@ These are recurring bug patterns to watch for:
 | Pattern                            | Description                                                                    | Where to Look                                 |
 |------------------------------------|--------------------------------------------------------------------------------|-----------------------------------------------|
 | State equality staleness           | State object `Equals`/`GetHashCode` not updated after adding new field         | State object classes                          |
-| Missing `#if` block                | NET9+ feature generated without conditional compilation                        | Code generators                               |
 | Nullable annotation mismatch       | Generated code has wrong nullability annotation                                | Code generators, type information             |
 | Object factory priority            | Object factory overrides key-based metadata unexpectedly                       | `MetadataLookup.FindMetadataForConversion`    |
 | Generic type parameter errors      | Generated code does not handle generic type parameters correctly               | State objects, code generators                |
@@ -322,7 +319,7 @@ Checklists for reviewing code changes to this library's source generators, analy
 
 - [ ] Generated code uses fully qualified type names (e.g., `global::System.ArgumentException`) to avoid namespace conflicts -- do not generate using directives. Exception: C# language keywords (string, int, bool, etc.) are used as-is without `global::`
 - [ ] File-scoped namespaces used in generated code
-- [ ] `#if NET9_0_OR_GREATER` conditional compilation for NET9+-only features (span-based APIs, `allows ref struct`)
+- [ ] No conditional compilation for target frameworks in generated code (generated code assumes net9.0)
 - [ ] Generated XML documentation present for public members
 - [ ] `StringBuilder` used for output construction
 - [ ] No duplicate members generated across different code generators for the same type
@@ -372,14 +369,12 @@ Checklists for reviewing code changes to this library's source generators, analy
 - [ ] Round-trip tests: serialize then deserialize, verify equality
 - [ ] Null handling correct for nullable types
 - [ ] `ValidationErrorType` checked for validation failures during deserialization
-- [ ] Version-specific EF Core packages (8/9/10/11) updated consistently
+- [ ] Version-specific EF Core packages (9/10/11) updated consistently
 
-#### Span-Based JSON (NET9+)
+#### Span-Based JSON
 
-- [ ] `#if NET9_0_OR_GREATER` blocks present for span-based converter registration
 - [ ] `DisableSpanBasedJsonConversion` setting respected when `true`
 - [ ] `ThinktectureSpanParsableJsonConverterFactory` used for span-capable types
-- [ ] Fallback to regular `ThinktectureJsonConverterFactory` on older frameworks
 
 ### Test Changes
 
@@ -390,7 +385,7 @@ Checklists for reviewing code changes to this library's source generators, analy
 - [ ] Edge cases tested (null, empty, min/max values, invalid input)
 - [ ] Verify.XunitV3 used for snapshot testing generated code
 - [ ] Real attributes used in tests (not fake/mock attributes)
-- [ ] Multi-framework coverage (tests run on net8.0, net9.0, net10.0)
+- [ ] Tests run on each target framework of the test project
 
 #### Compilation Test Types (`Tests.Shared`)
 
@@ -409,7 +404,7 @@ When reviewing new types in `Tests.Shared`, verify they follow the consumer-faci
 1. **Identify change category**: Source generator, analyzer, runtime library, integration package, or tests
 2. **Apply the relevant checklist** from the sections above
 3. **For generator changes**: Verify state object equality is complete (this is the most common source of bugs)
-4. **Run tests locally**: `dotnet test` across all target frameworks
+4. **Run tests locally**: `dotnet test` for the affected test projects
 5. **Inspect generated output**: Check `obj/` directory for generated files if generator code changed
 6. **Check backward compatibility**: Existing generated code must not break
 7. **Verify documentation**: XML docs for new public API surface

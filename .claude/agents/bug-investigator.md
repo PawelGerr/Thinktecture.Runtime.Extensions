@@ -51,7 +51,7 @@ You are an expert debugger specializing in Roslyn source generators, incremental
 **Source Generator Bug** -- Generated code is incorrect, missing, or does not compile.
 
 - **Symptoms**: Build errors in generated files, unexpected output in `*.verified.txt` snapshots, missing members or interfaces on generated types.
-- **Root cause area**: State objects, code generators, code generator factories, conditional compilation.
+- **Root cause area**: State objects, code generators, code generator factories.
 
 **Analyzer Bug** -- False positives, false negatives, or wrong diagnostic messages.
 

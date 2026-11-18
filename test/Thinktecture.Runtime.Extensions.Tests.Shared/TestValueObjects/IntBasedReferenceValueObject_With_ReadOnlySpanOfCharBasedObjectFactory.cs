@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System;
 
 namespace Thinktecture.Runtime.Tests.TestValueObjects;
@@ -13,5 +12,3 @@ public partial class IntBasedReferenceValueObject_With_ReadOnlySpanOfCharBasedOb
       return Validate(Int32.Parse(value), provider, out item);
    }
 }
-
-#endif

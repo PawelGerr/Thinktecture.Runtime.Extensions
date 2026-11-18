@@ -202,7 +202,6 @@ public class Switch
          calledActionOn.Should().Be(SmartEnum_StringBased.Item1);
       }
 
-#if NET9_0_OR_GREATER
       [Fact]
       public void Should_pass_state_having_ref_struct()
       {
@@ -226,7 +225,6 @@ public class Switch
 
          calledActionOn.Should().Be(SmartEnum_StringBased.Item1);
       }
-#endif
 
       [Fact]
       public void Should_pass_state_with_keyless_enum()
@@ -263,7 +261,6 @@ public class Switch
                               .Should().Be(SmartEnum_StringBased.Item1);
       }
 
-#if NET9_0_OR_GREATER
       [Fact]
       public void Should_call_correct_arg_and_return_ref_struct()
       {
@@ -271,7 +268,6 @@ public class Switch
                                             item2: () => new TestRefStruct(2))
                               .Value.Should().Be(1);
       }
-#endif
 
       [Fact]
       public void Should_call_correct_arg_with_keyless_enum()
@@ -349,7 +345,6 @@ public class Switch
                               .Should().Be(SmartEnum_StringBased.Item1);
       }
 
-#if NET9_0_OR_GREATER
       [Fact]
       public void Should_pass_state_having_ref_struct()
       {
@@ -370,7 +365,6 @@ public class Switch
                                             })
                               .Value.Should().Be(1);
       }
-#endif
 
       [Fact]
       public void Should_pass_state_with_keyless_enum()

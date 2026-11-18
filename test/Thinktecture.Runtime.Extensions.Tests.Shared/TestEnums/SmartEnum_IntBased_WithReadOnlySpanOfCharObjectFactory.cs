@@ -2,7 +2,6 @@ using System;
 
 namespace Thinktecture.Runtime.Tests.TestEnums;
 
-#if NET9_0_OR_GREATER
 // ReSharper disable once InconsistentNaming
 [SmartEnum<int>]
 [ObjectFactory<ReadOnlySpan<char>>]
@@ -17,4 +16,3 @@ public partial class SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory
       return Validate(key, provider, out item);
    }
 }
-#endif

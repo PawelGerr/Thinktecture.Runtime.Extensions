@@ -257,9 +257,7 @@ partial class Outer<T>
       public void Switch<TState>(
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item1)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -281,9 +279,7 @@ partial class Outer<T>
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
       public TResult Switch<TResult>(
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item1)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -306,10 +302,8 @@ partial class Outer<T>
       public TResult Switch<TState, TResult>(
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item1)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -329,9 +323,7 @@ partial class Outer<T>
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
       public TResult Map<TResult>(
          TResult @item1)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -364,12 +356,8 @@ partial class Outer<T>
 
          AddItem(@Item1, nameof(@Item1));
 
-#if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup);
          return new Lookups(frozenDictionary, list.AsReadOnly());
-#else
-         return new Lookups(lookup, list.AsReadOnly());
-#endif
       }
 
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]

@@ -26,7 +26,6 @@ public class Map
          calledActionOn.Should().Be(expected);
       }
 
-#if NET9_0_OR_GREATER
       [Theory]
       [InlineData(1, "1")]
       [InlineData(2, "2")]
@@ -44,7 +43,6 @@ public class Map
 
          calledActionOn.Value.Should().Be(expected);
       }
-#endif
    }
 
    public class HavingRecord

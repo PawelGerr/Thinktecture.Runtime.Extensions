@@ -1170,7 +1170,6 @@ public class ObjectFactorySourceGeneratorTests : SourceGeneratorTestsBase
                         "Thinktecture.Tests.TestValueObject.Parsable.g.cs");
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_generate_for_string_based_enum_with_readonlyspan_of_char_based_object_factory()
    {
@@ -1426,5 +1425,4 @@ public class ObjectFactorySourceGeneratorTests : SourceGeneratorTestsBase
                         "Thinktecture.Tests.TestValueObject.SpanParsable.g.cs");
    }
 
-#endif
 }

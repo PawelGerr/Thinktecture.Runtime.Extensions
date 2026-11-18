@@ -98,7 +98,7 @@ SmartEnumAttribute()
 | `KeyMemberName`                  | `string`                        | `"_key"` (private field) or `"Key"` (otherwise) | Name of the key member                                                                                                         |
 | `SkipIComparable`                | `bool`                          | `false`                                         | Skip `IComparable<T>` implementation (when key not comparable)                                                                 |
 | `SkipIParsable`                  | `bool`                          | `false`                                         | Skip `IParsable<T>` implementation; setting to `true` also forces `SkipISpanParsable` to `true`                                |
-| `SkipISpanParsable`              | `bool`                          | `false`                                         | Skip `ISpanParsable<T>` implementation; forced to `true` when `SkipIParsable` is `true` (`ISpanParsable<T>` inherits from `IParsable<T>`); NET9+ |
+| `SkipISpanParsable`              | `bool`                          | `false`                                         | Skip `ISpanParsable<T>` implementation; forced to `true` when `SkipIParsable` is `true` (`ISpanParsable<T>` inherits from `IParsable<T>`) |
 | `ComparisonOperators`            | `OperatorsGeneration`           | `Default`                                       | Comparison operators (`<`, `<=`, `>`, `>=`) - depends on EqualityComparisonOperators; forced to `None` when `EqualityComparisonOperators` is `None` |
 | `EqualityComparisonOperators`    | `OperatorsGeneration`           | `Default`                                       | Equality operators (`==`, `!=`) - coerced upward to at least `ComparisonOperators`                                             |
 | `SkipIFormattable`               | `bool`                          | `false`                                         | Skip `IFormattable` implementation (when key not IFormattable)                                                                 |
@@ -108,7 +108,7 @@ SmartEnumAttribute()
 | `ConversionToKeyMemberType`      | `ConversionOperatorsGeneration` | `Implicit`                                      | Generate conversion operator from enum to key type                                                                             |
 | `ConversionFromKeyMemberType`    | `ConversionOperatorsGeneration` | `Explicit`                                      | Generate conversion operator from key type to enum                                                                             |
 | `SerializationFrameworks`        | `SerializationFrameworks`       | `All`                                           | Which serialization frameworks to generate integration code for                                                                |
-| `DisableSpanBasedJsonConversion` | `bool`                          | `false`                                         | Disables ReadOnlySpan-based zero-allocation JSON conversion, falling back to string-based conversion (string keys only; NET9+) |
+| `DisableSpanBasedJsonConversion` | `bool`                          | `false`                                         | Disables ReadOnlySpan-based zero-allocation JSON conversion, falling back to string-based conversion (string keys only) |
 | `SwitchMapStateParameterName`    | `string?`                       | `"state"`                                       | Name of state parameter in Switch/Map methods                                                                                  |
 
 **Note**: `SkipIParsable = true` automatically forces `SkipISpanParsable = true` because `ISpanParsable<T>` inherits from `IParsable<T>`.
@@ -142,7 +142,7 @@ ValueObjectAttribute()
 | `EmptyStringInFactoryMethodsYieldsNull` | `bool`                          | `false`                                             | String-key empty/whitespace yields null (class + factories only; implies NullInFactoryMethodsYieldsNull = true)                      |
 | `SkipIComparable`                       | `bool`                          | `false`                                             | Skip `IComparable<T>` implementation (if key not comparable and no custom comparer)                                                  |
 | `SkipIParsable`                         | `bool`                          | `false`                                             | Skip `IParsable<T>` implementation (if factories skipped or key not string/IParsable); setting to `true` also forces `SkipISpanParsable` to `true` |
-| `SkipISpanParsable`                     | `bool`                          | `false`                                             | Skip `ISpanParsable<T>` implementation; forced to `true` when `SkipIParsable` or `SkipFactoryMethods` is `true`; NET9+              |
+| `SkipISpanParsable`                     | `bool`                          | `false`                                             | Skip `ISpanParsable<T>` implementation; forced to `true` when `SkipIParsable` or `SkipFactoryMethods` is `true`              |
 | `AdditionOperators`                     | `OperatorsGeneration`           | `None`                                              | Generate addition operators (`+`) - requires key supports these ops                                                                  |
 | `SubtractionOperators`                  | `OperatorsGeneration`           | `None`                                              | Generate subtraction operators (`-`) - requires key supports these ops                                                               |
 | `MultiplyOperators`                     | `OperatorsGeneration`           | `None`                                              | Generate multiplication operators (`*`) - requires key supports these ops                                                            |
@@ -289,7 +289,7 @@ public partial class ApiResponse
 
 ### ObjectFactoryAttribute&lt;T&gt;
 
-For types with custom factories for parsing/serialization. When `T` is `ReadOnlySpan<char>` and `UseForSerialization = SerializationFrameworks.SystemTextJson`, enables zero-allocation JSON deserialization on NET9+ by transcoding UTF-8 JSON bytes directly to `ReadOnlySpan<char>` instead of allocating a `string`.
+For types with custom factories for parsing/serialization. When `T` is `ReadOnlySpan<char>` and `UseForSerialization = SerializationFrameworks.SystemTextJson`, enables zero-allocation JSON deserialization by transcoding UTF-8 JSON bytes directly to `ReadOnlySpan<char>` instead of allocating a `string`.
 
 **Targets**: `class` or `struct`
 
@@ -466,7 +466,7 @@ Controls how parameter names are generated in Switch/Map methods for nested Regu
 - `Default` (0): Includes intermediate type names in parameter names (e.g., `failureNotFound` for `Failure.NotFound`). Ensures uniqueness, backward compatible.
 - `Simple` (1): Uses only the final type name (e.g., `notFound` for `Failure.NotFound`). Shorter names but can cause conflicts if multiple nested unions have same-named types.
 
-## ISpanParsable Implementation Details (NET9+)
+## ISpanParsable Implementation Details
 
 When a key type implements `ISpanParsable<TKey>`, the smart enum or value object automatically implements `ISpanParsable<T>` for zero-allocation parsing.
 
@@ -481,7 +481,6 @@ When a key type implements `ISpanParsable<TKey>`, the smart enum or value object
 ### Generated Methods
 
 ```csharp
-#if NET9_0_OR_GREATER
 public static MyEnum Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
 {
     // Parses key using StaticAbstractInvoker.ParseValue<TKey>(s, provider)
@@ -493,7 +492,6 @@ public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out
 {
     // Same logic but returns false instead of throwing
 }
-#endif
 ```
 
 ### Supported Key Types

@@ -4,7 +4,6 @@ namespace Thinktecture.CodeAnalysis;
 
 public static class TypedMemberStateFactoryProvider
 {
-   private static Lazy<TypedMemberStateFactory>? _dotnet8;
    private static Lazy<TypedMemberStateFactory>? _dotnet9;
    private static Lazy<TypedMemberStateFactory>? _dotnet10;
    private static readonly ConcurrentDictionary<int, TypedMemberStateFactory> _factoriesByVersion = new();
@@ -23,7 +22,6 @@ public static class TypedMemberStateFactoryProvider
 
       return version switch
       {
-         8 => GetFactory(compilation, ref _dotnet8),
          9 => GetFactory(compilation, ref _dotnet9),
          10 => GetFactory(compilation, ref _dotnet10),
          _ => GetFactoryFromDictionary(version, compilation)

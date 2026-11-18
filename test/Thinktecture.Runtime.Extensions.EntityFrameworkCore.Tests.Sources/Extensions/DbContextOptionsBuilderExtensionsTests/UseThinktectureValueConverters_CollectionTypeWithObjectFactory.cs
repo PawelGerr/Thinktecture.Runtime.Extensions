@@ -38,8 +38,6 @@ public partial class UseThinktectureValueConverters_CollectionTypeWithObjectFact
       ctx.Set<EntityWithTagList>().Single().Tags.Should().Equal("a", "b");
    }
 
-   // EF Core 8 cannot track an explicitly configured primitive collection whose CLR type derives from List<string> (InvalidCastException in the snapshot, also without this library).
-#if !NO_DERIVED_PRIMITIVE_COLLECTION_SUPPORT
    // A property that the user configured explicitly as a primitive collection stays a primitive collection.
    // The column then holds a JSON array, and the value converter of the object factory is not used.
    [Fact]
@@ -67,7 +65,6 @@ public partial class UseThinktectureValueConverters_CollectionTypeWithObjectFact
 
       ctx.Set<EntityWithTagList>().Single().Tags.Should().Equal("a", "b");
    }
-#endif
 
    public class TagListDbContext(DbContextOptions<TagListDbContext> options) : DbContext(options)
    {
@@ -83,7 +80,6 @@ public partial class UseThinktectureValueConverters_CollectionTypeWithObjectFact
       }
    }
 
-#if !NO_DERIVED_PRIMITIVE_COLLECTION_SUPPORT
    public class PrimitiveCollectionTagListDbContext(DbContextOptions<PrimitiveCollectionTagListDbContext> options) : DbContext(options)
    {
       protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -98,7 +94,6 @@ public partial class UseThinktectureValueConverters_CollectionTypeWithObjectFact
          });
       }
    }
-#endif
 
    public class EntityWithTagList
    {

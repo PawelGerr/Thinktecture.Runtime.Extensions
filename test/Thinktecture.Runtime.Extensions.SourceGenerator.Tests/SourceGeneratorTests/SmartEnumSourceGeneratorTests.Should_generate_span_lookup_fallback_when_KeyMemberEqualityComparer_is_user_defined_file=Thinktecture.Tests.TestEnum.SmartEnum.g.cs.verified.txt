@@ -8,10 +8,8 @@ namespace Thinktecture.Tests
    sealed partial class TestEnum :
       global::Thinktecture.Internal.IMetadataOwner,
       global::Thinktecture.ISmartEnum<string, global::Thinktecture.Tests.TestEnum, global::Thinktecture.ValidationError>,
-#if NET9_0_OR_GREATER
       global::Thinktecture.IObjectFactory<global::Thinktecture.Tests.TestEnum, global::System.ReadOnlySpan<char>, global::Thinktecture.ValidationError>,
       global::Thinktecture.IConvertible<global::System.ReadOnlySpan<char>>,
-#endif
       global::System.IEquatable<global::Thinktecture.Tests.TestEnum?>
    {
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
@@ -112,7 +110,6 @@ namespace Thinktecture.Tests
          return this.Key;
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets the identifier of the item.
       /// </summary>
@@ -123,7 +120,6 @@ namespace Thinktecture.Tests
       {
          return this.Key;
       }
-#endif
 
       /// <summary>
       /// Gets an enumeration item for provided <paramref name="key"/>.
@@ -146,7 +142,6 @@ namespace Thinktecture.Tests
          return item;
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets an enumeration item for provided <paramref name="key"/>.
       /// </summary>
@@ -163,7 +158,6 @@ namespace Thinktecture.Tests
 
          return item;
       }
-#endif
 
       /// <summary>
       /// Gets a valid enumeration item for provided <paramref name="key"/> if a valid item exists.
@@ -183,7 +177,6 @@ namespace Thinktecture.Tests
          return _lookups.Value.Lookup.TryGetValue(@key, out item);
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Gets a valid enumeration item for provided <paramref name="key"/> if a valid item exists.
       /// </summary>
@@ -203,7 +196,6 @@ namespace Thinktecture.Tests
 
          return lookups.Lookup.TryGetValue(@key.ToString(), out item);
       }
-#endif
 
       /// <summary>
       /// Validates the provided <paramref name="key"/> and returns a valid enumeration item if found.
@@ -225,7 +217,6 @@ namespace Thinktecture.Tests
          }
       }
 
-#if NET9_0_OR_GREATER
       /// <summary>
       /// Validates the provided <paramref name="key"/> and returns a valid enumeration item if found.
       /// </summary>
@@ -245,7 +236,6 @@ namespace Thinktecture.Tests
             return global::Thinktecture.Internal.ValidationErrorCreator.CreateValidationError<global::Thinktecture.ValidationError>($"There is no item of type 'TestEnum' with the identifier '{@key}'.");
          }
       }
-#endif
 
       /// <summary>
       /// Implicit conversion to the type <see cref="string"/>.
@@ -358,9 +348,7 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState> @item2)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -387,9 +375,7 @@ namespace Thinktecture.Tests
       public TResult Switch<TResult>(
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TResult> @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -416,10 +402,8 @@ namespace Thinktecture.Tests
          TState @state,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item1,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, TResult> @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
 		   where TState : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -443,9 +427,7 @@ namespace Thinktecture.Tests
       public TResult Map<TResult>(
          TResult @item1,
          TResult @item2)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (GetItemIndex())
          {
@@ -484,25 +466,15 @@ namespace Thinktecture.Tests
          AddItem(@Item1, nameof(@Item1));
          AddItem(@Item2, nameof(@Item2));
 
-#if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup, global::Thinktecture.Tests.MyStringComparerAccessor.EqualityComparer);
-#if NET9_0_OR_GREATER
          return new Lookups(frozenDictionary, frozenDictionary.TryGetAlternateLookup<global::System.ReadOnlySpan<char>>(out var alternateLookup) ? alternateLookup : null, list.AsReadOnly());
-#else
-         return new Lookups(frozenDictionary, list.AsReadOnly());
-#endif
-#else
-         return new Lookups(lookup, list.AsReadOnly());
-#endif
       }
 
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       private readonly record struct Lookups(
          global::System.Collections.Generic.IReadOnlyDictionary<string, global::Thinktecture.Tests.TestEnum> Lookup,
-#if NET9_0_OR_GREATER
          global::System.Collections.Frozen.FrozenDictionary<string, global::Thinktecture.Tests.TestEnum>.AlternateLookup<global::System.ReadOnlySpan<char>>? AlternateLookup,
-#endif
          global::System.Collections.Generic.IReadOnlyList<global::Thinktecture.Tests.TestEnum> List);
    }
 }

@@ -111,7 +111,6 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
 
       """;
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_stop_generating_ISpanParsable_when_SkipISpanParsable_is_enabled()
    {
@@ -143,5 +142,4 @@ public class IncrementalGenerationTests : SourceGeneratorTestsBase
 
       outputs.Should().BeEmpty();
    }
-#endif
 }

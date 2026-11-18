@@ -69,7 +69,6 @@ public class Switch
             calledActionOn.Should().Be(expected);
          }
 
-#if NET9_0_OR_GREATER
          [Theory]
          [InlineData(1, "1")]
          [InlineData(2, "2")]
@@ -100,7 +99,6 @@ public class Switch
 
             calledActionOn.Should().Be(expected);
          }
-#endif
       }
 
       public class WithFunc
@@ -123,7 +121,6 @@ public class Switch
             result.Should().Be(expected);
          }
 
-#if NET9_0_OR_GREATER
          [Theory]
          [InlineData(1, "1")]
          [InlineData(2, "2")]
@@ -141,7 +138,6 @@ public class Switch
 
             result.Value.Should().Be(expected);
          }
-#endif
       }
 
       public class WithFuncAndContext
@@ -174,7 +170,6 @@ public class Switch
             calledActionOn.Should().Be(expected);
          }
 
-#if NET9_0_OR_GREATER
          [Theory]
          [InlineData(1, "1")]
          [InlineData(2, "2")]
@@ -202,7 +197,6 @@ public class Switch
 
             calledActionOn.Value.Should().Be(expected);
          }
-#endif
       }
    }
 

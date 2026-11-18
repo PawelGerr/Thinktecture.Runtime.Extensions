@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 #nullable enable
 using System;
 
@@ -22,4 +21,3 @@ public partial class StringValueObjectWithSpanFactoryForNewtonsoft
       return _value;
    }
 }
-#endif

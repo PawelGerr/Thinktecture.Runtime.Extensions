@@ -120,10 +120,10 @@ Key items the reviewer should verify after implementation.
 ## Planning Principles
 
 - **Be specific**: reference actual file paths, type names, and project names from the codebase
-- **Consider multi-target framework compatibility**: .NET 8.0, 9.0, 10.0 with conditional compilation
+- **Consider the target framework**: generated code assumes net9.0; a feature that needs a newer framework needs a design decision first
 - **Anticipate breaking changes**: flag them early with migration strategies
 - **Think about all serialization frameworks**: System.Text.Json, MessagePack, Newtonsoft.Json
-- **Plan for EF Core version-specific implementations**: versions 8, 9, 10, 11
+- **Plan for EF Core version-specific implementations**: versions 9, 10 and 11
 - **Break complex features into testable chunks**: each step should be independently verifiable
 - **Follow existing patterns**: align with state object / code generator / pipeline patterns already in the codebase
 

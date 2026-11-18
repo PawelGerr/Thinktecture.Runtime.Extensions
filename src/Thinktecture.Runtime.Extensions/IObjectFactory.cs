@@ -9,9 +9,7 @@ namespace Thinktecture;
 // ReSharper disable once UnusedTypeParameter
 public interface IObjectFactory<TValue>
    where TValue : notnull
-#if NET9_0_OR_GREATER
    , allows ref struct
-#endif
 // ReSharper disable once RedundantTypeDeclarationBody
 {
 }
@@ -27,9 +25,7 @@ public interface IObjectFactory<TValue>
 /// </remarks>
 public interface IObjectFactory<T, TValue, out TValidationError> : IObjectFactory<TValue>
    where TValue : notnull
-#if NET9_0_OR_GREATER
    , allows ref struct
-#endif
    where TValidationError : class, IValidationError<TValidationError>
 {
    /// <summary>

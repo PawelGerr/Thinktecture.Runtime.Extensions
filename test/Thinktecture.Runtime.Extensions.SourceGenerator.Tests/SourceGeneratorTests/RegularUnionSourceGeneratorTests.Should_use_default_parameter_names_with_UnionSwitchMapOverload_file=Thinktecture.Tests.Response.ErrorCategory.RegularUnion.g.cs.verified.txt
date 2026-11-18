@@ -80,9 +80,7 @@ partial class ErrorCategory :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ServerError.InternalError> @serverErrorInternalError,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound> @clientErrorNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest> @clientErrorBadRequest)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -119,9 +117,7 @@ partial class ErrorCategory :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ServerError.InternalError, TResult> @serverErrorInternalError,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound, TResult> @clientErrorNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest, TResult> @clientErrorBadRequest)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -156,10 +152,8 @@ partial class ErrorCategory :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ServerError.InternalError, TResult> @serverErrorInternalError,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound, TResult> @clientErrorNotFound,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest, TResult> @clientErrorBadRequest)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -192,9 +186,7 @@ partial class ErrorCategory :
       TResult @serverErrorInternalError,
       TResult @clientErrorNotFound,
       TResult @clientErrorBadRequest)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

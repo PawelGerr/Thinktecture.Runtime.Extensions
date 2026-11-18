@@ -15,13 +15,11 @@ public class TryParse
       SmartEnum_IntBased_WithStringObjectFactory.TryParse(SmartEnum_IntBased_WithStringObjectFactory.Item1.Key.ToString(), null, out var intItemWithStringFactory).Should().BeTrue();
       intItemWithStringFactory.Should().Be(SmartEnum_IntBased_WithStringObjectFactory.Item1);
 
-#if NET9_0_OR_GREATER
       SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory.TryParse(SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory.Item1.Key.ToString(), null, out var intItemWithSpanFactory).Should().BeTrue();
       intItemWithSpanFactory.Should().Be(SmartEnum_IntBased_WithReadOnlySpanOfCharObjectFactory.Item1);
 
       SmartEnum_IntBased_WithStringAndReadOnlySpanOfCharObjectFactory.TryParse(SmartEnum_IntBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1.Key.ToString(), null, out var intItemWithBothFactories).Should().BeTrue();
       intItemWithBothFactories.Should().Be(SmartEnum_IntBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1);
-#endif
 
       SmartEnum_DecimalBased.TryParse("1", null, out var item).Should().BeTrue();
       item.Should().Be(SmartEnum_DecimalBased.Value1);
@@ -42,7 +40,6 @@ public class TryParse
       caseSensitiveItem.Should().Be(SmartEnum_CaseSensitive.LowerCased);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_parse_ReadOnlySpanOfChar()
    {
@@ -73,7 +70,6 @@ public class TryParse
       SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.TryParse(SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1.Key.AsSpan(), null, out var stringItemWithBothFactories).Should().BeTrue();
       stringItemWithBothFactories.Should().Be(SmartEnum_StringBased_WithStringAndReadOnlySpanOfCharObjectFactory.Item1);
    }
-#endif
 
    [Fact]
    public void Should_use_format_provider_parse_valid_value()
@@ -178,7 +174,6 @@ public class TryParse
       result!.Key.Should().Be(expected);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_try_parse_span_with_custom_ISpanParsable_key()
    {
@@ -275,7 +270,6 @@ public class TryParse
       success.Should().BeFalse();
       result.Should().BeNull();
    }
-#endif
 
    [Fact]
    public void Should_try_parse_return_false_for_valid_key_not_in_enum()

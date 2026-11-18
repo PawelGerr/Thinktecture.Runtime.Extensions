@@ -477,7 +477,6 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
       await VerifyAsync(output);
    }
 
-#if NET9_0_OR_GREATER
    // A ReadOnlySpan<char> object factory has no MessagePack converter path. Even when it is flagged
    // for MessagePack serialization, the generator must fall back to the key member instead of emitting
    // ReadOnlySpan<char> as the formatter's key type argument, which cannot compile.
@@ -555,5 +554,4 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
 
       await VerifyAsync(output);
    }
-#endif
 }

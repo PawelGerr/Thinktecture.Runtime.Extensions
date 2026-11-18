@@ -8,7 +8,6 @@ public class TTRESG078_ReadOnlySpanOfCharObjectFactoryMustNotBeUsedWithEntityFra
 {
    private const string _DIAGNOSTIC_ID = "TTRESG078";
 
-#if NET9_0_OR_GREATER
    [Fact]
    public async Task Should_trigger_when_span_factory_has_UseWithEntityFramework_true()
    {
@@ -252,7 +251,6 @@ public class TTRESG078_ReadOnlySpanOfCharObjectFactoryMustNotBeUsedWithEntityFra
 
       await Verifier.VerifyAnalyzerAsync(code, [typeof(ObjectFactoryAttribute<>).Assembly]);
    }
-#endif
 
    [Fact]
    public async Task Should_not_trigger_when_non_span_factory_has_UseWithEntityFramework_true()

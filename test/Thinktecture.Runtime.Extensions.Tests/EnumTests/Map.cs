@@ -17,7 +17,6 @@ public class Map
                            .Should().Be(2);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_return_ref_struct()
    {
@@ -25,7 +24,6 @@ public class Map
                               item2: new TestRefStruct(2))
                    .Value.Should().Be(1);
    }
-#endif
 
    [Fact]
    public void Should_return_correct_item_with_keyless_enum()

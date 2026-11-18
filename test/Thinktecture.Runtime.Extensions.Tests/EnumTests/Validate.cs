@@ -15,7 +15,6 @@ public class Validate
       testEnum.Should().BeNull();
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_return_item_having_ReadOnlySpanOfChar()
    {
@@ -24,7 +23,6 @@ public class Validate
       validationError.Should().BeNull();
       item.Should().Be(SmartEnum_StringBased.Item1);
    }
-#endif
 
    [Fact]
    public void Should_return_item_with_provided_key()

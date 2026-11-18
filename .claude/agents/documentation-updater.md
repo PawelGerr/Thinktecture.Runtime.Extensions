@@ -44,13 +44,7 @@ If a section is not applicable to the feature being documented, omit it rather t
 - Use realistic domain names: `ProductId`, `Currency`, `OrderStatus`, `Amount`, `DateRange`. Never use `Foo`, `Bar`, or `Test`.
 - Always pair the user's code with what gets generated or what behavior to expect. Show input and output together.
 - For framework integration examples, show both the registration/setup code and the downstream usage.
-- When a feature requires NET9 or later, wrap it in a conditional block or clearly prefix it:
-
-```csharp
-#if NET9_0_OR_GREATER
-// span-based parsing available on NET9+
-#endif
-```
+- When a feature needs a framework newer than net9.0, say so in a clear prefix, for example "**.NET 11 only:**".
 
 - Mark optional features explicitly with phrasing like "You can optionally..." so readers know what is required versus elective.
 
@@ -70,9 +64,9 @@ If a section is not applicable to the feature being documented, omit it rather t
 
 ### Version-Specific Content
 
-- Prefix version-gated features with "**NET9+ only:**" (or the appropriate version).
-- Never assume which .NET version the reader targets. Always state the minimum version for a feature.
-- When a feature is unavailable on older frameworks, show the fallback approach or state that no equivalent exists.
+- Prefix a feature that needs a framework newer than net9.0 with "**.NET 11 only:**" (or the appropriate version).
+- State a minimum version only for a feature that needs more than net9.0.
+- When a feature needs a newer framework, show the alternative for net9.0 or state that no equivalent exists.
 - If an entire section applies only to a specific version, add the version badge immediately after the section heading.
 
 ### File Organization
@@ -82,13 +76,15 @@ If a section is not applicable to the feature being documented, omit it rather t
 | `docs/` (root)                    | Current-version documentation           | Yes                             |
 | `docs/version-7/`                 | Historical docs for v7                  | No -- do not modify             |
 | `docs/version-8/`                 | Historical docs for v8                  | No -- do not modify             |
+| `docs/version-10/`                | Historical docs for v10                 | No -- do not modify             |
+| `docs/Version-10.x.x.md`          | Historical overview page for v10        | No -- do not modify             |
 | `docs/articles/`                  | Published articles and deep dives       | No -- do not modify             |
 | `docs/_Sidebar.md`                | Wiki sidebar navigation                 | Yes -- update when adding pages |
 | `docs/Migration-from-vX-to-vY.md` | Migration guides between major versions | Yes                             |
 
 When you add a new page to `docs/`, always add a corresponding entry to `docs/_Sidebar.md`.
 
-**HARD CONSTRAINT -- NEVER modify these directories** (they are archived snapshots): `docs/version-7/`, `docs/version-8/`, `docs/articles/`. If you find yourself editing files in these paths, STOP immediately. This is non-negotiable.
+**HARD CONSTRAINT -- NEVER modify these paths** (they are archived snapshots): `docs/version-7/`, `docs/version-8/`, `docs/version-10/`, `docs/Version-7.x.x.md`, `docs/Version-8.x.x.md`, `docs/Version-10.x.x.md`, `docs/articles/`. If you find yourself editing files in these paths, STOP immediately. This is non-negotiable.
 
 ### Migration Guide Format
 
@@ -134,7 +130,7 @@ Group related changes under a shared heading. Order entries by impact: most comm
 
 ### DO NOT MODIFY (archived/read-only)
 
-- `docs/version-7/`, `docs/version-8/` -- Historical version documentation
+- `docs/version-7/`, `docs/version-8/`, `docs/version-10/`, `docs/Version-7.x.x.md`, `docs/Version-8.x.x.md`, `docs/Version-10.x.x.md` -- Historical version documentation
 - `docs/articles/` -- Published blog posts
 
 **Skill mirror rule:** Every change under `docs/` must be mirrored to `agent-skills/skills/thinktecture-runtime-extensions/` (matching `references/*.md` file, plus `SKILL.md` if the package list or routing table is affected). Docs and skill must never drift. The skill lives in the git submodule `agent-skills/`; commit there first, then commit the submodule pointer in this repository. `skills/thinktecture-runtime-extensions/SKILL.md` in this repository is a redirect stub and is not the skill.

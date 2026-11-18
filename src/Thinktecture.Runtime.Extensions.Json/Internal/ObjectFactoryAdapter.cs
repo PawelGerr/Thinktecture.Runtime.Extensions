@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System.Runtime.CompilerServices;
 
 namespace Thinktecture.Internal;
@@ -18,4 +17,3 @@ public readonly struct ObjectFactoryAdapter<T, TValidationError> : IUtf8JsonFact
    public TValidationError? Validate(ReadOnlySpan<char> value, IFormatProvider? provider, out T? result)
       => T.Validate(value, provider, out result);
 }
-#endif

@@ -116,9 +116,7 @@ namespace Thinktecture.Tests
       public TResult Map<TResult>(
          TResult @string,
          TResult @int32)
-#if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
-#endif
       {
          switch (this._valueIndex)
          {

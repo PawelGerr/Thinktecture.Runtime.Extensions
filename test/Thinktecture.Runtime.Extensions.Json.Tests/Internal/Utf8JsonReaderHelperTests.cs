@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 #nullable enable
 using System;
 using System.Buffers;
@@ -1629,4 +1628,3 @@ public class Utf8JsonReaderHelperTests
    }
 
 }
-#endif

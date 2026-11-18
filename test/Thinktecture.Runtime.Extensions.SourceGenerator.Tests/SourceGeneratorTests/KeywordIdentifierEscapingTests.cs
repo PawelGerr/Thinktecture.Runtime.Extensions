@@ -504,7 +504,7 @@ public class KeywordIdentifierEscapingTests : SourceGeneratorTestsBase
       // which serializer integration - and therefore which additional code generator - takes part.
       var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
                        .Split(Path.PathSeparator)
-                       .Where(p => !string.IsNullOrEmpty(p) && !p.Contains("Thinktecture"))
+                       .Where(p => !string.IsNullOrEmpty(p) && !Path.GetFileName(p).Contains("Thinktecture"))
                        .Select(p => (MetadataReference)MetadataReference.CreateFromFile(p))
                        .Append(MetadataReference.CreateFromFile(typeof(ISmartEnum<>).Assembly.Location))
                        .Concat(furtherAssemblies.Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location)))

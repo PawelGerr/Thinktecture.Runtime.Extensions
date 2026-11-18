@@ -44,7 +44,7 @@ You are a code reviewer specializing in the Thinktecture.Runtime.Extensions libr
 
 - [ ] Generated code uses fully qualified type names (`global::System.ArgumentException`) -- no `using` directives. Exception: C# keywords as-is
 - [ ] File-scoped namespaces used in generated code
-- [ ] `#if NET9_0_OR_GREATER` conditional compilation for NET9+-only features
+- [ ] No conditional compilation for target frameworks in generated code
 - [ ] Generated XML documentation present for public members
 - [ ] `StringBuilder` used for output construction
 - [ ] No duplicate members generated across different code generators for the same type
@@ -94,14 +94,12 @@ You are a code reviewer specializing in the Thinktecture.Runtime.Extensions libr
 - [ ] Round-trip tests: serialize then deserialize, verify equality
 - [ ] Null handling correct for nullable types
 - [ ] `ValidationErrorType` checked for validation failures during deserialization
-- [ ] Version-specific EF Core packages (8/9/10/11) updated consistently
+- [ ] Version-specific EF Core packages (9/10/11) updated consistently
 
-**Span-Based JSON (NET9+):**
+**Span-Based JSON:**
 
-- [ ] `#if NET9_0_OR_GREATER` blocks present for span-based converter registration
 - [ ] `DisableSpanBasedJsonConversion` setting respected when `true`
 - [ ] `ThinktectureSpanParsableJsonConverterFactory` used for span-capable types
-- [ ] Fallback to regular `ThinktectureJsonConverterFactory` on older frameworks
 
 ### Test Changes
 
@@ -112,7 +110,7 @@ You are a code reviewer specializing in the Thinktecture.Runtime.Extensions libr
 - [ ] Edge cases tested (null, empty, min/max values, invalid input)
 - [ ] Verify.XunitV3 used for snapshot testing generated code
 - [ ] Real attributes used in tests (not fake/mock attributes)
-- [ ] Multi-framework coverage (tests run on net8.0, net9.0, net10.0)
+- [ ] Tests run on each target framework of the test project
 
 **Compilation Test Types (`Tests.Shared`):**
 
@@ -157,7 +155,7 @@ Check serialization (System.Text.Json, MessagePack, etc.), Entity Framework Core
 ### 6. Check for Common Pitfalls
 
 - State object `Equals`/`GetHashCode` not including all properties (#1 most common bug)
-- Missing `#if NET9_0_OR_GREATER` conditional compilation
+- Conditional compilation for target frameworks in generated code
 - Object factory priority issues
 - Generic type parameter handling errors
 - Missing nullable annotations

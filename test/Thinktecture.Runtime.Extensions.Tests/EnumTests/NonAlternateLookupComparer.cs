@@ -4,9 +4,9 @@ using Thinktecture.Runtime.Tests.TestEnums;
 namespace Thinktecture.Runtime.Tests.EnumTests;
 
 // Regression tests for a string-keyed Smart Enum whose custom key equality comparer does not implement
-// IAlternateEqualityComparer<ReadOnlySpan<char>, string>. Before the fix, the generated GetLookups called
-// FrozenDictionary.GetAlternateLookup unconditionally, which throws InvalidOperationException on net9.0/net10.0;
-// the caching Lazy then made every member (Items/Get/TryGet) fail permanently. The net8.0 build was unaffected.
+// IAlternateEqualityComparer<ReadOnlySpan<char>, string>. The generated GetLookups must not call
+// FrozenDictionary.GetAlternateLookup unconditionally, because that call throws InvalidOperationException for
+// such a comparer, and the caching Lazy then makes every member (Items/Get/TryGet) fail permanently.
 public class NonAlternateLookupComparer
 {
    [Fact]
@@ -39,7 +39,6 @@ public class NonAlternateLookupComparer
       item.Should().BeNull();
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_get_item_by_ReadOnlySpanOfChar()
    {
@@ -60,5 +59,4 @@ public class NonAlternateLookupComparer
       SmartEnum_StringBased_WithNonAlternateLookupComparer.TryGet("unknown".AsSpan(), out var item).Should().BeFalse();
       item.Should().BeNull();
    }
-#endif
 }

@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 namespace Thinktecture.Internal;
 
 /// <summary>
@@ -20,4 +19,3 @@ public interface IUtf8JsonFactory<T, TValidationError>
    /// <returns>A validation error if the validation fails; otherwise, <c>null</c>.</returns>
    TValidationError? Validate(ReadOnlySpan<char> value, IFormatProvider? provider, out T? result);
 }
-#endif

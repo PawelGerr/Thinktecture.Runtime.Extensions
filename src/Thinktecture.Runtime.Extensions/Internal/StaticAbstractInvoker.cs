@@ -35,9 +35,7 @@ public static class StaticAbstractInvoker
    public static TValidationError? Validate<T, TKey, TValidationError>(TKey key, IFormatProvider? provider, out T? result)
       where T : IObjectFactory<T, TKey, TValidationError>
       where TKey : notnull
-#if NET9_0_OR_GREATER
       , allows ref struct
-#endif
       where TValidationError : class, IValidationError<TValidationError>
    {
       return T.Validate(key, provider, out result);
@@ -84,7 +82,6 @@ public static class StaticAbstractInvoker
       return TValue.TryParse(s, provider, out value);
    }
 
-#if NET9_0_OR_GREATER
    /// <summary>
    /// Validates the provided key and determines whether it meets the required criteria.
    /// </summary>
@@ -154,5 +151,4 @@ public static class StaticAbstractInvoker
    {
       return TValue.TryParse(s, provider, out value);
    }
-#endif
 }

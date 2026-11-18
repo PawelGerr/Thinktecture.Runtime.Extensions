@@ -58,9 +58,7 @@ abstract partial class _1TestUnionWithSpecialChars :
    public void Switch<TState>(
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests._1TestUnionWithSpecialChars._1Test> @_1test)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -82,9 +80,7 @@ abstract partial class _1TestUnionWithSpecialChars :
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests._1TestUnionWithSpecialChars._1Test, TResult> @_1test)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -107,10 +103,8 @@ abstract partial class _1TestUnionWithSpecialChars :
    public TResult Switch<TState, TResult>(
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests._1TestUnionWithSpecialChars._1Test, TResult> @_1test)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -131,9 +125,7 @@ abstract partial class _1TestUnionWithSpecialChars :
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Map<TResult>(
       TResult @_1test)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

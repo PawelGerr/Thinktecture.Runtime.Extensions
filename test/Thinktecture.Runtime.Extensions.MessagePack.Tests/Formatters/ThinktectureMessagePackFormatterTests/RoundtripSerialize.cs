@@ -318,7 +318,6 @@ public partial class RoundTripSerialize
       });
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_fall_back_to_key_based_conversion_for_span_object_factory_flagged_for_messagepack()
    {
@@ -333,7 +332,6 @@ public partial class RoundTripSerialize
 
       deserialized.Should().Be(original);
    }
-#endif
 
    private void RoundTrip<T>(
       T value)

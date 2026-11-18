@@ -32,8 +32,8 @@ This file is organized in tiers:
 ### Development Requirements
 
 - .NET 11 SDK (as specified in global.json)
-- C# 14.0 (as specified in Directory.Build.props)
-- Multiple .NET versions (8.0, 9.0, 10.0) for framework compatibility testing
+- C# 14.0 (as specified in Directory.Build.props). Test projects compile with the default language version of each target framework (C# 13 on net9.0, C# 14 on net10.0, C# 15 on net11.0); `CSharp15.Tests` compiles as C# 15.
+- .NET 9 and .NET 10 runtimes for the tests; `CSharp15.Tests` also runs on 11.0, and `EntityFrameworkCore11.Tests` runs on 11.0 only.
 
 ---
 
@@ -52,15 +52,15 @@ A .NET library providing Smart Enums, Value Objects, and Discriminated Unions vi
 | Ad-hoc Union         | `[AdHocUnion<T1, T2, ...>]` or `[AdHocUnion(...)]` | "One of" several types. Up to 5 type parameters. Can be generic via `TypeParamRef1`–`TypeParamRef5` placeholders. |
 | Regular Union        | `[RegularUnion]`                                   | Inheritance-based union. Abstract base with sealed derived types.                                                 |
 
-All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>` (NET9+), and serialization integration.
+All types must be declared as `partial`. Source generators produce: factory methods (`Create`, `TryCreate`, `Validate`), equality members, conversion operators, `Switch`/`Map` pattern matching, `IParsable<T>`/`ISpanParsable<T>`, and serialization integration.
 
 ### Type Details
 
 **Keyed Smart Enums** (`[SmartEnum<TKey>]`):
 
 - Items are `public static readonly` fields. No on-demand creation.
-- Interface implementations depend on key type capabilities: `IParsable<T>`, `ISpanParsable<T>` (NET9+), `IComparable<T>`, `IFormattable`
-- Span-based JSON deserialization (NET9+, string keys): automatic, opt out via `DisableSpanBasedJsonConversion = true`
+- Interface implementations depend on key type capabilities: `IParsable<T>`, `ISpanParsable<T>`, `IComparable<T>`, `IFormattable`
+- Span-based JSON deserialization (string keys): automatic, opt out via `DisableSpanBasedJsonConversion = true`
 
 **Keyless Smart Enums** (`[SmartEnum]`):
 
@@ -70,7 +70,7 @@ All types must be declared as `partial`. Source generators produce: factory meth
 
 - String keys MUST specify `[KeyMemberEqualityComparer<...>]`
 - Validation: prefer `ValidateFactoryArguments` over `ValidateConstructorArguments`
-- Zero-allocation JSON (NET9+): opt-in via `[ObjectFactory<ReadOnlySpan<char>>(UseForSerialization = SerializationFrameworks.SystemTextJson)]`
+- Zero-allocation JSON: opt-in via `[ObjectFactory<ReadOnlySpan<char>>(UseForSerialization = SerializationFrameworks.SystemTextJson)]`
 
 **Complex Value Objects** (`[ComplexValueObject]`):
 
@@ -97,8 +97,8 @@ Additionally per type:
 
 ### Framework Integration Quick Reference
 
-- **Serialization** (System.Text.Json, MessagePack, Newtonsoft.Json): Reference integration package for auto-generation. NET9+ string-based Smart Enums use zero-allocation span-based JSON by default.
-- **Entity Framework Core**: Version-specific packages (8/9/10/11). Call `.UseThinktectureValueConverters()`.
+- **Serialization** (System.Text.Json, MessagePack, Newtonsoft.Json): Reference integration package for auto-generation. String-based Smart Enums use zero-allocation span-based JSON by default.
+- **Entity Framework Core**: Version-specific packages (9/10/11). Call `.UseThinktectureValueConverters()`.
 - **ASP.NET Core**: Model binding via auto-generated `IParsable<T>`. Custom parsing via `[ObjectFactory<string>]`.
 - **Swashbuckle/OpenAPI**: Schema and operation filters for proper documentation.
 
@@ -137,7 +137,6 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 | Pattern                                                                               | Where to Look                               |
 |---------------------------------------------------------------------------------------|---------------------------------------------|
 | State equality staleness -- `Equals`/`GetHashCode` not updated after adding new field | State object classes                        |
-| Missing `#if` block -- NET9+ feature generated without conditional compilation        | Code generators                             |
 | Attribute property not extracted -- new property added but not read                   | `AttributeDataExtensions`, settings classes |
 | Object factory priority -- factory overrides key-based metadata unexpectedly          | `MetadataLookup.FindMetadataForConversion`  |
 
@@ -145,7 +144,7 @@ Generated types implement `IMetadataOwner`. At runtime, `MetadataLookup` (in `Th
 
 - **`src/Thinktecture.Runtime.Extensions`** -- Core library (interfaces, attributes, runtime helpers)
 - **`src/Thinktecture.Runtime.Extensions.SourceGenerator`** -- Source Generators and Analyzers
-- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore8/9/10/11`, `.AspNetCore`, `.Swashbuckle`
+- **Framework Integration** -- `.Json`, `.MessagePack`, `.Newtonsoft`, `.EntityFrameworkCore9/10/11`, `.AspNetCore`, `.Swashbuckle`
 
 ### Key Files
 
@@ -202,7 +201,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Use `unchecked` blocks in `GetHashCode` implementations with the `(hashCode * 397) ^ ...` pattern
 - Code generators use `StringBuilder` for output construction
 - Use Fully Qualified Names: Use `global::` prefix for type references (e.g., `global::System.ArgumentException`) -- do not generate using directives. Exception: C# language keywords (`string`, `int`, `bool`, etc.) are used as-is
-- Use `#if NET9_0_OR_GREATER` conditional compilation in generated code for NET9+-only features
+- Generated code assumes net9.0, the minimum target framework of the runtime library, and contains no conditional compilation. It compiles as C# 13, the default language version of net9.0. Syntax of a newer language version is emitted only when the generator finds that the compilation supports it. A feature that needs a newer framework needs a design decision first (guard in the emitted code plus a matching target of the runtime library).
 - Generated files use file-scoped namespaces
 
 **Runtime Library Code**:
@@ -227,17 +226,17 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Use Verify.XunitV3 for snapshot testing generated code
 - Test naming: `Should_[ExpectedBehavior]_when_[Condition]`
 
-**Multi-Target Framework**:
+**Target Frameworks**:
 
-- Core library targets net8.0 as base; integration packages are multi-targeted (net8.0, net9.0, net10.0)
-- Use `#if NET9_0_OR_GREATER` for span-based features, `allows ref struct`, `ISpanParsable<T>`
-- Always test on all target frameworks
+- Runtime packages target net9.0, including `EntityFrameworkCore9`; `EntityFrameworkCore10` targets net10.0 and `EntityFrameworkCore11` targets net11.0; the source generator, the analyzers and the refactorings target netstandard2.0
+- Test projects run on net9.0 and net10.0; `CSharp15.Tests` runs on net9.0, net10.0 and net11.0; `EntityFrameworkCore9.Tests` runs on net9.0; `EntityFrameworkCore10.Tests` runs on net10.0; `EntityFrameworkCore11.Tests` runs on net11.0
+- Run the affected test projects on each of their target frameworks
 
 **Generated Code Patterns** (rules for what source generators emit):
 
 - Generated arithmetic operators: implement both checked and unchecked versions
 - Thread `IFormatProvider` through all generated parsing/formatting methods
-- Use `StaticAbstractInvoker.ParseValue<TKey>` for zero-allocation span-based parsing on NET9+
+- Use `StaticAbstractInvoker.ParseValue<TKey>` for zero-allocation span-based parsing
 
 These policies are the single source of truth. There are no separate policy files.
 

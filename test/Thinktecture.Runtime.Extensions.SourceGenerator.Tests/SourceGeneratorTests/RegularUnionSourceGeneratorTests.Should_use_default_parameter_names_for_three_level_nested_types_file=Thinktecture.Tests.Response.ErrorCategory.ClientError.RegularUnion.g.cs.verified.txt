@@ -64,9 +64,7 @@ partial class ClientError :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest> @badRequest,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound> @notFound)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -93,9 +91,7 @@ partial class ClientError :
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest, TResult> @badRequest,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound, TResult> @notFound)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -122,10 +118,8 @@ partial class ClientError :
       TState @state,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.BadRequest, TResult> @badRequest,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Response.ErrorCategory.ClientError.NotFound, TResult> @notFound)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -150,9 +144,7 @@ partial class ClientError :
    public TResult Map<TResult>(
       TResult @badRequest,
       TResult @notFound)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

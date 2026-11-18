@@ -82,9 +82,7 @@ abstract partial class BackwardCompatTest :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.BackwardCompatTest.Category.Item1> @categoryItem1,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.BackwardCompatTest.Direct> @direct,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.BackwardCompatTest.Category> @category)
-#if NET9_0_OR_GREATER
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -121,9 +119,7 @@ abstract partial class BackwardCompatTest :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.BackwardCompatTest.Category.Item1, TResult> @categoryItem1,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.BackwardCompatTest.Direct, TResult> @direct,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.BackwardCompatTest.Category, TResult> @category)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -158,10 +154,8 @@ abstract partial class BackwardCompatTest :
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.BackwardCompatTest.Category.Item1, TResult> @categoryItem1,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.BackwardCompatTest.Direct, TResult> @direct,
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.BackwardCompatTest.Category, TResult> @category)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
 		where TState : allows ref struct
-#endif
    {
       switch (this)
       {
@@ -194,9 +188,7 @@ abstract partial class BackwardCompatTest :
       TResult @categoryItem1,
       TResult @direct,
       TResult @category)
-#if NET9_0_OR_GREATER
 		where TResult : allows ref struct
-#endif
    {
       switch (this)
       {

@@ -4,12 +4,9 @@
 namespace Thinktecture.Tests;
 
 partial class GenericStringValueObject<T>
-#if NET9_0_OR_GREATER
    : global::System.ISpanParsable<global::Thinktecture.Tests.GenericStringValueObject<T>>
-#endif
 {
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static global::Thinktecture.Tests.GenericStringValueObject<T> Parse(global::System.ReadOnlySpan<char> s, global::System.IFormatProvider? provider)
@@ -22,9 +19,7 @@ partial class GenericStringValueObject<T>
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"GenericStringValueObject\".");
    }
-#endif
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static bool TryParse(
@@ -42,5 +37,4 @@ partial class GenericStringValueObject<T>
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.GenericStringValueObject<T>, string, global::Thinktecture.ValidationError>(key, provider, out result!);
       return global::System.Object.ReferenceEquals(validationError, null);
    }
-#endif
 }

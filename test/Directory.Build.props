@@ -15,8 +15,11 @@
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
     <ReportAnalyzer>true</ReportAnalyzer>
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    <!-- "TargetFramework" must be empty: CSharp15.Tests, EntityFrameworkCore9.Tests, EntityFrameworkCore10.Tests and EntityFrameworkCore11.Tests set "TargetFrameworks", and an inherited "TargetFramework" would win over it. -->
     <TargetFramework></TargetFramework>
-    <TargetFrameworks>net8.0;net9.0;net10.0;</TargetFrameworks>
+    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <!-- The test projects compile with the default language version of each target framework (C# 13 on net9.0, C# 14 on net10.0, C# 15 on net11.0), so that every build proves that the generated code compiles as C# 13. The empty value removes the language version of the root Directory.Build.props. -->
+    <LangVersion></LangVersion>
   </PropertyGroup>
 
   <ItemGroup>

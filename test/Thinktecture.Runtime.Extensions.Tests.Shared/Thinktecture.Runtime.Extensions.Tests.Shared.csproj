@@ -29,23 +29,9 @@
                       OutputItemType="Analyzer" />
   </ItemGroup>
 
-  <!-- Rider test running cannot resolve some projects because tests target .NET 8, 9 and 10 but the libs have only 8 and 9 -->
-  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions\Thinktecture.Runtime.Extensions.csproj"
-                      SetTargetFramework="TargetFramework=net8.0" />
-    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.Json\Thinktecture.Runtime.Extensions.Json.csproj"
-                      SetTargetFramework="TargetFramework=net8.0" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0' OR '$(TargetFramework)' == 'net10.0'">
-    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions\Thinktecture.Runtime.Extensions.csproj"
-                      SetTargetFramework="TargetFramework=net9.0" />
-    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.Json\Thinktecture.Runtime.Extensions.Json.csproj"
-                      SetTargetFramework="TargetFramework=net9.0" />
-  </ItemGroup>
-
   <ItemGroup>
-    <PackageReference Include="System.Collections.Immutable" />
+    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions\Thinktecture.Runtime.Extensions.csproj" />
+    <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.Json\Thinktecture.Runtime.Extensions.Json.csproj" />
   </ItemGroup>
 
 </Project>

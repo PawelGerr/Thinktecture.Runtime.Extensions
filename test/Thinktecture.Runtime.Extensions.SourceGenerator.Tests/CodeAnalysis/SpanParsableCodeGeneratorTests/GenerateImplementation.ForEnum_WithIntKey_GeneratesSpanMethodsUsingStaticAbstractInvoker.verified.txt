@@ -1,6 +1,5 @@
 ﻿
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static global::Thinktecture.Tests.IntEnum Parse(global::System.ReadOnlySpan<char> s, global::System.IFormatProvider? provider)
@@ -13,9 +12,7 @@
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"IntEnum\".");
    }
-#endif
 
-#if NET9_0_OR_GREATER
    /// <inheritdoc />
    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
    public static bool TryParse(
@@ -33,4 +30,3 @@
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.IntEnum, global::System.Int32, global::Thinktecture.ValidationError>(key, provider, out result!);
       return global::System.Object.ReferenceEquals(validationError, null);
    }
-#endif

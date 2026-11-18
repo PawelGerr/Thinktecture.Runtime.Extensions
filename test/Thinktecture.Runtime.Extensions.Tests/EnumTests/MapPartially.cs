@@ -30,7 +30,6 @@ public class MapPartially
                                               .Should().Be(0);
    }
 
-#if NET9_0_OR_GREATER
    [Fact]
    public void Should_return_ref_struct()
    {
@@ -39,7 +38,6 @@ public class MapPartially
                                                                   item2: new TestRefStruct(2))
                                               .Value.Should().Be(1);
    }
-#endif
 
    [Fact]
    public void Should_return_correct_item_with_keyless_enum()

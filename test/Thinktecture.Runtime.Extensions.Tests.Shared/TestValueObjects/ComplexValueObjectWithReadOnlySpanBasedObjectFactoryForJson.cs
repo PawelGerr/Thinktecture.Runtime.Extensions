@@ -1,4 +1,3 @@
-#if NET9_0_OR_GREATER
 using System;
 
 namespace Thinktecture.Runtime.Tests.TestValueObjects;
@@ -41,4 +40,3 @@ public partial class ComplexValueObjectWithReadOnlySpanBasedObjectFactoryForJson
       return $"{Property1}|{Property2}";
    }
 }
-#endif
