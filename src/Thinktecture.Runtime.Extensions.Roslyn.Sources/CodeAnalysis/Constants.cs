@@ -14,6 +14,11 @@ public static class Constants
       public const string CLOSED = "closed";
    }
 
+   public static class CompilerSupportTypes
+   {
+      public const string IS_CLOSED_TYPE_ATTRIBUTE = "System.Runtime.CompilerServices.IsClosedTypeAttribute";
+   }
+
    public static class SmartEnum
    {
       public const AccessModifier DEFAULT_KEY_MEMBER_ACCESS_MODIFIER = AccessModifier.Public;

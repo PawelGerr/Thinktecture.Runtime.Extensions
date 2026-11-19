@@ -176,6 +176,15 @@ public abstract class SourceGeneratorTestsBase
       return result.Outputs;
    }
 
+   protected static Dictionary<string, string> GetGeneratedOutputs<T>(
+      string source,
+      LanguageVersion languageVersion,
+      params Assembly[] furtherAssemblies)
+      where T : IIncrementalGenerator, new()
+   {
+      return RunGenerator<T>(source, null, furtherAssemblies, [], assertNoUnexpectedGeneratorErrors: true, new CSharpParseOptions(languageVersion)).Outputs;
+   }
+
    protected record GeneratorResult(
       Dictionary<string, string> Outputs,
       ImmutableArray<Diagnostic> GeneratorDiagnostics);
@@ -288,10 +297,11 @@ public abstract class SourceGeneratorTestsBase
       string generatedFileNameFragment,
       Assembly[] furtherAssemblies,
       string[] expectedCompilerErrors,
-      bool assertNoUnexpectedGeneratorErrors)
+      bool assertNoUnexpectedGeneratorErrors,
+      CSharpParseOptions parseOptions = null)
       where T : IIncrementalGenerator, new()
    {
-      var syntaxTree = CSharpSyntaxTree.ParseText(source);
+      var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
       var assemblies = new HashSet<Assembly>(AppDomain.CurrentDomain.GetAssemblies().Where(a => a.FullName?.Contains("Thinktecture") != true))
                        {
                           typeof(T).Assembly,
@@ -321,7 +331,7 @@ public abstract class SourceGeneratorTestsBase
 
       IIncrementalGenerator[] generators = [generator, .. CompanionGenerators<T>()];
 
-      var driver = CSharpGeneratorDriver.Create(generators.Select(g => g.AsSourceGenerator()))
+      var driver = CSharpGeneratorDriver.Create(generators.Select(g => g.AsSourceGenerator()), parseOptions: parseOptions)
                                         .RunGeneratorsAndUpdateCompilation(compilation, out var outputCompilation, out var generateDiagnostics);
 
       if (assertNoUnexpectedGeneratorErrors)

@@ -31,7 +31,7 @@ public partial union Shipment(Parcel, Letter)
    public partial class Reference;
 
    [RegularUnion]
-   public abstract partial record Status
+   public partial record Status
    {
       public sealed record Delivered : Status;
 

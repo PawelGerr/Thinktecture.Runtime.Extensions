@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
@@ -31,6 +32,17 @@ public static class AnalyzerVerifier<TAnalyzer>
       params DiagnosticResult[] expected)
    {
       var test = new AnalyzerTest(source, additionalReferences, expected);
+      await test.RunAsync(CancellationToken.None);
+   }
+
+   public static async Task VerifyAnalyzerAsync(
+      string source,
+      IEnumerable<Assembly> additionalReferences,
+      LanguageVersion languageVersion,
+      params DiagnosticResult[] expected)
+   {
+      var test = new AnalyzerTest(source, additionalReferences, expected);
+      test.SolutionTransforms.Add((solution, projectId) => solution.WithProjectParseOptions(projectId, ((CSharpParseOptions)solution.GetProject(projectId)!.ParseOptions!).WithLanguageVersion(languageVersion)));
       await test.RunAsync(CancellationToken.None);
    }
 

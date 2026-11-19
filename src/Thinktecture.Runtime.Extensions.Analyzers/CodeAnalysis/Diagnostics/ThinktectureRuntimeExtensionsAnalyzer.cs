@@ -78,6 +78,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.DefaultValueHandlingMapToFirstMemberRequiresStatelessFirstMember,
       DiagnosticsDescriptors.AttributeNotSupportedOnUnionDeclaration,
       DiagnosticsDescriptors.TypeMustNotBeAbstractOrClosed,
+      DiagnosticsDescriptors.AbstractModifierPreventsClosedRegularUnion,
       DiagnosticsDescriptors.TypeNotCompatibleWithCompilerUnionAttribute,
    ];
 
@@ -1125,6 +1126,31 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       TypeMustBePartial(context, type);
       CheckForNonDerivedUnionTypes(context, type);
       ValidateUnionDerivedTypes(context, type);
+      AbstractModifierPreventsClosedRegularUnion(context, type);
+   }
+
+   /// <summary>
+   /// TTRESG111: the source generator declares a regular union as 'closed' (C# 15) only when the declarations of the user do not make the type abstract.
+   /// </summary>
+   private static void AbstractModifierPreventsClosedRegularUnion(SymbolAnalysisContext context, INamedTypeSymbol type)
+   {
+      // Without derived inner types the source generator emits no part for the type.
+      if (!type.IsAbstract || !context.Compilation.SupportsClosedTypes() || type.FindDerivedInnerTypes().Count == 0)
+         return;
+
+      for (var i = 0; i < type.DeclaringSyntaxReferences.Length; i++)
+      {
+         if (type.DeclaringSyntaxReferences[i].GetSyntax(context.CancellationToken) is not TypeDeclarationSyntax tds)
+            continue;
+
+         for (var j = 0; j < tds.Modifiers.Count; j++)
+         {
+            var modifier = tds.Modifiers[j];
+
+            if (modifier.IsKind(SyntaxKind.AbstractKeyword))
+               ReportDiagnostic(context, DiagnosticsDescriptors.AbstractModifierPreventsClosedRegularUnion, modifier.GetLocation(), type);
+         }
+      }
    }
 
    private static void ValidateObjectFactories(

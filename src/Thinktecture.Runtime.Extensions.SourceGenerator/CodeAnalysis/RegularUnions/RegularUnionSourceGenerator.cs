@@ -121,7 +121,8 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
          return new RegularUnionSourceGenState(type,
                                                type.GetContainingTypes(cancellationToken),
                                                derivedTypes.DrainToImmutable(),
-                                               settings);
+                                               settings,
+                                               context.SemanticModel.Compilation.SupportsClosedTypes());
       }
       catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
       {

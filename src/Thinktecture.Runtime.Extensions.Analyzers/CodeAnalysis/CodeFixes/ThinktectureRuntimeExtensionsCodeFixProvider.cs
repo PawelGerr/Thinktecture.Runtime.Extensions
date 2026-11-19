@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Simplification;
+using Microsoft.CodeAnalysis.Text;
 
 namespace Thinktecture.CodeAnalysis.CodeFixes;
 
@@ -26,6 +27,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    private const string _GENERATE_TO_VALUE_METHOD = "Generate ToValue method";
    private const string _MAKE_LAMBDA_STATIC = "Make lambdas static";
    private const string _ADD_NOTNULL_CONSTRAINT = "Add 'notnull' constraint";
+   private const string _REPLACE_ABSTRACT_WITH_CLOSED = "Replace 'abstract' with 'closed'";
 
    private const string _USE_REGULAR_UNION_ATTRIBUTE = "Replace with 'RegularUnion'";
    private const string _USE_AD_HOC_UNION_ATTRIBUTE = "Replace with 'AdHocUnion'";
@@ -54,6 +56,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       DiagnosticsDescriptors.ObjectFactoryMustImplementToValueMethod.Id,
       DiagnosticsDescriptors.UseSwitchMapWithStaticLambda.Id,
       DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint.Id,
+      DiagnosticsDescriptors.AbstractModifierPreventsClosedRegularUnion.Id,
       DiagnosticsDescriptors.UseRecommendedUnionAttribute.Id,
    ];
 
@@ -190,6 +193,11 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
                context.RegisterCodeFix(CodeAction.Create(_ADD_NOTNULL_CONSTRAINT, _ => AddNotnullConstraintAsync(context.Document, root, GetCodeFixesContext().TypeDeclaration, typeParamName), _ADD_NOTNULL_CONSTRAINT), diagnostic);
             }
          }
+         else if (diagnostic.Id == DiagnosticsDescriptors.AbstractModifierPreventsClosedRegularUnion.Id)
+         {
+            // The diagnostic is reported on the token 'abstract'.
+            context.RegisterCodeFix(CodeAction.Create(_REPLACE_ABSTRACT_WITH_CLOSED, t => ReplaceAbstractWithClosedAsync(context.Document, diagnostic.Location.SourceSpan, t), _REPLACE_ABSTRACT_WITH_CLOSED), diagnostic);
+         }
          else if (diagnostic.Id == DiagnosticsDescriptors.UseRecommendedUnionAttribute.Id)
          {
             // The diagnostic is reported on the name of the attribute: 'Union', 'Union<string, int>', 'Thinktecture.Union', 'global::Thinktecture.UnionAttribute' or an alias.
@@ -275,6 +283,17 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       }
 
       return document.WithSyntaxRoot(root.ReplaceNode(simpleName, newName));
+   }
+
+   // Replaces the text of the token. Roslyn 5.0.0 has no syntax kind for 'closed', so the fix cannot create the token.
+   private static async Task<Document> ReplaceAbstractWithClosedAsync(
+      Document document,
+      TextSpan abstractTokenSpan,
+      CancellationToken cancellationToken)
+   {
+      var text = await document.GetTextAsync(cancellationToken).ConfigureAwait(false);
+
+      return document.WithText(text.Replace(abstractTokenSpan, Constants.Keywords.CLOSED));
    }
 
    private static Task<Document> AddTypeModifierAsync(

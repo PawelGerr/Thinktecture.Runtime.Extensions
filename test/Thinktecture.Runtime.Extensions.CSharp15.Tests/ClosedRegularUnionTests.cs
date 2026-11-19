@@ -37,14 +37,14 @@ public closed partial class ClosedApiResponse
    }
 }
 
-// The nested union is neither 'abstract' nor 'closed'. Its generated part makes it abstract.
+// The nested union has no modifier. Its generated part declares it as 'closed'.
 [RegularUnion]
-public closed partial class ClosedApiResponseWithOpenFailure
+public closed partial class ClosedApiResponseWithGeneratedClosedFailure
 {
-   public sealed class Success : ClosedApiResponseWithOpenFailure;
+   public sealed class Success : ClosedApiResponseWithGeneratedClosedFailure;
 
    [RegularUnion]
-   public partial class Failure : ClosedApiResponseWithOpenFailure
+   public partial class Failure : ClosedApiResponseWithGeneratedClosedFailure
    {
       public sealed class NotFound : Failure;
 
@@ -147,17 +147,17 @@ public class ClosedRegularUnionTests
    }
 
    [Fact]
-   public void Should_match_intermediate_type_when_nested_union_is_not_closed()
+   public void Should_match_intermediate_type_when_nested_union_has_no_modifier()
    {
-      Describe(new ClosedApiResponseWithOpenFailure.Success()).Should().Be("success");
-      Describe(new ClosedApiResponseWithOpenFailure.Failure.Unauthorized()).Should().Be("failure");
+      Describe(new ClosedApiResponseWithGeneratedClosedFailure.Success()).Should().Be("success");
+      Describe(new ClosedApiResponseWithGeneratedClosedFailure.Failure.Unauthorized()).Should().Be("failure");
 
-      static string Describe(ClosedApiResponseWithOpenFailure response)
+      static string Describe(ClosedApiResponseWithGeneratedClosedFailure response)
       {
          return response switch
          {
-            ClosedApiResponseWithOpenFailure.Success => "success",
-            ClosedApiResponseWithOpenFailure.Failure => "failure"
+            ClosedApiResponseWithGeneratedClosedFailure.Success => "success",
+            ClosedApiResponseWithGeneratedClosedFailure.Failure => "failure"
          };
       }
    }
@@ -227,9 +227,9 @@ public class ClosedRegularUnionTests
    [InlineData(typeof(ClosedAnimal), true)]
    [InlineData(typeof(ClosedApiResponse), true)]
    [InlineData(typeof(ClosedApiResponse.Failure), true)]
-   [InlineData(typeof(ClosedApiResponseWithOpenFailure), true)]
+   [InlineData(typeof(ClosedApiResponseWithGeneratedClosedFailure), true)]
    [InlineData(typeof(ClosedResult<>), true)]
-   [InlineData(typeof(ClosedApiResponseWithOpenFailure.Failure), false)]
+   [InlineData(typeof(ClosedApiResponseWithGeneratedClosedFailure.Failure), true)]
    public void Should_keep_type_closed_when_generated_part_has_no_closed_modifier(Type type, bool expectedIsClosed)
    {
       var isClosed = type.GetCustomAttributesData()

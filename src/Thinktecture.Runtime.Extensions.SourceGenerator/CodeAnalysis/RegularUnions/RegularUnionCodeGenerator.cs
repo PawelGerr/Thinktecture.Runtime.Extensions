@@ -150,7 +150,7 @@ namespace ").Append(_state.Namespace).Append(@";
    {
       _sb.Append(@"
 [global::System.Diagnostics.CodeAnalysis.SuppressMessage(""ThinktectureRuntimeExtensionsAnalyzer"", ""TTRESG1000:Internal Thinktecture.Runtime.Extensions API usage"")]
-").Append(_state.IsAbstract ? "" : "abstract ").Append("partial ").AppendTypeKind(_state).Append(" ").Append(_state.Name).AppendGenericTypeParameters(_state).Append(@" :
+").Append(_state.IsAbstract ? "" : _state.IsClosedSupported ? "closed " : "abstract ").Append("partial ").AppendTypeKind(_state).Append(" ").Append(_state.Name).AppendGenericTypeParameters(_state).Append(@" :
    global::Thinktecture.Internal.IMetadataOwner
 {
    ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
@@ -183,6 +183,9 @@ namespace ").Append(_state.Namespace).Append(@";
                                        .Prepend(_typeMembers)
                                        .Distinct(TypeMembersEqualityComparer.Instance);
 
+      var mapParameterCounts = new HashSet<int>();
+      var mapPartiallyParameterCounts = new HashSet<int>();
+
       foreach (var typeMembers in typeMembersToProcess)
       {
          if (typeMembers.Count <= 0)
@@ -213,9 +216,11 @@ namespace ").Append(_state.Namespace).Append(@";
 
          if (_state.Settings.MapMethods != SwitchMapMethodsGeneration.None)
          {
-            GenerateMap(false, typeMembers);
+            // All parameters of 'Map' have the type 'TResult', so two overloads with the same number of parameters are the same method (CS0111).
+            if (mapParameterCounts.Add(GetCaseMembers(typeMembers).Count))
+               GenerateMap(false, typeMembers);
 
-            if (_state.Settings.MapMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads)
+            if (_state.Settings.MapMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads && mapPartiallyParameterCounts.Add(typeMembers.Count))
                GenerateMap(true, typeMembers);
          }
       }
@@ -267,6 +272,12 @@ namespace ").Append(_state.Namespace).Append(@";
 
    private void GenerateSwitchForAction(bool withState, bool isPartially, IReadOnlyList<TypeMember> typeMembers)
    {
+      var caseMembers = GetCaseMembers(typeMembers);
+
+      // A full overload has one parameter per 'case'. A partial overload keeps the parameter of a nested union as the fallback for its cases.
+      if (!isPartially)
+         typeMembers = caseMembers;
+
       _sb.Append(@"
 
 #pragma warning disable CS0436 // InstantHandleAttribute may come from a different assembly
@@ -355,7 +366,7 @@ namespace ").Append(_state.Namespace).Append(@";
       _sb.Append(@"
    {");
 
-      GenerateIndexBasedActionSwitchBody(withState, isPartially, typeMembers);
+      GenerateIndexBasedActionSwitchBody(withState, isPartially, caseMembers);
 
       _sb.Append(@"
    }
@@ -427,6 +438,12 @@ namespace ").Append(_state.Namespace).Append(@";
 
    private void GenerateSwitchForFunc(bool withState, bool isPartially, IReadOnlyList<TypeMember> typeMembers)
    {
+      var caseMembers = GetCaseMembers(typeMembers);
+
+      // A full overload has one parameter per 'case'. A partial overload keeps the parameter of a nested union as the fallback for its cases.
+      if (!isPartially)
+         typeMembers = caseMembers;
+
       _sb.Append(@"
 
 #pragma warning disable CS0436 // InstantHandleAttribute may come from a different assembly
@@ -516,7 +533,7 @@ namespace ").Append(_state.Namespace).Append(@";
       _sb.Append(@"
    {");
 
-      GenerateIndexBasedFuncSwitchBody(withState, isPartially, typeMembers);
+      GenerateIndexBasedFuncSwitchBody(withState, isPartially, caseMembers);
 
       _sb.Append(@"
    }
@@ -587,6 +604,12 @@ namespace ").Append(_state.Namespace).Append(@";
 
    private void GenerateMap(bool isPartially, IReadOnlyList<TypeMember> typeMembers)
    {
+      var caseMembers = GetCaseMembers(typeMembers);
+
+      // A full overload has one parameter per 'case'. A partial overload keeps the parameter of a nested union as the fallback for its cases.
+      if (!isPartially)
+         typeMembers = caseMembers;
+
       _sb.Append(@"
 
 #pragma warning disable CS0108 // Map in nested union hides Map from base class
@@ -645,7 +668,7 @@ namespace ").Append(_state.Namespace).Append(@";
 		where TResult : allows ref struct
    {");
 
-      GenerateIndexBasedMapSwitchBody(isPartially, typeMembers);
+      GenerateIndexBasedMapSwitchBody(isPartially, caseMembers);
 
       _sb.Append(@"
    }
@@ -697,6 +720,26 @@ namespace ").Append(_state.Namespace).Append(@";
 
          return @").Append(_switchMapDefaultArgumentName).Append(";");
       }
+   }
+
+   // A nested union that is abstract only through its own generated part has no instances of its own.
+   // It gets a 'case' only when the overload stops at it, that is when none of its subtypes is part of the overload.
+   private static List<TypeMember> GetCaseMembers(IReadOnlyList<TypeMember> typeMembers)
+   {
+      return typeMembers.Where(t => !t.State.IsAbstractByGeneratedPart || !HasDerivedTypeIn(t, typeMembers)).ToList();
+   }
+
+   private static bool HasDerivedTypeIn(TypeMember typeMember, IReadOnlyList<TypeMember> typeMembers)
+   {
+      for (var i = 0; i < typeMember.DerivedTypes.Count; i++)
+      {
+         var derivedType = typeMember.DerivedTypes[i];
+
+         if (typeMembers.Contains(derivedType) || HasDerivedTypeIn(derivedType, typeMembers))
+            return true;
+      }
+
+      return false;
    }
 
    private IReadOnlyList<TypeMember> FilterTypeMembersForOverload(RegularUnionSwitchMapOverload overload)

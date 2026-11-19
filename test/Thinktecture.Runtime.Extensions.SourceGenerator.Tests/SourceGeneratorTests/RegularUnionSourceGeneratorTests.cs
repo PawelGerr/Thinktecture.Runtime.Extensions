@@ -1,5 +1,9 @@
+using System;
+using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Thinktecture.CodeAnalysis.RegularUnions;
+using VerifyXunit;
 
 namespace Thinktecture.Runtime.Tests.SourceGeneratorTests;
 
@@ -2066,5 +2070,241 @@ public class RegularUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.ExplicitDefaultTest.RegularUnion.g.cs");
+   }
+
+   [Fact]
+   public async Task Should_not_generate_parameter_for_nested_union_without_modifier_in_switch_and_map()
+   {
+      var source = """
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            [RegularUnion]
+            public partial class ApiResponse
+            {
+               public sealed class Success : ApiResponse;
+
+               [RegularUnion]
+               public partial class Failure : ApiResponse
+               {
+                  public sealed class NotFound : Failure;
+                  public sealed class Unauthorized : Failure;
+               }
+            }
+         }
+         """;
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
+
+      var root = outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value;
+      root.Should().NotContain("@failure)");
+      root.Should().NotContain("case global::Thinktecture.Tests.ApiResponse.Failure value:");
+      outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.Failure.RegularUnion.g.cs")).Value.Should().Contain("abstract partial class Failure :");
+
+      await VerifyAsync(outputs,
+                        "Thinktecture.Tests.ApiResponse.RegularUnion.g.cs",
+                        "Thinktecture.Tests.ApiResponse.Failure.RegularUnion.g.cs");
+   }
+
+   [Fact]
+   public async Task Should_generate_stop_at_and_partial_overloads_when_nested_unions_have_no_modifier()
+   {
+      var source = """
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            [RegularUnion(SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads, MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+            [UnionSwitchMapOverload(StopAt = [typeof(Failure.ClientFailure)])]
+            [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
+            public partial class ApiResponse
+            {
+               public sealed class Success : ApiResponse;
+
+               [RegularUnion]
+               public partial class Failure : ApiResponse
+               {
+                  public sealed class ServerError : Failure;
+
+                  [RegularUnion]
+                  public partial class ClientFailure : Failure
+                  {
+                     public sealed class NotFound : ClientFailure;
+                     public sealed class Unauthorized : ClientFailure;
+                  }
+               }
+            }
+         }
+         """;
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
+
+      var root = outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value;
+      var mapPartially = GetTextFromUpTo(root, "public TResult MapPartially<TResult>(", "default:");
+      var notFoundCase = GetTextFromUpTo(mapPartially, "case global::Thinktecture.Tests.ApiResponse.Failure.ClientFailure.NotFound:", "case ");
+      notFoundCase.IndexOf("@failureClientFailure.IsSet", StringComparison.Ordinal).Should().BeGreaterThan(0);
+      notFoundCase.IndexOf("@failure.IsSet", StringComparison.Ordinal).Should().BeGreaterThan(notFoundCase.IndexOf("@failureClientFailure.IsSet", StringComparison.Ordinal));
+      mapPartially.Should().NotContain("case global::Thinktecture.Tests.ApiResponse.Failure:");
+      mapPartially.Should().NotContain("case global::Thinktecture.Tests.ApiResponse.Failure.ClientFailure:");
+
+      // The root file has all Switch and Map overloads for three member lists and is larger than the size limit of this class.
+      await Verifier.Verify(root).UseTextForParameters("file=Thinktecture.Tests.ApiResponse.RegularUnion.g.cs");
+   }
+
+   [Fact]
+   public async Task Should_generate_one_map_overload_per_parameter_count_when_nested_union_has_one_case()
+   {
+      var source = """
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            [RegularUnion]
+            [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
+            public partial class ApiResponse
+            {
+               public sealed class Success : ApiResponse;
+
+               [RegularUnion]
+               public partial class Failure : ApiResponse
+               {
+                  public sealed class NotFound : Failure;
+               }
+            }
+         }
+         """;
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
+
+      var root = outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value;
+      Regex.Matches(root, "public TResult Map<TResult>\\(").Count.Should().Be(1);
+      root.Should().Contain("TResult @failureNotFound");
+
+      await VerifyAsync("file=Thinktecture.Tests.ApiResponse.RegularUnion.g.cs", root);
+   }
+
+   [Fact]
+   public void Should_generate_one_map_overload_per_parameter_count_when_nested_union_is_abstract()
+   {
+      var source = """
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            [RegularUnion]
+            [UnionSwitchMapOverload(StopAt = [typeof(Failure)])]
+            public partial class ApiResponse
+            {
+               public sealed class Success : ApiResponse;
+
+               [RegularUnion]
+               public abstract partial class Failure : ApiResponse
+               {
+                  public sealed class NotFound : Failure;
+               }
+            }
+         }
+         """;
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
+
+      var root = outputs.Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value;
+      Regex.Matches(root, "public TResult Map<TResult>\\(").Count.Should().Be(1);
+   }
+
+   [Fact]
+   public void Should_generate_fallback_parameter_only_when_nested_union_has_no_modifier()
+   {
+      const string sourceTemplate = """
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            [RegularUnion(MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+            public partial class ApiResponse
+            {
+               public sealed class Success : ApiResponse;
+
+               public sealed class Pending : ApiResponse;
+
+               [RegularUnion]
+               public {0}partial class Error : ApiResponse
+               {
+                  public sealed class Timeout : Error;
+                  public sealed class NotFound : Error;
+               }
+
+               public sealed class Cancelled : ApiResponse;
+            }
+         }
+         """;
+      var withAbstract = GetGeneratedOutputs<RegularUnionSourceGenerator>(sourceTemplate.Replace("{0}", "abstract "), typeof(RegularUnionAttribute).Assembly)
+                         .Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value;
+      var withoutModifier = GetGeneratedOutputs<RegularUnionSourceGenerator>(sourceTemplate.Replace("{0}", ""), typeof(RegularUnionAttribute).Assembly)
+                            .Single(o => o.Key.Contains("Thinktecture.Tests.ApiResponse.RegularUnion.g.cs")).Value;
+
+      // '\b' excludes the parameters of the cases of 'Error', e.g. '@errorTimeout'.
+      Regex.IsMatch(withAbstract, @"@error\b").Should().BeFalse();
+
+      var parameters = GetTextFromUpTo(withoutModifier, "public TResult MapPartially<TResult>(", "where TResult");
+      var pendingIndex = parameters.IndexOf("@pending", StringComparison.Ordinal);
+      var errorIndex = Regex.Match(parameters, @"@error\b").Index;
+      var cancelledIndex = parameters.IndexOf("@cancelled", StringComparison.Ordinal);
+      pendingIndex.Should().BeGreaterThan(0);
+      errorIndex.Should().BeGreaterThan(pendingIndex);
+      cancelledIndex.Should().BeGreaterThan(errorIndex);
+
+      GetTextFromUpTo(withoutModifier, "public TResult Map<TResult>(", "#pragma warning restore CS0108")
+         .Should().Be(GetTextFromUpTo(withAbstract, "public TResult Map<TResult>(", "#pragma warning restore CS0108"));
+   }
+
+   [Fact]
+   public void Should_generate_one_map_and_map_partially_overload_per_parameter_count_when_stop_at_lists_have_equal_count()
+   {
+      var source = """
+         using System;
+         using Thinktecture;
+
+         namespace Thinktecture.Tests
+         {
+            [RegularUnion(MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+            [UnionSwitchMapOverload(StopAt = [typeof(A)])]
+            [UnionSwitchMapOverload(StopAt = [typeof(B)])]
+            public partial class Root
+            {
+               [RegularUnion]
+               public partial class A : Root
+               {
+                  public sealed class A1 : A;
+                  public sealed class A2 : A;
+               }
+
+               [RegularUnion]
+               public partial class B : Root
+               {
+                  public sealed class B1 : B;
+                  public sealed class B2 : B;
+               }
+            }
+         }
+         """;
+      var outputs = GetGeneratedOutputs<RegularUnionSourceGenerator>(source, typeof(RegularUnionAttribute).Assembly);
+
+      // Both 'StopAt' lists have 3 cases and 4 members. Only the first of them gets 'Map' and 'MapPartially'; the compile gate rejects CS0111.
+      var root = outputs.Single(o => o.Key.Contains("Thinktecture.Tests.Root.RegularUnion.g.cs")).Value;
+      Regex.Matches(root, "public TResult Map<TResult>\\(").Count.Should().Be(2);
+      Regex.Matches(root, "public TResult MapPartially<TResult>\\(").Count.Should().Be(2);
+   }
+
+   private static string GetTextFromUpTo(string text, string start, string end)
+   {
+      var startIndex = text.IndexOf(start, StringComparison.Ordinal);
+      startIndex.Should().BeGreaterThanOrEqualTo(0, $"the text should contain '{start}'");
+
+      var endIndex = text.IndexOf(end, startIndex + start.Length, StringComparison.Ordinal);
+
+      return endIndex < 0 ? text[startIndex..] : text[startIndex..endIndex];
    }
 }

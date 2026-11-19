@@ -6,6 +6,9 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
    public string TypeDefinitionFullyQualified { get; }
    public string Name { get; }
    public bool IsAbstract { get; }
+
+   // True for a nested union without 'abstract' and without 'closed': only its own generated part makes it abstract.
+   public bool IsAbstractByGeneratedPart { get; }
    public bool IsInterface { get; }
    public Accessibility DeclaredAccessibility { get; }
    public SpecialType SpecialType { get; }
@@ -32,6 +35,9 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
       BaseTypeFullyQualified = baseType.ToFullyQualifiedDisplayString();
       BaseTypeDefinitionFullyQualified = baseType.GetGenericTypeDefinition().ToFullyQualifiedDisplayString();
       IsAbstract = type.IsAbstract;
+      IsAbstractByGeneratedPart = !type.IsAbstract
+                                  && type.GetAttributes().Any(static a => a.AttributeClass.IsRegularUnionAttribute())
+                                  && type.FindDerivedInnerTypes().Count > 0;
       IsInterface = type.TypeKind == TypeKind.Interface;
       DeclaredAccessibility = type.DeclaredAccessibility;
       SpecialType = type.SpecialType;
@@ -56,6 +62,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
       return TypeFullyQualified == other.TypeFullyQualified
              && BaseTypeFullyQualified == other.BaseTypeFullyQualified
              && IsAbstract == other.IsAbstract
+             && IsAbstractByGeneratedPart == other.IsAbstractByGeneratedPart
              && IsInterface == other.IsInterface
              && DeclaredAccessibility == other.DeclaredAccessibility
              && SpecialType == other.SpecialType
@@ -71,6 +78,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
          var hashCode = TypeFullyQualified.GetHashCode();
          hashCode = (hashCode * 397) ^ BaseTypeFullyQualified.GetHashCode();
          hashCode = (hashCode * 397) ^ IsAbstract.GetHashCode();
+         hashCode = (hashCode * 397) ^ IsAbstractByGeneratedPart.GetHashCode();
          hashCode = (hashCode * 397) ^ IsInterface.GetHashCode();
          hashCode = (hashCode * 397) ^ (int)DeclaredAccessibility;
          hashCode = (hashCode * 397) ^ (int)SpecialType;

@@ -353,7 +353,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
       await VerifyAsync("""
                            [RegularUnion]
                            [{|#0:System.Runtime.CompilerServices.Union|}]
-                           public abstract partial class {|#1:TestUnion|}
+                           public partial class {|#1:TestUnion|}
                            {
                               public sealed class First : TestUnion;
                               public sealed class Second : TestUnion;
@@ -496,7 +496,7 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
                            public partial class Third;
 
                            [RegularUnion]
-                           public abstract partial class Fourth
+                           public partial class Fourth
                            {
                               public sealed class Case : Fourth;
                            }
