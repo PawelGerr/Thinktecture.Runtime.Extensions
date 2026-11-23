@@ -8,7 +8,7 @@ internal static class TypeExtensions
       if (!sourceType.IsValueType || !targetType.IsValueType)
          return targetType;
 
-      if (Nullable.GetUnderlyingType(sourceType) is null || Nullable.GetUnderlyingType(targetType) is not null)
+      if (ReferenceEquals(Nullable.GetUnderlyingType(sourceType), null) || !ReferenceEquals(Nullable.GetUnderlyingType(targetType), null))
          return targetType;
 
       return typeof(Nullable<>).MakeGenericType(targetType);

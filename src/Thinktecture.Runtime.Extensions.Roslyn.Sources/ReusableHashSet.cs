@@ -8,7 +8,7 @@ public abstract class ReusableHashSet<T>(int maxSetSize)
    {
       var set = _cache;
 
-      if (set is not null
+      if (!ReferenceEquals(set, null)
           && ReferenceEquals(set.Comparer, comparer)
           && ReferenceEquals(set, Interlocked.CompareExchange(ref _cache, null, set)))
       {

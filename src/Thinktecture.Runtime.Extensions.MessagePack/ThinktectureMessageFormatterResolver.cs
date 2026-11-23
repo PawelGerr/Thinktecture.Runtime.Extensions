@@ -116,7 +116,7 @@ public class ThinktectureMessageFormatterResolver : IFormatterResolver
          var formatterType = formatterTypeDefinition.MakeGenericType(metadata.Value.Type, metadata.Value.KeyType, metadata.Value.ValidationErrorType);
          var formatter = Activator.CreateInstance(formatterType);
 
-         if (formatter is null)
+         if (ReferenceEquals(formatter, null))
          {
             InitError = $"The formatter of '{formatterType.Name}' could not be instantiated.";
             return;
@@ -129,7 +129,7 @@ public class ThinktectureMessageFormatterResolver : IFormatterResolver
             var wrapperType = typeof(DerivedTypeFormatter<,>).MakeGenericType(typeof(T), metadata.Value.Type);
             var wrapper = Activator.CreateInstance(wrapperType, formatter);
 
-            if (wrapper is null)
+            if (ReferenceEquals(wrapper, null))
             {
                InitError = $"The formatter of '{wrapperType.Name}' could not be instantiated.";
                return;
@@ -143,12 +143,12 @@ public class ThinktectureMessageFormatterResolver : IFormatterResolver
             // The attribute INHERITED from the base type must not trigger the skip, because AttributeFormatterResolver
             // cannot honor it (its cast of the base type's formatter to IMessagePackFormatter<derived> throws). As a
             // consequence, a user-written attribute on the base type is not reflected for derived runtime types.
-            HasMessagePackFormatterAttribute = typeof(T).GetCustomAttribute<MessagePackFormatterAttribute>(inherit: false) is not null;
+            HasMessagePackFormatterAttribute = !ReferenceEquals(typeof(T).GetCustomAttribute<MessagePackFormatterAttribute>(inherit: false), null);
             return;
          }
 
          Formatter = (IMessagePackFormatter<T>)formatter;
-         HasMessagePackFormatterAttribute = metadata.Value.Type.GetCustomAttribute<MessagePackFormatterAttribute>() is not null;
+         HasMessagePackFormatterAttribute = !ReferenceEquals(metadata.Value.Type.GetCustomAttribute<MessagePackFormatterAttribute>(), null);
       }
    }
 }

@@ -63,12 +63,12 @@ public static class MetadataLookup
       // If metadata was found, use it directly. The metadata may belong to a base type, for example when the
       // provided type is the runtime type of an item of a derived (nested) Smart Enum. In that case the conversion
       // metadata is built from the metadata's own type, because that is the type the converters are created for.
-      if (metadata is not null)
+      if (!ReferenceEquals(metadata, null))
       {
          var metadataType = metadata.Type;
          var keyedMetadata = metadata as Metadata.Keyed;
 
-         if (keyedMetadata is not null && !metadataFilter(keyedMetadata))
+         if (!ReferenceEquals(keyedMetadata, null) && !metadataFilter(keyedMetadata))
             keyedMetadata = null;
 
          // Object factories have priority over metadata
@@ -80,7 +80,7 @@ public static class MetadataLookup
          // No fallback to the standalone object-factory search below: a type implementing IMetadataOwner
          // surfaces all of its object factories via metadata.ObjectFactories, so the reflection-based
          // search cannot find any additional factories.
-         if (keyedMetadata is null)
+         if (ReferenceEquals(keyedMetadata, null))
             return null;
 
          var (fromCtor, fromFactory) = GetFromExpressions(keyedMetadata);
@@ -133,7 +133,7 @@ public static class MetadataLookup
    {
       var objectFactory = objectFactories.LastOrDefault(objectFactoryFilter);
 
-      if (objectFactory is null)
+      if (ReferenceEquals(objectFactory, null))
          return null;
 
       // If it is a keyed value object, then we have a constructor as well
@@ -158,7 +158,7 @@ public static class MetadataLookup
    {
       var typeToCheck = type;
 
-      while (typeToCheck is not null)
+      while (!ReferenceEquals(typeToCheck, null))
       {
          if (_metadata.TryGetValue(typeToCheck, out var metadata))
             return metadata;
@@ -167,7 +167,7 @@ public static class MetadataLookup
             "global::Thinktecture.Internal.IMetadataOwner.Metadata",
             BindingFlags.Static | BindingFlags.NonPublic);
 
-         if (property is not null)
+         if (!ReferenceEquals(property, null))
          {
             return (Metadata?)property.GetValue(null)
                    ?? throw new InvalidOperationException($"Could not retrieve metadata for type '{typeToCheck.FullName}'.");

@@ -28,7 +28,7 @@ public sealed class InterfaceCodeGenerator<TState, TType> : CodeGeneratorBase
       _sb.Append(GENERATED_CODE_PREFIX).Append(@"
 ");
 
-      if (_state.Type.Namespace is not null)
+      if (!ReferenceEquals(_state.Type.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_state.Type.Namespace).Append(@";

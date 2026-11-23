@@ -8,9 +8,9 @@ namespace Thinktecture.Runtime.Tests.EnumTests;
 public class NotEqualityOperator
 {
    [Fact]
-   public void Should_return_true_if_item_is_null()
+   public void Should_return_true_when_item_is_compared_with_null()
    {
-      (SmartEnum_StringBased.Item1 is not null).Should().BeTrue();
+      (SmartEnum_StringBased.Item1 != null).Should().BeTrue();
    }
 
    [Fact]

@@ -200,7 +200,7 @@ public sealed class TypedMemberState : IEquatable<TypedMemberState>, ITypedMembe
 
    public bool Equals(TypedMemberState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

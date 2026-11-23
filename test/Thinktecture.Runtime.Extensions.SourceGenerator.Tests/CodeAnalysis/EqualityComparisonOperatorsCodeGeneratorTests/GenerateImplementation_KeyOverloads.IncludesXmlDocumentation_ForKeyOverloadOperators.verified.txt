@@ -9,8 +9,8 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.ProductId? obj, global::Thinktecture.Tests.ProductId? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -32,10 +32,10 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       private static bool Equals(global::Thinktecture.Tests.ProductId? obj, global::System.String? value)
       {
-         if (obj is null)
-            return value is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(value, null);
 
-         if(value is null)
+         if(global::System.Object.ReferenceEquals(value, null))
             return false;
 
          return global::System.StringComparer.OrdinalIgnoreCase.Equals(obj.Value, value);

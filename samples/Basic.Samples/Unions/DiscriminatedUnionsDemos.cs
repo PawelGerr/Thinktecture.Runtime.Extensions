@@ -275,7 +275,7 @@ public class DiscriminatedUnionsDemos
 
       static string FormatDate(PartiallyKnownDate? date)
       {
-         if (date is null)
+         if (ReferenceEquals(date, null))
             return "<<null>>";
 
          return date.Switch(

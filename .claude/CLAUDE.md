@@ -319,6 +319,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Do not use `#region`/`#endregion`
 - Do not use `[InternalsVisibleTo]` -- this project does not expose internals across assemblies. If test or integration code needs access, expose it through public or internal (pubternal) API design instead
 - In XML documentation, wrap code tokens like `true`, `false`, `null`, `default(T)` in `<c>` tags
+- A null check on an expression whose static type is a reference type uses `ReferenceEquals(x, null)` and not a pattern (`x is null`, `x is not null`, a `null` arm of a switch): in C# 15 a pattern on an expression whose static type is a union type tests the content, not the reference. Write `object.ReferenceEquals` where the unqualified name does not bind to `System.Object.ReferenceEquals`. A `Nullable<T>` and a type parameter without a reference type constraint keep the pattern, because `ReferenceEquals` would box them. A `null` subpattern of a property pattern (`{ P: null }`, `{ P: not null }`) stays, unless the static type of the property is a union type. A cast to `object` in front of a pattern, `(object?)x is null`, is not used; write `ReferenceEquals(x, null)`. `x is { }`, `?.`, `??` and `== null` are not affected. A test that asserts the pattern semantics of a C# 15 union type keeps its pattern and marks the line with a comment that starts with `// Pattern on the union type:`.
 
 **Source Generator Code** (treat as a checklist -- verify all items before presenting code):
 
@@ -366,6 +367,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Generated arithmetic operators: implement both checked and unchecked versions
 - Thread `IFormatProvider` through all generated parsing/formatting methods
 - Use `StaticAbstractInvoker.ParseValue<TKey>` for zero-allocation span-based parsing on NET9+
+- A null check in generated code follows the same rule with `global::System.Object.ReferenceEquals(x, null)`. A template whose operand type is known only at generation time uses `AppendNullCheckPrefix` / `AppendNullCheckSuffix` with `IsReferenceType` of the operand's state.
 
 These policies are the single source of truth. There are no separate policy files.
 

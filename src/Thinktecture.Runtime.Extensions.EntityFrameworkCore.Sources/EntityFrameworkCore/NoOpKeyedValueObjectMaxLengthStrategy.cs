@@ -25,7 +25,7 @@ public sealed class NoOpKeyedValueObjectMaxLengthStrategy
    /// <inheritdoc />
    public bool Equals(NoOpKeyedValueObjectMaxLengthStrategy? other)
    {
-      return other is not null;
+      return !ReferenceEquals(other, null);
    }
 
    /// <inheritdoc />

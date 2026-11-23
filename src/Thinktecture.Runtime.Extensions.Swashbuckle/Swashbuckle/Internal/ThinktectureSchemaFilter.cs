@@ -63,7 +63,7 @@ public class ThinktectureSchemaFilter : ISchemaFilter
       // Swashbuckle.AspNetCore.Newtonsoft (services.AddSwaggerGenNewtonsoftSupport()) replaces the default
       // System.Text.Json-based ISerializerDataContractResolver with its NewtonsoftDataContractResolver.
       // The type is matched by name (including base types) because this project does not reference that package.
-      for (var type = serviceProvider.GetService<ISerializerDataContractResolver>()?.GetType(); type is not null; type = type.BaseType)
+      for (var type = serviceProvider.GetService<ISerializerDataContractResolver>()?.GetType(); !ReferenceEquals(type, null); type = type.BaseType)
       {
          if (type.FullName == "Swashbuckle.AspNetCore.Newtonsoft.NewtonsoftDataContractResolver")
             return true;
@@ -76,7 +76,7 @@ public class ThinktectureSchemaFilter : ISchemaFilter
    public void Apply(IOpenApiSchema schema, SchemaFilterContext context)
    {
       // Handle types only, not members or parameters
-      if (context.MemberInfo is not null || context.ParameterInfo is not null)
+      if (!ReferenceEquals(context.MemberInfo, null) || !ReferenceEquals(context.ParameterInfo, null))
          return;
 
       if (schema is not OpenApiSchema openApiSchema)
@@ -183,7 +183,7 @@ public class ThinktectureSchemaFilter : ISchemaFilter
       var originalTypeSchema = context.SchemaGenerator.GenerateSchema(originalType, context.SchemaRepository);
 
       if (originalTypeSchema is not OpenApiSchemaReference originalTypeSchemaReference
-          || originalTypeSchemaReference.Reference.Id is null
+          || ReferenceEquals(originalTypeSchemaReference.Reference.Id, null)
           || context.SchemaRepository.Schemas.TryGetValue(originalTypeSchemaReference.Reference.Id, out originalTypeSchema))
       {
          // We want to keep the original schema's title and description
@@ -214,7 +214,7 @@ public class ThinktectureSchemaFilter : ISchemaFilter
 
       // Since Microsoft.OpenApi 2.11, even an assignment of null marks "Const" as set.
       // Such a schema is serialized with "const": null (OpenAPI 3.1) or "enum": [null] (OpenAPI 3.0).
-      if (sourceSchema.Const is not null)
+      if (!ReferenceEquals(sourceSchema.Const, null))
          targetSchema.Const = sourceSchema.Const;
 
       targetSchema.ReadOnly = sourceSchema.ReadOnly;

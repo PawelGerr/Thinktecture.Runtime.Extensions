@@ -25,13 +25,13 @@ public sealed class KeyedNewtonsoftJsonCodeGenerator : CodeGeneratorBase
                                 .FirstOrDefault(f => !f.IsRefLike && f.UseForSerialization.HasSerializationFramework(SerializationFrameworks.NewtonsoftJson));
       var keyType = customFactory?.TypeFullyQualified ?? _state.KeyMember?.TypeFullyQualified;
 
-      if (keyType is null)
+      if (ReferenceEquals(keyType, null))
          return;
 
       _sb.Append(GENERATED_CODE_PREFIX).Append(@"
 ");
 
-      if (_state.Namespace is not null)
+      if (!ReferenceEquals(_state.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_state.Namespace).Append(@";
@@ -103,7 +103,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
 
    public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
    {
-      if (value is null)
+      if (global::System.Object.ReferenceEquals(value, null))
       {
          writer.WriteNull();
       }
@@ -115,7 +115,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
 
    private static global::Newtonsoft.Json.JsonConverter CreateConverter(global::System.Type objectType)
    {
-      if (objectType is null)
+      if (global::System.Object.ReferenceEquals(objectType, null))
          throw new global::System.ArgumentNullException(nameof(objectType));
 
       objectType = global::System.Nullable.GetUnderlyingType(objectType) ?? objectType;

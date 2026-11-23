@@ -5,7 +5,7 @@
    public static global::Thinktecture.Tests.ComplexValue Parse(string s, global::System.IFormatProvider? provider)
    {
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"ComplexValue\".");
@@ -18,10 +18,10 @@
       global::System.IFormatProvider? provider,
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.ComplexValue result)
    {
-      if(s is null)
+      if(global::System.Object.ReferenceEquals(s, null))
       {
          result = default;
          return false;
       }
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }

@@ -36,7 +36,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation.Validate(typedKey, null, out var item);
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -67,7 +67,7 @@ namespace Thinktecture.Tests
          global::Thinktecture.ValidationError? validationError = null;
          ValidateFactoryArguments(ref validationError, ref @value);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation(@value);
             obj.FactoryPostInit();
@@ -93,7 +93,7 @@ namespace Thinktecture.Tests
       {
          var validationError = Validate(@value, null, out global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -136,7 +136,7 @@ namespace Thinktecture.Tests
       {
          validationError = Validate(@value, null, out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(ref global::Thinktecture.ValidationError? validationError, ref global::Thinktecture.Tests.StructWithExplicitInterfaceImplementation @value);
@@ -177,7 +177,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static explicit operator global::Thinktecture.Tests.StructWithExplicitInterfaceImplementation(global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation obj)
       {
-         if(obj is null)
+         if(global::System.Object.ReferenceEquals(obj, null))
             throw new global::System.NullReferenceException();
 
          return obj._value;
@@ -221,7 +221,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))

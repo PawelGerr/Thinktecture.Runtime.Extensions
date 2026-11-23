@@ -16,7 +16,7 @@ public partial class ComplexValueObjectWithObjectFactoryForJsonAndModelBinding
       IFormatProvider? provider,
       out ComplexValueObjectWithObjectFactoryForJsonAndModelBinding? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

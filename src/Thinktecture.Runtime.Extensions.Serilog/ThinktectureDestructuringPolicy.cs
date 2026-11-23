@@ -22,7 +22,7 @@ internal sealed class ThinktectureDestructuringPolicy : IDestructuringPolicy
       // Find(...) returns null fast for non-Thinktecture types (IMetadataOwner check).
       var metadata = MetadataLookup.Find(value.GetType());
 
-      if (metadata is null)
+      if (ReferenceEquals(metadata, null))
       {
          result = null;
          return false;
@@ -49,7 +49,7 @@ internal sealed class ThinktectureDestructuringPolicy : IDestructuringPolicy
          complexValueObject: static (_, _) => null,
          regularUnion: static (_, _) => null);
 
-      return result is not null;
+      return !ReferenceEquals(result, null);
    }
 
    private readonly struct DestructureState(

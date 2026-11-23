@@ -60,7 +60,7 @@ public class CSharp15NestedInUnionSourceGeneratorTests : SourceGeneratorTestsBas
             {
                public static ValidationError? Validate(string? value, IFormatProvider? provider, out Custom? item)
                {
-                  item = value is null ? null : new Custom();
+                  item = ReferenceEquals(value, null) ? null : new Custom();
                   return null;
                }
 

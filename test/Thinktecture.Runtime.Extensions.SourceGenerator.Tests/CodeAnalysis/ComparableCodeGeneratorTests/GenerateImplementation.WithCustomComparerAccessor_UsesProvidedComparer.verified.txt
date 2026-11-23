@@ -4,7 +4,7 @@
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(object? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       if(obj is not global::Thinktecture.Tests.ProductGroup item)
@@ -18,7 +18,7 @@
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(global::Thinktecture.Tests.ProductGroup? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       return global::Thinktecture.Tests.ProductGroup.KeyMemberComparer.Comparer.Compare(this._key, obj._key);

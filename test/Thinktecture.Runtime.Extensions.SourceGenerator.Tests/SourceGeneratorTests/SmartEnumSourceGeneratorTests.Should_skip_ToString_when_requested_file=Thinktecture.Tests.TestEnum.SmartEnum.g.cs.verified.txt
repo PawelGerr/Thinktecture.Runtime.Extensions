@@ -56,7 +56,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.TestEnum.Validate(typedKey, null, out var item)!;
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -90,7 +90,7 @@ namespace Thinktecture.Tests
          ValidateConstructorArguments(
             ref @key);
 
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
             throw new global::System.ArgumentNullException(nameof(@key));
 
          this.Key = @key;
@@ -135,7 +135,7 @@ namespace Thinktecture.Tests
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("key")]
       public static global::Thinktecture.Tests.TestEnum? Get(string? @key)
       {
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
             return default;
 
          if (!_lookups.Value.Lookup.TryGetValue(@key, out var item))
@@ -174,7 +174,7 @@ namespace Thinktecture.Tests
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
       public static bool TryGet([global::System.Diagnostics.CodeAnalysis.AllowNull] string @key, [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.TestEnum item)
       {
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
          {
             item = default;
             return false;
@@ -249,7 +249,7 @@ namespace Thinktecture.Tests
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("item")]
       public static implicit operator string?(global::Thinktecture.Tests.TestEnum? item)
       {
-         return item is null ? default : item.Key;
+         return global::System.Object.ReferenceEquals(item, null) ? default : item.Key;
       }
 
       /// <summary>
@@ -451,10 +451,10 @@ namespace Thinktecture.Tests
 
          void AddItem(global::Thinktecture.Tests.TestEnum item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($"The item \"{itemName}\" of type \"TestEnum\" must not be null.");
 
-            if (item.Key is null)
+            if (global::System.Object.ReferenceEquals(item.Key, null))
                throw new global::System.ArgumentException($"The \"Key\" of the item \"{itemName}\" of type \"TestEnum\" must not be null.");
 
             if (lookup.ContainsKey(item.Key))

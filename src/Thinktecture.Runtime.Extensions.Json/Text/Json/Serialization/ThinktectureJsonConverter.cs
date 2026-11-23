@@ -44,7 +44,7 @@ public class ThinktectureJsonConverter<T, TKey, TValidationError> : JsonConverte
          return default;
       }
 
-      var key = _keyConverter is null
+      var key = ReferenceEquals(_keyConverter, null)
                    ? JsonSerializer.Deserialize<TKey>(ref reader, options)
                    : _keyConverter.Read(ref reader, typeof(TKey), options);
 
@@ -58,7 +58,7 @@ public class ThinktectureJsonConverter<T, TKey, TValidationError> : JsonConverte
 
       var validationError = T.Validate(key, null, out var obj);
 
-      if (validationError is not null)
+      if (!ReferenceEquals(validationError, null))
          throw new JsonException(validationError.ToString() ?? "JSON deserialization failed.");
 
       return obj;
@@ -73,7 +73,7 @@ public class ThinktectureJsonConverter<T, TKey, TValidationError> : JsonConverte
          return;
       }
 
-      if (_keyConverter is null)
+      if (ReferenceEquals(_keyConverter, null))
       {
          JsonSerializer.Serialize(writer, value.ToValue(), options);
       }
@@ -116,7 +116,7 @@ public class ThinktectureJsonConverter<T, TValidationError> : JsonConverter<T>
 
       var key = reader.GetString();
 
-      if (key is null)
+      if (ReferenceEquals(key, null))
       {
          if (_disallowDefaultValues)
             throw new JsonException($"Cannot convert null to type \"{typeof(T).Name}\" because it doesn't allow default values.");
@@ -126,7 +126,7 @@ public class ThinktectureJsonConverter<T, TValidationError> : JsonConverter<T>
 
       var validationError = T.Validate(key, null, out var obj);
 
-      if (validationError is not null)
+      if (!ReferenceEquals(validationError, null))
          throw new JsonException(validationError.ToString() ?? "JSON deserialization failed.");
 
       return obj;

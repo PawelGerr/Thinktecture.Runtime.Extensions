@@ -37,7 +37,7 @@ public sealed class ValueObjectMemberSettings : IEquatable<ValueObjectMemberSett
             equalityComparerAttr = attribute;
       }
 
-      if (equalityComparerAttr is null)
+      if (ReferenceEquals(equalityComparerAttr, null))
          return None;
 
       var equalityComparerGenericTypes = equalityComparerAttr.GetComparerTypes();
@@ -61,7 +61,7 @@ public sealed class ValueObjectMemberSettings : IEquatable<ValueObjectMemberSett
 
    public bool Equals(ValueObjectMemberSettings? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

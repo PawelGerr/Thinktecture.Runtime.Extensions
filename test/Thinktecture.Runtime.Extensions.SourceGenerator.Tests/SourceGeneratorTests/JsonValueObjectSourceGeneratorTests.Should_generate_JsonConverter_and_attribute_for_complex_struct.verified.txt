@@ -25,7 +25,7 @@ partial struct TestValueObject
       /// </summary>
       public ValueObjectJsonConverter(global::System.Text.Json.JsonSerializerOptions options)
       {
-         if(options is null)
+         if(global::System.Object.ReferenceEquals(options, null))
             throw new global::System.ArgumentNullException(nameof(options));
 
          var namingPolicy = options.PropertyNamingPolicy;
@@ -90,7 +90,7 @@ partial struct TestValueObject
                                     @nullableStructProperty!,
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
             throw new global::System.Text.Json.JsonException(__validationError.ToString() ?? "Unable to deserialize \"TestValueObject\".");
 
          return __obj;
@@ -106,7 +106,7 @@ partial struct TestValueObject
 
          var @referenceFieldPropertyValue = value.ReferenceField;
 
-         if(!ignoreNullValues || @referenceFieldPropertyValue is not null)
+         if(!ignoreNullValues || !global::System.Object.ReferenceEquals(@referenceFieldPropertyValue, null))
          {
             writer.WritePropertyName(this._referenceFieldPropertyName);
             this._referenceFieldConverter.Write(writer, @referenceFieldPropertyValue, options);
@@ -141,10 +141,10 @@ file class ValueObjectJsonConverterFactory : global::System.Text.Json.Serializat
 
    public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(global::System.Type typeToConvert, global::System.Text.Json.JsonSerializerOptions options)
    {
-      if (typeToConvert is null)
+      if (global::System.Object.ReferenceEquals(typeToConvert, null))
          throw new global::System.ArgumentNullException(nameof(typeToConvert));
 
-      if (options is null)
+      if (global::System.Object.ReferenceEquals(options, null))
          throw new global::System.ArgumentNullException(nameof(options));
 
       return new global::Thinktecture.Tests.TestValueObject.ValueObjectJsonConverter(options);

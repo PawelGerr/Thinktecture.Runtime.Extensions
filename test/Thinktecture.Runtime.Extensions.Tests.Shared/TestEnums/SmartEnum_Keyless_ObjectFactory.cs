@@ -14,7 +14,7 @@ public partial class SmartEnum_Keyless_ObjectFactory
 
    public static ValidationError? Validate(string? value, IFormatProvider? provider, out SmartEnum_Keyless_ObjectFactory? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

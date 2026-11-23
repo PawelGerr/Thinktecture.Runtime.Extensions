@@ -9,8 +9,8 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.@Special.@Type? obj, global::Thinktecture.Tests.@Special.@Type? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }

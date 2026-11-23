@@ -86,7 +86,7 @@ public class ThinktectureStructMessagePackFormatter<T, TKey, TValidationError> :
    {
       var validationError = T.Validate(key, null, out var obj);
 
-      if (validationError is not null)
+      if (!ReferenceEquals(validationError, null))
          throw new ValidationException(validationError.ToString() ?? "MessagePack deserialization failed.");
 
       return obj;

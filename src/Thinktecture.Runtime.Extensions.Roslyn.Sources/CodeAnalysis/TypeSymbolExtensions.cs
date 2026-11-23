@@ -102,7 +102,7 @@ public static class TypeSymbolExtensions
 
                   if (!SymbolEqualityComparer.Default.Equals(resolved, typeArgs[i]))
                   {
-                     if (resolvedArgs is null)
+                     if (ReferenceEquals(resolvedArgs, null))
                      {
                         resolvedArgs = new ITypeSymbol[typeArgs.Length];
 
@@ -114,13 +114,13 @@ public static class TypeSymbolExtensions
 
                      resolvedArgs[i] = resolved;
                   }
-                  else if (resolvedArgs is not null)
+                  else if (!ReferenceEquals(resolvedArgs, null))
                   {
                      resolvedArgs[i] = typeArgs[i];
                   }
                }
 
-               if (resolvedArgs is null)
+               if (ReferenceEquals(resolvedArgs, null))
                   return (type, maxIndex);
 
                ITypeSymbol constructed = namedType.ConstructedFrom.Construct(resolvedArgs);

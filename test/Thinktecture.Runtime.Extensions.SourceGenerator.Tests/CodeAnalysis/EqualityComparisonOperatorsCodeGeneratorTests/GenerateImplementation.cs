@@ -51,7 +51,7 @@ public class GenerateImplementation
       // Assert
       var result = sb.ToString();
       result.Should().Contain("return global::System.Object.ReferenceEquals(obj, other);");
-      result.Should().NotContain("if (obj is null)");
+      result.Should().NotContain("if (global::System.Object.ReferenceEquals(obj, null))");
       result.Should().NotContain("obj.Equals(other)");
       await Verifier.Verify(result);
    }
@@ -77,10 +77,10 @@ public class GenerateImplementation
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("if (obj is null)");
-      result.Should().Contain("return other is null;");
+      result.Should().Contain("if (global::System.Object.ReferenceEquals(obj, null))");
+      result.Should().Contain("return global::System.Object.ReferenceEquals(other, null);");
       result.Should().Contain("return obj.Equals(other);");
-      result.Should().NotContain("ReferenceEquals");
+      result.Should().NotContain("ReferenceEquals(obj, other)");
       await Verifier.Verify(result);
    }
 
@@ -106,7 +106,7 @@ public class GenerateImplementation
       // Assert
       var result = sb.ToString();
       result.Should().Contain("return obj.Equals(other);");
-      result.Should().NotContain("if (obj is null)");
+      result.Should().NotContain("if (global::System.Object.ReferenceEquals(obj, null))");
       result.Should().NotContain("ReferenceEquals");
       await Verifier.Verify(result);
    }

@@ -24,7 +24,7 @@ public static class JsonSerializerOptionsExtensions
       {
          var numberConverter = GetNumberConverter(memberType);
 
-         if (numberConverter is not null)
+         if (!ReferenceEquals(numberConverter, null))
             return numberConverter;
       }
 

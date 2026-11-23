@@ -533,8 +533,8 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.TestUnion? obj, global::Thinktecture.Tests.TestUnion? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -565,7 +565,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.TestUnion? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (ReferenceEquals(this, other))
@@ -576,7 +576,7 @@ namespace Thinktecture.Tests
 
          return this._valueIndex switch
          {
-            1 => this._text is null ? other._text is null : this._text.Equals(other._text, global::System.StringComparison.OrdinalIgnoreCase),
+            1 => global::System.Object.ReferenceEquals(this._text, null) ? global::System.Object.ReferenceEquals(other._text, null) : this._text.Equals(other._text, global::System.StringComparison.OrdinalIgnoreCase),
             2 => this._number.Equals(other._number),
             3 => this._flag.Equals(other._flag),
             4 => this._id.Equals(other._id),

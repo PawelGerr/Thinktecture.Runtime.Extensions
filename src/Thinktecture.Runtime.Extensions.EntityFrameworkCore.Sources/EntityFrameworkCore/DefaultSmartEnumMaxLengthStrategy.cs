@@ -56,7 +56,7 @@ public sealed class DefaultSmartEnumMaxLengthStrategy
    /// <inheritdoc />
    public bool Equals(DefaultSmartEnumMaxLengthStrategy? other)
    {
-      return other is not null;
+      return !ReferenceEquals(other, null);
    }
 
    /// <inheritdoc />

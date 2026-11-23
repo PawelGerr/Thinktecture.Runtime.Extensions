@@ -23,7 +23,7 @@ public partial class CustomObject_ObjectFactory
       IFormatProvider? provider,
       out CustomObject_ObjectFactory? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

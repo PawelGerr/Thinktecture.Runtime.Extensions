@@ -9,8 +9,8 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.Order? obj, global::Thinktecture.Tests.Order? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -32,13 +32,13 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       private static bool Equals(global::Thinktecture.Tests.Order? obj, global::Thinktecture.Tests.CustomerId? value)
       {
-         if (obj is null)
-            return value is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(value, null);
 
-         if(value is null)
+         if(global::System.Object.ReferenceEquals(value, null))
             return false;
 
-         return obj.CustomerId is null ? value is null : obj.CustomerId.Equals(value);
+         return global::System.Object.ReferenceEquals(obj.CustomerId, null) ? global::System.Object.ReferenceEquals(value, null) : obj.CustomerId.Equals(value);
       }
 
       /// <summary>

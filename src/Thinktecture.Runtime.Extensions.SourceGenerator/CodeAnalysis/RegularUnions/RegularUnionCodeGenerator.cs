@@ -129,7 +129,7 @@ public sealed class RegularUnionCodeGenerator : CodeGeneratorBase
    {
       _sb.AppendLine(GENERATED_CODE_PREFIX);
 
-      var hasNamespace = _state.Namespace is not null;
+      var hasNamespace = !ReferenceEquals(_state.Namespace, null);
 
       if (hasNamespace)
       {
@@ -380,7 +380,7 @@ namespace ").Append(_state.Namespace).Append(@";
          if (isPartially)
          {
             _sb.Append(@"
-            if (").AppendEscaped(typeMember.ArgumentName).Append(@" is not null)
+            if (!global::System.Object.ReferenceEquals(").AppendEscaped(typeMember.ArgumentName).Append(@", null))
             {
                ").AppendEscaped(typeMember.ArgumentName).Append("(");
 
@@ -543,7 +543,7 @@ namespace ").Append(_state.Namespace).Append(@";
          if (isPartially)
          {
             _sb.Append(@"
-            if (").AppendEscaped(typeMember.ArgumentName).Append(@" is not null)
+            if (!global::System.Object.ReferenceEquals(").AppendEscaped(typeMember.ArgumentName).Append(@", null))
             {
                return ").AppendEscaped(typeMember.ArgumentName).Append("(");
 
@@ -746,7 +746,7 @@ namespace ").Append(_state.Namespace).Append(@";
          if (!currentBaseType.State.IsAbstract)
          {
             _sb.Append(@"
-            if (").AppendEscaped(currentBaseType.ArgumentName).Append(@" is not null)
+            if (!global::System.Object.ReferenceEquals(").AppendEscaped(currentBaseType.ArgumentName).Append(@", null))
             {
                ").AppendEscaped(currentBaseType.ArgumentName).Append("(");
 
@@ -773,7 +773,7 @@ namespace ").Append(_state.Namespace).Append(@";
          if (!currentBaseType.State.IsAbstract)
          {
             _sb.Append(@"
-            if (").AppendEscaped(currentBaseType.ArgumentName).Append(@" is not null)
+            if (!global::System.Object.ReferenceEquals(").AppendEscaped(currentBaseType.ArgumentName).Append(@", null))
             {
                return ").AppendEscaped(currentBaseType.ArgumentName).Append("(");
 
@@ -824,7 +824,7 @@ namespace ").Append(_state.Namespace).Append(@";
          if (ReferenceEquals(x, y))
             return true;
 
-         if (x is null || y is null)
+         if (ReferenceEquals(x, null) || ReferenceEquals(y, null))
             return false;
 
          return x.SequenceEqual(y, TypeMemberComparer.TypeMemberComparerInstance);
@@ -832,7 +832,7 @@ namespace ").Append(_state.Namespace).Append(@";
 
       public int GetHashCode(IReadOnlyList<TypeMember>? obj)
       {
-         return obj is null ? 0 : obj.ComputeHashCode(TypeMemberComparer.TypeMemberComparerInstance);
+         return ReferenceEquals(obj, null) ? 0 : obj.ComputeHashCode(TypeMemberComparer.TypeMemberComparerInstance);
       }
 
       private sealed class TypeMemberComparer : IEqualityComparer<TypeMember>

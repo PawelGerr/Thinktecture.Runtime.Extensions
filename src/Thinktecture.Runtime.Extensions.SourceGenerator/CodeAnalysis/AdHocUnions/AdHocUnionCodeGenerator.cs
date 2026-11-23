@@ -58,7 +58,7 @@ public sealed class AdHocUnionCodeGenerator : CodeGeneratorBase
    {
       _sb.AppendLine(GENERATED_CODE_PREFIX);
 
-      var hasNamespace = _state.Namespace is not null;
+      var hasNamespace = !ReferenceEquals(_state.Namespace, null);
 
       if (hasNamespace)
       {
@@ -105,7 +105,7 @@ namespace ").Append(_state.Namespace).Append(@"
       }
 
       var singleBackingFieldType = _state.Settings.SingleBackingFieldType?.FullyQualified;
-      var valueType = singleBackingFieldType is not null
+      var valueType = !ReferenceEquals(singleBackingFieldType, null)
                          ? singleBackingFieldType + (_state.SingleBackingFieldNeedsNullableAnnotation() ? "?" : null)
                          : "object" + (_state.HasNullableMemberTypes() ? "?" : null);
 
@@ -369,8 +369,8 @@ namespace ").Append(_state.Namespace).Append(@"
       if (_state.IsReferenceType)
       {
          _sb.Append(@"
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 ");
       }
 
@@ -540,7 +540,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (_state.IsReferenceType)
       {
          _sb.Append(@"
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (ReferenceEquals(this, other))
@@ -581,7 +581,7 @@ namespace ").Append(_state.Namespace).Append(@"
          }
          else
          {
-            // The "is null" short-circuit only makes sense when the backing field can actually be
+            // The null short-circuit only makes sense when the backing field can actually be
             // null. When the typed single backing field is non-nullable (SingleBackingFieldType
             // set to a non-nullable value type, or a reference type with no nullable members),
             // the check is unreachable and would emit CS8073 in user code -- skip it.
@@ -591,7 +591,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
             if (emitNullShortCircuit)
             {
-               _sb.Append("this.").AppendBackingFieldName(useSharedObjectBackingField, memberType).Append(" is null ? other.").AppendBackingFieldName(_state, _useSharedObjectForRefTypes, memberType).Append(" is null : ");
+               _sb.Append("global::System.Object.ReferenceEquals(this.").AppendBackingFieldName(useSharedObjectBackingField, memberType).Append(", null) ? global::System.Object.ReferenceEquals(other.").AppendBackingFieldName(_state, _useSharedObjectForRefTypes, memberType).Append(", null) : ");
             }
 
             _sb.AppendBackingFieldAccess(useSharedObjectBackingField, memberType, nullAnnotated: false, suppressed: true, sharedFieldIsNullable: sharedFieldIsNullable).Append(".Equals(").AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType, qualifier: "other");
@@ -739,7 +739,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (isPartially)
          {
             _sb.Append(@"
-               if (").AppendEscaped(memberType.ArgumentName).Append(@" is null)
+               if (global::System.Object.ReferenceEquals(").AppendEscaped(memberType.ArgumentName).Append(@", null))
                   break;
 ");
          }
@@ -912,7 +912,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (isPartially)
          {
             _sb.Append(@"
-               if (").AppendEscaped(memberType.ArgumentName).Append(@" is null)
+               if (global::System.Object.ReferenceEquals(").AppendEscaped(memberType.ArgumentName).Append(@", null))
                   break;
 ");
          }
@@ -1221,7 +1221,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (!hasStateful)
       {
          // All-stateless group: assign the cached boxed default when present, otherwise nothing.
-         if (cachedBoxedFieldOwner is not null)
+         if (!ReferenceEquals(cachedBoxedFieldOwner, null))
          {
             _sb.Append(@"
          this._obj = _cachedBoxed").Append(cachedBoxedFieldOwner.Name).Append(";");
@@ -1246,7 +1246,7 @@ namespace ").Append(_state.Namespace).Append(@"
             _sb.Append(@"
                ").AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, statefulRepresentative, false).Append(" = @value;");
          }
-         else if (cachedBoxedFieldOwner is not null)
+         else if (!ReferenceEquals(cachedBoxedFieldOwner, null))
          {
             _sb.Append(@"
                this._obj = _cachedBoxed").Append(cachedBoxedFieldOwner.Name).Append(";");
@@ -1287,7 +1287,7 @@ namespace ").Append(_state.Namespace).Append(@"
       // the field, cannot drift apart.
       if (_state.HasSharedObjectBackingField(_useSharedObjectForRefTypes))
       {
-         if (singleBackingFieldType is not null)
+         if (!ReferenceEquals(singleBackingFieldType, null))
          {
             _sb.Append(@"
       private readonly ").Append(singleBackingFieldType).Append(singleBackingFieldIsNullable ? "?" : null).Append(" _obj;");
@@ -1364,7 +1364,7 @@ namespace ").Append(_state.Namespace).Append(@"
    /// </summary>
    private void AppendUnionTypeNameForNameof()
    {
-      if (_state.Namespace is null && _state.ContainingTypes.IsEmpty)
+      if (ReferenceEquals(_state.Namespace, null) && _state.ContainingTypes.IsEmpty)
       {
          _sb.AppendTypeMinimallyQualified(_state);
       }
@@ -1416,7 +1416,7 @@ namespace ").Append(_state.Namespace).Append(@"
       /// <summary>
       /// Gets the current value as ");
 
-      if (singleBackingFieldType is not null)
+      if (!ReferenceEquals(singleBackingFieldType, null))
       {
          // Match the codebase XML-doc convention (see AppendTypeForXmlComment in
          // StringBuilderExtensions): generic / array / nullable / tuple type names contain
@@ -1450,7 +1450,7 @@ namespace ").Append(_state.Namespace).Append(@"
       ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
       ").RenderAccessModifier(_state.Settings.ValueMemberAccessModifier).Append(" ");
 
-      if (singleBackingFieldType is not null)
+      if (!ReferenceEquals(singleBackingFieldType, null))
       {
          // Value-type backing fields are honored as written: typeof(int) -> int, typeof(int?) -> int?.
          // Only reference-type backing fields gain an extra "?" when any member contributes nullability.
@@ -1475,7 +1475,7 @@ namespace ").Append(_state.Namespace).Append(@"
       // The legacy UseSingleBackingField path emits "!" unconditionally to keep its snapshots
       // byte-for-byte stable. The auto-sharing path follows the rule of the switch arms it
       // replaces: suppress only when Value is declared non-nullable.
-      var emitSuppression = singleBackingFieldType is null
+      var emitSuppression = ReferenceEquals(singleBackingFieldType, null)
                             && (_state.Settings.UseSingleBackingField || !hasNullableTypes);
 
       // MapToFirstMember struct union whose T1 is a stateless struct stored as a cached boxed default:
@@ -1535,7 +1535,7 @@ namespace ").Append(_state.Namespace).Append(@"
             // single backing field, so the value is routed through `object` to keep the generated
             // code compiling for every type argument. The suppression sits on `default(T)` so that
             // the cast never produces a nullability warning.
-            if (singleBackingFieldType is not null && memberType.IsTypeParameter)
+            if (!ReferenceEquals(singleBackingFieldType, null) && memberType.IsTypeParameter)
             {
                _sb.Append("(").Append(singleBackingFieldType).Append(singleBackingFieldNeedsNullable ? "?" : null)
                   .Append(")(object?)default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(")!");
@@ -1740,7 +1740,7 @@ file static class Extensions
    }
 
    /// <summary>
-   /// Whether the shared backing field can hold a null value at runtime. Drives the "is null"
+   /// Whether the shared backing field can hold a null value at runtime. Drives the null
    /// short-circuit in Equals and the "!" null-suppression operators.
    /// True when:
    ///  - the legacy <c>object?</c> path is used (SingleBackingFieldType not set), OR

@@ -68,7 +68,7 @@ public abstract class SmartEnumSchemaFilterBase : IInternalSmartEnumSchemaFilter
       // componentized key type (e.g. an enum) in the main repository before this filter runs. Clearing the
       // properties above leaves that component orphaned. Record it so it can be removed afterwards if it ends
       // up unreferenced (see "RemoveOrphanedKeyTypeSchemasDocumentFilter").
-      if (keyTypeComponentId is not null)
+      if (!ReferenceEquals(keyTypeComponentId, null))
          _orphanKeyTypeSchemaRegistry.Register(context.SchemaRepository, keyTypeComponentId);
 
       CopyPropertiesFromKeyTypeSchema(schema, context, keySchema);

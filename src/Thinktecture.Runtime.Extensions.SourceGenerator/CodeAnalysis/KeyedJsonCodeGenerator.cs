@@ -26,17 +26,17 @@ public sealed class KeyedJsonCodeGenerator : CodeGeneratorBase
 
       var keyType = customFactory?.TypeFullyQualified ?? _state.KeyMember?.TypeFullyQualified;
 
-      if (keyType is null)
+      if (ReferenceEquals(keyType, null))
          return;
 
-      var isString = customFactory is null
+      var isString = ReferenceEquals(customFactory, null)
                         ? _state.KeyMember?.SpecialType == SpecialType.System_String
                         : customFactory.SpecialType == SpecialType.System_String;
 
       _sb.Append(GENERATED_CODE_PREFIX).Append(@"
 ");
 
-      if (_state.Namespace is not null)
+      if (!ReferenceEquals(_state.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_state.Namespace).Append(@";
@@ -108,10 +108,10 @@ file class ValueObjectJsonConverterFactory : global::System.Text.Json.Serializat
 
    public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(global::System.Type typeToConvert, global::System.Text.Json.JsonSerializerOptions options)
    {
-      if (typeToConvert is null)
+      if (global::System.Object.ReferenceEquals(typeToConvert, null))
          throw new global::System.ArgumentNullException(nameof(typeToConvert));
 
-      if (options is null)
+      if (global::System.Object.ReferenceEquals(options, null))
          throw new global::System.ArgumentNullException(nameof(options));
 ");
 

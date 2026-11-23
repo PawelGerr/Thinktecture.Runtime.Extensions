@@ -425,7 +425,7 @@ public static class EntityTypeBuilderExtensions
       foreach (var propertyInfo in entity.ClrType.GetRuntimeProperties())
       {
          // will be handled by "AddConvertersForNavigations"
-         if (entity.FindNavigation(propertyInfo) is not null)
+         if (!ReferenceEquals(entity.FindNavigation(propertyInfo), null))
             continue;
 
          AddConverterToNonNavigation(entity, propertyInfo, configuration, configure);
@@ -453,7 +453,7 @@ public static class EntityTypeBuilderExtensions
          return;
 
       // will be handled by AddConverterForScalarProperties
-      if (entity.FindProperty(propertyInfo) is not null)
+      if (!ReferenceEquals(entity.FindProperty(propertyInfo), null))
          return;
 
 #if USE_FIND_COMPLEX_PROPERTY_FIX
@@ -462,7 +462,7 @@ public static class EntityTypeBuilderExtensions
       var complexProperty = entity.FindComplexProperty(propertyInfo);
 #endif
       // will be handled by AddConverterForComplexProperties
-      if (complexProperty is not null)
+      if (!ReferenceEquals(complexProperty, null))
          return;
 
       if (!propertyInfo.IsCandidateProperty())
@@ -493,12 +493,12 @@ public static class EntityTypeBuilderExtensions
          var complexProperty = entity.FindComplexProperty(member);
 #endif
          // will be handled by AddConverterForComplexProperties
-         if (complexProperty is not null)
+         if (!ReferenceEquals(complexProperty, null))
             continue;
 
          var property = entity.FindProperty(member);
 
-         if (property is null)
+         if (ReferenceEquals(property, null))
             entity.AddProperty(member);
       }
    }
@@ -518,7 +518,7 @@ public static class EntityTypeBuilderExtensions
          (navigationsToConvert ??= []).Add((navigation, metadata));
       }
 
-      if (navigationsToConvert is null)
+      if (ReferenceEquals(navigationsToConvert, null))
          return;
 
       var builders = entity.FindEntityBuilder();
@@ -558,7 +558,7 @@ public static class EntityTypeBuilderExtensions
       {
          var valueConverter = property.GetValueConverter();
 
-         if (valueConverter is not null)
+         if (!ReferenceEquals(valueConverter, null))
             continue;
 
          if (property.IsPrimitiveCollection)
@@ -581,7 +581,7 @@ public static class EntityTypeBuilderExtensions
    {
       var elementType = property.GetElementType();
 
-      if (elementType is null)
+      if (ReferenceEquals(elementType, null))
          return;
 
       if (elementType.ClrType.FindMetadataForValueConverter() is not { } metadata)
@@ -633,13 +633,13 @@ public static class EntityTypeBuilderExtensions
       var navigation = ownership.GetNavigation(false)?.Name ?? throw new Exception($"Navigation of the owned entity '{entityType.Name}' not found.");
       var (entityTypeBuilder, ownedNavigationBuilder) = ownership.PrincipalEntityType.FindEntityBuilder();
 
-      if (entityTypeBuilder is not null)
+      if (!ReferenceEquals(entityTypeBuilder, null))
       {
          ownedNavigationBuilder = ownership.IsUnique
                                      ? entityTypeBuilder.OwnsOne(entityType.ClrType, navigation)
                                      : entityTypeBuilder.OwnsMany(entityType.ClrType, navigation);
       }
-      else if (ownedNavigationBuilder is not null)
+      else if (!ReferenceEquals(ownedNavigationBuilder, null))
       {
          ownedNavigationBuilder = ownership.IsUnique
                                      ? ownedNavigationBuilder.OwnsOne(entityType.ClrType, navigation)

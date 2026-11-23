@@ -67,7 +67,7 @@ public sealed class SmartEnumSourceGenerator()
       var comparables = validStates
          .SelectMany((state, _) =>
          {
-            if (state.KeyMember is null)
+            if (ReferenceEquals(state.KeyMember, null))
                return ImmutableArray<ComparisonOperatorsGeneratorState>.Empty;
 
             return
@@ -93,7 +93,7 @@ public sealed class SmartEnumSourceGenerator()
                     state.State,
                     state.KeyMember,
                     state.Settings.EqualityComparisonOperators,
-                    state.AttributeInfo.KeyMemberEqualityComparerAccessor is null ? null : new ComparerInfo(state.AttributeInfo.KeyMemberEqualityComparerAccessor, true),
+                    ReferenceEquals(state.AttributeInfo.KeyMemberEqualityComparerAccessor, null) ? null : new ComparerInfo(state.AttributeInfo.KeyMemberEqualityComparerAccessor, true),
                     state.State.GenericParameters));
 
       InitializeEqualityComparisonOperatorsCodeGenerator(context, comparables, options);
@@ -102,7 +102,7 @@ public sealed class SmartEnumSourceGenerator()
    private void InitializeParsableCodeGenerator(IncrementalGeneratorInitializationContext context, IncrementalValuesProvider<ValidSourceGenState> validStates, IncrementalValueProvider<GeneratorOptions> options)
    {
       var parsables = validStates
-                      .Where(state => state.KeyMember is not null
+                      .Where(state => !ReferenceEquals(state.KeyMember, null)
                                       // Object factory will generate IParsable implementation
                                       && !state.AttributeInfo.ObjectFactories.Any(t => t.TypeFullyQualified == state.KeyMember.TypeFullyQualified
                                                                                        || t.SpecialType == SpecialType.System_String))
@@ -120,7 +120,7 @@ public sealed class SmartEnumSourceGenerator()
    private void InitializeSpanParsableCodeGenerator(IncrementalGeneratorInitializationContext context, IncrementalValuesProvider<ValidSourceGenState> validStates, IncrementalValueProvider<GeneratorOptions> options)
    {
       var parsables = validStates
-                      .Where(state => state.KeyMember is not null
+                      .Where(state => !ReferenceEquals(state.KeyMember, null)
                                       // Object factory will generate ISpanParsable implementation
                                       && !state.AttributeInfo.ObjectFactories.Any(t => t.IsReadOnlySpanOfChar))
                       .Select((state, _) => new SpanParsableGeneratorState(
@@ -142,7 +142,7 @@ public sealed class SmartEnumSourceGenerator()
       var comparables = validStates
          .SelectMany((state, _) =>
          {
-            if (state.KeyMember is null)
+            if (ReferenceEquals(state.KeyMember, null))
                return ImmutableArray<ComparableGeneratorState>.Empty;
 
             return
@@ -167,7 +167,7 @@ public sealed class SmartEnumSourceGenerator()
       var formattables = validStates
          .SelectMany((state, _) =>
          {
-            if (state.KeyMember is null)
+            if (ReferenceEquals(state.KeyMember, null))
                return ImmutableArray<FormattableGeneratorState>.Empty;
 
             return
@@ -208,7 +208,7 @@ public sealed class SmartEnumSourceGenerator()
                                     .Select((reference, _) => GetSerializerCodeGeneratorFactories(reference));
 
       var serializerGeneratorFactories = factoriesOrError
-                                         .Where(f => f.Factories is not null)
+                                         .Where(f => !ReferenceEquals(f.Factories, null))
                                          .SelectMany<SerializerCodeGeneratorFactoriesContext, IKeyedSerializerCodeGeneratorFactory>((f, _) => f.Factories!)
                                          .Collect()
                                          .Select(static (states, _) => states.IsDefaultOrEmpty
@@ -233,7 +233,7 @@ public sealed class SmartEnumSourceGenerator()
          (ctx, tuple) => GenerateCode(ctx, tuple.Left.State, tuple.Right, tuple.Left.Factory));
 
       context.RegisterImplementationSourceOutput(
-         factoriesOrError.Where(f => f.Exception is not null),
+         factoriesOrError.Where(f => !ReferenceEquals(f.Exception, null)),
          (ctx, factoryOrError) =>
          {
             var exception = factoryOrError.Exception!;
@@ -321,7 +321,7 @@ public sealed class SmartEnumSourceGenerator()
          {
             var attributeType = context.Attributes[0].AttributeClass;
 
-            if (attributeType is null)
+            if (ReferenceEquals(attributeType, null))
                return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not resolve Smart enum attribute type"]);
 
             if (attributeType.TypeKind == TypeKind.Error)
@@ -355,7 +355,7 @@ public sealed class SmartEnumSourceGenerator()
 
          var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.SemanticModel.Compilation);
 
-         if (factory is null)
+         if (ReferenceEquals(factory, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not fetch type information for code generation of a smart enum"]);
 
          var diagnostic = AttributeInfo.TryCreate(type, out var attributeInfo);
@@ -366,7 +366,7 @@ public sealed class SmartEnumSourceGenerator()
          var settings = new AllEnumSettings(context.Attributes[0]);
          KeyMemberState? keyMember = null;
 
-         if (keyMemberType is not null)
+         if (!ReferenceEquals(keyMemberType, null))
          {
             var keyTypedMemberState = factory.Create(keyMemberType);
             keyMember = settings.CreateKeyMember(keyTypedMemberState);

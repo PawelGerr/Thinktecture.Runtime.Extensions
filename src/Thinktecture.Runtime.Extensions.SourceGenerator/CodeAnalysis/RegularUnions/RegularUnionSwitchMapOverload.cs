@@ -11,7 +11,7 @@ public sealed class RegularUnionSwitchMapOverload : IEquatable<RegularUnionSwitc
 
    public bool Equals(RegularUnionSwitchMapOverload? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

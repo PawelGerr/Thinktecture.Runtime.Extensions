@@ -17,7 +17,7 @@ public sealed class GeneratorOptions : IEquatable<GeneratorOptions>
 
    public bool Equals(GeneratorOptions? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

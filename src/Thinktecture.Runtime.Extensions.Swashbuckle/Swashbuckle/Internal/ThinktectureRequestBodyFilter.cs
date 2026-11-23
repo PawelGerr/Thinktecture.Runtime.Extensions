@@ -32,7 +32,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
    /// <inheritdoc />
    public void Apply(IOpenApiRequestBody requestBody, RequestBodyFilterContext context)
    {
-      if (context.FormParameterDescriptions is null)
+      if (ReferenceEquals(context.FormParameterDescriptions, null))
          return;
 
       ReplaceExpandedSchema(requestBody, context);
@@ -55,7 +55,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
    {
       var metadata = MetadataLookup.Find(node.Type);
 
-      if (metadata is null)
+      if (ReferenceEquals(metadata, null))
       {
          var children = node.Switch(
             namedLeaf: _ => [],
@@ -81,7 +81,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
       string newParameterName,
       Metadata metadata)
    {
-      if (requestBody.Content is null)
+      if (ReferenceEquals(requestBody.Content, null))
          return;
 
       var schema = context.SchemaGenerator.GenerateSchema(metadata.Type, context.SchemaRepository);
@@ -103,7 +103,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
    {
       var schemaReference = schema as OpenApiSchemaReference;
 
-      if (schemaReference is not null && IsSameSchema(mediaType.Schema, schemaReference))
+      if (!ReferenceEquals(schemaReference, null) && IsSameSchema(mediaType.Schema, schemaReference))
          return;
 
       var propertySchemas = mediaType.Schema?
@@ -111,7 +111,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
                                      .Where(kvp => parameters.Any(parameter => kvp.Key == parameter.Name))
                                      .ToList();
 
-      if (propertySchemas is null || propertySchemas.Count == 0)
+      if (ReferenceEquals(propertySchemas, null) || propertySchemas.Count == 0)
          return;
 
       if (propertySchemas.Count == 1)
@@ -186,7 +186,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
          rootNodes.Add(rootNode);
 
          foreach (var parameters in rootParameters
-                     .GroupBy(p => p.ModelMetadata.ContainerType is null ? null : p.ModelMetadata.ContainerMetadata))
+                     .GroupBy(p => ReferenceEquals(p.ModelMetadata.ContainerType, null) ? null : p.ModelMetadata.ContainerMetadata))
          {
             foreach (var parameter in parameters)
             {
@@ -211,7 +211,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
          var name = path[i];
          var node = currentNodes.Nodes.FirstOrDefault(n => n.Name == name);
 
-         if (node is not null)
+         if (!ReferenceEquals(node, null))
          {
             currentNodes = (((Node.Named.Container)node).Children, node.Path);
             continue;
@@ -222,7 +222,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
             currentNodes.Nodes.Add(new Node.Named.Leaf
                                    {
                                       Name = name,
-                                      Path = currentNodes.Path is null ? name : $"{currentNodes.Path}.{name}",
+                                      Path = ReferenceEquals(currentNodes.Path, null) ? name : $"{currentNodes.Path}.{name}",
                                       Parameter = descriptor
                                    });
 
@@ -232,7 +232,7 @@ public partial class ThinktectureRequestBodyFilter : IRequestBodyFilter
          var container = new Node.Named.Container
                          {
                             Name = name,
-                            Path = currentNodes.Path is null ? name : $"{currentNodes.Path}.{name}",
+                            Path = ReferenceEquals(currentNodes.Path, null) ? name : $"{currentNodes.Path}.{name}",
                             Metadata = containerMetadata
                                        ?? throw new Exception($"Container metadata of {nameof(ApiParameterDescription)} '{descriptor.Name}' is null")
                          };

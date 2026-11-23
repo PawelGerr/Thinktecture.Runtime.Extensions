@@ -116,7 +116,7 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
    public override bool CanConvert(Type typeToConvert)
    {
       // Handling of Nullable<T> should be done by System.Text.Json
-      if (typeToConvert.IsValueType && Nullable.GetUnderlyingType(typeToConvert) is not null)
+      if (typeToConvert.IsValueType && !ReferenceEquals(Nullable.GetUnderlyingType(typeToConvert), null))
          return false;
 
       var metadata = FindMetadataForConversion(typeToConvert);
@@ -129,7 +129,7 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
 
       var jsonConverterAttribute = metadata.Value.Type.GetCustomAttribute<JsonConverterAttribute>();
 
-      if (jsonConverterAttribute is null)
+      if (ReferenceEquals(jsonConverterAttribute, null))
          return true;
 
       if (jsonConverterAttribute.ConverterType == typeof(ThinktectureJsonConverterFactory))
@@ -215,7 +215,7 @@ public class ThinktectureJsonConverterFactory : JsonConverterFactory
 
       var metadata = MetadataLookup.Find(conversionMetadata.Type);
 
-      if (metadata is null)
+      if (ReferenceEquals(metadata, null))
       {
          // The type has no IMetadataOwner metadata, so it is a standalone [ObjectFactory] type that was resolved
          // through the object-factory fallback of FindMetadataForConversion. The resolved KeyType is the winning

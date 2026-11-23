@@ -61,7 +61,7 @@ public class SmartEnumDemos
       // Conversion from key type (this overload is mainly used for writing other libs)
       var validationError = ProductType.Validate("Groceries", null, out var groceries);
 
-      if (validationError is null)
+      if (ReferenceEquals(validationError, null))
       {
          logger.Information("Product type {Type} found with Validate", groceries);
       }

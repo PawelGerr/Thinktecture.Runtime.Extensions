@@ -25,13 +25,13 @@ public sealed class KeyedMessagePackCodeGenerator : CodeGeneratorBase
                                 .FirstOrDefault(f => !f.IsRefLike && f.UseForSerialization.HasSerializationFramework(SerializationFrameworks.MessagePack));
       var keyType = customFactory?.TypeFullyQualified ?? _state.KeyMember?.TypeFullyQualified;
 
-      if (keyType is null)
+      if (ReferenceEquals(keyType, null))
          return;
 
       _sb.Append(GENERATED_CODE_PREFIX).Append(@"
 ");
 
-      if (_state.Namespace is not null)
+      if (!ReferenceEquals(_state.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_state.Namespace).Append(@";

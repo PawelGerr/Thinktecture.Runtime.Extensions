@@ -47,7 +47,7 @@ partial class ComplexValueObjectWithJsonIgnore
       /// </summary>
       public ValueObjectJsonConverter(global::System.Text.Json.JsonSerializerOptions options)
       {
-         if(options is null)
+         if(global::System.Object.ReferenceEquals(options, null))
             throw new global::System.ArgumentNullException(nameof(options));
 
          var namingPolicy = options.PropertyNamingPolicy;
@@ -224,7 +224,7 @@ partial class ComplexValueObjectWithJsonIgnore
                                     @nullableIntProperty!,
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
             throw new global::System.Text.Json.JsonException(__validationError.ToString() ?? "Unable to deserialize \"ComplexValueObjectWithJsonIgnore\".");
 
          return __obj;
@@ -240,14 +240,14 @@ partial class ComplexValueObjectWithJsonIgnore
 
          var @stringProperty_Ignore_WhenWritingDefaultPropertyValue = value.StringProperty_Ignore_WhenWritingDefault;
 
-         if(@stringProperty_Ignore_WhenWritingDefaultPropertyValue is not null)
+         if(!global::System.Object.ReferenceEquals(@stringProperty_Ignore_WhenWritingDefaultPropertyValue, null))
          {
             writer.WritePropertyName(this._stringProperty_Ignore_WhenWritingDefaultPropertyName);
             this._stringProperty_Ignore_WhenWritingDefaultConverter.Write(writer, @stringProperty_Ignore_WhenWritingDefaultPropertyValue, options);
          }
          var @stringProperty_Ignore_WhenWritingNullPropertyValue = value.StringProperty_Ignore_WhenWritingNull;
 
-         if(@stringProperty_Ignore_WhenWritingNullPropertyValue is not null)
+         if(!global::System.Object.ReferenceEquals(@stringProperty_Ignore_WhenWritingNullPropertyValue, null))
          {
             writer.WritePropertyName(this._stringProperty_Ignore_WhenWritingNullPropertyName);
             this._stringProperty_Ignore_WhenWritingNullConverter.Write(writer, @stringProperty_Ignore_WhenWritingNullPropertyValue, options);
@@ -258,7 +258,7 @@ partial class ComplexValueObjectWithJsonIgnore
             this._stringProperty_Ignore_NeverConverter.Write(writer, @stringProperty_Ignore_NeverPropertyValue, options);
          var @stringPropertyPropertyValue = value.StringProperty;
 
-         if(!ignoreNullValues || @stringPropertyPropertyValue is not null)
+         if(!ignoreNullValues || !global::System.Object.ReferenceEquals(@stringPropertyPropertyValue, null))
          {
             writer.WritePropertyName(this._stringPropertyPropertyName);
             this._stringPropertyConverter.Write(writer, @stringPropertyPropertyValue, options);
@@ -322,10 +322,10 @@ file class ValueObjectJsonConverterFactory : global::System.Text.Json.Serializat
 
    public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(global::System.Type typeToConvert, global::System.Text.Json.JsonSerializerOptions options)
    {
-      if (typeToConvert is null)
+      if (global::System.Object.ReferenceEquals(typeToConvert, null))
          throw new global::System.ArgumentNullException(nameof(typeToConvert));
 
-      if (options is null)
+      if (global::System.Object.ReferenceEquals(options, null))
          throw new global::System.ArgumentNullException(nameof(options));
 
       return new global::Thinktecture.Tests.ComplexValueObjectWithJsonIgnore.ValueObjectJsonConverter(options);

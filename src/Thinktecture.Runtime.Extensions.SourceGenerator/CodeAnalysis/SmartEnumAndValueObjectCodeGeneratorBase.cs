@@ -22,7 +22,7 @@ public abstract class SmartEnumAndValueObjectCodeGeneratorBase : CodeGeneratorBa
       sb.Append(@"
          return ");
 
-      if (keyMemberEqualityComparerAccessor is not null)
+      if (!ReferenceEquals(keyMemberEqualityComparerAccessor, null))
       {
          sb.Append(keyMemberEqualityComparerAccessor).Append(".EqualityComparer.Equals(this.").AppendIdentifier(keyMember.Name).Append(", other.").AppendIdentifier(keyMember.Name).Append(");");
       }
@@ -33,7 +33,9 @@ public abstract class SmartEnumAndValueObjectCodeGeneratorBase : CodeGeneratorBa
       else
       {
          if (keyMember.MayBeNull())
-            sb.Append("this.").AppendIdentifier(keyMember.Name).Append(" is null ? other.").AppendIdentifier(keyMember.Name).Append(" is null : ");
+            sb.AppendNullCheckPrefix(keyMember.IsReferenceType).Append("this.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType)
+              .Append(" ? ").AppendNullCheckPrefix(keyMember.IsReferenceType).Append("other.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType)
+              .Append(" : ");
 
          sb.Append("this.").AppendIdentifier(keyMember.Name).Append(".Equals(other.").AppendIdentifier(keyMember.Name).Append(");");
       }

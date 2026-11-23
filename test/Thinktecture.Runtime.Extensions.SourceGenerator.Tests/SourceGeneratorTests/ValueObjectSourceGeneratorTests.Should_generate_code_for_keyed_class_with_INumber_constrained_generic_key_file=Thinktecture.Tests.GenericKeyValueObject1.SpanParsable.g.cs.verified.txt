@@ -17,7 +17,7 @@ partial class GenericKeyValueObject<T>
       var key = global::Thinktecture.Internal.StaticAbstractInvoker.ParseValue<T>(s, provider);
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.GenericKeyValueObject<T>, T, global::Thinktecture.ValidationError>(key, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"GenericKeyValueObject\".");
@@ -40,7 +40,7 @@ partial class GenericKeyValueObject<T>
       }
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.GenericKeyValueObject<T>, T, global::Thinktecture.ValidationError>(key, provider, out result!);
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 #endif
 }

@@ -25,7 +25,7 @@ public sealed class NoOpSmartEnumMaxLengthStrategy
    /// <inheritdoc />
    public bool Equals(NoOpSmartEnumMaxLengthStrategy? other)
    {
-      return other is not null;
+      return !ReferenceEquals(other, null);
    }
 
    /// <inheritdoc />

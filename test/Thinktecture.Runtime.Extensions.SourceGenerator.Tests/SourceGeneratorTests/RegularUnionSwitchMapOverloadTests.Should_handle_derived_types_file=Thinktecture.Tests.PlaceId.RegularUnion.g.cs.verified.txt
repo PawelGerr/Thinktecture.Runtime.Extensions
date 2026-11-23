@@ -103,20 +103,20 @@ abstract partial class PlaceId :
       switch (this)
       {
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerRegionId value:
-            if (@regionIdInnerRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerRegionId, null))
             {
                @regionIdInnerRegionId(value);
                return;
             }
 
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                @regionId(value);
                return;
             }
             break;
          case global::Thinktecture.Tests.PlaceId.AbstractRegionId.SpecialRegionId value:
-            if (@abstractRegionIdSpecialRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@abstractRegionIdSpecialRegionId, null))
             {
                @abstractRegionIdSpecialRegionId(value);
                return;
@@ -124,7 +124,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.Unknown value:
-            if (@unknown is not null)
+            if (!global::System.Object.ReferenceEquals(@unknown, null))
             {
                @unknown(value);
                return;
@@ -132,7 +132,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.CountryId value:
-            if (@countryId is not null)
+            if (!global::System.Object.ReferenceEquals(@countryId, null))
             {
                @countryId(value);
                return;
@@ -140,7 +140,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId value:
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                @regionId(value);
                return;
@@ -148,7 +148,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId value:
-            if (@regionIdInnerPlaceId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerPlaceId, null))
             {
                @regionIdInnerPlaceId(value);
                return;
@@ -244,20 +244,20 @@ abstract partial class PlaceId :
       switch (this)
       {
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerRegionId value:
-            if (@regionIdInnerRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerRegionId, null))
             {
                @regionIdInnerRegionId(@state, value);
                return;
             }
 
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                @regionId(@state, value);
                return;
             }
             break;
          case global::Thinktecture.Tests.PlaceId.AbstractRegionId.SpecialRegionId value:
-            if (@abstractRegionIdSpecialRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@abstractRegionIdSpecialRegionId, null))
             {
                @abstractRegionIdSpecialRegionId(@state, value);
                return;
@@ -265,7 +265,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.Unknown value:
-            if (@unknown is not null)
+            if (!global::System.Object.ReferenceEquals(@unknown, null))
             {
                @unknown(@state, value);
                return;
@@ -273,7 +273,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.CountryId value:
-            if (@countryId is not null)
+            if (!global::System.Object.ReferenceEquals(@countryId, null))
             {
                @countryId(@state, value);
                return;
@@ -281,7 +281,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId value:
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                @regionId(@state, value);
                return;
@@ -289,7 +289,7 @@ abstract partial class PlaceId :
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId value:
-            if (@regionIdInnerPlaceId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerPlaceId, null))
             {
                @regionIdInnerPlaceId(@state, value);
                return;
@@ -375,46 +375,46 @@ abstract partial class PlaceId :
       switch (this)
       {
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerRegionId value:
-            if (@regionIdInnerRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerRegionId, null))
             {
                return @regionIdInnerRegionId(value);
             }
 
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                return @regionId(value);
             }
             break;
          case global::Thinktecture.Tests.PlaceId.AbstractRegionId.SpecialRegionId value:
-            if (@abstractRegionIdSpecialRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@abstractRegionIdSpecialRegionId, null))
             {
                return @abstractRegionIdSpecialRegionId(value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.Unknown value:
-            if (@unknown is not null)
+            if (!global::System.Object.ReferenceEquals(@unknown, null))
             {
                return @unknown(value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.CountryId value:
-            if (@countryId is not null)
+            if (!global::System.Object.ReferenceEquals(@countryId, null))
             {
                return @countryId(value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId value:
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                return @regionId(value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId value:
-            if (@regionIdInnerPlaceId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerPlaceId, null))
             {
                return @regionIdInnerPlaceId(value);
             }
@@ -505,46 +505,46 @@ abstract partial class PlaceId :
       switch (this)
       {
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerRegionId value:
-            if (@regionIdInnerRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerRegionId, null))
             {
                return @regionIdInnerRegionId(@state, value);
             }
 
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                return @regionId(@state, value);
             }
             break;
          case global::Thinktecture.Tests.PlaceId.AbstractRegionId.SpecialRegionId value:
-            if (@abstractRegionIdSpecialRegionId is not null)
+            if (!global::System.Object.ReferenceEquals(@abstractRegionIdSpecialRegionId, null))
             {
                return @abstractRegionIdSpecialRegionId(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.Unknown value:
-            if (@unknown is not null)
+            if (!global::System.Object.ReferenceEquals(@unknown, null))
             {
                return @unknown(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.CountryId value:
-            if (@countryId is not null)
+            if (!global::System.Object.ReferenceEquals(@countryId, null))
             {
                return @countryId(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId value:
-            if (@regionId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionId, null))
             {
                return @regionId(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.PlaceId.RegionId.InnerPlaceId value:
-            if (@regionIdInnerPlaceId is not null)
+            if (!global::System.Object.ReferenceEquals(@regionIdInnerPlaceId, null))
             {
                return @regionIdInnerPlaceId(@state, value);
             }

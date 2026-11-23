@@ -25,7 +25,7 @@ public sealed class ValueObjectSourceGenerator()
                                     .Select((reference, _) => GetSerializerCodeGeneratorFactories(reference));
 
       var serializerGeneratorFactories = factoriesOrError
-                                         .Where(f => f.Factories is not null)
+                                         .Where(f => !ReferenceEquals(f.Factories, null))
                                          .SelectMany<SerializerCodeGeneratorFactoriesContext, IValueObjectSerializerCodeGeneratorFactory>((f, _) => f.Factories!)
                                          .Collect()
                                          .Select(static (states, _) => states.IsDefaultOrEmpty
@@ -33,7 +33,7 @@ public sealed class ValueObjectSourceGenerator()
                                                                           : states.Distinct())
                                          .WithComparer(SetComparer<IValueObjectSerializerCodeGeneratorFactory>.Instance);
 
-      context.RegisterImplementationSourceOutput(factoriesOrError.Where(f => f.Exception is not null), (ctx, factoryOrError) =>
+      context.RegisterImplementationSourceOutput(factoriesOrError.Where(f => !ReferenceEquals(f.Exception, null)), (ctx, factoryOrError) =>
       {
          var exception = factoryOrError.Exception!;
          ctx.ReportDiagnostic(Diagnostic.Create(DiagnosticsDescriptors.ErrorDuringModulesAnalysis,
@@ -286,7 +286,7 @@ public sealed class ValueObjectSourceGenerator()
                     state.State,
                     state.State.KeyMember,
                     state.Settings.EqualityComparisonOperators,
-                    state.AttributeInfo.KeyMemberEqualityComparerAccessor is null ? null : new ComparerInfo(state.AttributeInfo.KeyMemberEqualityComparerAccessor, true),
+                    ReferenceEquals(state.AttributeInfo.KeyMemberEqualityComparerAccessor, null) ? null : new ComparerInfo(state.AttributeInfo.KeyMemberEqualityComparerAccessor, true),
                     state.State.GenericParameters));
 
       InitializeEqualityComparisonOperatorsCodeGenerator(context, comparables, options);
@@ -438,7 +438,7 @@ public sealed class ValueObjectSourceGenerator()
 
          var attributeType = context.Attributes[0].AttributeClass;
 
-         if (attributeType is null)
+         if (ReferenceEquals(attributeType, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not resolve ValueObjectAttribute type"]);
 
          if (attributeType.TypeKind == TypeKind.Error)
@@ -471,7 +471,7 @@ public sealed class ValueObjectSourceGenerator()
 
          var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.SemanticModel.Compilation);
 
-         if (factory is null)
+         if (ReferenceEquals(factory, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not fetch type information for code generation of a value object"]);
 
          var diagnostic = AttributeInfo.TryCreate(type, out var attributeInfo);
@@ -509,7 +509,7 @@ public sealed class ValueObjectSourceGenerator()
 
          var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.SemanticModel.Compilation);
 
-         if (factory is null)
+         if (ReferenceEquals(factory, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not fetch type information for code generation of a value object"]);
 
          var diagnostic = AttributeInfo.TryCreate(type, out var attributeInfo);

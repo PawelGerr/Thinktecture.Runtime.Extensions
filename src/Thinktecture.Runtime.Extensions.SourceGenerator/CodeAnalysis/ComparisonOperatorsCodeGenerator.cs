@@ -20,12 +20,12 @@ public sealed class ComparisonOperatorsCodeGenerator : IInterfaceCodeGenerator
             generator = null;
             return false;
          case OperatorsGeneration.Default:
-            generator = comparerAccessor is null && keyMemberOperators == ImplementedComparisonOperators.All
+            generator = ReferenceEquals(comparerAccessor, null) && keyMemberOperators == ImplementedComparisonOperators.All
                            ? _default
                            : new ComparisonOperatorsCodeGenerator(false, keyMemberOperators, comparerAccessor);
             return true;
          case OperatorsGeneration.DefaultWithKeyTypeOverloads:
-            generator = comparerAccessor is null && keyMemberOperators == ImplementedComparisonOperators.All
+            generator = ReferenceEquals(comparerAccessor, null) && keyMemberOperators == ImplementedComparisonOperators.All
                            ? _defaultWithKeyTypeOverloads
                            : new ComparisonOperatorsCodeGenerator(true, keyMemberOperators, comparerAccessor);
             return true;
@@ -61,7 +61,7 @@ public sealed class ComparisonOperatorsCodeGenerator : IInterfaceCodeGenerator
    public void GenerateBaseTypes(StringBuilder sb, InterfaceCodeGeneratorState state)
    {
       // If we have a custom comparer then we don't care whether the key member has the operators or not
-      if (!_keyMemberOperators.HasOperator(ImplementedComparisonOperators.All) && _comparerAccessor is null && !state.KeyMember.IsString())
+      if (!_keyMemberOperators.HasOperator(ImplementedComparisonOperators.All) && ReferenceEquals(_comparerAccessor, null) && !state.KeyMember.IsString())
          return;
 
       sb.Append(@"
@@ -79,7 +79,7 @@ public sealed class ComparisonOperatorsCodeGenerator : IInterfaceCodeGenerator
       var leftNullCheck = state.Type.IsReferenceType ? _LEFT_NULL_CHECK : null;
       var rightNullCheck = state.Type.IsReferenceType ? _RIGHT_NULL_CHECK : null;
 
-      if (_comparerAccessor is not null)
+      if (!ReferenceEquals(_comparerAccessor, null))
       {
          GenerateUsingComparerAccessor(sb, state, _comparerAccessor, leftNullCheck, rightNullCheck);
       }
@@ -241,7 +241,7 @@ public sealed class ComparisonOperatorsCodeGenerator : IInterfaceCodeGenerator
       var memberLeftNullCheck = state.KeyMember.MayBeNull() ? _LEFT_NULL_CHECK : null;
       var memberRightNullCheck = state.KeyMember.MayBeNull() ? _RIGHT_NULL_CHECK : null;
 
-      if (_comparerAccessor is not null)
+      if (!ReferenceEquals(_comparerAccessor, null))
       {
          GenerateKeyOverloadsUsingComparerAccessor(sb, state, _comparerAccessor, typeLeftNullCheck, memberRightNullCheck, memberLeftNullCheck, typeRightNullCheck);
       }

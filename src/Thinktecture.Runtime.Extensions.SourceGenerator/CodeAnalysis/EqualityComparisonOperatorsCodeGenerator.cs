@@ -53,7 +53,7 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
       sb.Append(@"
    global::System.Numerics.IEqualityOperators<").AppendTypeFullyQualified(state.Type).Append(", ").AppendTypeFullyQualified(state.Type).Append(", bool>");
 
-      if (!_withKeyTypeOverloads || state.KeyMember is null)
+      if (!_withKeyTypeOverloads || ReferenceEquals(state.KeyMember, null))
          return;
 
       sb.Append(@",
@@ -92,8 +92,8 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
          else
          {
             sb.Append(@"
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);");
          }
@@ -125,7 +125,7 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
       StringBuilder sb,
       EqualityComparisonOperatorsGeneratorState state)
    {
-      if (state.KeyMember is null)
+      if (ReferenceEquals(state.KeyMember, null))
          return;
 
       sb.Append(@"
@@ -139,18 +139,20 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
       {
          if (state.KeyMember.MayBeNull())
          {
-            sb.Append(@"
-         if (obj is null)
-            return value is null;
+            var isKeyReferenceType = state.KeyMember.IsReferenceType;
 
-         if(value is null)
+            sb.Append(@"
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return ").AppendNullCheckPrefix(isKeyReferenceType).Append("value").AppendNullCheckSuffix(isKeyReferenceType).Append(@";
+
+         if(").AppendNullCheckPrefix(isKeyReferenceType).Append("value").AppendNullCheckSuffix(isKeyReferenceType).Append(@")
             return false;
 ");
          }
          else
          {
             sb.Append(@"
-         if (obj is null)
+         if (global::System.Object.ReferenceEquals(obj, null))
             return false;
 ");
          }
@@ -174,7 +176,11 @@ public sealed class EqualityComparisonOperatorsCodeGenerator : IInterfaceCodeGen
       }
       else if (state.KeyMember.MayBeNull())
       {
-         sb.Append("obj.").AppendIdentifier(state.KeyMember.Name).Append(" is null ? value").Append(" is null : obj.").AppendIdentifier(state.KeyMember.Name).Append(".Equals(value").Append(")");
+         var isKeyReferenceType = state.KeyMember.IsReferenceType;
+
+         sb.AppendNullCheckPrefix(isKeyReferenceType).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isKeyReferenceType)
+           .Append(" ? ").AppendNullCheckPrefix(isKeyReferenceType).Append("value").AppendNullCheckSuffix(isKeyReferenceType)
+           .Append(" : obj.").AppendIdentifier(state.KeyMember.Name).Append(".Equals(value").Append(")");
       }
       else
       {

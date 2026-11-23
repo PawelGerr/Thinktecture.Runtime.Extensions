@@ -25,7 +25,7 @@ public static class SymbolExtensions
 
    public static bool HasAttribute(this ISymbol symbol, Func<INamedTypeSymbol, bool> predicate)
    {
-      return symbol.FindAttribute(predicate) is not null;
+      return !ReferenceEquals(symbol.FindAttribute(predicate), null);
    }
 
    public static bool IsIgnored(this IFieldSymbol field)

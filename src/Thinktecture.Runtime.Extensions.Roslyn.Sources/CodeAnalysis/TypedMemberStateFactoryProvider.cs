@@ -42,7 +42,7 @@ public static class TypedMemberStateFactoryProvider
       // Fast-path: already created
       var existing = Volatile.Read(ref lazyFactory);
 
-      if (existing is not null)
+      if (!ReferenceEquals(existing, null))
          return existing.Value;
 
       // Create a new Lazy capturing the first compilation provided

@@ -22,7 +22,7 @@ public class ObjectFactoryValueConverter<T, TValue, TValidationError> : ValueCon
    {
       var error = T.Validate(value, formatProvider, out var obj);
 
-      return error is null
+      return ReferenceEquals(error, null)
                 ? obj ?? throw new Exception($"ObjectFactory must not return null for not-null value '{value}'.")
                 : throw new ValidationException(error.ToString());
    }

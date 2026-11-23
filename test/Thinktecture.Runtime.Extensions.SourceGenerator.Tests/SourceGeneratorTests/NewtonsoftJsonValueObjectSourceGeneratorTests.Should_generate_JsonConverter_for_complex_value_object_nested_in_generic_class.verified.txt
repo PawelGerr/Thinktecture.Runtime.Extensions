@@ -26,9 +26,9 @@ partial class TestValueObject
       /// <inheritdoc />
       public override object? ReadJson(global::Newtonsoft.Json.JsonReader __reader, global::System.Type __objectType, object? __existingValue, global::Newtonsoft.Json.JsonSerializer __serializer)
       {
-         if (__reader is null)
+         if (global::System.Object.ReferenceEquals(__reader, null))
             throw new global::System.ArgumentNullException("reader");
-         if (__serializer is null)
+         if (global::System.Object.ReferenceEquals(__serializer, null))
             throw new global::System.ArgumentNullException("serializer");
 
          if (__reader.TokenType == global::Newtonsoft.Json.JsonToken.Null)
@@ -112,7 +112,7 @@ partial class TestValueObject
                                     @value!,
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
          {
             var (__lineNumber, __linePosition) = GetLineInfo(__reader);
 
@@ -130,7 +130,7 @@ partial class TestValueObject
       /// <inheritdoc />
       public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
       {
-         if (value is null)
+         if (global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNull();
             return;
@@ -187,7 +187,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
 
    public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
    {
-      if (value is null)
+      if (global::System.Object.ReferenceEquals(value, null))
       {
          writer.WriteNull();
       }
@@ -199,7 +199,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
 
    private static global::Newtonsoft.Json.JsonConverter CreateConverter(global::System.Type objectType)
    {
-      if (objectType is null)
+      if (global::System.Object.ReferenceEquals(objectType, null))
          throw new global::System.ArgumentNullException(nameof(objectType));
 
       objectType = global::System.Nullable.GetUnderlyingType(objectType) ?? objectType;

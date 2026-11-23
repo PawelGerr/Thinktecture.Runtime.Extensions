@@ -21,10 +21,10 @@ public sealed class SelfLogErrorLogger(string source) : ILogger
    {
       try
       {
-         if (type is not null)
+         if (!ReferenceEquals(type, null))
             message = $"{message}. Type: {type.Identifier}";
 
-         if (exception is not null)
+         if (!ReferenceEquals(exception, null))
             message = $"{message}. Exception: {exception}";
 
          SelfLog.Write(DateTime.Now, nameof(LogLevel.Error), source, message);

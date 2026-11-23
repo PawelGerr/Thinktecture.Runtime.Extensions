@@ -380,8 +380,8 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.TestUnion? obj, global::Thinktecture.Tests.TestUnion? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -412,7 +412,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.TestUnion? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (ReferenceEquals(this, other))
@@ -424,8 +424,8 @@ namespace Thinktecture.Tests
          return this._valueIndex switch
          {
             1 => this._int32.Equals(other._int32),
-            2 => this._obj is null ? other._obj is null : ((string)this._obj!).Equals(((string?)other._obj), global::System.StringComparison.OrdinalIgnoreCase),
-            3 => this._obj is null ? other._obj is null : ((global::System.Collections.Generic.List<int>)this._obj!).Equals(((global::System.Collections.Generic.List<int>?)other._obj)),
+            2 => global::System.Object.ReferenceEquals(this._obj, null) ? global::System.Object.ReferenceEquals(other._obj, null) : ((string)this._obj!).Equals(((string?)other._obj), global::System.StringComparison.OrdinalIgnoreCase),
+            3 => global::System.Object.ReferenceEquals(this._obj, null) ? global::System.Object.ReferenceEquals(other._obj, null) : ((global::System.Collections.Generic.List<int>)this._obj!).Equals(((global::System.Collections.Generic.List<int>?)other._obj)),
             _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
          };
       }

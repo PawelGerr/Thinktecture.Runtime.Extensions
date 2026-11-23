@@ -24,9 +24,9 @@ partial class TestValueObject
       /// <inheritdoc />
       public override object? ReadJson(global::Newtonsoft.Json.JsonReader __reader, global::System.Type __objectType, object? __existingValue, global::Newtonsoft.Json.JsonSerializer __serializer)
       {
-         if (__reader is null)
+         if (global::System.Object.ReferenceEquals(__reader, null))
             throw new global::System.ArgumentNullException("reader");
-         if (__serializer is null)
+         if (global::System.Object.ReferenceEquals(__serializer, null))
             throw new global::System.ArgumentNullException("serializer");
 
          if (__reader.TokenType == global::Newtonsoft.Json.JsonToken.Null)
@@ -143,7 +143,7 @@ partial class TestValueObject
                                     @nullableStruct!,
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
          {
             var (__lineNumber, __linePosition) = GetLineInfo(__reader);
 
@@ -161,7 +161,7 @@ partial class TestValueObject
       /// <inheritdoc />
       public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
       {
-         if (value is null)
+         if (global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNull();
             return;
@@ -173,14 +173,14 @@ partial class TestValueObject
          writer.WriteStartObject();
          var @nonNullableReferenceTypePropertyValue = obj._nonNullableReferenceType;
 
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nonNullableReferenceTypePropertyValue is not null)
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || !global::System.Object.ReferenceEquals(@nonNullableReferenceTypePropertyValue, null))
          {
             writer.WritePropertyName((resolver != null) ? resolver.GetResolvedPropertyName("_nonNullableReferenceType") : "_nonNullableReferenceType");
             serializer.Serialize(writer, @nonNullableReferenceTypePropertyValue);
          }
          var @nullableReferenceTypePropertyValue = obj._nullableReferenceType;
 
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nullableReferenceTypePropertyValue is not null)
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || !global::System.Object.ReferenceEquals(@nullableReferenceTypePropertyValue, null))
          {
             writer.WritePropertyName((resolver != null) ? resolver.GetResolvedPropertyName("_nullableReferenceType") : "_nullableReferenceType");
             serializer.Serialize(writer, @nullableReferenceTypePropertyValue);

@@ -9,7 +9,7 @@ public class MaybeBound<T, TKey, TValidationError> : IMaybeBound, IValidatableOb
    where TKey : IParsable<TKey>
    where TValidationError : class, IValidationError<TValidationError>
 {
-   public T? Value => Error is null ? field : throw new ValidationException(Error);
+   public T? Value => ReferenceEquals(Error, null) ? field : throw new ValidationException(Error);
 
    public string? Error { get; }
 
@@ -29,7 +29,7 @@ public class MaybeBound<T, TKey, TValidationError> : IMaybeBound, IValidatableOb
       {
          var validationError = T.Validate(key, formatProvider, out var obj);
 
-         value = validationError is null
+         value = ReferenceEquals(validationError, null)
                     ? new(obj, null)
                     : new(default, validationError.ToString() ?? "Invalid format");
       }
@@ -39,6 +39,6 @@ public class MaybeBound<T, TKey, TValidationError> : IMaybeBound, IValidatableOb
 
    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
    {
-      return Error is null ? [] : [new ValidationResult(Error, [validationContext.MemberName ?? nameof(Value)])];
+      return ReferenceEquals(Error, null) ? [] : [new ValidationResult(Error, [validationContext.MemberName ?? nameof(Value)])];
    }
 }

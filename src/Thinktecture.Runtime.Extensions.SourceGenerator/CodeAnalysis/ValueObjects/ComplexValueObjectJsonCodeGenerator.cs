@@ -28,7 +28,7 @@ public sealed class ComplexValueObjectJsonCodeGenerator<T> : CodeGeneratorBase
       _sb.Append(GENERATED_CODE_PREFIX).Append(@"
 ");
 
-      if (_type.Namespace is not null)
+      if (!ReferenceEquals(_type.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_type.Namespace).Append(@";
@@ -83,7 +83,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       /// </summary>
       public ValueObjectJsonConverter(global::System.Text.Json.JsonSerializerOptions options)
       {
-         if(options is null)
+         if(global::System.Object.ReferenceEquals(options, null))
             throw new global::System.ArgumentNullException(nameof(options));
 
          var namingPolicy = options.PropertyNamingPolicy;
@@ -265,7 +265,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       _sb.Append(@"
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
             throw new global::System.Text.Json.JsonException(__validationError.ToString() ?? ""Unable to deserialize \""").Append(_type.Name).Append(@"\""."");
 
          return __obj;
@@ -302,7 +302,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
                                                   : "!ignoreNullValues || ";
 
                _sb.Append(@"
-         if(").Append(ignoreNullValuesCondition).AppendEscaped(memberInfo.ArgumentName).Append(@"PropertyValue is not null)
+         if(").Append(ignoreNullValuesCondition).AppendNullCheckPrefix(memberInfo.IsReferenceType, negate: true).AppendEscaped(memberInfo.ArgumentName).Append("PropertyValue").AppendNullCheckSuffix(memberInfo.IsReferenceType, negate: true).Append(@")
          {");
             }
             else
@@ -375,10 +375,10 @@ file class ValueObjectJsonConverterFactory : global::System.Text.Json.Serializat
 
    public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(global::System.Type typeToConvert, global::System.Text.Json.JsonSerializerOptions options)
    {
-      if (typeToConvert is null)
+      if (global::System.Object.ReferenceEquals(typeToConvert, null))
          throw new global::System.ArgumentNullException(nameof(typeToConvert));
 
-      if (options is null)
+      if (global::System.Object.ReferenceEquals(options, null))
          throw new global::System.ArgumentNullException(nameof(options));
 ");
 

@@ -17,8 +17,8 @@ partial class TestValueObject :
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.TestValueObject? obj, global::Thinktecture.Tests.TestValueObject? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -40,7 +40,7 @@ partial class TestValueObject :
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       private static bool Equals(global::Thinktecture.Tests.TestValueObject? obj, global::System.DateOnly value)
       {
-         if (obj is null)
+         if (global::System.Object.ReferenceEquals(obj, null))
             return false;
 
          return obj._value.Equals(value);

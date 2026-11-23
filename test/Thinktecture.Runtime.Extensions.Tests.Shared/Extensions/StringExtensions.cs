@@ -9,7 +9,7 @@ public static class StringExtensions
    [return: NotNullIfNotNull(nameof(text))]
    public static string? NormalizeLineEndings(this string? text)
    {
-      if (text is null)
+      if (ReferenceEquals(text, null))
          return null;
 
       text = text.Replace("\r\n", "\n");

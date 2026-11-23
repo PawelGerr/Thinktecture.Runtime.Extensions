@@ -27,7 +27,7 @@ public abstract partial record PartiallyKnownDateSerializable
 
    public static ValidationError? Validate(string? value, IFormatProvider? provider, out PartiallyKnownDateSerializable? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;
@@ -43,7 +43,7 @@ public abstract partial record PartiallyKnownDateSerializable
          _ => null
       };
 
-      return item is null ? new ValidationError("Invalid date format. Expected 'YYYY-MM' or 'YYYY-MM-DD'.") : null;
+      return ReferenceEquals(item, null) ? new ValidationError("Invalid date format. Expected 'YYYY-MM' or 'YYYY-MM-DD'.") : null;
    }
 
    public string ToValue()

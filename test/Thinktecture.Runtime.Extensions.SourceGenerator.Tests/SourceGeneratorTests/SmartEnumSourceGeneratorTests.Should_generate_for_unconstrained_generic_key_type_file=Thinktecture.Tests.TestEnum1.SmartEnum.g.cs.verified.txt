@@ -51,7 +51,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.TestEnum<T>.Validate(typedKey, null, out var item)!;
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -176,7 +176,7 @@ namespace Thinktecture.Tests
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("item")]
       public static implicit operator T?(global::Thinktecture.Tests.TestEnum<T>? item)
       {
-         return item is null ? default : item.Key;
+         return global::System.Object.ReferenceEquals(item, null) ? default : item.Key;
       }
 
       /// <summary>
@@ -386,7 +386,7 @@ namespace Thinktecture.Tests
 
          void AddItem(global::Thinktecture.Tests.TestEnum<T> item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($"The item \"{itemName}\" of type \"TestEnum<T>\" must not be null.");
 
             if (item.Key is null)

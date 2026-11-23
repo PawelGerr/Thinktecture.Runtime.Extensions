@@ -14,7 +14,7 @@ partial class ValueObjectForStructWithExplicitInterfaceImplementation :
       var key = global::Thinktecture.Internal.StaticAbstractInvoker.ParseValue<global::Thinktecture.Tests.StructWithExplicitInterfaceImplementation>(s, provider);
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation, global::Thinktecture.Tests.StructWithExplicitInterfaceImplementation, global::Thinktecture.ValidationError>(key, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"ValueObjectForStructWithExplicitInterfaceImplementation\".");
@@ -27,7 +27,7 @@ partial class ValueObjectForStructWithExplicitInterfaceImplementation :
       global::System.IFormatProvider? provider,
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation result)
    {
-      if(s is null)
+      if(global::System.Object.ReferenceEquals(s, null))
       {
          result = default;
          return false;
@@ -41,6 +41,6 @@ partial class ValueObjectForStructWithExplicitInterfaceImplementation :
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate < global::Thinktecture.Tests.ValueObjectForStructWithExplicitInterfaceImplementation,  global::Thinktecture.Tests.StructWithExplicitInterfaceImplementation, global::Thinktecture.ValidationError > (key, provider, out result!);
       
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 }

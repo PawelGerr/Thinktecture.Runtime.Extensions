@@ -17,7 +17,7 @@ public partial class ComplexValueObjectWithMessagePackOnlyObjectFactory
       IFormatProvider? provider,
       out ComplexValueObjectWithMessagePackOnlyObjectFactory? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

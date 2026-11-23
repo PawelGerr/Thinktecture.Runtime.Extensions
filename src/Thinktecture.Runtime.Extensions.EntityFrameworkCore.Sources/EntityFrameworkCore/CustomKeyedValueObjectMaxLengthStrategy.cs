@@ -43,7 +43,7 @@ public sealed class CustomKeyedValueObjectMaxLengthStrategy
    /// <inheritdoc />
    public bool Equals(CustomKeyedValueObjectMaxLengthStrategy? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

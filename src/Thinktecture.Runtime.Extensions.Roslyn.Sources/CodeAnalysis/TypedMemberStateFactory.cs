@@ -98,14 +98,14 @@ public sealed class TypedMemberStateFactory
                continue;
 
             // duplicate?
-            if (type is not null)
+            if (!ReferenceEquals(type, null))
                return;
 
             type = candidate;
          }
       }
 
-      if (type is null || type.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(type, null) || type.TypeKind == TypeKind.Error)
          return;
 
       lookup.Add((type.ContainingModule.MetadataName, type.MetadataToken), CreateStates(compilation, type));
@@ -139,14 +139,14 @@ public sealed class TypedMemberStateFactory
                continue;
 
             // duplicate?
-            if (type is not null)
+            if (!ReferenceEquals(type, null))
                return;
 
             type = candidate;
          }
       }
 
-      if (type is null || type.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(type, null) || type.TypeKind == TypeKind.Error)
          return;
 
       lookup.Add((type.ContainingModule.MetadataName, type.MetadataToken), CreateStates(compilation, type));
@@ -205,7 +205,7 @@ public sealed class TypedMemberStateFactory
          SpecialType.System_String => _string,
          SpecialType.System_DateTime => _dateTime,
          // Array types have no ContainingModule
-         _ => lookupType.ContainingModule is not null && _statesByTokens.TryGetValue((lookupType.ContainingModule.MetadataName, lookupType.MetadataToken), out var states) ? states : default
+         _ => !ReferenceEquals(lookupType.ContainingModule, null) && _statesByTokens.TryGetValue((lookupType.ContainingModule.MetadataName, lookupType.MetadataToken), out var states) ? states : default
       };
 
       if (cachedStates == default)

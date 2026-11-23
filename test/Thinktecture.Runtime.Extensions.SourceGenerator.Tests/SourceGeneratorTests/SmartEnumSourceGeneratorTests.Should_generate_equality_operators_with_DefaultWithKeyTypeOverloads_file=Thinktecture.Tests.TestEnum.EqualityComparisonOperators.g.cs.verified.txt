@@ -37,7 +37,7 @@ partial class TestEnum :
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       private static bool Equals(global::Thinktecture.Tests.TestEnum? obj, int value)
       {
-         if (obj is null)
+         if (global::System.Object.ReferenceEquals(obj, null))
             return false;
 
          return obj.Key.Equals(value);

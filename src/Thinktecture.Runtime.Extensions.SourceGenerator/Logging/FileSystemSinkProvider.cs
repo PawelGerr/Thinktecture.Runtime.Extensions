@@ -18,7 +18,7 @@ public sealed class FileSystemSinkProvider : IDisposable
       {
          FileSystemSinkProvider provider;
 
-         if (_instance is null)
+         if (ReferenceEquals(_instance, null))
          {
             provider = new FileSystemSinkProvider();
             _instance = new WeakReference<FileSystemSinkProvider>(provider);
@@ -96,7 +96,7 @@ public sealed class FileSystemSinkProvider : IDisposable
             return sinkContext.Sink;
          }
 
-         if (newSink is null)
+         if (ReferenceEquals(newSink, null))
             return null;
 
          _sinksByFilePath.Add((fullPath, filePathMustBeUnique), new FileSystemSinkContext(fullPath, filePathMustBeUnique, newSink, owner));
@@ -137,7 +137,7 @@ public sealed class FileSystemSinkProvider : IDisposable
                (obsoleteSinks ??= []).Add(kvp.Value);
          }
 
-         if (obsoleteSinks is null)
+         if (ReferenceEquals(obsoleteSinks, null))
             return;
 
          foreach (var sinkContext in obsoleteSinks)
@@ -150,7 +150,7 @@ public sealed class FileSystemSinkProvider : IDisposable
 
    private static FileSystemLoggingSink? CreateLogFileOrNull(LogFileInfo logFileInfos, bool filePathMustBeUnique, int initialBufferSize)
    {
-      if (logFileInfos.FolderPath is null)
+      if (ReferenceEquals(logFileInfos.FolderPath, null))
          return null;
 
       var utcNow = DateTime.UtcNow;

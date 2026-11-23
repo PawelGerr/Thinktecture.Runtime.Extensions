@@ -110,7 +110,7 @@ public class ThinktectureValueConverterFactory
       {
          ConvertToProvider = o => o switch
          {
-            null => null,
+            _ when ReferenceEquals(o, null) => null,
             TProvider key => key, // useful for comparisons of value objects with their key types in LINQ queries
             T obj => obj.ToValue(),
             _ => Convert(o)
@@ -141,10 +141,10 @@ public class ThinktectureValueConverterFactory
       {
          if (metadata is not null)
          {
-            if (useConstructorIfExists && metadata.Value.ConvertFromKeyExpressionViaConstructor is not null)
+            if (useConstructorIfExists && !ReferenceEquals(metadata.Value.ConvertFromKeyExpressionViaConstructor, null))
                return (Expression<Func<TProvider, T>>)metadata.Value.ConvertFromKeyExpressionViaConstructor;
 
-            if (metadata.Value.ConvertFromKeyExpression is not null)
+            if (!ReferenceEquals(metadata.Value.ConvertFromKeyExpression, null))
                return (Expression<Func<TProvider, T>>)metadata.Value.ConvertFromKeyExpression;
          }
 
@@ -155,7 +155,7 @@ public class ThinktectureValueConverterFactory
       {
          var validationError = T.Validate(value, null, out var obj);
 
-         return validationError is null
+         return ReferenceEquals(validationError, null)
                    ? obj ?? throw new Exception($"ObjectFactory<{typeof(TProvider).FullName}> with '{nameof(ObjectFactoryAttribute.UseWithEntityFramework)} = true' on type {typeof(T).FullName} must not return null for non-null values.")
                    : throw new ValidationException(validationError.ToString());
       }

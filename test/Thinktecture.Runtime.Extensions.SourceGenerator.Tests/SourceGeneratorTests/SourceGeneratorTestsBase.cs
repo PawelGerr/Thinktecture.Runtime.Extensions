@@ -251,7 +251,7 @@ public abstract class SourceGeneratorTestsBase
 
       return outputCompilation.SyntaxTrees
                               .Skip(1)
-                              .Where(t => generatedFileNameFragment is null || t.FilePath.Contains(generatedFileNameFragment))
+                              .Where(t => ReferenceEquals(generatedFileNameFragment, null) || t.FilePath.Contains(generatedFileNameFragment))
                               .ToDictionary(t => t.FilePath, t => t.ToString());
    }
 
@@ -354,7 +354,7 @@ public abstract class SourceGeneratorTestsBase
       var outputs = driver.GetRunResult().Results
                           .Where(r => r.Generator.GetGeneratorType() == typeof(T))
                           .SelectMany(r => r.GeneratedSources)
-                          .Where(s => generatedFileNameFragment is null || s.SyntaxTree.FilePath.Contains(generatedFileNameFragment))
+                          .Where(s => ReferenceEquals(generatedFileNameFragment, null) || s.SyntaxTree.FilePath.Contains(generatedFileNameFragment))
                           .ToDictionary(s => s.SyntaxTree.FilePath, s => s.SyntaxTree.ToString());
 
       return new GeneratorResult(outputs, generateDiagnostics);

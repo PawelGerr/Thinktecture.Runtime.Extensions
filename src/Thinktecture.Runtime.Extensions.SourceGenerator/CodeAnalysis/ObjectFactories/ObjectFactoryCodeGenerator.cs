@@ -22,7 +22,7 @@ public sealed class ObjectFactoryCodeGenerator : CodeGeneratorBase
    {
       _sb.AppendLine(GENERATED_CODE_PREFIX);
 
-      var hasNamespace = _state.Namespace is not null;
+      var hasNamespace = !ReferenceEquals(_state.Namespace, null);
 
       if (hasNamespace)
       {

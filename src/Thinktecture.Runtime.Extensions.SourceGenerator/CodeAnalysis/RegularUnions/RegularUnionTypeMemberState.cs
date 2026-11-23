@@ -48,7 +48,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
 
    public bool Equals(RegularUnionTypeMemberState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

@@ -49,6 +49,6 @@ public class JsonSerializerOptionsResolver
 
    private bool IsMvcRegistered()
    {
-      return _serviceProvider.GetService<Microsoft.AspNetCore.Mvc.Controllers.IControllerFactory>() is not null;
+      return !ReferenceEquals(_serviceProvider.GetService<Microsoft.AspNetCore.Mvc.Controllers.IControllerFactory>(), null);
    }
 }

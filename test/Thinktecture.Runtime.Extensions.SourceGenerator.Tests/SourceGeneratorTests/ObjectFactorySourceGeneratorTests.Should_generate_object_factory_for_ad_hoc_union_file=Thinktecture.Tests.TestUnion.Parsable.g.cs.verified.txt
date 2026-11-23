@@ -13,7 +13,7 @@ partial class TestUnion :
    {
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.TestUnion, string, global::Thinktecture.ValidationError>(s, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"TestUnion\".");
@@ -26,13 +26,13 @@ partial class TestUnion :
       global::System.IFormatProvider? provider,
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.TestUnion result)
    {
-      if(s is null)
+      if(global::System.Object.ReferenceEquals(s, null))
       {
          result = default;
          return false;
       }
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.TestUnion, string, global::Thinktecture.ValidationError>(s, provider, out result!);
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 }

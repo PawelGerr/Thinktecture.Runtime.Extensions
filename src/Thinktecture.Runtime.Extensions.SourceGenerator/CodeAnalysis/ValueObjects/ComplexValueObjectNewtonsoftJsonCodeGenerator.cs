@@ -29,7 +29,7 @@ public sealed class ComplexValueObjectNewtonsoftJsonCodeGenerator<T> : CodeGener
 
       var isGeneric = !_type.GenericParameters.IsDefaultOrEmpty || _type.ContainingTypes.Any(ct => !ct.GenericParameters.IsDefaultOrEmpty);
 
-      if (_type.Namespace is not null)
+      if (!ReferenceEquals(_type.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_type.Namespace).Append(@";
@@ -72,9 +72,9 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       /// <inheritdoc />
       public override object? ReadJson(global::Newtonsoft.Json.JsonReader __reader, global::System.Type __objectType, object? __existingValue, global::Newtonsoft.Json.JsonSerializer __serializer)
       {
-         if (__reader is null)
+         if (global::System.Object.ReferenceEquals(__reader, null))
             throw new global::System.ArgumentNullException(""reader"");
-         if (__serializer is null)
+         if (global::System.Object.ReferenceEquals(__serializer, null))
             throw new global::System.ArgumentNullException(""serializer"");
 
          if (__reader.TokenType == global::Newtonsoft.Json.JsonToken.Null)
@@ -276,7 +276,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       _sb.Append(@"
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
          {
             var (__lineNumber, __linePosition) = GetLineInfo(__reader);
 
@@ -294,7 +294,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       /// <inheritdoc />
       public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
       {
-         if (value is null)
+         if (global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNull();
             return;
@@ -318,7 +318,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
          if (memberInfo.IsReferenceTypeOrNullableStruct)
          {
             _sb.Append(@"
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || ").AppendEscaped(memberInfo.ArgumentName).Append(@"PropertyValue is not null)
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || ").AppendNullCheckPrefix(memberInfo.IsReferenceType, negate: true).AppendEscaped(memberInfo.ArgumentName).Append("PropertyValue").AppendNullCheckSuffix(memberInfo.IsReferenceType, negate: true).Append(@")
          {
             ");
          }
@@ -388,7 +388,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
 
    public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
    {
-      if (value is null)
+      if (global::System.Object.ReferenceEquals(value, null))
       {
          writer.WriteNull();
       }
@@ -400,7 +400,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
 
    private static global::Newtonsoft.Json.JsonConverter CreateConverter(global::System.Type objectType)
    {
-      if (objectType is null)
+      if (global::System.Object.ReferenceEquals(objectType, null))
          throw new global::System.ArgumentNullException(nameof(objectType));
 
       objectType = global::System.Nullable.GetUnderlyingType(objectType) ?? objectType;
@@ -441,7 +441,7 @@ file class ValueObjectNewtonsoftJsonConverterFactory : global::Newtonsoft.Json.J
          _ => null
       };
 
-      if (command is null)
+      if (ReferenceEquals(command, null))
       {
          switch (memberInfo.TypeFullyQualified)
          {

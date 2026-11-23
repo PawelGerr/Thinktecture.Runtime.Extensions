@@ -57,7 +57,7 @@ public class ThinktectureNewtonsoftJsonConverterFactory : JsonConverter
 
       var jsonConverterAttribute = metadata.Value.Type.GetCustomAttribute<JsonConverterAttribute>();
 
-      if (jsonConverterAttribute is null)
+      if (ReferenceEquals(jsonConverterAttribute, null))
          return true;
 
       if (jsonConverterAttribute.ConverterType == typeof(ThinktectureNewtonsoftJsonConverterFactory))
@@ -71,7 +71,7 @@ public class ThinktectureNewtonsoftJsonConverterFactory : JsonConverter
    {
       ArgumentNullException.ThrowIfNull(writer);
 
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          writer.WriteNull();
       }

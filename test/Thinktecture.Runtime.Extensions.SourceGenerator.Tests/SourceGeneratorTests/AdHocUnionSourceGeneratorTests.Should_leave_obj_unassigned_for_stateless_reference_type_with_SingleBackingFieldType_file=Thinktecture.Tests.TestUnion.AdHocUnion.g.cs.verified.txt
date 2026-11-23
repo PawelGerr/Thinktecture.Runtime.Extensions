@@ -297,8 +297,8 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.TestUnion? obj, global::Thinktecture.Tests.TestUnion? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -329,7 +329,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.TestUnion? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (ReferenceEquals(this, other))
@@ -341,7 +341,7 @@ namespace Thinktecture.Tests
          return this._valueIndex switch
          {
             1 => true,
-            2 => this._obj is null ? other._obj is null : ((global::Thinktecture.Tests.Foo1)this._obj!).Equals(((global::Thinktecture.Tests.Foo1?)other._obj)),
+            2 => global::System.Object.ReferenceEquals(this._obj, null) ? global::System.Object.ReferenceEquals(other._obj, null) : ((global::Thinktecture.Tests.Foo1)this._obj!).Equals(((global::Thinktecture.Tests.Foo1?)other._obj)),
             _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
          };
       }

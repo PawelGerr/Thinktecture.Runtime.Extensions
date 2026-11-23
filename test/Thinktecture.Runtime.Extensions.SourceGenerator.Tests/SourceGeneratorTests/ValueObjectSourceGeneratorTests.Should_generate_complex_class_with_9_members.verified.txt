@@ -63,55 +63,55 @@ namespace Thinktecture.Tests
          string @value9,
          out global::Thinktecture.Tests.TestValueObject? obj)
       {
-         if (@value1 is null)
+         if (global::System.Object.ReferenceEquals(@value1, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value1\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value2 is null)
+         if (global::System.Object.ReferenceEquals(@value2, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value2\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value3 is null)
+         if (global::System.Object.ReferenceEquals(@value3, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value3\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value4 is null)
+         if (global::System.Object.ReferenceEquals(@value4, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value4\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value5 is null)
+         if (global::System.Object.ReferenceEquals(@value5, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value5\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value6 is null)
+         if (global::System.Object.ReferenceEquals(@value6, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value6\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value7 is null)
+         if (global::System.Object.ReferenceEquals(@value7, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value7\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value8 is null)
+         if (global::System.Object.ReferenceEquals(@value8, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value8\" of type \"TestValueObject\" must not be null.");
          }
 
-         if (@value9 is null)
+         if (global::System.Object.ReferenceEquals(@value9, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"_value9\" of type \"TestValueObject\" must not be null.");
@@ -131,7 +131,7 @@ namespace Thinktecture.Tests
             ref @value8,
             ref @value9);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.TestValueObject(
                @value1,
@@ -191,7 +191,7 @@ namespace Thinktecture.Tests
             @value9,
             out global::Thinktecture.Tests.TestValueObject? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -294,7 +294,7 @@ namespace Thinktecture.Tests
             @value9,
             out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(
@@ -369,8 +369,8 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.TestValueObject? obj, global::Thinktecture.Tests.TestValueObject? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -401,7 +401,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.TestValueObject? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))

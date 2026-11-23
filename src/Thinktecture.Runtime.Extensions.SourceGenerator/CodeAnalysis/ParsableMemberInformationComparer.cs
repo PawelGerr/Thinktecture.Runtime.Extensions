@@ -6,10 +6,10 @@ public sealed class ParsableMemberInformationComparer : IEqualityComparer<IParsa
 
    public bool Equals(IParsableMemberInformation? x, IParsableMemberInformation? y)
    {
-      if (x is null)
-         return y is null;
+      if (ReferenceEquals(x, null))
+         return ReferenceEquals(y, null);
 
-      if (y is null)
+      if (ReferenceEquals(y, null))
          return false;
 
       return x.Name == y.Name

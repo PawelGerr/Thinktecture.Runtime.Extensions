@@ -17,7 +17,7 @@ partial class TestEnum
       var key = global::Thinktecture.Internal.StaticAbstractInvoker.ParseValue<global::System.TimeSpan>(s, provider);
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.TestEnum, global::System.TimeSpan, global::Thinktecture.ValidationError>(key, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"TestEnum\".");
@@ -40,7 +40,7 @@ partial class TestEnum
       }
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.TestEnum, global::System.TimeSpan, global::Thinktecture.ValidationError>(key, provider, out result!);
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 #endif
 }

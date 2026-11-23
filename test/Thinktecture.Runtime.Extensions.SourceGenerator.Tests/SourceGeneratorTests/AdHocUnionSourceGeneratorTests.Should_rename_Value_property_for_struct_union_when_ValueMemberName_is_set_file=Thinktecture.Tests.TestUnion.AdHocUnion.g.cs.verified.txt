@@ -158,13 +158,13 @@ namespace Thinktecture.Tests
             case 0:
                throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values.");
             case 1:
-               if (@string is null)
+               if (global::System.Object.ReferenceEquals(@string, null))
                   break;
 
                @string(this._string!);
                return;
             case 2:
-               if (@int32 is null)
+               if (global::System.Object.ReferenceEquals(@int32, null))
                   break;
 
                @int32(this._int32);
@@ -236,13 +236,13 @@ namespace Thinktecture.Tests
             case 0:
                throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values.");
             case 1:
-               if (@string is null)
+               if (global::System.Object.ReferenceEquals(@string, null))
                   break;
 
                @string(@state, this._string!);
                return;
             case 2:
-               if (@int32 is null)
+               if (global::System.Object.ReferenceEquals(@int32, null))
                   break;
 
                @int32(@state, this._int32);
@@ -308,12 +308,12 @@ namespace Thinktecture.Tests
             case 0:
                throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values.");
             case 1:
-               if (@string is null)
+               if (global::System.Object.ReferenceEquals(@string, null))
                   break;
 
                return @string(this._string!);
             case 2:
-               if (@int32 is null)
+               if (global::System.Object.ReferenceEquals(@int32, null))
                   break;
 
                return @int32(this._int32);
@@ -384,12 +384,12 @@ namespace Thinktecture.Tests
             case 0:
                throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values.");
             case 1:
-               if (@string is null)
+               if (global::System.Object.ReferenceEquals(@string, null))
                   break;
 
                return @string(@state, this._string!);
             case 2:
-               if (@int32 is null)
+               if (global::System.Object.ReferenceEquals(@int32, null))
                   break;
 
                return @int32(@state, this._int32);
@@ -562,7 +562,7 @@ namespace Thinktecture.Tests
          return this._valueIndex switch
          {
             0 => throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values."),
-            1 => this._string is null ? other._string is null : this._string.Equals(other._string, global::System.StringComparison.OrdinalIgnoreCase),
+            1 => global::System.Object.ReferenceEquals(this._string, null) ? global::System.Object.ReferenceEquals(other._string, null) : this._string.Equals(other._string, global::System.StringComparison.OrdinalIgnoreCase),
             2 => this._int32.Equals(other._int32),
             _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
          };

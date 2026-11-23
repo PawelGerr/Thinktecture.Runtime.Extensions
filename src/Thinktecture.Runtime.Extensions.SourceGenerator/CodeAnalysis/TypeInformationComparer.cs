@@ -6,10 +6,10 @@ public sealed class TypeInformationComparer : IEqualityComparer<ITypeInformation
 
    public bool Equals(ITypeInformation? x, ITypeInformation? y)
    {
-      if (x is null)
-         return y is null;
+      if (ReferenceEquals(x, null))
+         return ReferenceEquals(y, null);
 
-      if (y is null)
+      if (ReferenceEquals(y, null))
          return false;
 
       return x.TypeFullyQualified == y.TypeFullyQualified

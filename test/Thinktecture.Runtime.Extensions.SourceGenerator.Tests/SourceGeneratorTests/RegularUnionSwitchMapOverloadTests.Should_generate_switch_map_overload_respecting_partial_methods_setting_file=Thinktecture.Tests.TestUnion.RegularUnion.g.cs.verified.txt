@@ -79,7 +79,7 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.ConcreteType2 value:
-            if (@concreteType2 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType2, null))
             {
                @concreteType2(value);
                return;
@@ -87,7 +87,7 @@ abstract partial class TestUnion :
 
             break;
          case global::Thinktecture.Tests.TestUnion.ConcreteType1 value:
-            if (@concreteType1 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType1, null))
             {
                @concreteType1(value);
                return;
@@ -95,7 +95,7 @@ abstract partial class TestUnion :
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                @otherType(value);
                return;
@@ -170,7 +170,7 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.ConcreteType2 value:
-            if (@concreteType2 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType2, null))
             {
                @concreteType2(@state, value);
                return;
@@ -178,7 +178,7 @@ abstract partial class TestUnion :
 
             break;
          case global::Thinktecture.Tests.TestUnion.ConcreteType1 value:
-            if (@concreteType1 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType1, null))
             {
                @concreteType1(@state, value);
                return;
@@ -186,7 +186,7 @@ abstract partial class TestUnion :
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                @otherType(@state, value);
                return;
@@ -254,21 +254,21 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.ConcreteType2 value:
-            if (@concreteType2 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType2, null))
             {
                return @concreteType2(value);
             }
 
             break;
          case global::Thinktecture.Tests.TestUnion.ConcreteType1 value:
-            if (@concreteType1 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType1, null))
             {
                return @concreteType1(value);
             }
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                return @otherType(value);
             }
@@ -341,21 +341,21 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.ConcreteType2 value:
-            if (@concreteType2 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType2, null))
             {
                return @concreteType2(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.TestUnion.ConcreteType1 value:
-            if (@concreteType1 is not null)
+            if (!global::System.Object.ReferenceEquals(@concreteType1, null))
             {
                return @concreteType1(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                return @otherType(@state, value);
             }
@@ -493,7 +493,7 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.BaseType value:
-            if (@baseType is not null)
+            if (!global::System.Object.ReferenceEquals(@baseType, null))
             {
                @baseType(value);
                return;
@@ -501,7 +501,7 @@ abstract partial class TestUnion :
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                @otherType(value);
                return;
@@ -569,7 +569,7 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.BaseType value:
-            if (@baseType is not null)
+            if (!global::System.Object.ReferenceEquals(@baseType, null))
             {
                @baseType(@state, value);
                return;
@@ -577,7 +577,7 @@ abstract partial class TestUnion :
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                @otherType(@state, value);
                return;
@@ -639,14 +639,14 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.BaseType value:
-            if (@baseType is not null)
+            if (!global::System.Object.ReferenceEquals(@baseType, null))
             {
                return @baseType(value);
             }
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                return @otherType(value);
             }
@@ -713,14 +713,14 @@ abstract partial class TestUnion :
       switch (this)
       {
          case global::Thinktecture.Tests.TestUnion.BaseType value:
-            if (@baseType is not null)
+            if (!global::System.Object.ReferenceEquals(@baseType, null))
             {
                return @baseType(@state, value);
             }
 
             break;
          case global::Thinktecture.Tests.TestUnion.OtherType value:
-            if (@otherType is not null)
+            if (!global::System.Object.ReferenceEquals(@otherType, null))
             {
                return @otherType(@state, value);
             }

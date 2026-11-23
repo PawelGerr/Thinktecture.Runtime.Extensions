@@ -46,7 +46,7 @@ public sealed class ParsableCodeGenerator : IInterfaceCodeGenerator<ParsableGene
          sb.Append(@"
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<").AppendTypeFullyQualified(state.Type).Append(", string, ").AppendTypeFullyQualified(state.ValidationError).Append(">(s, provider, out var result);");
       }
-      else if (state.KeyMember is not null)
+      else if (!ReferenceEquals(state.KeyMember, null))
       {
          sb.Append(@"
       var key = global::Thinktecture.Internal.StaticAbstractInvoker.ParseValue<").AppendTypeFullyQualified(state.KeyMember).Append(@">(s, provider);
@@ -55,7 +55,7 @@ public sealed class ParsableCodeGenerator : IInterfaceCodeGenerator<ParsableGene
 
       sb.Append(@"
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? ""Unable to parse \""").Append(state.Type.Name).Append(@"\""."");
@@ -73,7 +73,7 @@ public sealed class ParsableCodeGenerator : IInterfaceCodeGenerator<ParsableGene
       global::System.IFormatProvider? provider,
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out ").AppendTypeFullyQualified(state.Type).Append(@" result)
    {
-      if(s is null)
+      if(global::System.Object.ReferenceEquals(s, null))
       {
          result = default;
          return false;
@@ -98,7 +98,7 @@ public sealed class ParsableCodeGenerator : IInterfaceCodeGenerator<ParsableGene
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<").AppendTypeFullyQualified(state.Type).Append(", string, ").AppendTypeFullyQualified(state.ValidationError).Append(">(s, provider, out result!);");
       }
-      else if (state.KeyMember is not null)
+      else if (!ReferenceEquals(state.KeyMember, null))
       {
          sb.Append(@"
 
@@ -113,7 +113,7 @@ public sealed class ParsableCodeGenerator : IInterfaceCodeGenerator<ParsableGene
       }
 
       sb.Append(@"
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }");
    }
 }

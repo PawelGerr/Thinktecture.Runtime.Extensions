@@ -14,7 +14,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
    {
       var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
 
-      if (root is null)
+      if (ReferenceEquals(root, null))
          return;
 
       var node = root.FindNode(context.Span);
@@ -34,7 +34,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
 
          var semanticModel = await context.Document.GetSemanticModelAsync(context.CancellationToken).ConfigureAwait(false);
 
-         if (semanticModel is null)
+         if (ReferenceEquals(semanticModel, null))
             return;
 
          var methods = GetThinktectureSwitchMapMethods(semanticModel, invocation, context.CancellationToken);
@@ -81,7 +81,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
    {
       var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
 
-      if (root is null)
+      if (ReferenceEquals(root, null))
          return document;
 
       var semanticModel = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
@@ -112,7 +112,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
 
       foreach (var arg in args)
       {
-         if (arg.NameColon is not null)
+         if (!ReferenceEquals(arg.NameColon, null))
             builder.Add(arg.NameColon.Name.Identifier.ValueText);
       }
 
@@ -129,7 +129,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
          // A positional argument binds the parameter whose ordinal equals the argument's position
          // in the argument list. This holds even when a non-trailing named argument (C# 7.2)
          // precedes it, because such a named argument must sit at its own correct position.
-         if (args[i].NameColon is null)
+         if (ReferenceEquals(args[i].NameColon, null))
             builder.Add(i);
       }
 
@@ -138,7 +138,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
 
    private static SyntaxTriviaList GetIndentation(SyntaxNode node)
    {
-      for (var current = node; current is not null; current = current.Parent)
+      for (var current = node; !ReferenceEquals(current, null); current = current.Parent)
       {
          var leadingTrivia = current.GetLeadingTrivia();
 
@@ -256,7 +256,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
 
          var expression = BuildArgumentExpression(parameter, method, reservedNames);
 
-         if (expression is null)
+         if (ReferenceEquals(expression, null))
             continue;
 
          var nameColon = SyntaxFactory.NameColon(SyntaxFactory.IdentifierName(CreateIdentifier(parameter.Name)));
@@ -588,7 +588,7 @@ public sealed class SwitchMapCompletionRefactoringProvider : CodeRefactoringProv
       // skip to the next candidate name.
       var reservedNames = new HashSet<string>(StringComparer.Ordinal);
 
-      if (semanticModel is null)
+      if (ReferenceEquals(semanticModel, null))
          return reservedNames;
 
       var symbols = semanticModel.LookupSymbols(invocation.SpanStart);

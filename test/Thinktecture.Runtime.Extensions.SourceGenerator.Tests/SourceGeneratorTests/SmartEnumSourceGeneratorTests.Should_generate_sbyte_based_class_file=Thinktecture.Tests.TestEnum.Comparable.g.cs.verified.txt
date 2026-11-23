@@ -12,7 +12,7 @@ partial class TestEnum :
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(object? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       if(obj is not global::Thinktecture.Tests.TestEnum item)
@@ -26,7 +26,7 @@ partial class TestEnum :
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(global::Thinktecture.Tests.TestEnum? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       return ((global::System.IComparable<sbyte>)this.Key).CompareTo(obj.Key);

@@ -97,7 +97,7 @@ public class NullableKeyedPropertyTests
                         NullValueHandling = nullValueHandling
                      };
 
-      if (namingStrategy is not null)
+      if (!ReferenceEquals(namingStrategy, null))
          settings.ContractResolver = new DefaultContractResolver { NamingStrategy = namingStrategy };
 
       var serializer = JsonSerializer.CreateDefault(settings);

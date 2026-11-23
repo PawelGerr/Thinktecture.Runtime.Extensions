@@ -561,7 +561,7 @@ public class Level1
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: OptimizationLevel.Release));
 
       var type = compilation.GetTypeByMetadataName(metadataName);
-      if (type is null)
+      if (ReferenceEquals(type, null))
          throw new InvalidOperationException($"Type '{metadataName}' not found. Diagnostics: {string.Join(Environment.NewLine, compilation.GetDiagnostics().Select(d => d.ToString()))}");
 
       return type;
@@ -582,11 +582,11 @@ public class Level1
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: OptimizationLevel.Release));
 
       var type1 = compilation.GetTypeByMetadataName(metadataName1);
-      if (type1 is null)
+      if (ReferenceEquals(type1, null))
          throw new InvalidOperationException($"Type '{metadataName1}' not found. Diagnostics: {string.Join(Environment.NewLine, compilation.GetDiagnostics().Select(d => d.ToString()))}");
 
       var type2 = compilation.GetTypeByMetadataName(metadataName2);
-      if (type2 is null)
+      if (ReferenceEquals(type2, null))
          throw new InvalidOperationException($"Type '{metadataName2}' not found. Diagnostics: {string.Join(Environment.NewLine, compilation.GetDiagnostics().Select(d => d.ToString()))}");
 
       return (type1, type2);

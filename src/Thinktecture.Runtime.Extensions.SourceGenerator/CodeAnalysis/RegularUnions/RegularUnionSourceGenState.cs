@@ -57,7 +57,7 @@ public sealed class RegularUnionSourceGenState
 
    public bool Equals(RegularUnionSourceGenState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

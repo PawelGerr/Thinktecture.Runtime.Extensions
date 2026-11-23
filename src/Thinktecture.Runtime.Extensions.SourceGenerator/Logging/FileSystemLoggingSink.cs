@@ -141,7 +141,7 @@ public sealed class FileSystemLoggingSink : ILoggingSink, IDisposable
    {
       writer = _writer;
 
-      if (writer is not null)
+      if (!ReferenceEquals(writer, null))
          return true;
 
       lock (_disposeAndWriterLock)
@@ -151,7 +151,7 @@ public sealed class FileSystemLoggingSink : ILoggingSink, IDisposable
 
          writer = _writer;
 
-         if (writer is not null)
+         if (!ReferenceEquals(writer, null))
             return true;
 
          if (!TryCreateWriter(_filePath, out writer))

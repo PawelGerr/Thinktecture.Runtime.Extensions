@@ -108,7 +108,7 @@ public class C;
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: OptimizationLevel.Release));
 
       var type = compilation.GetTypeByMetadataName(metadataName);
-      if (type is null)
+      if (ReferenceEquals(type, null))
          throw new InvalidOperationException($"Type '{metadataName}' not found. Diagnostics: {string.Join(Environment.NewLine, compilation.GetDiagnostics().Select(d => d.ToString()))}");
 
       return type;

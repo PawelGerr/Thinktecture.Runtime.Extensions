@@ -16,7 +16,7 @@ partial class TestValueObject :
       var key = global::Thinktecture.Internal.StaticAbstractInvoker.ParseValue<int>(s, provider);
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.Outer<T>.TestValueObject, int, global::Thinktecture.ValidationError>(key, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"TestValueObject\".");
@@ -29,7 +29,7 @@ partial class TestValueObject :
       global::System.IFormatProvider? provider,
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.Outer<T>.TestValueObject result)
    {
-      if(s is null)
+      if(global::System.Object.ReferenceEquals(s, null))
       {
          result = default;
          return false;
@@ -43,7 +43,7 @@ partial class TestValueObject :
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate < global::Thinktecture.Tests.Outer<T>.TestValueObject,  int, global::Thinktecture.ValidationError > (key, provider, out result!);
       
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 }
 }

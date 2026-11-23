@@ -33,7 +33,7 @@ public sealed class SmartEnumConfiguration : IEquatable<SmartEnumConfiguration>
    /// <inheritdoc />
    public bool Equals(SmartEnumConfiguration? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

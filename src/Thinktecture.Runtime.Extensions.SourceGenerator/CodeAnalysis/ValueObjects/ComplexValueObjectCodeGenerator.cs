@@ -43,7 +43,7 @@ public sealed class ComplexValueObjectCodeGenerator : SmartEnumAndValueObjectCod
    {
       _sb.AppendLine(GENERATED_CODE_PREFIX);
 
-      var hasNamespace = _state.Namespace is not null;
+      var hasNamespace = !ReferenceEquals(_state.Namespace, null);
 
       if (hasNamespace)
       {
@@ -195,7 +195,7 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@"
             out ").AppendTypeFullyQualifiedNullAnnotated(_state).Append(" ").Append(_objArgumentName).Append(@");
 
-         if (").Append(_validationErrorArgumentName).Append(@" is not null)
+         if (!global::System.Object.ReferenceEquals(").Append(_validationErrorArgumentName).Append(@", null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(").Append(_validationErrorArgumentName).Append(@".ToString() ?? ""Validation failed."");
 
          return ").Append(_objArgumentName).Append(@"!;
@@ -299,7 +299,7 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@"
             out ").Append(_objArgumentName).Append(@");
 
-         return ").Append(_validationErrorArgumentName).Append(@" is null;
+         return global::System.Object.ReferenceEquals(").Append(_validationErrorArgumentName).Append(@", null);
       }");
    }
 
@@ -341,7 +341,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (memberInfo.IsReferenceType && memberInfo.NullableAnnotation == NullableAnnotation.NotAnnotated)
          {
             _sb.Append(@"
-         if (").AppendEscaped(memberInfo.ArgumentName).Append(@" is null)
+         if (global::System.Object.ReferenceEquals(").AppendEscaped(memberInfo.ArgumentName).Append(@", null))
          {
             ").Append(_objArgumentName).Append(@" = default;
             return ").AppendTypeFullyQualified(_state.ValidationError).Append(@".Create(""The member \""").Append(memberInfo.Name).Append(@"\"" of type \""").AppendTypeMinimallyQualified(_state).Append(@"\"" must not be null."");
@@ -428,7 +428,7 @@ namespace ").Append(_state.Namespace).Append(@"
    {
       var fieldsAndProperties = _state.AssignableInstanceFieldsAndProperties;
 
-      if (_state.FactoryValidationReturnType is not null)
+      if (!ReferenceEquals(_state.FactoryValidationReturnType, null))
          _sb.Append("var ").Append(_factoryArgumentsValidationErrorArgumentName).Append(" = ");
 
       _sb.Append(Constants.Methods.VALIDATE_FACTORY_ARGUMENTS).Append(@"(
@@ -449,7 +449,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
       _sb.Append(@");
 
-         if (").Append(_validationErrorArgumentName).Append(@" is null)
+         if (global::System.Object.ReferenceEquals(").Append(_validationErrorArgumentName).Append(@", null))
          {
             ").Append(_objArgumentName).Append(" = ");
 
@@ -458,7 +458,7 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@";
             ").Append(_objArgumentName).Append(".").Append(Constants.Methods.FACTORY_POST_INIT).Append("(");
 
-      if (_state.FactoryValidationReturnType is not null)
+      if (!ReferenceEquals(_state.FactoryValidationReturnType, null))
          _sb.Append(_factoryArgumentsValidationErrorArgumentName);
 
       _sb.Append(@");
@@ -508,7 +508,7 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@",
             out ").AppendTypeFullyQualifiedNullAnnotated(_state).Append(" ").Append(_objArgumentName).Append(@");
 
-         if (").Append(_validationErrorArgumentName).Append(@" is not null)
+         if (!global::System.Object.ReferenceEquals(").Append(_validationErrorArgumentName).Append(@", null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(").Append(_validationErrorArgumentName).Append(@".ToString() ?? ""Validation failed."");
 
          return ").Append(_objArgumentName).Append(@"!;
@@ -523,7 +523,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
       ");
 
-      if (_state.FactoryValidationReturnType is not null)
+      if (!ReferenceEquals(_state.FactoryValidationReturnType, null))
          _sb.Append("private ");
 
       _sb.Append("static partial ").Append(_state.FactoryValidationReturnType ?? "void").Append(" ").Append(Constants.Methods.VALIDATE_FACTORY_ARGUMENTS).Append(@"(
@@ -544,7 +544,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
       partial void ").Append(Constants.Methods.FACTORY_POST_INIT).Append("(");
 
-      if (_state.FactoryValidationReturnType is not null)
+      if (!ReferenceEquals(_state.FactoryValidationReturnType, null))
          _sb.Append(_state.FactoryValidationReturnType).Append(" ").Append(_factoryArgumentsValidationErrorArgumentName);
 
       _sb.Append(");");
@@ -579,8 +579,8 @@ namespace ").Append(_state.Namespace).Append(@"
       if (_state.IsReferenceType)
       {
          _sb.Append(@"
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 ");
       }
 
@@ -680,7 +680,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (_state.IsReferenceType || _state is { IsTypeParameter: true, IsValueType: false })
       {
          _sb.Append(@"
-         if (other is null)
+         if (").AppendNullCheckPrefix(_state.IsReferenceType).Append("other").AppendNullCheckSuffix(_state.IsReferenceType).Append(@")
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))
@@ -717,7 +717,9 @@ namespace ").Append(_state.Namespace).Append(@"
             {
                if (member.IsReferenceType || member is { IsTypeParameter: true, IsValueType: false })
                {
-                  _sb.Append("(this.").AppendIdentifier(member.Name).Append(" is null ? other.").AppendIdentifier(member.Name).Append(" is null : this.").AppendIdentifier(member.Name).Append(".Equals(other.").AppendIdentifier(member.Name).Append("))");
+                  _sb.Append("(").AppendNullCheckPrefix(member.IsReferenceType).Append("this.").AppendIdentifier(member.Name).AppendNullCheckSuffix(member.IsReferenceType)
+                     .Append(" ? ").AppendNullCheckPrefix(member.IsReferenceType).Append("other.").AppendIdentifier(member.Name).AppendNullCheckSuffix(member.IsReferenceType)
+                     .Append(" : this.").AppendIdentifier(member.Name).Append(".Equals(other.").AppendIdentifier(member.Name).Append("))");
                }
                else
                {
@@ -795,7 +797,7 @@ namespace ").Append(_state.Namespace).Append(@"
                _sb.Append(@"
          hashCode.Add(this.").AppendIdentifier(member.Name);
 
-               if (equalityComparerAccessor is not null)
+               if (!ReferenceEquals(equalityComparerAccessor, null))
                {
                   _sb.Append(", ").Append(equalityComparerAccessor).Append(".EqualityComparer");
 

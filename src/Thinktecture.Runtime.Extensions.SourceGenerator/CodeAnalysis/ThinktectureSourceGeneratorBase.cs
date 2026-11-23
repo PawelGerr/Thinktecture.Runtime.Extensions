@@ -196,7 +196,7 @@ public abstract class ThinktectureSourceGeneratorBase
       IncrementalValueProvider<GeneratorOptions> options)
    {
       comparables = comparables
-                    .Where(state => !state.SkipIComparable && (state.IsKeyMemberComparable || state.ComparerAccessor is not null))
+                    .Where(state => !state.SkipIComparable && (state.IsKeyMemberComparable || !ReferenceEquals(state.ComparerAccessor, null)))
                     .Collect()
                     .Select(static (states, _) => states.IsDefaultOrEmpty
                                                      ? ImmutableArray<ComparableGeneratorState>.Empty
@@ -275,7 +275,7 @@ public abstract class ThinktectureSourceGeneratorBase
    {
       var operators = comparables
                       .Where(state => state.OperatorsGeneration != OperatorsGeneration.None
-                                      && (state.KeyMemberOperators != ImplementedComparisonOperators.None || state.ComparerAccessor is not null || state.KeyMember.IsString()))
+                                      && (state.KeyMemberOperators != ImplementedComparisonOperators.None || !ReferenceEquals(state.ComparerAccessor, null) || state.KeyMember.IsString()))
                       .Collect()
                       .Select(static (states, _) => states.IsDefaultOrEmpty
                                                        ? ImmutableArray<ComparisonOperatorsGeneratorState>.Empty

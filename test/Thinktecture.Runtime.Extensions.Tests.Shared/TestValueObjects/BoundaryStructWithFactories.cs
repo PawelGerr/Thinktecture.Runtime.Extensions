@@ -21,7 +21,7 @@ public partial struct BoundaryStructWithFactories
    {
       item = new BoundaryStructWithFactories(0, 0);
 
-      if (value is null)
+      if (ReferenceEquals(value, null))
          return null;
 
       var parts = value.Split(":", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);

@@ -61,7 +61,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.TestEnum.Validate(typedKey, null, out var item)!;
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -95,7 +95,7 @@ namespace Thinktecture.Tests
          ValidateConstructorArguments(
             ref @key);
 
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
             throw new global::System.ArgumentNullException(nameof(@key));
 
          this.Key = @key;
@@ -140,7 +140,7 @@ namespace Thinktecture.Tests
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("key")]
       public static global::Thinktecture.Tests.TestEnum? Get(string? @key)
       {
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
             return default;
 
          if (!_lookups.Value.Lookup.TryGetValue(@key, out var item))
@@ -179,7 +179,7 @@ namespace Thinktecture.Tests
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
       public static bool TryGet([global::System.Diagnostics.CodeAnalysis.AllowNull] string @key, [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.TestEnum item)
       {
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
          {
             item = default;
             return false;
@@ -254,7 +254,7 @@ namespace Thinktecture.Tests
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("item")]
       public static implicit operator string?(global::Thinktecture.Tests.TestEnum? item)
       {
-         return item is null ? default : item.Key;
+         return global::System.Object.ReferenceEquals(item, null) ? default : item.Key;
       }
 
       /// <summary>
@@ -394,43 +394,43 @@ namespace Thinktecture.Tests
          switch (GetItemIndex())
          {
             case 0:
-               if (@item_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_1, null))
                   break;
 
                @item_1();
                return;
             case 1:
-               if (@item_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_2, null))
                   break;
 
                @item_2();
                return;
             case 2:
-               if (@item_int_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_int_1, null))
                   break;
 
                @item_int_1();
                return;
             case 3:
-               if (@item_decimal_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_1, null))
                   break;
 
                @item_decimal_1();
                return;
             case 4:
-               if (@item_decimal_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_2, null))
                   break;
 
                @item_decimal_2();
                return;
             case 5:
-               if (@item_derived_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_1, null))
                   break;
 
                @item_derived_1();
                return;
             case 6:
-               if (@item_derived_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_2, null))
                   break;
 
                @item_derived_2();
@@ -531,43 +531,43 @@ namespace Thinktecture.Tests
          switch (GetItemIndex())
          {
             case 0:
-               if (@item_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_1, null))
                   break;
 
                @item_1(@state);
                return;
             case 1:
-               if (@item_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_2, null))
                   break;
 
                @item_2(@state);
                return;
             case 2:
-               if (@item_int_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_int_1, null))
                   break;
 
                @item_int_1(@state);
                return;
             case 3:
-               if (@item_decimal_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_1, null))
                   break;
 
                @item_decimal_1(@state);
                return;
             case 4:
-               if (@item_decimal_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_2, null))
                   break;
 
                @item_decimal_2(@state);
                return;
             case 5:
-               if (@item_derived_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_1, null))
                   break;
 
                @item_derived_1(@state);
                return;
             case 6:
-               if (@item_derived_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_2, null))
                   break;
 
                @item_derived_2(@state);
@@ -657,37 +657,37 @@ namespace Thinktecture.Tests
          switch (GetItemIndex())
          {
             case 0:
-               if (@item_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_1, null))
                   break;
 
                return @item_1();
             case 1:
-               if (@item_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_2, null))
                   break;
 
                return @item_2();
             case 2:
-               if (@item_int_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_int_1, null))
                   break;
 
                return @item_int_1();
             case 3:
-               if (@item_decimal_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_1, null))
                   break;
 
                return @item_decimal_1();
             case 4:
-               if (@item_decimal_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_2, null))
                   break;
 
                return @item_decimal_2();
             case 5:
-               if (@item_derived_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_1, null))
                   break;
 
                return @item_derived_1();
             case 6:
-               if (@item_derived_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_2, null))
                   break;
 
                return @item_derived_2();
@@ -782,37 +782,37 @@ namespace Thinktecture.Tests
          switch (GetItemIndex())
          {
             case 0:
-               if (@item_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_1, null))
                   break;
 
                return @item_1(@state);
             case 1:
-               if (@item_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_2, null))
                   break;
 
                return @item_2(@state);
             case 2:
-               if (@item_int_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_int_1, null))
                   break;
 
                return @item_int_1(@state);
             case 3:
-               if (@item_decimal_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_1, null))
                   break;
 
                return @item_decimal_1(@state);
             case 4:
-               if (@item_decimal_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_decimal_2, null))
                   break;
 
                return @item_decimal_2(@state);
             case 5:
-               if (@item_derived_1 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_1, null))
                   break;
 
                return @item_derived_1(@state);
             case 6:
-               if (@item_derived_2 is null)
+               if (global::System.Object.ReferenceEquals(@item_derived_2, null))
                   break;
 
                return @item_derived_2(@state);
@@ -948,10 +948,10 @@ namespace Thinktecture.Tests
 
          void AddItem(global::Thinktecture.Tests.TestEnum item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($"The item \"{itemName}\" of type \"TestEnum\" must not be null.");
 
-            if (item.Key is null)
+            if (global::System.Object.ReferenceEquals(item.Key, null))
                throw new global::System.ArgumentException($"The \"Key\" of the item \"{itemName}\" of type \"TestEnum\" must not be null.");
 
             if (lookup.ContainsKey(item.Key))

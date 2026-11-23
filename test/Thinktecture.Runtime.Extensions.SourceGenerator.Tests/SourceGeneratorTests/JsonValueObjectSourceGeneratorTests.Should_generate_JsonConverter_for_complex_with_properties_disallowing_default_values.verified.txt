@@ -27,7 +27,7 @@ partial class TestValueObject
       /// </summary>
       public ValueObjectJsonConverter(global::System.Text.Json.JsonSerializerOptions options)
       {
-         if(options is null)
+         if(global::System.Object.ReferenceEquals(options, null))
             throw new global::System.ArgumentNullException(nameof(options));
 
          var namingPolicy = options.PropertyNamingPolicy;
@@ -103,7 +103,7 @@ partial class TestValueObject
                                     @nullableStruct!,
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
             throw new global::System.Text.Json.JsonException(__validationError.ToString() ?? "Unable to deserialize \"TestValueObject\".");
 
          return __obj;
@@ -119,14 +119,14 @@ partial class TestValueObject
 
          var @nonNullableReferenceTypePropertyValue = value._nonNullableReferenceType;
 
-         if(!ignoreNullValues || @nonNullableReferenceTypePropertyValue is not null)
+         if(!ignoreNullValues || !global::System.Object.ReferenceEquals(@nonNullableReferenceTypePropertyValue, null))
          {
             writer.WritePropertyName(this._nonNullableReferenceTypePropertyName);
             this._nonNullableReferenceTypeConverter.Write(writer, @nonNullableReferenceTypePropertyValue, options);
          }
          var @nullableReferenceTypePropertyValue = value._nullableReferenceType;
 
-         if(!ignoreNullValues || @nullableReferenceTypePropertyValue is not null)
+         if(!ignoreNullValues || !global::System.Object.ReferenceEquals(@nullableReferenceTypePropertyValue, null))
          {
             writer.WritePropertyName(this._nullableReferenceTypePropertyName);
             this._nullableReferenceTypeConverter.Write(writer, @nullableReferenceTypePropertyValue, options);
@@ -161,10 +161,10 @@ file class ValueObjectJsonConverterFactory : global::System.Text.Json.Serializat
 
    public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(global::System.Type typeToConvert, global::System.Text.Json.JsonSerializerOptions options)
    {
-      if (typeToConvert is null)
+      if (global::System.Object.ReferenceEquals(typeToConvert, null))
          throw new global::System.ArgumentNullException(nameof(typeToConvert));
 
-      if (options is null)
+      if (global::System.Object.ReferenceEquals(options, null))
          throw new global::System.ArgumentNullException(nameof(options));
 
       return new global::Thinktecture.Tests.TestValueObject.ValueObjectJsonConverter(options);

@@ -32,7 +32,7 @@ internal sealed class ThinktectureConventionsPlugin(
 
          var navigation = entity.FindNavigation(propertyInfo);
 
-         if (navigation is not null)
+         if (!ReferenceEquals(navigation, null))
          {
             ProcessNavigation(navigation);
             continue;
@@ -40,7 +40,7 @@ internal sealed class ThinktectureConventionsPlugin(
 
          var property = entity.FindProperty(propertyInfo);
 
-         if (property is not null)
+         if (!ReferenceEquals(property, null))
          {
             ProcessProperty(property);
             continue;
@@ -54,7 +54,7 @@ internal sealed class ThinktectureConventionsPlugin(
 
          property = entity.AddProperty(propertyInfo);
 
-         if (property is not null)
+         if (!ReferenceEquals(property, null))
             SetConverterAndExecuteCallback(property, metadata);
       }
    }
@@ -72,12 +72,12 @@ internal sealed class ThinktectureConventionsPlugin(
          var complexProperty = entity.FindComplexProperty(member);
 
          // Ignore complex properties, even if it has an ObjectFactory
-         if (complexProperty is not null)
+         if (!ReferenceEquals(complexProperty, null))
             continue;
 
          var property = entity.FindProperty(member);
 
-         if (property is null)
+         if (ReferenceEquals(property, null))
             entity.AddProperty(member);
       }
    }
@@ -100,12 +100,12 @@ internal sealed class ThinktectureConventionsPlugin(
    {
       var elementType = propertyBuilder.Metadata.GetElementType();
 
-      if (elementType is null)
+      if (ReferenceEquals(elementType, null))
          return;
 
       var valueConverter = elementType.GetValueConverter();
 
-      if (valueConverter is not null)
+      if (!ReferenceEquals(valueConverter, null))
          return;
 
       if (elementType.ClrType.FindMetadataForValueConverter() is not { } metadata)
@@ -133,7 +133,7 @@ internal sealed class ThinktectureConventionsPlugin(
                                .Property(naviType, navigation.Name)?
                                .Metadata;
 
-      if (property is null)
+      if (ReferenceEquals(property, null))
          return;
 
       SetConverterAndExecuteCallback(property, metadata);
@@ -143,7 +143,7 @@ internal sealed class ThinktectureConventionsPlugin(
    {
       var valueConverter = property.GetValueConverter();
 
-      if (valueConverter is not null)
+      if (!ReferenceEquals(valueConverter, null))
          return;
 
       if (property.ClrType.FindMetadataForValueConverter() is not { } metadata)

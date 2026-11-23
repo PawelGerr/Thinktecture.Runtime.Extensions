@@ -19,7 +19,7 @@ public class ThinktectureMessagePackFormatter<T, TKey, TValidationError> : IMess
    /// <inheritdoc />
    public void Serialize(ref MessagePackWriter writer, T? value, MessagePackSerializerOptions options)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          writer.WriteNil();
       }
@@ -44,7 +44,7 @@ public class ThinktectureMessagePackFormatter<T, TKey, TValidationError> : IMess
 
       var validationError = T.Validate(key, null, out var obj);
 
-      if (validationError is not null)
+      if (!ReferenceEquals(validationError, null))
          throw new ValidationException(validationError.ToString() ?? "MessagePack deserialization failed.");
 
       return obj;

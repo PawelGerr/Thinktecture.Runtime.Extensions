@@ -46,7 +46,7 @@ public class ThinktectureSpanParsableJsonConverter<T, TValidationError> : JsonCo
 
       var validationError = Utf8JsonReaderHelper.ValidateFromUtf8<T, TValidationError>(ref reader, null, out var obj);
 
-      if (validationError is not null)
+      if (!ReferenceEquals(validationError, null))
          throw new JsonException(validationError.ToString() ?? "JSON deserialization failed.");
 
       return obj;

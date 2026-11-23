@@ -130,7 +130,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
          var needsObjectFactoryHandling = true;
 
-         if (smartEnumAttribute is not null)
+         if (!ReferenceEquals(smartEnumAttribute, null))
          {
             ValidateSmartEnum(context, type, smartEnumAttribute);
             ValidateObjectFactories(context, type, objectFactoryAttributes, true);
@@ -138,12 +138,12 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             needsObjectFactoryHandling = false;
          }
 
-         if (keyedValueObjectAttribute is not null)
+         if (!ReferenceEquals(keyedValueObjectAttribute, null))
          {
             var tdsLocation = type.GetTypeIdentifierLocation(context.CancellationToken);
             var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.Compilation);
 
-            if (factory is null)
+            if (ReferenceEquals(factory, null))
             {
                ReportDiagnostic(
                   context,
@@ -159,12 +159,12 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             ValidateKeyedValueObject(context, assignableMembers, type, keyedValueObjectAttribute, tdsLocation, factory);
          }
 
-         if (complexValueObjectAttribute is not null)
+         if (!ReferenceEquals(complexValueObjectAttribute, null))
          {
             var tdsLocation = type.GetTypeIdentifierLocation(context.CancellationToken);
             var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.Compilation);
 
-            if (factory is null)
+            if (ReferenceEquals(factory, null))
             {
                ReportDiagnostic(
                   context,
@@ -177,14 +177,14 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
             var assignableMembers = ValidateSharedValueObject(context, type, tdsLocation, factory);
 
-            if (assignableMembers is not null)
+            if (!ReferenceEquals(assignableMembers, null))
             {
                CheckAssignableMembers(context, assignableMembers, type, complexValueObjectAttribute, tdsLocation);
                ValidateFactoryArgumentsAdditionalParameters(context, type, 1 + assignableMembers.Count, tdsLocation);
             }
          }
 
-         if (regularUnionAttribute is not null)
+         if (!ReferenceEquals(regularUnionAttribute, null))
          {
             ReportUnionAttributeUsage(context, type);
             ValidateRegularUnion(context, type);
@@ -193,7 +193,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             needsObjectFactoryHandling = false;
          }
 
-         if (adHocUnionAttribute is not null)
+         if (!ReferenceEquals(adHocUnionAttribute, null))
          {
             ValidateAdHocUnion(context, type, adHocUnionAttribute);
             ValidateObjectFactories(context, type, objectFactoryAttributes, false);
@@ -257,7 +257,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
          var attribute = attributes[i];
          var attributeClass = attribute.AttributeClass;
 
-         if (attributeClass is null)
+         if (ReferenceEquals(attributeClass, null))
             continue;
 
          string supportedDeclaration;
@@ -309,7 +309,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var location = GetUserDeclaredIDisallowDefaultValueLocation(context, type);
 
-      if (location is null)
+      if (ReferenceEquals(location, null))
          return;
 
       if (type.IsReferenceType)
@@ -350,7 +350,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       for (var i = 0; i < references.Length; i++)
       {
          if (references[i].GetSyntax(context.CancellationToken) is not TypeDeclarationSyntax tds
-             || tds.BaseList is null
+             || ReferenceEquals(tds.BaseList, null)
              || tds.SyntaxTree.IsGeneratedTree(context.CancellationToken))
          {
             continue;
@@ -440,10 +440,10 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    private static void AnalyzePropertyDisallowingDefaultValues(SyntaxNodeAnalysisContext context)
    {
       if (context.Node is not PropertyDeclarationSyntax propertyDeclarationSyntax
-          || propertyDeclarationSyntax.ExpressionBody is not null // public MyStruct Member => ...;
-          || propertyDeclarationSyntax.Initializer is not null    // public MyStruct Member { get; } = ...;
+          || !ReferenceEquals(propertyDeclarationSyntax.ExpressionBody, null) // public MyStruct Member => ...;
+          || !ReferenceEquals(propertyDeclarationSyntax.Initializer, null)    // public MyStruct Member { get; } = ...;
           || context.ContainingSymbol is not IPropertySymbol propertySymbol
-          || propertySymbol.SetMethod is null // public MyStruct Member { get; }
+          || ReferenceEquals(propertySymbol.SetMethod, null) // public MyStruct Member { get; }
           || propertySymbol.IsStatic
           || propertySymbol.ContainingType.TypeKind == TypeKind.Interface                                          // interfaces cannot have required members
           || propertySymbol.DeclaredAccessibility < propertySymbol.ContainingType.DeclaredAccessibility            // required members must not be less visible than the containing type
@@ -468,7 +468,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       // taken from the specific variable, so a multi-declarator field reports precisely.
       foreach (var variable in fieldDeclarationSyntax.Declaration.Variables)
       {
-         if (variable.Initializer is not null) // public MyStruct Member = ...;
+         if (!ReferenceEquals(variable.Initializer, null)) // public MyStruct Member = ...;
             continue;
 
          MemberDisallowingDefaultValuesMustBeRequired(
@@ -561,7 +561,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var operation = (IObjectCreationOperation)context.Operation;
 
-      if (operation.Type is null
+      if (ReferenceEquals(operation.Type, null)
           || operation.Type.IsReferenceType
           || !operation.Arguments.IsDefaultOrEmpty)
          return;
@@ -574,7 +574,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var operation = (IDefaultValueOperation)context.Operation;
 
-      if (operation.Type is null
+      if (ReferenceEquals(operation.Type, null)
           || operation.Type.IsReferenceType
           || !IsAssignmentOrInitialization(operation.Parent))
       {
@@ -587,7 +587,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
    private static bool IsAssignmentOrInitialization(IOperation? operation)
    {
-      while (operation is not null)
+      while (!ReferenceEquals(operation, null))
       {
          switch (operation.Kind)
          {
@@ -626,7 +626,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var operation = (IInvocationOperation)context.Operation;
 
-      if (operation.Instance is null
+      if (ReferenceEquals(operation.Instance, null)
           || operation.Arguments.IsDefaultOrEmpty
           || operation.TargetMethod.IsStatic
           || (operation.TargetMethod.Name != Constants.Methods.SWITCH
@@ -649,7 +649,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
                               operation);
       }
       else if (declaredType.IsAnyUnionType(out attribute)
-               && attribute.AttributeClass is not null)
+               && !ReferenceEquals(attribute.AttributeClass, null))
       {
          AnalyzeAnyUnionSwitchMap(context,
                                   operation.Arguments,
@@ -717,7 +717,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
          if (argument.ArgumentKind == ArgumentKind.DefaultValue || argument.Syntax is not ArgumentSyntax argSyntax)
             continue;
 
-         if (argSyntax.NameColon is not null)
+         if (!ReferenceEquals(argSyntax.NameColon, null))
             continue;
 
          hasNonNamedParameters = true;
@@ -784,7 +784,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       var singleBackingFieldType = adHocUnionAttribute.FindSingleBackingFieldType();
       var useSingleBackingField = adHocUnionAttribute.FindUseSingleBackingField();
 
-      if (singleBackingFieldType is not null && useSingleBackingField == false)
+      if (!ReferenceEquals(singleBackingFieldType, null) && useSingleBackingField == false)
       {
          var location = adHocUnionAttribute.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken).GetLocation()
                         ?? type.GetTypeIdentifierLocation(context.CancellationToken);
@@ -795,7 +795,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             location,
             BuildTypeName(type));
       }
-      else if (singleBackingFieldType is not null)
+      else if (!ReferenceEquals(singleBackingFieldType, null))
       {
          CheckAdHocUnionMemberTypesAreConvertibleToBackingFieldType(context, type, adHocUnionAttribute, singleBackingFieldType);
       }
@@ -938,7 +938,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var attributeClass = adHocUnionAttribute.AttributeClass;
 
-      if (attributeClass is null)
+      if (ReferenceEquals(attributeClass, null))
          return ImmutableArray<ITypeSymbol>.Empty;
 
       if (!attributeClass.TypeArguments.IsDefaultOrEmpty)
@@ -999,7 +999,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var keyType = keyedValueObjectAttribute.AttributeClass?.TypeArguments.FirstOrDefault();
 
-      if (keyType is null)
+      if (ReferenceEquals(keyType, null))
          return;
 
       if (keyType.TypeKind == TypeKind.Error)
@@ -1156,7 +1156,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
       var skipEqualityComparison = keyedObjectAttribute.FindSkipEqualityComparison() ?? false;
 
-      if (keyMemberComparerAttr is not null && keyMemberEqualityComparerAttr is null)
+      if (!ReferenceEquals(keyMemberComparerAttr, null) && ReferenceEquals(keyMemberEqualityComparerAttr, null))
       {
          ReportDiagnostic(context,
                           DiagnosticsDescriptors.ExplicitComparerWithoutEqualityComparer,
@@ -1165,15 +1165,15 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       }
       else if (stringBasedRequiresEqualityComparer
                && keyType.SpecialType == SpecialType.System_String
-               && keyMemberEqualityComparerAttr is null && !skipEqualityComparison)
+               && ReferenceEquals(keyMemberEqualityComparerAttr, null) && !skipEqualityComparison)
       {
          ReportDiagnostic(context,
                           DiagnosticsDescriptors.StringBasedValueObjectNeedsEqualityComparer,
                           tdsLocation);
       }
 
-      if (keyMemberEqualityComparerAttr is not null
-          && keyMemberComparerAttr is null
+      if (!ReferenceEquals(keyMemberEqualityComparerAttr, null)
+          && ReferenceEquals(keyMemberComparerAttr, null)
           && keyedObjectAttribute.FindSkipIComparable() != true
           && factory.Create(keyType).IsComparable)
       {
@@ -1226,7 +1226,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var keyMember = assignableMembers?.FirstOrDefault(m => !m.IsStatic && m.Name == keyMemberName);
 
-      if (keyMember is null)
+      if (ReferenceEquals(keyMember, null))
       {
          ReportDiagnostic(context, DiagnosticsDescriptors.CustomKeyMemberImplementationNotFound, tdsLocation, keyMemberName);
          return;
@@ -1307,7 +1307,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             continue;
          }
 
-         hasStringMembersWithoutComparer |= isString && assignableMember.ValueObjectMemberSettings.EqualityComparerAccessor is null;
+         hasStringMembersWithoutComparer |= isString && ReferenceEquals(assignableMember.ValueObjectMemberSettings.EqualityComparerAccessor, null);
 
          CheckComparerTypes(context, assignableMember, tdsLocation);
       }
@@ -1319,7 +1319,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
                           tdsLocation);
       }
 
-      if (membersWithDisallowDefaultValue is not null)
+      if (!ReferenceEquals(membersWithDisallowDefaultValue, null))
       {
          ReportDiagnostic(context,
                           DiagnosticsDescriptors.AllowDefaultStructsCannotBeTrueIfSomeMembersDisallowDefaultValues,
@@ -1348,7 +1348,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       AttributeData attribute,
       bool isSmartEnum)
    {
-      if (attribute.AttributeClass is null)
+      if (ReferenceEquals(attribute.AttributeClass, null))
          return;
 
       var valueType = attribute.AttributeClass.TypeArguments[0];
@@ -1430,7 +1430,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
             BuildTypeName(objectType.WithNullableAnnotation(NullableAnnotation.Annotated)),
             BuildTypeName(valueType),
             BuildTypeName(valueType.WithNullableAnnotation(NullableAnnotation.Annotated)),
-            validationErrorType is null ? Constants.ValidationError.NAME : BuildTypeName(validationErrorType));
+            ReferenceEquals(validationErrorType, null) ? Constants.ValidationError.NAME : BuildTypeName(validationErrorType));
       }
 
       // TTRESG062: Check for ToValue method (conditionally required)
@@ -1571,7 +1571,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
       var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.Compilation);
 
-      if (factory is null)
+      if (ReferenceEquals(factory, null))
       {
          ReportDiagnostic(
             context,
@@ -1620,7 +1620,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    {
       var keyType = smartEnumAttribute.AttributeClass?.TypeArguments.FirstOrDefault();
 
-      if (keyType is null)
+      if (ReferenceEquals(keyType, null))
          return;
 
       if (keyType.TypeKind == TypeKind.Error)

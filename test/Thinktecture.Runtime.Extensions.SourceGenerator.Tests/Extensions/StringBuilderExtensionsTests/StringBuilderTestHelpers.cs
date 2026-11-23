@@ -157,7 +157,7 @@ internal static class StringBuilderTestHelpers
                                                  new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.C");
-      if (type is null)
+      if (ReferenceEquals(type, null))
          throw new InvalidOperationException("Type 'Test.C' not found.");
 
       var factory = TypedMemberStateFactory.Create(compilation);

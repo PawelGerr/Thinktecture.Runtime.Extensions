@@ -16,7 +16,7 @@ public partial class BoundaryWithStrings
          return;
       }
 
-      if (upper is null || lower.Length <= upper.Length)
+      if (ReferenceEquals(upper, null) || lower.Length <= upper.Length)
          return;
 
       validationError = new ValidationError($"The length of lower boundary '{lower}' must be less than the length of the upper boundary '{upper}'");

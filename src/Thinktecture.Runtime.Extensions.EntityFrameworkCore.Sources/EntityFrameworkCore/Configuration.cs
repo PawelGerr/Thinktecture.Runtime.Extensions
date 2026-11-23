@@ -47,7 +47,7 @@ public sealed class Configuration : IEquatable<Configuration>
    /// <inheritdoc />
    public bool Equals(Configuration? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

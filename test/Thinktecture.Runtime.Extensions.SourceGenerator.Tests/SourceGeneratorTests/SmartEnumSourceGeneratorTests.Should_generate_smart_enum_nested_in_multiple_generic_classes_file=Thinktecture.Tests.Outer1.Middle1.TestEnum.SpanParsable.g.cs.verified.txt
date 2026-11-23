@@ -20,7 +20,7 @@ partial class TestEnum
    {
       var validationError = global::Thinktecture.Tests.Outer<T>.Middle<U>.TestEnum.Validate(s, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"TestEnum\".");
@@ -36,7 +36,7 @@ partial class TestEnum
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.Outer<T>.Middle<U>.TestEnum result)
    {
       var validationError = global::Thinktecture.Tests.Outer<T>.Middle<U>.TestEnum.Validate(s, provider, out result!);
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 #endif
 }

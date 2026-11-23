@@ -39,17 +39,17 @@ public abstract class LoggerBase : IDisposable
    {
       try
       {
-         if (type is not null)
+         if (!ReferenceEquals(type, null))
          {
             message += $" Type: {type.Identifier.ToString()}.";
          }
 
-         if (factory is not null)
+         if (!ReferenceEquals(factory, null))
          {
             message += $" Code Generator: {factory.CodeGeneratorName}.";
          }
 
-         if (exception is not null)
+         if (!ReferenceEquals(exception, null))
          {
             message += $" Exception: {exception}";
          }

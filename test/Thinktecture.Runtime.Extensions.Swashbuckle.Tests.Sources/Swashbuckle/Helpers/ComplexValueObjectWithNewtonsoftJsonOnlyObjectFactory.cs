@@ -17,7 +17,7 @@ public partial class ComplexValueObjectWithNewtonsoftJsonOnlyObjectFactory
       IFormatProvider? provider,
       out ComplexValueObjectWithNewtonsoftJsonOnlyObjectFactory? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

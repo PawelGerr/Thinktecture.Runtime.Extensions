@@ -52,7 +52,7 @@ public class Program
 
    private static async Task DoRequestAsync(ILogger logger, HttpClient client, string url, object? body = null, string? jsonBody = null)
    {
-      var hasBody = body is not null || jsonBody is not null;
+      var hasBody = !ReferenceEquals(body, null) || !ReferenceEquals(jsonBody, null);
 
       if (hasBody)
       {
@@ -65,10 +65,10 @@ public class Program
 
       var request = new HttpRequestMessage(hasBody ? HttpMethod.Post : HttpMethod.Get, "http://localhost:5000/api/" + url);
 
-      if (body is not null)
+      if (!ReferenceEquals(body, null))
          request.Content = JsonContent.Create(body);
 
-      if (jsonBody is not null)
+      if (!ReferenceEquals(jsonBody, null))
          request.Content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
 
       using var response = await client.SendAsync(request);

@@ -21,7 +21,7 @@ public partial class BoundaryWithFactoryAndExplicitImplementation
    {
       item = null;
 
-      if (value is null)
+      if (ReferenceEquals(value, null))
          return null;
 
       var parts = value.Split(":", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);

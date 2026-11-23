@@ -16,8 +16,8 @@ partial class GenericStringValueObject<T> :
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.GenericStringValueObject<T>? obj, global::Thinktecture.Tests.GenericStringValueObject<T>? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }

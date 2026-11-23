@@ -35,7 +35,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.GenericKeyValueObject<T>.Validate(typedKey, null, out var item);
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -63,7 +63,7 @@ namespace Thinktecture.Tests
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
       public static global::Thinktecture.ValidationError? Validate(T? @value, global::System.IFormatProvider? @provider, out global::Thinktecture.Tests.GenericKeyValueObject<T>? obj)
       {
-         if(@value is null)
+         if(global::System.Object.ReferenceEquals(@value, null))
          {
             obj = default;
             return global::Thinktecture.Internal.ValidationErrorCreator.CreateValidationError<global::Thinktecture.ValidationError>("The argument 'value' must not be null.");
@@ -72,7 +72,7 @@ namespace Thinktecture.Tests
          global::Thinktecture.ValidationError? validationError = null;
          ValidateFactoryArguments(ref validationError, ref @value);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.GenericKeyValueObject<T>(@value);
             obj.FactoryPostInit();
@@ -98,7 +98,7 @@ namespace Thinktecture.Tests
       {
          var validationError = Validate(@value, null, out global::Thinktecture.Tests.GenericKeyValueObject<T>? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -141,7 +141,7 @@ namespace Thinktecture.Tests
       {
          validationError = Validate(@value, null, out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(ref global::Thinktecture.ValidationError? validationError, ref T @value);
@@ -182,7 +182,7 @@ namespace Thinktecture.Tests
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("value")]
       public static explicit operator global::Thinktecture.Tests.GenericKeyValueObject<T>?(T? @value)
       {
-         if(@value is null)
+         if(global::System.Object.ReferenceEquals(@value, null))
             return null;
 
          return global::Thinktecture.Tests.GenericKeyValueObject<T>.Create(@value);
@@ -214,13 +214,13 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.GenericKeyValueObject<T>? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))
             return true;
 
-         return this._value is null ? other._value is null : this._value.Equals(other._value);
+         return global::System.Object.ReferenceEquals(this._value, null) ? global::System.Object.ReferenceEquals(other._value, null) : this._value.Equals(other._value);
       }
 
       /// <inheritdoc />

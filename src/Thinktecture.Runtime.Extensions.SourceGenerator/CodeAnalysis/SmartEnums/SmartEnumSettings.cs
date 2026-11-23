@@ -20,7 +20,7 @@ public sealed class SmartEnumSettings(
 
    public bool Equals(SmartEnumSettings? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       return SkipToString == other.SkipToString

@@ -52,7 +52,7 @@ public sealed class KeyMemberState : IParsableMemberInformation, IMemberState, I
 
    public bool Equals(KeyMemberState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

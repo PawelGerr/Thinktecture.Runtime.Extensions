@@ -40,8 +40,8 @@ public static class PropertySymbolExtensions
                   return location;
 
                // Prefer declaration that actually implements something (expression-bodied or accessor body)
-               hasImplementation = propertyDeclaration.ExpressionBody is not null
-                                   || (propertyDeclaration.AccessorList?.Accessors.Any(a => a.Body is not null || a.ExpressionBody is not null) ?? false);
+               hasImplementation = !ReferenceEquals(propertyDeclaration.ExpressionBody, null)
+                                   || (propertyDeclaration.AccessorList?.Accessors.Any(a => !ReferenceEquals(a.Body, null) || !ReferenceEquals(a.ExpressionBody, null)) ?? false);
                break;
 
             case IndexerDeclarationSyntax indexerDeclaration:
@@ -51,8 +51,8 @@ public static class PropertySymbolExtensions
                if (!indexerDeclaration.IsPartial())
                   return location;
 
-               hasImplementation = indexerDeclaration.ExpressionBody is not null
-                                   || (indexerDeclaration.AccessorList?.Accessors.Any(a => a.Body is not null || a.ExpressionBody is not null) ?? false);
+               hasImplementation = !ReferenceEquals(indexerDeclaration.ExpressionBody, null)
+                                   || (indexerDeclaration.AccessorList?.Accessors.Any(a => !ReferenceEquals(a.Body, null) || !ReferenceEquals(a.ExpressionBody, null)) ?? false);
                break;
 
             case ParameterSyntax parameterSyntax:

@@ -26,7 +26,7 @@ public partial class IntBasedEnumWithFormatterOnDerivedType
    {
       public void Serialize(ref MessagePackWriter writer, DerivedItem value, MessagePackSerializerOptions options)
       {
-         if (value is null)
+         if (ReferenceEquals(value, null))
          {
             writer.WriteNil();
             return;

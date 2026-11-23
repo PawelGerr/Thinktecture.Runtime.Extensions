@@ -57,6 +57,14 @@ public class ComparableStateBuilder
       return this;
    }
 
+   public ComparableStateBuilder WithReferenceTypeKeyMember(string name = "Key", string typeFullyQualified = "global::System.Version")
+   {
+      var member = CreateKeyMember(name, typeFullyQualified, SpecialType.None);
+      member.IsReferenceType.Returns(true);
+      _keyMember = member;
+      return this;
+   }
+
    public ComparableStateBuilder WithUnconstrainedTypeParameterKeyMember(string name = "Key")
    {
       _keyMember = CreateUnconstrainedTypeParameterKeyMember(name);

@@ -29,7 +29,7 @@ public class ThinktectureNewtonsoftJsonConverter<T, TKey, TValidationError> : Js
       ArgumentNullException.ThrowIfNull(writer);
       ArgumentNullException.ThrowIfNull(serializer);
 
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          writer.WriteNull();
       }
@@ -65,7 +65,7 @@ public class ThinktectureNewtonsoftJsonConverter<T, TKey, TValidationError> : Js
 
       var validationError = T.Validate(key, null, out var obj);
 
-      if (validationError is not null)
+      if (!ReferenceEquals(validationError, null))
          throw new JsonSerializationException(validationError.ToString() ?? "JSON deserialization failed.");
 
       return obj;

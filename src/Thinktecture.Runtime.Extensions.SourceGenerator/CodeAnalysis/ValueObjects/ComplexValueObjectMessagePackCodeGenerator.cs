@@ -55,7 +55,7 @@ public sealed class ComplexValueObjectMessagePackCodeGenerator<T> : CodeGenerato
 
       var isGeneric = !_type.GenericParameters.IsDefaultOrEmpty || _type.ContainingTypes.Any(ct => !ct.GenericParameters.IsDefaultOrEmpty);
 
-      if (_type.Namespace is not null)
+      if (!ReferenceEquals(_type.Namespace, null))
       {
          _sb.Append(@"
 namespace ").Append(_type.Namespace).Append(@";
@@ -208,7 +208,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       _sb.Append(@"
                                        out var __obj);
 
-            if (__validationError is not null)
+            if (!global::System.Object.ReferenceEquals(__validationError, null))
                throw new global::MessagePack.MessagePackSerializationException(__validationError.ToString() ?? ""Unable to deserialize \""").AppendTypeMinimallyQualified(_type).Append(@"\""."");
 
             return __obj;
@@ -226,7 +226,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       if (_type.IsReferenceType)
       {
          _sb.Append(@"
-         if(value is null)
+         if(global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNil();
             return;
@@ -248,7 +248,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
       {
          var memberInfo = GetMemberWithKey(i, ref numberOfUsedMembersWithoutKey, ref nextFreeKey);
 
-         if (memberInfo is not null)
+         if (!ReferenceEquals(memberInfo, null))
          {
             _sb.Append(@"
          ");
@@ -320,7 +320,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
          _ => null
       };
 
-      if (command is not null)
+      if (!ReferenceEquals(command, null))
       {
          sb.Append("writer.").Append(command).Append("(value.").AppendIdentifier(memberInfo.Name).Append(")");
          return;
@@ -357,7 +357,7 @@ partial ").AppendTypeKind(_type).Append(" ").Append(_type.Name).AppendGenericTyp
          _ => null
       };
 
-      if (command is not null)
+      if (!ReferenceEquals(command, null))
       {
          sb.Append("__reader.").Append(command).Append("()");
          return;

@@ -61,7 +61,7 @@ partial struct TestValueObject
                                        @nullableStructProperty!,
                                        out var __obj);
 
-            if (__validationError is not null)
+            if (!global::System.Object.ReferenceEquals(__validationError, null))
                throw new global::MessagePack.MessagePackSerializationException(__validationError.ToString() ?? "Unable to deserialize \"TestValueObject\".");
 
             return __obj;

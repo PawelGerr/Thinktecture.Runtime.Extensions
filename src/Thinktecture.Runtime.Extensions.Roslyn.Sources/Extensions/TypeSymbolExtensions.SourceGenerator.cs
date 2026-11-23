@@ -23,7 +23,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsNullOrDotnetBaseType([NotNullWhen(false)] this ITypeSymbol? type)
    {
-      return type is null
+      return ReferenceEquals(type, null)
              || type.SpecialType == SpecialType.System_Object
              || type.SpecialType == SpecialType.System_ValueType
              || type.SpecialType == SpecialType.System_Enum
@@ -32,7 +32,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsIFormatProvider([NotNullWhen(true)] this ITypeSymbol? type)
    {
-      if (type is null || type.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(type, null) || type.TypeKind == TypeKind.Error)
          return false;
 
       return type is { Name: "IFormatProvider", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true } };
@@ -45,7 +45,7 @@ public static partial class TypeSymbolExtensions
       [NotNullWhen(true)] this ITypeSymbol? valueObjectType,
       [NotNullWhen(true)] out AttributeData? valueObjectAttributeBase)
    {
-      if (valueObjectType is null || valueObjectType.SpecialType != SpecialType.None)
+      if (ReferenceEquals(valueObjectType, null) || valueObjectType.SpecialType != SpecialType.None)
       {
          valueObjectAttributeBase = null;
          return false;
@@ -54,14 +54,14 @@ public static partial class TypeSymbolExtensions
       valueObjectAttributeBase = valueObjectType.FindAttribute(static attributeClass => attributeClass.IsKeyedValueObjectAttribute()
                                                                                         || attributeClass.IsComplexValueObjectAttribute());
 
-      return valueObjectAttributeBase is not null;
+      return !ReferenceEquals(valueObjectAttributeBase, null);
    }
 
    public static bool IsKeyedValueObjectType(
       [NotNullWhen(true)] this ITypeSymbol? valueObjectType,
       [NotNullWhen(true)] out AttributeData? valueObjectAttributeBase)
    {
-      if (valueObjectType is null || valueObjectType.SpecialType != SpecialType.None)
+      if (ReferenceEquals(valueObjectType, null) || valueObjectType.SpecialType != SpecialType.None)
       {
          valueObjectAttributeBase = null;
          return false;
@@ -69,12 +69,12 @@ public static partial class TypeSymbolExtensions
 
       valueObjectAttributeBase = valueObjectType.FindAttribute(static attributeClass => attributeClass.IsKeyedValueObjectAttribute());
 
-      return valueObjectAttributeBase is not null;
+      return !ReferenceEquals(valueObjectAttributeBase, null);
    }
 
    public static bool IsInternalsVisibleToAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is
@@ -103,7 +103,7 @@ public static partial class TypeSymbolExtensions
       [NotNullWhen(true)] this ITypeSymbol? type,
       [NotNullWhen(true)] out AttributeData? smartEnumAttribute)
    {
-      if (type is null || type.SpecialType != SpecialType.None)
+      if (ReferenceEquals(type, null) || type.SpecialType != SpecialType.None)
       {
          smartEnumAttribute = null;
          return false;
@@ -111,12 +111,12 @@ public static partial class TypeSymbolExtensions
 
       smartEnumAttribute = type.FindAttribute(static attributeClass => attributeClass.IsSmartEnumAttribute());
 
-      return smartEnumAttribute is not null;
+      return !ReferenceEquals(smartEnumAttribute, null);
    }
 
    public static bool IsKeyedValueObjectAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: Constants.Attributes.ValueObject.KEYED_NAME, ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true } };
@@ -124,7 +124,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsComplexValueObjectAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: Constants.Attributes.ValueObject.COMPLEX_NAME, ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true } };
@@ -132,7 +132,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsSmartEnumAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: Constants.Attributes.SmartEnum.NAME, ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true } };
@@ -140,7 +140,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsObjectFactoryAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: Constants.Attributes.ObjectFactory.NAME, ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true } };
@@ -148,7 +148,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsAdHocUnionAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null
+      if (ReferenceEquals(attributeType, null)
           || attributeType.TypeKind == TypeKind.Error
           || attributeType is not INamedTypeSymbol namedType)
          return false;
@@ -162,7 +162,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsRegularUnionAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null
+      if (ReferenceEquals(attributeType, null)
           || attributeType.TypeKind == TypeKind.Error
           || attributeType is not INamedTypeSymbol namedType
           || namedType.Arity != 0)
@@ -178,7 +178,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsAnyUnionAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is
@@ -190,7 +190,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsUnionSwitchMapOverloadAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: Constants.Attributes.UnionSwitchMapOverload.NAME, ContainingNamespace: { Name: Constants.Attributes.NAMESPACE, ContainingNamespace.IsGlobalNamespace: true } };
@@ -198,7 +198,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsThinktectureComponentAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is
@@ -215,7 +215,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsMessagePackKeyAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: "KeyAttribute", ContainingNamespace: { Name: "MessagePack", ContainingNamespace.IsGlobalNamespace: true } };
@@ -223,7 +223,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsJsonIgnoreAttribute([NotNullWhen(true)] this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is
@@ -253,7 +253,7 @@ public static partial class TypeSymbolExtensions
       [NotNullWhen(true)] this ITypeSymbol? unionType,
       [NotNullWhen(true)] out AttributeData? unionAttribute)
    {
-      if (unionType is null || unionType.SpecialType != SpecialType.None)
+      if (ReferenceEquals(unionType, null) || unionType.SpecialType != SpecialType.None)
       {
          unionAttribute = null;
          return false;
@@ -261,14 +261,14 @@ public static partial class TypeSymbolExtensions
 
       unionAttribute = unionType.FindAttribute(static attributeClass => attributeClass.IsAdHocUnionAttribute());
 
-      return unionAttribute is not null;
+      return !ReferenceEquals(unionAttribute, null);
    }
 
    public static bool IsAnyUnionType(
       [NotNullWhen(true)] this ITypeSymbol? unionType,
       [NotNullWhen(true)] out AttributeData? unionAttribute)
    {
-      if (unionType is null || unionType.SpecialType != SpecialType.None)
+      if (ReferenceEquals(unionType, null) || unionType.SpecialType != SpecialType.None)
       {
          unionAttribute = null;
          return false;
@@ -276,12 +276,12 @@ public static partial class TypeSymbolExtensions
 
       unionAttribute = unionType.FindAttribute(static attributeClass => attributeClass.IsAnyUnionAttribute());
 
-      return unionAttribute is not null;
+      return !ReferenceEquals(unionAttribute, null);
    }
 
    public static bool IsMemberEqualityComparerAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: "MemberEqualityComparerAttribute" or "ValueObjectMemberEqualityComparerAttribute", ContainingNamespace: { Name: "Thinktecture", ContainingNamespace.IsGlobalNamespace: true } };
@@ -289,7 +289,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsMemberIgnoreAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: "IgnoreMemberAttribute" or "ValueObjectMemberIgnoreAttribute", ContainingNamespace: { Name: "Thinktecture", ContainingNamespace.IsGlobalNamespace: true } };
@@ -297,7 +297,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsUseDelegateFromConstructorAttribute(this ITypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is { Name: Constants.Attributes.UseDelegateFromConstructor.NAME, ContainingNamespace: { Name: "Thinktecture", ContainingNamespace.IsGlobalNamespace: true } };
@@ -307,7 +307,7 @@ public static partial class TypeSymbolExtensions
       [NotNullWhen(true)] this ITypeSymbol? enumType,
       [NotNullWhen(true)] out AttributeData? smartEnumAttribute)
    {
-      if (enumType is null || enumType.SpecialType != SpecialType.None)
+      if (ReferenceEquals(enumType, null) || enumType.SpecialType != SpecialType.None)
       {
          smartEnumAttribute = null;
          return false;
@@ -315,7 +315,7 @@ public static partial class TypeSymbolExtensions
 
       smartEnumAttribute = enumType.FindAttribute(static attributeClass => attributeClass.IsSmartEnumAttribute());
 
-      return smartEnumAttribute is not null;
+      return !ReferenceEquals(smartEnumAttribute, null);
    }
 
    public static bool IsMessagePackFormatterAttribute(this ITypeSymbol type)
@@ -374,7 +374,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsKeyMemberComparerAttribute(this INamedTypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is
@@ -387,7 +387,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsKeyMemberEqualityComparerAttribute(this INamedTypeSymbol? attributeType)
    {
-      if (attributeType is null || attributeType.TypeKind == TypeKind.Error)
+      if (ReferenceEquals(attributeType, null) || attributeType.TypeKind == TypeKind.Error)
          return false;
 
       return attributeType is
@@ -695,7 +695,7 @@ public static partial class TypeSymbolExtensions
                        _ => throw new Exception("Either field or property must be set.")
                     };
                  })
-                 .Where(m => m is not null)!;
+                 .Where(m => !ReferenceEquals(m, null))!;
    }
 
    public static IEnumerable<(IFieldSymbol? Field, IPropertySymbol? Property)> IterateAssignableFieldsAndPropertiesAndCheckForReadOnly(
@@ -713,7 +713,7 @@ public static partial class TypeSymbolExtensions
          DiagnosticDescriptor descriptor;
          Location location;
 
-         if (locationOfDerivedType is null)
+         if (ReferenceEquals(locationOfDerivedType, null))
          {
             descriptor = DiagnosticsDescriptors.FieldMustBeReadOnly;
             location = field.GetFieldLocation(cancellationToken);
@@ -735,7 +735,7 @@ public static partial class TypeSymbolExtensions
          DiagnosticDescriptor descriptor;
          Location location;
 
-         if (locationOfDerivedType is null)
+         if (ReferenceEquals(locationOfDerivedType, null))
          {
             descriptor = DiagnosticsDescriptors.PropertyMustBeReadOnly;
             location = property.GetPropertyLocation(PropertyDeclarationSyntaxKind.All, cancellationToken);
@@ -800,7 +800,7 @@ public static partial class TypeSymbolExtensions
                              var syntax = (PropertyDeclarationSyntax)property.DeclaringSyntaxReferences.Single().GetSyntax(cancellationToken);
 
                              // public int Foo => 42; (exclude) OR public int Foo => field; (include)
-                             if (syntax.ExpressionBody is not null)
+                             if (!ReferenceEquals(syntax.ExpressionBody, null))
                              {
                                 var hasFieldKeyword = syntax.ExpressionBody.DescendantTokens().Any(t => t.IsKind(SyntaxKind.FieldKeyword) || (t.IsKind(SyntaxKind.IdentifierToken) && t.ValueText == "field"));
 
@@ -811,7 +811,7 @@ public static partial class TypeSymbolExtensions
                                 return (null, property);
                              }
 
-                             if (syntax.AccessorList is null)
+                             if (ReferenceEquals(syntax.AccessorList, null))
                                 return null;
 
                              AccessorDeclarationSyntax? getter = null;
@@ -838,13 +838,13 @@ public static partial class TypeSymbolExtensions
                              // public int Foo { get => 42; }
                              // public int Foo { get => _foo; }
                              // If we have 'init' or use the keyword "field" ({ get => field; }) then continue checks
-                             if (!IsDefaultAccessorOrWithFieldKeyword(getter) && init is null)
+                             if (!IsDefaultAccessorOrWithFieldKeyword(getter) && ReferenceEquals(init, null))
                                 return null;
 
-                             if (property.SetMethod is not null)
+                             if (!ReferenceEquals(property.SetMethod, null))
                              {
                                 // there can be init, setter or none of them
-                                if (init is not null)
+                                if (!ReferenceEquals(init, null))
                                 {
                                    if (property.DeclaredAccessibility != Accessibility.Private
                                        && property.SetMethod.DeclaredAccessibility != Accessibility.Private)
@@ -852,7 +852,7 @@ public static partial class TypeSymbolExtensions
                                       ReportPropertyInitAccessorMustBePrivate(property);
                                    }
                                 }
-                                else if (setter is not null)
+                                else if (!ReferenceEquals(setter, null))
                                 {
                                    if (!IsDefaultAccessorOrWithFieldKeyword(setter))
                                       return null;
@@ -875,17 +875,17 @@ public static partial class TypeSymbolExtensions
 
    private static bool IsDefaultAccessorOrWithFieldKeyword(AccessorDeclarationSyntax? accessor)
    {
-      if (accessor is null)
+      if (ReferenceEquals(accessor, null))
          return false;
 
       // Check for field keyword in regular body (if present)
-      var hasBodyWithField = accessor.Body is not null && accessor.Body.DescendantTokens().Any(t => t.IsKind(SyntaxKind.FieldKeyword) || (t.IsKind(SyntaxKind.IdentifierToken) && t.ValueText == "field"));
+      var hasBodyWithField = !ReferenceEquals(accessor.Body, null) && accessor.Body.DescendantTokens().Any(t => t.IsKind(SyntaxKind.FieldKeyword) || (t.IsKind(SyntaxKind.IdentifierToken) && t.ValueText == "field"));
 
       // Check for field keyword in expression body (if present)
-      var hasExpressionBodyWithField = accessor.ExpressionBody is not null && accessor.ExpressionBody.DescendantTokens().Any(t => t.IsKind(SyntaxKind.FieldKeyword) || (t.IsKind(SyntaxKind.IdentifierToken) && t.ValueText == "field"));
+      var hasExpressionBodyWithField = !ReferenceEquals(accessor.ExpressionBody, null) && accessor.ExpressionBody.DescendantTokens().Any(t => t.IsKind(SyntaxKind.FieldKeyword) || (t.IsKind(SyntaxKind.IdentifierToken) && t.ValueText == "field"));
 
       // Check for default accessor (no body and no expression body - auto-implemented)
-      var isDefaultAccessor = accessor.Body is null && accessor.ExpressionBody is null;
+      var isDefaultAccessor = ReferenceEquals(accessor.Body, null) && ReferenceEquals(accessor.ExpressionBody, null);
 
       return isDefaultAccessor || hasBodyWithField || hasExpressionBodyWithField;
    }
@@ -943,7 +943,7 @@ public static partial class TypeSymbolExtensions
    {
       var typeToCheck = type;
 
-      while (typeToCheck is not null)
+      while (!ReferenceEquals(typeToCheck, null))
       {
          var members = typeToCheck.GetMembers();
 
@@ -1120,10 +1120,10 @@ public static partial class TypeSymbolExtensions
                    && interfaceMember.ContainingType.IsObjectFactoryInterface()
                    && SymbolEqualityComparer.Default.Equals(interfaceMember.ContainingType.TypeArguments[0], objectType)
                    && SymbolEqualityComparer.Default.Equals(interfaceMember.ContainingType.TypeArguments[1], valueType)
-                   && (validationError is not null
+                   && (!ReferenceEquals(validationError, null)
                           ? SymbolEqualityComparer.Default.Equals(interfaceMember.ContainingType.TypeArguments[2], validationError)
                           : interfaceMember.ContainingType.TypeArguments[2].IsDefaultValidationErrorType())
-                   && objectType.FindImplementationForInterfaceMember(interfaceMember) is not null)
+                   && !ReferenceEquals(objectType.FindImplementationForInterfaceMember(interfaceMember), null))
                {
                   foundInterface = true;
                   break;
@@ -1156,7 +1156,7 @@ public static partial class TypeSymbolExtensions
             continue;
 
          // Check return type (validation error type)
-         if (validationError is not null)
+         if (!ReferenceEquals(validationError, null))
          {
             if (!SymbolEqualityComparer.Default.Equals(validationError, method.ReturnType))
                continue;
@@ -1202,7 +1202,7 @@ public static partial class TypeSymbolExtensions
                if (interfaceMember.Name == Constants.Methods.TO_VALUE
                    && interfaceMember.ContainingType.IsConvertibleInterface()
                    && SymbolEqualityComparer.Default.Equals(interfaceMember.ContainingType.TypeArguments[0], valueType)
-                   && objectType.FindImplementationForInterfaceMember(interfaceMember) is not null)
+                   && !ReferenceEquals(objectType.FindImplementationForInterfaceMember(interfaceMember), null))
                {
                   foundInterface = true;
                   break;

@@ -49,7 +49,7 @@ partial class Middle<U>
             ref validationError,
             ref @value);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.Outer<T>.Middle<U>.TestValueObject(
                @value);
@@ -77,7 +77,7 @@ partial class Middle<U>
             @value,
             out global::Thinktecture.Tests.Outer<T>.Middle<U>.TestValueObject? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -132,7 +132,7 @@ partial class Middle<U>
             @value,
             out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(
@@ -167,8 +167,8 @@ partial class Middle<U>
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.Outer<T>.Middle<U>.TestValueObject? obj, global::Thinktecture.Tests.Outer<T>.Middle<U>.TestValueObject? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -199,7 +199,7 @@ partial class Middle<U>
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.Outer<T>.Middle<U>.TestValueObject? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))

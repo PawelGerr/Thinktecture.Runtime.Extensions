@@ -12,7 +12,7 @@ partial class TestValueObject :
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(object? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       if(obj is not global::Thinktecture.Tests.TestValueObject item)
@@ -26,7 +26,7 @@ partial class TestValueObject :
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(global::Thinktecture.Tests.TestValueObject? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       return ((global::System.IComparable<int>)this.Value).CompareTo(obj.Value);

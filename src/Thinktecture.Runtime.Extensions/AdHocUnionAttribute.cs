@@ -100,7 +100,7 @@ public sealed class AdHocUnionAttribute : UnionAttributeBase
    /// </remarks>
    public bool T3IsNullableReferenceType
    {
-      get => field || (T3 is not null && !T3.IsValueType && T3IsStateless);
+      get => field || (!ReferenceEquals(T3, null) && !T3.IsValueType && T3IsStateless);
       set;
    }
 
@@ -127,7 +127,7 @@ public sealed class AdHocUnionAttribute : UnionAttributeBase
    /// </remarks>
    public bool T4IsNullableReferenceType
    {
-      get => field || (T4 is not null && !T4.IsValueType && T4IsStateless);
+      get => field || (!ReferenceEquals(T4, null) && !T4.IsValueType && T4IsStateless);
       set;
    }
 
@@ -154,7 +154,7 @@ public sealed class AdHocUnionAttribute : UnionAttributeBase
    /// </remarks>
    public bool T5IsNullableReferenceType
    {
-      get => field || (T5 is not null && !T5.IsValueType && T5IsStateless);
+      get => field || (!ReferenceEquals(T5, null) && !T5.IsValueType && T5IsStateless);
       set;
    }
 

@@ -24,9 +24,9 @@ partial class TestValueObject
       /// <inheritdoc />
       public override object? ReadJson(global::Newtonsoft.Json.JsonReader __reader, global::System.Type __objectType, object? __existingValue, global::Newtonsoft.Json.JsonSerializer __serializer)
       {
-         if (__reader is null)
+         if (global::System.Object.ReferenceEquals(__reader, null))
             throw new global::System.ArgumentNullException("reader");
-         if (__serializer is null)
+         if (global::System.Object.ReferenceEquals(__serializer, null))
             throw new global::System.ArgumentNullException("serializer");
 
          if (__reader.TokenType == global::Newtonsoft.Json.JsonToken.Null)
@@ -124,7 +124,7 @@ partial class TestValueObject
                                     @nonNullableDecimalValue!,
                                     out var __obj);
 
-         if (__validationError is not null)
+         if (!global::System.Object.ReferenceEquals(__validationError, null))
          {
             var (__lineNumber, __linePosition) = GetLineInfo(__reader);
 
@@ -142,7 +142,7 @@ partial class TestValueObject
       /// <inheritdoc />
       public override void WriteJson(global::Newtonsoft.Json.JsonWriter writer, object? value, global::Newtonsoft.Json.JsonSerializer serializer)
       {
-         if (value is null)
+         if (global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNull();
             return;
@@ -154,7 +154,7 @@ partial class TestValueObject
          writer.WriteStartObject();
          var @nullableStringValuePropertyValue = obj.NullableStringValue;
 
-         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || @nullableStringValuePropertyValue is not null)
+         if(serializer.NullValueHandling != global::Newtonsoft.Json.NullValueHandling.Ignore || !global::System.Object.ReferenceEquals(@nullableStringValuePropertyValue, null))
          {
             writer.WritePropertyName((resolver != null) ? resolver.GetResolvedPropertyName("NullableStringValue") : "NullableStringValue");
             writer.WriteValue(@nullableStringValuePropertyValue);

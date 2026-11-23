@@ -348,7 +348,7 @@ public partial class RoundTripSerialize
       var bytes = MessagePackSerializer.Serialize(value, _options, TestContext.Current.CancellationToken);
       var deserializedValue = MessagePackSerializer.Deserialize<T>(bytes, _options, TestContext.Current.CancellationToken);
 
-      if (assert is not null)
+      if (!ReferenceEquals(assert, null))
       {
          assert(deserializedValue);
       }
@@ -366,7 +366,7 @@ public partial class RoundTripSerialize
       var bytes = MessagePackSerializer.Serialize(serialize, _options, TestContext.Current.CancellationToken);
       var deserializedValue = MessagePackSerializer.Deserialize<TOut>(bytes, _options, TestContext.Current.CancellationToken);
 
-      if (assert is not null)
+      if (!ReferenceEquals(assert, null))
       {
          assert(deserializedValue);
       }

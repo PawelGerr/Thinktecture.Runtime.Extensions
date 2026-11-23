@@ -40,7 +40,7 @@ namespace Thinktecture.Tests
          string @property,
          out global::Thinktecture.Tests.TestValueObject obj)
       {
-         if (@property is null)
+         if (global::System.Object.ReferenceEquals(@property, null))
          {
             obj = default;
             return global::Thinktecture.ValidationError.Create("The member \"Property\" of type \"TestValueObject\" must not be null.");
@@ -52,7 +52,7 @@ namespace Thinktecture.Tests
             ref validationError,
             ref @property);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.TestValueObject(
                @property);
@@ -80,7 +80,7 @@ namespace Thinktecture.Tests
             @property,
             out global::Thinktecture.Tests.TestValueObject obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -135,7 +135,7 @@ namespace Thinktecture.Tests
             @property,
             out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(

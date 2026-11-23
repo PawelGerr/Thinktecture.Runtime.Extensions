@@ -10,7 +10,7 @@ internal static class TypeExtensions
       var metadata = MetadataLookup.Find(type) as Metadata.ComplexValueObject;
 
       members = metadata?.AssignableMembers ?? [];
-      return metadata is not null;
+      return !ReferenceEquals(metadata, null);
    }
 
    public static ConversionMetadata? FindMetadataForValueConverter(this Type type)

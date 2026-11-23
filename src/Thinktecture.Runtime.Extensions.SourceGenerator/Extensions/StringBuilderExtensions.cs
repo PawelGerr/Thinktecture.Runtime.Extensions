@@ -226,6 +226,30 @@ public static class StringBuilderExtensions
    }
 
    /// <summary>
+   /// Appends the start of a generated null check. A reference type operand gets <c>ReferenceEquals</c>,
+   /// because a pattern on a C# 15 union type tests the content and not the reference. Any other operand keeps
+   /// the pattern, which <see cref="AppendNullCheckSuffix"/> appends, because <c>ReferenceEquals</c> would box it.
+   /// </summary>
+   public static StringBuilder AppendNullCheckPrefix(this StringBuilder sb, bool isReferenceType, bool negate = false)
+   {
+      if (isReferenceType)
+         sb.Append(negate ? "!global::System.Object.ReferenceEquals(" : "global::System.Object.ReferenceEquals(");
+
+      return sb;
+   }
+
+   /// <summary>
+   /// Appends the end of a generated null check that <see cref="AppendNullCheckPrefix"/> started.
+   /// </summary>
+   public static StringBuilder AppendNullCheckSuffix(this StringBuilder sb, bool isReferenceType, bool negate = false)
+   {
+      if (isReferenceType)
+         return sb.Append(", null)");
+
+      return sb.Append(negate ? " is not null" : " is null");
+   }
+
+   /// <summary>
    /// Appends a user-declared identifier (a member name, key member name, or parameter name). The name is
    /// prefixed with <c>@</c> when it is a C# reserved keyword, because Roslyn symbol names never carry the
    /// <c>@</c> escape and a bare keyword identifier such as <c>default</c> or <c>class</c> does not compile.
@@ -812,7 +836,7 @@ public static class StringBuilderExtensions
    {
       sb.Append("global::");
 
-      if (type.Namespace is not null)
+      if (!ReferenceEquals(type.Namespace, null))
       {
          sb.Append(type.Namespace).Append('.');
       }
@@ -954,13 +978,13 @@ public static class StringBuilderExtensions
    {
       if (method.NeedsCustomDelegate())
       {
-         return method.DelegateName is not null
+         return !ReferenceEquals(method.DelegateName, null)
                    ? sb.Append(method.DelegateName)
                    : sb.Append(method.MethodName).Append("Delegate");
       }
 
       // Use standard delegates if no reference parameters
-      var isFunc = method.ReturnType is not null;
+      var isFunc = !ReferenceEquals(method.ReturnType, null);
 
       if (isFunc)
       {

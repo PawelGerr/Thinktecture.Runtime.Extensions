@@ -26,7 +26,7 @@ public sealed class EqualityInstanceMemberInfo : IEquatable<EqualityInstanceMemb
 
    public bool Equals(EqualityInstanceMemberInfo? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

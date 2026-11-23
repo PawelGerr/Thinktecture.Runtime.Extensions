@@ -43,7 +43,7 @@ public sealed class FixedSmartEnumMaxLengthStrategy
    /// <inheritdoc />
    public bool Equals(FixedSmartEnumMaxLengthStrategy? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

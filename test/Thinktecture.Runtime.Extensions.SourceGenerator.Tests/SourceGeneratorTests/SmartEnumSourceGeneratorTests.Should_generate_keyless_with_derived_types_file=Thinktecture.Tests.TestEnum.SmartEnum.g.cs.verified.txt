@@ -241,7 +241,7 @@ namespace Thinktecture.Tests
 
          void AddItem(global::Thinktecture.Tests.TestEnum item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($"The item \"{itemName}\" of type \"TestEnum\" must not be null.");
 
             item._itemIndex.Set(list.Count);

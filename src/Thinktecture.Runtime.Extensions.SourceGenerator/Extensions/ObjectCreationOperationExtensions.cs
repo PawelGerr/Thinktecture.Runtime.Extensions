@@ -67,7 +67,7 @@ public static class ObjectCreationOperationExtensions
 
    public static bool HasDefaultStringComparison(this IObjectCreationOperation operation)
    {
-      return operation.Initializer is not null
+      return !ReferenceEquals(operation.Initializer, null)
              && GetEnumParameterValue<StringComparison>(operation, Constants.Attributes.Properties.DEFAULT_STRING_COMPARISON) is not null;
    }
 

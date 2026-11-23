@@ -50,7 +50,7 @@ public abstract class ThinktectureModelBinderBase<T, TKey, TValidationError> : I
          if (bindingContext.ModelMetadata.ConvertEmptyStringToNull)
             value = value.TrimOrNullify();
 
-         if (value is null)
+         if (ReferenceEquals(value, null))
          {
             var isNullable = Nullable.GetUnderlyingType(bindingContext.ModelType) == _type;
 
@@ -70,13 +70,13 @@ public abstract class ThinktectureModelBinderBase<T, TKey, TValidationError> : I
          }
          else
          {
-            if (_keyConverter is null)
+            if (ReferenceEquals(_keyConverter, null))
             {
                bindingContext.ModelState.TryAddModelError(bindingContext.ModelName, $"Cannot convert a string to type \"{typeof(T).Name}\".");
                return Task.CompletedTask;
             }
 
-            if (value is null && _keyType.IsValueType)
+            if (ReferenceEquals(value, null) && _keyType.IsValueType)
             {
                bindingContext.ModelState.TryAddModelError(bindingContext.ModelName, $"Cannot convert null to type \"{typeof(T).Name}\".");
                return Task.CompletedTask;
@@ -88,7 +88,7 @@ public abstract class ThinktectureModelBinderBase<T, TKey, TValidationError> : I
                value!);
          }
 
-         if (key is null)
+         if (ReferenceEquals(key, null))
          {
             if (_disallowDefaultValues)
             {
@@ -103,7 +103,7 @@ public abstract class ThinktectureModelBinderBase<T, TKey, TValidationError> : I
 
          var validationError = T.Validate((TKey)key, valueProviderResult.Culture, out var obj);
 
-         if (validationError is null)
+         if (ReferenceEquals(validationError, null))
          {
             bindingContext.ModelState.MarkFieldValid(bindingContext.ModelName);
             bindingContext.Result = ModelBindingResult.Success(obj);

@@ -36,7 +36,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.TestValueObject.Validate(typedKey, null, out var item);
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -80,7 +80,7 @@ namespace Thinktecture.Tests
       {
          var validationError = Validate(@value, null, out global::Thinktecture.Tests.TestValueObject? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -123,7 +123,7 @@ namespace Thinktecture.Tests
       {
          validationError = Validate(@value, null, out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
@@ -133,7 +133,7 @@ namespace Thinktecture.Tests
          global::Thinktecture.ValidationError? validationError = null;
          ValidateFactoryArguments(ref validationError, ref @value, @extra, @count);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.TestValueObject(@value);
             obj.FactoryPostInit();
@@ -152,7 +152,7 @@ namespace Thinktecture.Tests
       {
          var validationError = ValidateCore(@value, @extra, @count, out global::Thinktecture.Tests.TestValueObject? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -196,7 +196,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static explicit operator int(global::Thinktecture.Tests.TestValueObject obj)
       {
-         if(obj is null)
+         if(global::System.Object.ReferenceEquals(obj, null))
             throw new global::System.NullReferenceException();
 
          return obj._value;
@@ -240,7 +240,7 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.TestValueObject? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))

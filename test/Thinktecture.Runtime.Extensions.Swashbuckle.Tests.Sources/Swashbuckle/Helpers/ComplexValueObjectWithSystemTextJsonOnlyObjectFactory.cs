@@ -17,7 +17,7 @@ public partial class ComplexValueObjectWithSystemTextJsonOnlyObjectFactory
       IFormatProvider? provider,
       out ComplexValueObjectWithSystemTextJsonOnlyObjectFactory? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

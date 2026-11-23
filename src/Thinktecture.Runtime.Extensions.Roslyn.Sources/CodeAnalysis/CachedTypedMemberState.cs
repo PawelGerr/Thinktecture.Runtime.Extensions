@@ -40,13 +40,11 @@ public sealed class CachedTypedMemberState(ITypedMemberState typedMemberState)
 
    public bool Equals(ITypedMemberState? other)
    {
-      switch (other)
-      {
-         case CachedTypedMemberState cachedTypedMemberState:
-            return ReferenceEquals(this, cachedTypedMemberState);
-         case null:
-            return false;
-      }
+      if (ReferenceEquals(other, null))
+         return false;
+
+      if (other is CachedTypedMemberState cachedTypedMemberState)
+         return ReferenceEquals(this, cachedTypedMemberState);
 
       if (ReferenceEquals(this, other))
          return true;

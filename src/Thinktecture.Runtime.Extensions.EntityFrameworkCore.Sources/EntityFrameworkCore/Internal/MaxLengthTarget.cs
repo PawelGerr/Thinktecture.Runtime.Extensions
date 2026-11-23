@@ -45,7 +45,7 @@ internal readonly struct MaxLengthTarget
       // equals the key type, the persisted values may differ from the item keys, so the key-based
       // max-length strategy could silently truncate them. ReadOnlySpan<char> factories are excluded to
       // mirror TypeExtensions.FindMetadataForValueConverter, where the conversion falls back to the key.
-      if (metadata is null || HasObjectFactoryForEntityFramework(metadata))
+      if (ReferenceEquals(metadata, null) || HasObjectFactoryForEntityFramework(metadata))
          return;
 
       switch (metadata)

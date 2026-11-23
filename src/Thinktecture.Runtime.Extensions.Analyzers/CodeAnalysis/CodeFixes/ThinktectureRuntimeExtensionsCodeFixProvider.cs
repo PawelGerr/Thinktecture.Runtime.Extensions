@@ -65,7 +65,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    {
       var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
 
-      if (root is null)
+      if (ReferenceEquals(root, null))
          return;
 
       foreach (var diagnostic in context.Diagnostics)
@@ -155,7 +155,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
          {
             var invocation = GetCodeFixesContext().InvocationExpressionSyntax;
 
-            if (invocation is null)
+            if (ReferenceEquals(invocation, null))
                continue;
 
             var semanticModel = await context.Document.GetSemanticModelAsync(context.CancellationToken).ConfigureAwait(false);
@@ -163,7 +163,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
             // Without a semantic model, or when the lambdas capture 'this', a ref local, or write to an outer
             // variable (TryGetCapturedVariables returns false in these cases), neither adding 'static' nor the
             // state overload produces compilable and behavior-preserving code, so no fix is offered.
-            if (semanticModel is null || !TryGetCapturedVariables(semanticModel, invocation, out var captures))
+            if (ReferenceEquals(semanticModel, null) || !TryGetCapturedVariables(semanticModel, invocation, out var captures))
                continue;
 
             if (captures.Count == 0)
@@ -182,7 +182,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
          }
          else if (diagnostic.Id == DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint.Id)
          {
-            if (diagnostic.Properties.TryGetValue("TypeParamName", out var typeParamName) && typeParamName is not null)
+            if (diagnostic.Properties.TryGetValue("TypeParamName", out var typeParamName) && !ReferenceEquals(typeParamName, null))
             {
                context.RegisterCodeFix(CodeAction.Create(_ADD_NOTNULL_CONSTRAINT, _ => AddNotnullConstraintAsync(context.Document, root, GetCodeFixesContext().TypeDeclaration, typeParamName), _ADD_NOTNULL_CONSTRAINT), diagnostic);
             }
@@ -210,7 +210,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
          _ => null
       };
 
-      if (simpleName is null)
+      if (ReferenceEquals(simpleName, null))
          return document;
 
       // '[UnionAttribute]' becomes '[RegularUnionAttribute]', every other form gets the short name.
@@ -250,7 +250,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       MemberDeclarationSyntax? declaration,
       SyntaxKind modifier)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return Task.FromResult(document);
 
       var newModifier = SyntaxFactory.Token(modifier);
@@ -269,7 +269,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       SyntaxKind oldModifier,
       SyntaxKind newModifier)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return Task.FromResult(document);
 
       var newModifierToken = SyntaxFactory.Token(newModifier);
@@ -321,7 +321,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       SyntaxKind accessibility)
       where T : CSharpSyntaxNode
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return Task.FromResult(document);
 
       var newAccessibilitySyntax = SyntaxFactory.Token(accessibility);
@@ -374,12 +374,12 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       SyntaxNode root,
       PropertyDeclarationSyntax? declaration)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return Task.FromResult(document);
 
       var setter = declaration.AccessorList?.Accessors.FirstNodeOrDefault(a => a.IsKind(SyntaxKind.SetAccessorDeclaration));
 
-      if (setter is not null)
+      if (!ReferenceEquals(setter, null))
       {
          var newAccessors = declaration.AccessorList!.Accessors.Remove(setter);
          var newAccessorList = declaration.AccessorList.WithAccessors(newAccessors);
@@ -428,12 +428,12 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       string comparerAttributeName,
       CancellationToken cancellationToken)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return document;
 
       var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
 
-      if (model is null)
+      if (ReferenceEquals(model, null))
          return document;
 
       var valueObjectType = model.GetDeclaredSymbol(declaration, cancellationToken);
@@ -447,7 +447,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
 
       var keyType = keyedAttribute.AttributeClass?.TypeArguments[0];
 
-      if (keyType is null)
+      if (ReferenceEquals(keyType, null))
          return document;
 
       var keyTypeName = keyType.ToMinimalDisplayString(model, declaration.GetLocation().SourceSpan.Start);
@@ -475,18 +475,18 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       TypeDeclarationSyntax? declaration,
       CancellationToken cancellationToken)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return document;
 
       var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
 
-      if (model is null)
+      if (ReferenceEquals(model, null))
          return document;
 
       var valueObjectType = model.GetDeclaredSymbol(declaration, cancellationToken);
 
       if (!valueObjectType.IsValueObjectType(out var valueObjectAttribute)
-          || valueObjectAttribute.ApplicationSyntaxReference is null
+          || ReferenceEquals(valueObjectAttribute.ApplicationSyntaxReference, null)
           || valueObjectAttribute.AttributeClass?.IsComplexValueObjectAttribute() != true)
       {
          return document;
@@ -494,7 +494,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
 
       var attributeSyntax = await valueObjectAttribute.ApplicationSyntaxReference.GetSyntaxAsync(cancellationToken) as AttributeSyntax;
 
-      if (attributeSyntax is null)
+      if (ReferenceEquals(attributeSyntax, null))
       {
          return document;
       }
@@ -516,17 +516,17 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       TypeDeclarationSyntax? declaration,
       CancellationToken cancellationToken)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return document;
 
       var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
 
-      if (model is null)
+      if (ReferenceEquals(model, null))
          return document;
 
       var objectType = model.GetDeclaredSymbol(declaration, cancellationToken);
 
-      if (objectType is null)
+      if (ReferenceEquals(objectType, null))
          return document;
 
       var validationErrorType = objectType.FindAttribute(static attr => attr.IsValidationErrorAttribute())?.AttributeClass?.TypeArguments[0];
@@ -548,7 +548,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
 
          var objectTypeName = SyntaxFactory.ParseTypeName(objectType.ToMinimalDisplayString(model, declaration.GetLocation().SourceSpan.Start));
          var valueTypeName = SyntaxFactory.ParseTypeName(valueType.WithNullableAnnotation(NullableAnnotation.Annotated).ToMinimalDisplayString(model, declaration.GetLocation().SourceSpan.Start));
-         var validationErrorTypeName = validationErrorType is null
+         var validationErrorTypeName = ReferenceEquals(validationErrorType, null)
                                           ? SyntaxFactory.ParseTypeName($"global::{Constants.ValidationError.FULL_NAME}").WithAdditionalAnnotations(Simplifier.Annotation)
                                           : SyntaxFactory.ParseTypeName(validationErrorType.ToMinimalDisplayString(model, declaration.GetLocation().SourceSpan.Start));
 
@@ -594,17 +594,17 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       TypeDeclarationSyntax? declaration,
       CancellationToken cancellationToken)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return document;
 
       var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
 
-      if (model is null)
+      if (ReferenceEquals(model, null))
          return document;
 
       var objectType = model.GetDeclaredSymbol(declaration, cancellationToken);
 
-      if (objectType is null)
+      if (ReferenceEquals(objectType, null))
          return document;
 
       var attributes = objectType.GetAttributes();
@@ -655,12 +655,12 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       TypeDeclarationSyntax? declaration,
       CancellationToken cancellationToken)
    {
-      if (declaration is null)
+      if (ReferenceEquals(declaration, null))
          return document;
 
       var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
 
-      if (model is null)
+      if (ReferenceEquals(model, null))
          return document;
 
       var type = model.GetDeclaredSymbol(declaration, cancellationToken);
@@ -677,19 +677,19 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
          targetAttributeData = valueObjectAttribute;
       }
 
-      if (targetAttributeData?.ApplicationSyntaxReference is null)
+      if (ReferenceEquals(targetAttributeData?.ApplicationSyntaxReference, null))
          return document;
 
       var attributeSyntax = await targetAttributeData.ApplicationSyntaxReference.GetSyntaxAsync(cancellationToken) as AttributeSyntax;
 
-      if (attributeSyntax is null)
+      if (ReferenceEquals(attributeSyntax, null))
          return document;
 
       var argumentList = attributeSyntax.ArgumentList;
       AttributeArgumentSyntax? comparisonArg = null;
       AttributeArgumentSyntax? equalityArg = null;
 
-      if (argumentList is not null)
+      if (!ReferenceEquals(argumentList, null))
       {
          for (var i = 0; i < argumentList.Arguments.Count; i++)
          {
@@ -731,7 +731,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
          var newArg = SyntaxFactory.AttributeArgument(SyntaxFactory.ParseExpression($"global::{Constants.Attributes.NAMESPACE}.OperatorsGeneration.{newOperatorsGeneration.ToString()}").WithAdditionalAnnotations(Simplifier.Annotation))
                                    .WithNameEquals(SyntaxFactory.NameEquals(SyntaxFactory.IdentifierName(Constants.Attributes.Properties.COMPARISON_OPERATORS)));
 
-         newArgumentList = comparisonArg is null
+         newArgumentList = ReferenceEquals(comparisonArg, null)
                               ? newArgumentList.WithArguments(newArgumentList.Arguments.Add(newArg))
                               : newArgumentList.ReplaceNode(comparisonArg, newArg);
       }
@@ -741,7 +741,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
          var newArg = SyntaxFactory.AttributeArgument(SyntaxFactory.ParseExpression($"global::{Constants.Attributes.NAMESPACE}.OperatorsGeneration.{newOperatorsGeneration.ToString()}").WithAdditionalAnnotations(Simplifier.Annotation))
                                    .WithNameEquals(SyntaxFactory.NameEquals(SyntaxFactory.IdentifierName(Constants.Attributes.Properties.EQUALITY_COMPARISON_OPERATORS)));
 
-         newArgumentList = equalityArg is null
+         newArgumentList = ReferenceEquals(equalityArg, null)
                               ? newArgumentList.WithArguments(newArgumentList.Arguments.Add(newArg))
                               : newArgumentList.ReplaceNode(equalityArg, newArg);
       }
@@ -755,7 +755,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    // Helper that tries to resolve the enum value of an expression referencing OperatorsGeneration.
    private static OperatorsGeneration? GetOperatorsGenerationValue(SemanticModel model, ExpressionSyntax? expr, CancellationToken cancellationToken)
    {
-      if (expr is null)
+      if (ReferenceEquals(expr, null))
          return null;
 
       // Try constant value first.
@@ -822,7 +822,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
 
          var lambdaBody = (SyntaxNode?)lambda.ExpressionBody ?? lambda.Block;
 
-         if (lambdaBody is null)
+         if (ReferenceEquals(lambdaBody, null))
             continue;
 
          var dataFlow = semanticModel.AnalyzeDataFlow(lambdaBody);
@@ -906,12 +906,12 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    {
       var root = await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false);
 
-      if (root is null)
+      if (ReferenceEquals(root, null))
          return document;
 
       var semanticModel = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
 
-      if (semanticModel is null)
+      if (ReferenceEquals(semanticModel, null))
          return document;
 
       // Resolve the actual state parameter name from the state overload sibling method
@@ -996,7 +996,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       // Step 1: Replace capture references in the body
       var body = (SyntaxNode?)lambda.ExpressionBody ?? lambda.Block;
 
-      if (body is null)
+      if (ReferenceEquals(body, null))
          return lambda;
 
       var identifiersToReplace = new Dictionary<IdentifierNameSyntax, ExpressionSyntax>();
@@ -1005,7 +1005,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       {
          var symbolInfo = semanticModel.GetSymbolInfo(identifier);
 
-         if (symbolInfo.Symbol is null || !captureSet.Contains(symbolInfo.Symbol))
+         if (ReferenceEquals(symbolInfo.Symbol, null) || !captureSet.Contains(symbolInfo.Symbol))
             continue;
 
          ExpressionSyntax replacement;
@@ -1084,7 +1084,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       TypeDeclarationSyntax? typeDeclaration,
       string typeParamName)
    {
-      if (typeDeclaration is null)
+      if (ReferenceEquals(typeDeclaration, null))
          return Task.FromResult(document);
 
       var notnullConstraint = SyntaxFactory.TypeConstraint(SyntaxFactory.IdentifierName("notnull"));
@@ -1094,7 +1094,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
 
       TypeDeclarationSyntax newTypeDeclaration;
 
-      if (existingClause is not null)
+      if (!ReferenceEquals(existingClause, null))
       {
          var newConstraints = existingClause.Constraints.Insert(0, notnullConstraint);
          var newClause = existingClause.WithConstraints(newConstraints);

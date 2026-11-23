@@ -32,7 +32,7 @@ public sealed class DefaultMemberState : IMemberState, IEquatable<DefaultMemberS
 
    public bool Equals(DefaultMemberState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

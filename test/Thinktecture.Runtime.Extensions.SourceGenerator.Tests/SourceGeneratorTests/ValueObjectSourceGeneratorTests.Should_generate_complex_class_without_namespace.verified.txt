@@ -39,7 +39,7 @@
          ValidateFactoryArguments(
             ref validationError);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::TestValueObject();
             obj.FactoryPostInit();
@@ -63,7 +63,7 @@
          var validationError = Validate(
             out global::TestValueObject? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -112,7 +112,7 @@
          validationError = Validate(
             out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(
@@ -138,8 +138,8 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::TestValueObject? obj, global::TestValueObject? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -170,7 +170,7 @@
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::TestValueObject? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))

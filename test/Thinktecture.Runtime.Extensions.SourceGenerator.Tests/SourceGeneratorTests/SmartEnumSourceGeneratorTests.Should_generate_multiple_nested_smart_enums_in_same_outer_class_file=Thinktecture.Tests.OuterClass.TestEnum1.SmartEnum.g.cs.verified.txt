@@ -58,7 +58,7 @@ partial class OuterClass
                      error = global::Thinktecture.Tests.OuterClass.TestEnum1.Validate(typedKey, null, out var item)!;
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -92,7 +92,7 @@ partial class OuterClass
          ValidateConstructorArguments(
             ref @key);
 
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
             throw new global::System.ArgumentNullException(nameof(@key));
 
          this.Key = @key;
@@ -137,7 +137,7 @@ partial class OuterClass
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("key")]
       public static global::Thinktecture.Tests.OuterClass.TestEnum1? Get(string? @key)
       {
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
             return default;
 
          if (!_lookups.Value.Lookup.TryGetValue(@key, out var item))
@@ -176,7 +176,7 @@ partial class OuterClass
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.6.0.0")]
       public static bool TryGet([global::System.Diagnostics.CodeAnalysis.AllowNull] string @key, [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.OuterClass.TestEnum1 item)
       {
-         if (@key is null)
+         if (global::System.Object.ReferenceEquals(@key, null))
          {
             item = default;
             return false;
@@ -251,7 +251,7 @@ partial class OuterClass
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("item")]
       public static implicit operator string?(global::Thinktecture.Tests.OuterClass.TestEnum1? item)
       {
-         return item is null ? default : item.Key;
+         return global::System.Object.ReferenceEquals(item, null) ? default : item.Key;
       }
 
       /// <summary>
@@ -461,10 +461,10 @@ partial class OuterClass
 
          void AddItem(global::Thinktecture.Tests.OuterClass.TestEnum1 item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($"The item \"{itemName}\" of type \"TestEnum1\" must not be null.");
 
-            if (item.Key is null)
+            if (global::System.Object.ReferenceEquals(item.Key, null))
                throw new global::System.ArgumentException($"The \"Key\" of the item \"{itemName}\" of type \"TestEnum1\" must not be null.");
 
             if (lookup.ContainsKey(item.Key))

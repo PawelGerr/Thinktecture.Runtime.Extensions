@@ -152,7 +152,7 @@ public sealed class ThinktectureRuntimeExtensionsInternalUsageAnalyzer : Diagnos
       OperationAnalysisContext context,
       IConversionOperation conversion)
    {
-      if (conversion.Operand.Type is null || IsThinktectureModule(context))
+      if (ReferenceEquals(conversion.Operand.Type, null) || IsThinktectureModule(context))
          return;
 
       if (IsInternalUsage(conversion.Operand.Type))
@@ -161,7 +161,7 @@ public sealed class ThinktectureRuntimeExtensionsInternalUsageAnalyzer : Diagnos
 
    private static void CheckMemberAccess(OperationAnalysisContext context, ISymbol? member)
    {
-      if (member is null || IsThinktectureModule(context))
+      if (ReferenceEquals(member, null) || IsThinktectureModule(context))
          return;
 
       if (IsInternalUsage(member.ContainingType))
@@ -313,7 +313,7 @@ public sealed class ThinktectureRuntimeExtensionsInternalUsageAnalyzer : Diagnos
 
    private static bool IsInternalUsage(ITypeSymbol? symbol)
    {
-      return symbol is not null
+      return !ReferenceEquals(symbol, null)
              && (IsInInternalNamespace(symbol) || HasInternalAttribute(symbol));
    }
 
@@ -350,7 +350,7 @@ public sealed class ThinktectureRuntimeExtensionsInternalUsageAnalyzer : Diagnos
 
       var ns = symbol.ContainingNamespace;
 
-      while (ns is not null)
+      while (!ReferenceEquals(ns, null))
       {
          if (ns.IsGlobalNamespace)
             return false;

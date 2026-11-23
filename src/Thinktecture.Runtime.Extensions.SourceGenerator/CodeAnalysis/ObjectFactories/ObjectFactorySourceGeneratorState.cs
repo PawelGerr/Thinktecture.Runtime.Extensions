@@ -57,7 +57,7 @@ public sealed class ObjectFactorySourceGeneratorState :
 
    public bool Equals(ObjectFactorySourceGeneratorState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       return TypeFullyQualified == other.TypeFullyQualified

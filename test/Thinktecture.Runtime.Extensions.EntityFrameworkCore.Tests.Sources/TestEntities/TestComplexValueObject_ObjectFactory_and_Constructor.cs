@@ -35,7 +35,7 @@ public partial class TestComplexValueObject_ObjectFactory_and_Constructor
       IFormatProvider? provider,
       out TestComplexValueObject_ObjectFactory_and_Constructor? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

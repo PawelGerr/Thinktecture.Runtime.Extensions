@@ -68,7 +68,7 @@ partial class ComplexValueObject<T1, T2, T3>
                                        @nullableStructProperty!,
                                        out var __obj);
 
-            if (__validationError is not null)
+            if (!global::System.Object.ReferenceEquals(__validationError, null))
                throw new global::MessagePack.MessagePackSerializationException(__validationError.ToString() ?? "Unable to deserialize \"ComplexValueObject<T1, T2, T3>\".");
 
             return __obj;
@@ -82,7 +82,7 @@ partial class ComplexValueObject<T1, T2, T3>
       /// <inheritdoc />
       public void Serialize(ref global::MessagePack.MessagePackWriter writer, global::Thinktecture.Tests.ComplexValueObject<T1, T2, T3>? value, global::MessagePack.MessagePackSerializerOptions options)
       {
-         if(value is null)
+         if(global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNil();
             return;

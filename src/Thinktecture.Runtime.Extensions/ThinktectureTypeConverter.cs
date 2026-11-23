@@ -44,7 +44,7 @@ public class ThinktectureTypeConverter<T, TKey, TValidationError> : TypeConverte
    /// <inheritdoc />
    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object? value)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          if (_type.IsClass)
             return null;
@@ -58,7 +58,7 @@ public class ThinktectureTypeConverter<T, TKey, TValidationError> : TypeConverte
       if (value is TKey key)
          return ConvertFromKey(key, culture);
 
-      if (_keyConverter is not null)
+      if (!ReferenceEquals(_keyConverter, null))
       {
          var convertedValue = _keyConverter.ConvertFrom(context, culture, value);
 
@@ -73,7 +73,7 @@ public class ThinktectureTypeConverter<T, TKey, TValidationError> : TypeConverte
    {
       var validationError = T.Validate(key, culture, out var item);
 
-      if (validationError is null)
+      if (ReferenceEquals(validationError, null))
          return item;
 
       throw new FormatException(validationError.ToString());
@@ -82,9 +82,9 @@ public class ThinktectureTypeConverter<T, TKey, TValidationError> : TypeConverte
    /// <inheritdoc />
    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
-         if (destinationType.IsClass || Nullable.GetUnderlyingType(destinationType) is not null)
+         if (destinationType.IsClass || !ReferenceEquals(Nullable.GetUnderlyingType(destinationType), null))
             return null;
 
          throw new NotSupportedException($"{destinationType.Name} is a struct and cannot be converted to 'null'.");
@@ -100,7 +100,7 @@ public class ThinktectureTypeConverter<T, TKey, TValidationError> : TypeConverte
          if (destinationType == _type || underlyingType == _type)
             return value;
 
-         if (_keyConverter is not null)
+         if (!ReferenceEquals(_keyConverter, null))
             return _keyConverter.ConvertTo(context, culture, item.ToValue(), destinationType);
       }
 

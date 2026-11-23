@@ -43,7 +43,7 @@ public class GenerateImplementation
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("if(obj is null)");
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(obj, null))");
       result.Should().Contain("return 1;");
       await Verifier.Verify(result);
    }
@@ -67,7 +67,7 @@ public class GenerateImplementation
       var result = sb.ToString();
       // Object CompareTo always has null check
       result.Should().Contain("public int CompareTo(object? obj)");
-      result.Should().Contain("if(obj is null)"); // In object CompareTo
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(obj, null))"); // In object CompareTo
 
       // Extract the generic CompareTo method and verify it doesn't have null check for value types
       var genericCompareToIndex = result.IndexOf("public int CompareTo(global::Thinktecture.Tests.MyStruct obj)", StringComparison.Ordinal);
@@ -77,7 +77,7 @@ public class GenerateImplementation
       var genericCompareToEnd = nextMethodIndex > 0 ? nextMethodIndex : result.Length;
       var genericCompareTo = result.Substring(genericCompareToIndex, genericCompareToEnd - genericCompareToIndex);
 
-      genericCompareTo.Should().NotContain("if(obj is null)");
+      genericCompareTo.Should().NotContain("if(global::System.Object.ReferenceEquals(obj, null))");
       await Verifier.Verify(result);
    }
 
@@ -311,7 +311,7 @@ public class GenerateImplementation
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("if(obj is null)");
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(obj, null))");
       result.Should().Contain("Comparer.Comparer.Compare");
       await Verifier.Verify(result);
    }
@@ -343,7 +343,7 @@ public class GenerateImplementation
       var nextMethodIndex = result.IndexOf("public", genericCompareToIndex + 10, StringComparison.Ordinal);
       var genericCompareToEnd = nextMethodIndex > 0 ? nextMethodIndex : result.Length;
       var genericCompareTo = result.Substring(genericCompareToIndex, genericCompareToEnd - genericCompareToIndex);
-      genericCompareTo.Should().NotContain("if(obj is null)");
+      genericCompareTo.Should().NotContain("if(global::System.Object.ReferenceEquals(obj, null))");
 
       await Verifier.Verify(result);
    }
@@ -371,6 +371,28 @@ public class GenerateImplementation
    }
 
    [Fact]
+   public void Should_generate_ReferenceEquals_null_checks_when_key_member_is_a_reference_type()
+   {
+      // Arrange
+      var state = new ComparableStateBuilder()
+                  .WithReferenceType("global::Thinktecture.Tests.VersionType", "VersionType")
+                  .WithReferenceTypeKeyMember("_value")
+                  .Build();
+
+      var sb = new StringBuilder();
+      var generator = ComparableCodeGenerator.Default;
+
+      // Act
+      generator.GenerateImplementation(sb, state);
+
+      // Assert
+      var result = sb.ToString();
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(this._value, null))");
+      result.Should().Contain("return global::System.Object.ReferenceEquals(obj._value, null) ? 0 : -1;");
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(obj._value, null))");
+   }
+
+   [Fact]
    public async Task ObjectCompareTo_AlwaysHasNullCheck()
    {
       // Arrange - Even value types should have null check in object CompareTo
@@ -388,7 +410,7 @@ public class GenerateImplementation
       // Assert
       var result = sb.ToString();
       result.Should().Contain("public int CompareTo(object? obj)");
-      result.Should().Contain("if(obj is null)");
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(obj, null))");
       await Verifier.Verify(result);
    }
 }

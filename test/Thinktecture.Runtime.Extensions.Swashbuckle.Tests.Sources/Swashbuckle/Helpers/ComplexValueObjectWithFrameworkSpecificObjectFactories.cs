@@ -19,7 +19,7 @@ public partial class ComplexValueObjectWithFrameworkSpecificObjectFactories
       IFormatProvider? provider,
       out ComplexValueObjectWithFrameworkSpecificObjectFactories? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

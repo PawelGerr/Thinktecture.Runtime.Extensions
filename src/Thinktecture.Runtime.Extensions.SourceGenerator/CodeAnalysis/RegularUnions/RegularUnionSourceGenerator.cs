@@ -28,7 +28,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
                                                                         ? [state.Value]
                                                                         : ImmutableArray<SourceGenContext>.Empty);
 
-      var validStates = unionTypeOrError.SelectMany(static (state, _) => state.ValidState is not null
+      var validStates = unionTypeOrError.SelectMany(static (state, _) => !ReferenceEquals(state.ValidState, null)
                                                                             ? [state.ValidState]
                                                                             : ImmutableArray<RegularUnionSourceGenState>.Empty);
 
@@ -70,7 +70,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
 
          var attributeType = context.Attributes[0].AttributeClass;
 
-         if (attributeType is null)
+         if (ReferenceEquals(attributeType, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not resolve discriminated union attribute type"]);
 
          if (attributeType.TypeKind == TypeKind.Error)
@@ -96,7 +96,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
 
          var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.SemanticModel.Compilation);
 
-         if (factory is null)
+         if (ReferenceEquals(factory, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not fetch type information for code generation of a discriminated union"]);
 
          var derivedTypes = ImmutableArray.CreateBuilder<RegularUnionTypeMemberState>(derivedTypeInfos.Count);
@@ -109,7 +109,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
             if (derivedTypeInfo.Type.Arity != 0)
                return null; // Analyzer emits DiagnosticsDescriptors.UnionDerivedTypesMustNotBeGeneric
 
-            if (derivedTypeInfo.Type.BaseType is null)
+            if (ReferenceEquals(derivedTypeInfo.Type.BaseType, null))
                return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), $"Inner union type '{derivedTypeInfo.Type.ToFullyQualifiedDisplayString()}' has no base type"]);
 
             derivedTypes.Add(new RegularUnionTypeMemberState(derivedTypeInfo.Type, derivedTypeInfo.Type.GetContainingTypes(cancellationToken), derivedTypeInfo.TypeDef, singleArgCtorsPerType[i]));
@@ -257,7 +257,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
              || IsBaseTypeOf(derivedTypeInfo.Type, parameterCandidate.Type))
             continue;
 
-         if (first is null)
+         if (ReferenceEquals(first, null))
          {
             // Fast path: record the first valid parameter without allocating
             first = parameterCandidate;
@@ -274,10 +274,10 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
          }
       }
 
-      if (builder is not null)
+      if (!ReferenceEquals(builder, null))
          return builder.DrainToImmutable();
 
-      return first is not null
+      return !ReferenceEquals(first, null)
                 ? [first] // Single-item, no builder allocation
                 : ImmutableArray<IParameterSymbol>.Empty;
    }
@@ -286,7 +286,7 @@ public sealed class RegularUnionSourceGenerator() : ThinktectureSourceGeneratorB
    {
       var baseType = type.BaseType;
 
-      while (baseType is not null)
+      while (!ReferenceEquals(baseType, null))
       {
          if (SymbolEqualityComparer.Default.Equals(baseType, potentialBaseType))
             return true;

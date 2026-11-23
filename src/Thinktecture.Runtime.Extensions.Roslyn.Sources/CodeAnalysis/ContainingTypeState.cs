@@ -33,7 +33,7 @@ public sealed class ContainingTypeState
 
    public bool Equals(ContainingTypeState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
 
       if (ReferenceEquals(this, other))

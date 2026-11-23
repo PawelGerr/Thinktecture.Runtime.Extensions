@@ -7,7 +7,7 @@
    {
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.MixedType, global::System.ReadOnlySpan<char>, global::Thinktecture.ValidationError>(s, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"MixedType\".");
@@ -23,6 +23,6 @@
       [global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out global::Thinktecture.Tests.MixedType result)
    {
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.MixedType, global::System.ReadOnlySpan<char>, global::Thinktecture.ValidationError>(s, provider, out result!);
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 #endif

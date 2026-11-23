@@ -8,7 +8,7 @@
       var key = global::Thinktecture.Internal.StaticAbstractInvoker.ParseValue<global::System.Int32>(s, provider);
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.GenericIntEnum<T>, global::System.Int32, global::Thinktecture.ValidationError>(key, provider, out var result);
 
-      if(validationError is null)
+      if(global::System.Object.ReferenceEquals(validationError, null))
          return result!;
 
       throw new global::System.FormatException(validationError.ToString() ?? "Unable to parse \"GenericIntEnum<T>\".");
@@ -31,6 +31,6 @@
       }
 
       var validationError = global::Thinktecture.Internal.StaticAbstractInvoker.Validate<global::Thinktecture.Tests.GenericIntEnum<T>, global::System.Int32, global::Thinktecture.ValidationError>(key, provider, out result!);
-      return validationError is null;
+      return global::System.Object.ReferenceEquals(validationError, null);
    }
 #endif

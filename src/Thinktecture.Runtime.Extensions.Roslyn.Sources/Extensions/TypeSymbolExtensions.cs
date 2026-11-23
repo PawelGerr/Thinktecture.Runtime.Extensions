@@ -4,7 +4,7 @@ public static partial class TypeSymbolExtensions
 {
    public static bool IsSmartEnum(this ITypeSymbol? type)
    {
-      if (type is null || type.SpecialType != SpecialType.None)
+      if (ReferenceEquals(type, null) || type.SpecialType != SpecialType.None)
          return false;
 
       var datas = type.GetAttributes();
@@ -31,7 +31,7 @@ public static partial class TypeSymbolExtensions
 
    public static bool IsAnyUnionType(this ITypeSymbol? type)
    {
-      if (type is null || type.SpecialType != SpecialType.None)
+      if (ReferenceEquals(type, null) || type.SpecialType != SpecialType.None)
          return false;
 
       var datas = type.GetAttributes();
@@ -121,7 +121,7 @@ public static partial class TypeSymbolExtensions
          {
             var accessibility = Accessibility.Public;
 
-            for (INamedTypeSymbol? containingType = namedType; containingType is not null; containingType = containingType.ContainingType)
+            for (INamedTypeSymbol? containingType = namedType; !ReferenceEquals(containingType, null); containingType = containingType.ContainingType)
             {
                if (containingType.DeclaredAccessibility < accessibility)
                   accessibility = containingType.DeclaredAccessibility;

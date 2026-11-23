@@ -33,7 +33,7 @@ public sealed class ObjectFactorySourceGenerator : ThinktectureSourceGeneratorBa
                                                                    ? [state.Value]
                                                                    : ImmutableArray<SourceGenContext>.Empty);
 
-      var validStates = typeOrError.SelectMany(static (state, _) => state.ValidState is not null
+      var validStates = typeOrError.SelectMany(static (state, _) => !ReferenceEquals(state.ValidState, null)
                                                                        ? [state.ValidState]
                                                                        : ImmutableArray<ObjectFactorySourceGeneratorState>.Empty);
 
@@ -89,12 +89,12 @@ public sealed class ObjectFactorySourceGenerator : ThinktectureSourceGeneratorBa
 
          var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.SemanticModel.Compilation);
 
-         if (factory is null)
+         if (ReferenceEquals(factory, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not fetch type information for code generation of a object factory"]);
 
          ITypedMemberState? keyMember = null;
 
-         if (thinktectureComponentAttribute is not null)
+         if (!ReferenceEquals(thinktectureComponentAttribute, null))
          {
             keyMember = (thinktectureComponentAttribute.AttributeClass.IsSmartEnumAttribute() || thinktectureComponentAttribute.AttributeClass.IsKeyedValueObjectAttribute())
                         && !thinktectureComponentAttribute.AttributeClass.TypeArguments.IsDefaultOrEmpty // to filter out keyless enums
@@ -180,7 +180,7 @@ public sealed class ObjectFactorySourceGenerator : ThinktectureSourceGeneratorBa
                                     .Select((reference, _) => GetSerializerCodeGeneratorFactories(reference));
 
       var serializerGeneratorFactories = factoriesOrError
-                                         .Where(f => f.Factories is not null)
+                                         .Where(f => !ReferenceEquals(f.Factories, null))
                                          .SelectMany<SerializerCodeGeneratorFactoriesContext, IKeyedSerializerCodeGeneratorFactory>((f, _) => f.Factories!)
                                          .Collect()
                                          .Select(static (states, _) => states.IsDefaultOrEmpty
@@ -201,7 +201,7 @@ public sealed class ObjectFactorySourceGenerator : ThinktectureSourceGeneratorBa
                                       .Where(tuple => tuple.Factory.MustGenerateCode(tuple.State));
 
       context.RegisterImplementationSourceOutput(serializerGeneratorStates.Combine(options), (ctx, tuple) => GenerateCode(ctx, tuple.Left.State, tuple.Right, tuple.Left.Factory));
-      context.RegisterImplementationSourceOutput(factoriesOrError.Where(f => f.Exception is not null), (ctx, factoryOrError) =>
+      context.RegisterImplementationSourceOutput(factoriesOrError.Where(f => !ReferenceEquals(f.Exception, null)), (ctx, factoryOrError) =>
       {
          var exception = factoryOrError.Exception!;
          ctx.ReportDiagnostic(Diagnostic.Create(DiagnosticsDescriptors.ErrorDuringModulesAnalysis,

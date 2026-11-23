@@ -78,9 +78,9 @@ public class GenerateImplementation_KeyOverloads
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("if (obj is null)");
-      result.Should().Contain("return value is null;");
-      result.Should().Contain("if(value is null)");
+      result.Should().Contain("if (global::System.Object.ReferenceEquals(obj, null))");
+      result.Should().Contain("return global::System.Object.ReferenceEquals(value, null);");
+      result.Should().Contain("if(global::System.Object.ReferenceEquals(value, null))");
       result.Should().Contain("return false;");
       await Verifier.Verify(result);
    }
@@ -106,12 +106,13 @@ public class GenerateImplementation_KeyOverloads
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("if (obj is null)");
+      result.Should().Contain("if (global::System.Object.ReferenceEquals(obj, null))");
       result.Should().Contain("return false;");
       // Should not have a separate null check for value since it's a value type
-      var nullCheckCount = System.Text.RegularExpressions.Regex.Matches(result, @"if\s*\(\s*obj\s+is\s+null\s*\)").Count;
+      var nullCheckCount = System.Text.RegularExpressions.Regex.Matches(result, @"if\s*\(\s*global::System\.Object\.ReferenceEquals\(obj, null\)\s*\)").Count;
       nullCheckCount.Should().Be(2);
       result.Should().NotContain("value is null");
+      result.Should().NotContain("ReferenceEquals(value, null)");
       await Verifier.Verify(result);
    }
 
@@ -136,7 +137,7 @@ public class GenerateImplementation_KeyOverloads
 
       // Assert
       var result = sb.ToString();
-      result.Should().NotContain("if (obj is null)");
+      result.Should().NotContain("if (global::System.Object.ReferenceEquals(obj, null))");
       await Verifier.Verify(result);
    }
 
@@ -161,8 +162,9 @@ public class GenerateImplementation_KeyOverloads
 
       // Assert
       var result = sb.ToString();
-      result.Should().NotContain("if (obj is null)");
+      result.Should().NotContain("if (global::System.Object.ReferenceEquals(obj, null))");
       result.Should().NotContain("if(value is null)");
+      result.Should().NotContain("if(global::System.Object.ReferenceEquals(value, null))");
       await Verifier.Verify(result);
    }
 
@@ -264,7 +266,7 @@ public class GenerateImplementation_KeyOverloads
 
       // Assert
       var result = sb.ToString();
-      result.Should().Contain("obj.CustomerId is null ? value is null : obj.CustomerId.Equals(value)");
+      result.Should().Contain("global::System.Object.ReferenceEquals(obj.CustomerId, null) ? global::System.Object.ReferenceEquals(value, null) : obj.CustomerId.Equals(value)");
       await Verifier.Verify(result);
    }
 

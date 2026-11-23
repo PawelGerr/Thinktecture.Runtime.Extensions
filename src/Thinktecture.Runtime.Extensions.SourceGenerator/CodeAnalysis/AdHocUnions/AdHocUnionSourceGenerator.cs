@@ -55,7 +55,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
                                                                         ? [state.Value]
                                                                         : ImmutableArray<SourceGenContext>.Empty);
 
-      var validStates = unionTypeOrError.SelectMany(static (state, _) => state.ValidState is not null
+      var validStates = unionTypeOrError.SelectMany(static (state, _) => !ReferenceEquals(state.ValidState, null)
                                                                             ? [state.ValidState]
                                                                             : ImmutableArray<AdHocUnionSourceGenState>.Empty);
 
@@ -133,7 +133,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
 
          var attributeData = context.Attributes[0];
 
-         if (attributeData.AttributeClass is null)
+         if (ReferenceEquals(attributeData.AttributeClass, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not resolve discriminated union attribute type"]);
 
          if (attributeData.AttributeClass.TypeKind == TypeKind.Error)
@@ -186,7 +186,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
                break;
             }
 
-            if (firstAllowsRefLikeTypeParam is not null)
+            if (!ReferenceEquals(firstAllowsRefLikeTypeParam, null))
                return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.AllowsRefStructNotSupportedOnAdHocUnion, [type.ToMinimallyQualifiedDisplayString(), firstAllowsRefLikeTypeParam.Name]);
          }
 
@@ -200,14 +200,14 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
 
          var factory = TypedMemberStateFactoryProvider.GetFactoryOrNull(context.SemanticModel.Compilation);
 
-         if (factory is null)
+         if (ReferenceEquals(factory, null))
             return new SourceGenDiagnostic(tds, DiagnosticsDescriptors.ErrorDuringCodeAnalysis, [type.ToMinimallyQualifiedDisplayString(), "Could not fetch type information for code generation of a discriminated union"]);
 
          // Resolve and normalize SingleBackingFieldType at the symbol layer; pass only plain data
          // into AdHocUnionSettings so the settings/state objects stay free of ISymbol/Compilation
          // references (required for source-generator incremental caching).
          var rawSingleBackingFieldType = context.Attributes[0].FindSingleBackingFieldType();
-         var hasSingleBackingFieldType = rawSingleBackingFieldType is not null;
+         var hasSingleBackingFieldType = !ReferenceEquals(rawSingleBackingFieldType, null);
          var singleBackingFieldTypeInfo = NormalizeSingleBackingFieldType(context, rawSingleBackingFieldType, type);
 
          var settings = new AdHocUnionSettings(context.Attributes[0],
@@ -295,7 +295,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
    {
       SingleBackingFieldTypeInfo? singleBackingFieldTypeInfo = null;
 
-      if (rawSingleBackingFieldType is null)
+      if (ReferenceEquals(rawSingleBackingFieldType, null))
          return singleBackingFieldTypeInfo;
 
       var resolved = rawSingleBackingFieldType;

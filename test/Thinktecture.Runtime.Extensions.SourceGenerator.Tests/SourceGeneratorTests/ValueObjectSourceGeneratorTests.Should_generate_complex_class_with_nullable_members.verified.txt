@@ -49,7 +49,7 @@ namespace Thinktecture.Tests
             ref @prop1,
             ref @prop2);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.TestValueObject(
                @prop1,
@@ -81,7 +81,7 @@ namespace Thinktecture.Tests
             @prop2,
             out global::Thinktecture.Tests.TestValueObject? obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -142,7 +142,7 @@ namespace Thinktecture.Tests
             @prop2,
             out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(
@@ -182,8 +182,8 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.TestValueObject? obj, global::Thinktecture.Tests.TestValueObject? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }
@@ -214,14 +214,14 @@ namespace Thinktecture.Tests
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public bool Equals(global::Thinktecture.Tests.TestValueObject? other)
       {
-         if (other is null)
+         if (global::System.Object.ReferenceEquals(other, null))
             return false;
 
          if (global::System.Object.ReferenceEquals(this, other))
             return true;
 
          return global::System.StringComparer.OrdinalIgnoreCase.Equals(this.Prop1, other.Prop1)
-             && (this.Prop2 is null ? other.Prop2 is null : this.Prop2.Equals(other.Prop2));
+             && (global::System.Object.ReferenceEquals(this.Prop2, null) ? global::System.Object.ReferenceEquals(other.Prop2, null) : this.Prop2.Equals(other.Prop2));
       }
 
       /// <inheritdoc />

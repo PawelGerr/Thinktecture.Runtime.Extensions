@@ -54,7 +54,7 @@ partial class OuterClass
                      error = global::Thinktecture.Tests.OuterClass.TestEnum2.Validate(typedKey, null, out var item)!;
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -166,7 +166,7 @@ partial class OuterClass
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull("item")]
       public static implicit operator int(global::Thinktecture.Tests.OuterClass.TestEnum2? item)
       {
-         return item is null ? default : item.Key;
+         return global::System.Object.ReferenceEquals(item, null) ? default : item.Key;
       }
 
       /// <summary>
@@ -375,7 +375,7 @@ partial class OuterClass
 
          void AddItem(global::Thinktecture.Tests.OuterClass.TestEnum2 item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($"The item \"{itemName}\" of type \"TestEnum2\" must not be null.");
 
             if (lookup.ContainsKey(item.Key))

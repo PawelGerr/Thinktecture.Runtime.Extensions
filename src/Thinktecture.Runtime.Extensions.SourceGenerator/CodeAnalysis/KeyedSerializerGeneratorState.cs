@@ -51,7 +51,7 @@ public readonly struct KeyedSerializerGeneratorState : IEquatable<KeyedSerialize
       unchecked
       {
          var hashCode = Type.GetHashCode();
-         hashCode = (hashCode * 397) ^ (KeyMember is null ? 0 : MemberInformationComparer.Instance.GetHashCode(KeyMember));
+         hashCode = (hashCode * 397) ^ (ReferenceEquals(KeyMember, null) ? 0 : MemberInformationComparer.Instance.GetHashCode(KeyMember));
          hashCode = (hashCode * 397) ^ (int)SerializationFrameworks;
          hashCode = (hashCode * 397) ^ UseSpanBasedJsonConverter.GetHashCode();
          hashCode = (hashCode * 397) ^ ContainingTypes.ComputeHashCode();

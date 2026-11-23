@@ -644,7 +644,7 @@ public class Equals
 
       public bool Equals(ITypedMemberState? other)
       {
-         if (other is null)
+         if (ReferenceEquals(other, null))
             return false;
          if (ReferenceEquals(this, other))
             return true;

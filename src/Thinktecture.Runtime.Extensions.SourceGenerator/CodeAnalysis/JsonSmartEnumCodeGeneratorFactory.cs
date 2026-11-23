@@ -19,7 +19,7 @@ public abstract class JsonKeyedSerializerCodeGeneratorFactoryBase(bool isForObje
       if (isForObjectFactories)
          return hasObjectFactory;
 
-      return state.KeyMember is not null && !hasObjectFactory;
+      return !ReferenceEquals(state.KeyMember, null) && !hasObjectFactory;
    }
 
    public CodeGeneratorBase Create(KeyedSerializerGeneratorState state, StringBuilder stringBuilder)

@@ -53,7 +53,7 @@ public sealed class SmartEnumCodeGenerator : SmartEnumAndValueObjectCodeGenerato
    {
       _sb.AppendLine(GENERATED_CODE_PREFIX);
 
-      var hasNamespace = _state.Namespace is not null;
+      var hasNamespace = !ReferenceEquals(_state.Namespace, null);
 
       if (hasNamespace)
       {
@@ -82,7 +82,7 @@ namespace ").Append(_state.Namespace).Append(@"
    {
       var isGeneric = !_state.GenericParameters.IsDefaultOrEmpty || _state.ContainingTypes.Any(ct => !ct.GenericParameters.IsDefaultOrEmpty);
 
-      if (_state.KeyMember is not null && !isGeneric)
+      if (!ReferenceEquals(_state.KeyMember, null) && !isGeneric)
       {
          _sb.Append(@"
    [global::System.ComponentModel.TypeConverter(typeof(global::Thinktecture.ThinktectureTypeConverter<").AppendTypeFullyQualified(_state).Append(", ").AppendTypeFullyQualified(_state.KeyMember).Append(", ").AppendTypeFullyQualified(_state.ValidationError).Append(">))]");
@@ -98,7 +98,7 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append("partial ").AppendTypeKind(_state).Append(" ").Append(_state.Name).AppendGenericTypeParameters(_state).Append(@" :
       global::Thinktecture.Internal.IMetadataOwner,");
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          _sb.Append(@"
       global::Thinktecture.ISmartEnum<").AppendTypeFullyQualified(_state.KeyMember).Append(", ").AppendTypeFullyQualified(_state).Append(", ").AppendTypeFullyQualified(_state.ValidationError).Append(">,");
@@ -119,7 +119,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
       GenerateCustomDelegateTypes();
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          _sb.Append(@"
       ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
@@ -172,7 +172,7 @@ namespace ").Append(_state.Namespace).Append(@"
                      error = ").AppendTypeFullyQualified(_state).Append(@".Validate(typedKey, null, out var item)!;
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -258,7 +258,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
       GenerateConstructors();
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          GenerateToValue(_state.KeyMember);
 
@@ -308,7 +308,7 @@ namespace ").Append(_state.Namespace).Append(@"
          return _hashCode;
       }");
 
-      if (_state.KeyMember is not null && !_state.Settings.SkipToString)
+      if (!ReferenceEquals(_state.KeyMember, null) && !_state.Settings.SkipToString)
          GenerateToString(_state.KeyMember);
 
       GenerateDelegatedMethods();
@@ -354,7 +354,7 @@ namespace ").Append(_state.Namespace).Append(@"
          }
       }
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          GenerateGetLookups(_state.KeyMember);
       }
@@ -581,7 +581,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (isPartially)
          {
             _sb.Append(@"
-               if (").AppendEscaped(_state.Items[i].ArgumentName).Append(@" is null)
+               if (global::System.Object.ReferenceEquals(").AppendEscaped(_state.Items[i].ArgumentName).Append(@", null))
                   break;
 ");
          }
@@ -730,7 +730,7 @@ namespace ").Append(_state.Namespace).Append(@"
          if (isPartially)
          {
             _sb.Append(@"
-               if (").AppendEscaped(_state.Items[i].ArgumentName).Append(@" is null)
+               if (global::System.Object.ReferenceEquals(").AppendEscaped(_state.Items[i].ArgumentName).Append(@", null))
                   break;
 ");
          }
@@ -889,7 +889,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyProperty.MayBeNull())
       {
          _sb.Append(@"
-         if (").AppendEscaped(keyProperty.ArgumentName).Append(@" is null)
+         if (").AppendNullCheckPrefix(keyProperty.IsReferenceType).AppendEscaped(keyProperty.ArgumentName).AppendNullCheckSuffix(keyProperty.IsReferenceType).Append(@")
          {
             ").Append(itemArgName).Append(@" = default;
             return false;
@@ -1037,7 +1037,7 @@ namespace ").Append(_state.Namespace).Append(@"
       [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull(""item"")]
       public static ").AppendConversionOperator(_state.Settings.ConversionToKeyMemberType).Append(" operator ").AppendTypeFullyQualifiedNullAnnotated(keyProperty).Append("(").AppendTypeFullyQualifiedNullAnnotated(_state).Append(@" item)
       {
-         return item is null ? default : item.").AppendIdentifier(keyProperty.Name).Append(@";
+         return global::System.Object.ReferenceEquals(item, null) ? default : item.").AppendIdentifier(keyProperty.Name).Append(@";
       }");
    }
 
@@ -1096,7 +1096,7 @@ namespace ").Append(_state.Namespace).Append(@"
       {
          var lookup = new global::System.Collections.Generic.Dictionary<").AppendTypeFullyQualified(keyMember).Append(", ").AppendTypeFullyQualified(_state).Append(">(").Append(totalNumberOfItems);
 
-      if (_state.Settings.KeyMemberEqualityComparerAccessor is not null)
+      if (!ReferenceEquals(_state.Settings.KeyMemberEqualityComparerAccessor, null))
       {
          _sb.Append(", ").Append(_state.Settings.KeyMemberEqualityComparerAccessor).Append(".EqualityComparer");
       }
@@ -1114,14 +1114,14 @@ namespace ").Append(_state.Namespace).Append(@"
 
          void AddItem(").AppendTypeFullyQualified(_state).Append(@" item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($""The item \""{itemName}\"" of type \""").AppendTypeMinimallyQualified(_state).Append(@"\"" must not be null."");
 ");
 
          if (keyMember.MayBeNull())
          {
             _sb.Append(@"
-            if (item.").AppendIdentifier(keyMember.Name).Append(@" is null)
+            if (").AppendNullCheckPrefix(keyMember.IsReferenceType).Append("item.").AppendIdentifier(keyMember.Name).AppendNullCheckSuffix(keyMember.IsReferenceType).Append(@")
                throw new global::System.ArgumentException($""The \""").Append(keyMember.Name).Append(@"\"" of the item \""{itemName}\"" of type \""").AppendTypeMinimallyQualified(_state).Append(@"\"" must not be null."");
 ");
          }
@@ -1150,7 +1150,7 @@ namespace ").Append(_state.Namespace).Append(@"
 #if NET8_0_OR_GREATER
          var frozenDictionary = global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(lookup");
 
-      if (_state.Settings.KeyMemberEqualityComparerAccessor is not null)
+      if (!ReferenceEquals(_state.Settings.KeyMemberEqualityComparerAccessor, null))
       {
          _sb.Append(", ").Append(_state.Settings.KeyMemberEqualityComparerAccessor).Append(".EqualityComparer");
       }
@@ -1228,7 +1228,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
          void AddItem(").AppendTypeFullyQualified(_state).Append(@" item, string itemName)
          {
-            if (item is null)
+            if (global::System.Object.ReferenceEquals(item, null))
                throw new global::System.ArgumentNullException($""The item \""{itemName}\"" of type \""").AppendTypeMinimallyQualified(_state).Append(@"\"" must not be null."");
 
             item._itemIndex.Set(list.Count);
@@ -1312,7 +1312,7 @@ namespace ").Append(_state.Namespace).Append(@"
       if (keyProperty.MayBeNull())
       {
          _sb.Append(@"
-         if (").AppendEscaped(keyProperty.ArgumentName).Append(@" is null)
+         if (").AppendNullCheckPrefix(keyProperty.IsReferenceType).AppendEscaped(keyProperty.ArgumentName).AppendNullCheckSuffix(keyProperty.IsReferenceType).Append(@")
             return default;
 ");
       }
@@ -1390,7 +1390,7 @@ namespace ").Append(_state.Namespace).Append(@"
                                   // up with a duplicate parameter (CS0100).
                                   var takenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-                                  if (_state.KeyMember is not null)
+                                  if (!ReferenceEquals(_state.KeyMember, null))
                                      takenNames.Add(StringBuilderExtensions.RenderArgumentName(_state.KeyMember.ArgumentName));
 
                                   for (var i = 0; i < ownCtorArgs.Count; i++)
@@ -1438,7 +1438,7 @@ namespace ").Append(_state.Namespace).Append(@"
       ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
       private ").Append(_state.Name).Append("(");
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          hasArguments = true;
          _sb.Append(@"
@@ -1501,12 +1501,12 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@"
 ");
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          if (_state.KeyMember.MayBeNull())
          {
             _sb.Append(@"
-         if (").AppendEscaped(_state.KeyMember.ArgumentName).Append(@" is null)
+         if (").AppendNullCheckPrefix(_state.KeyMember.IsReferenceType).AppendEscaped(_state.KeyMember.ArgumentName).AppendNullCheckSuffix(_state.KeyMember.IsReferenceType).Append(@")
             throw new global::System.ArgumentNullException(nameof(").AppendEscaped(_state.KeyMember.ArgumentName).Append(@"));
 ");
          }
@@ -1536,12 +1536,12 @@ namespace ").Append(_state.Namespace).Append(@"
          this._itemIndex = new global::Thinktecture.Internal.WriteOnceInt();");
       }
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          _sb.Append(@"
          this._hashCode = ");
 
-         if (_state.Settings.KeyMemberEqualityComparerAccessor is not null)
+         if (!ReferenceEquals(_state.Settings.KeyMemberEqualityComparerAccessor, null))
          {
             _sb.Append(_state.Settings.KeyMemberEqualityComparerAccessor).Append(".EqualityComparer.GetHashCode(").AppendEscaped(_state.KeyMember.ArgumentName).Append(")");
          }
@@ -1567,7 +1567,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
       static partial void ValidateConstructorArguments(");
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          hasArguments = true;
          _sb.Append(@"
@@ -1600,7 +1600,7 @@ namespace ").Append(_state.Namespace).Append(@"
       _sb.Append(@"
          ValidateConstructorArguments(");
 
-      if (_state.KeyMember is not null)
+      if (!ReferenceEquals(_state.KeyMember, null))
       {
          hasArguments = true;
          _sb.Append(@"
@@ -1634,10 +1634,10 @@ namespace ").Append(_state.Namespace).Append(@"
 
       public bool Equals(IReadOnlyList<ConstructorArgument>? x, IReadOnlyList<ConstructorArgument>? y)
       {
-         if (x is null)
-            return y is null;
+         if (ReferenceEquals(x, null))
+            return ReferenceEquals(y, null);
 
-         if (y is null)
+         if (ReferenceEquals(y, null))
             return false;
 
          if (x.Count != y.Count)

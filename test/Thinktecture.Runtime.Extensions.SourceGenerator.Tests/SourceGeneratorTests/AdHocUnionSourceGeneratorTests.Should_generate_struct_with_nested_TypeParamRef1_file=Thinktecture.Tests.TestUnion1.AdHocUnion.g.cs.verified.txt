@@ -356,7 +356,7 @@ namespace Thinktecture.Tests
          {
             0 => throw new global::System.InvalidOperationException($"This struct of type 'TestUnion' is not initialized. Make sure all fields, properties and variables are initialized with non-default values."),
             1 => global::System.Collections.Generic.EqualityComparer<T>.Default.Equals(this._t, other._t),
-            2 => this._listOfT is null ? other._listOfT is null : this._listOfT.Equals(other._listOfT),
+            2 => global::System.Object.ReferenceEquals(this._listOfT, null) ? global::System.Object.ReferenceEquals(other._listOfT, null) : this._listOfT.Equals(other._listOfT),
             _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
          };
       }

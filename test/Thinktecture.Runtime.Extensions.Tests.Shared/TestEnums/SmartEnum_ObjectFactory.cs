@@ -14,7 +14,7 @@ public partial class SmartEnum_Factory
 
    public static ValidationError? Validate(string? value, IFormatProvider? provider, out SmartEnum_Factory? item)
    {
-      if (value is null)
+      if (ReferenceEquals(value, null))
       {
          item = null;
          return null;

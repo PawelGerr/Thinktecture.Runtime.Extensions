@@ -25,7 +25,7 @@ public partial class SmartEnum_StringBased_WithIntObjectFactoryForEntityFramewor
          _ => null
       };
 
-      return item is null ? new ValidationError($"Unknown item '{value}'") : null;
+      return ReferenceEquals(item, null) ? new ValidationError($"Unknown item '{value}'") : null;
    }
 
    public int ToValue()

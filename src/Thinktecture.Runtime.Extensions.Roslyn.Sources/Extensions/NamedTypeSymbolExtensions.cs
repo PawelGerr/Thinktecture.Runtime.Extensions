@@ -86,7 +86,7 @@ public static class NamedTypeSymbolExtensions
       this INamedTypeSymbol type,
       CancellationToken cancellationToken = default)
    {
-      if (type.ContainingType is null)
+      if (ReferenceEquals(type.ContainingType, null))
          return [];
 
       var types = ImmutableArray.CreateBuilder<ContainingTypeState>();
@@ -117,7 +117,7 @@ public static class NamedTypeSymbolExtensions
    {
       var containingType = type;
 
-      while (containingType is not null
+      while (!ReferenceEquals(containingType, null)
              && !SymbolEqualityComparer.Default.Equals(containingType, stopType))
       {
          if (containingType.DeclaredAccessibility < accessibility)
@@ -241,7 +241,7 @@ public static class NamedTypeSymbolExtensions
          }
 
          // Return type is the first non-void one (kept for backward compatibility with overload resolution).
-         if (returnType is null && method.ReturnType.SpecialType != SpecialType.System_Void)
+         if (ReferenceEquals(returnType, null) && method.ReturnType.SpecialType != SpecialType.System_Void)
             returnType = method.ReturnType.ToFullyQualifiedDisplayString();
       }
 

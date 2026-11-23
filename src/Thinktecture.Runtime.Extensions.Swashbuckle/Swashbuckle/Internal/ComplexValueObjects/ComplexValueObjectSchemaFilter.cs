@@ -49,7 +49,7 @@ public class ComplexValueObjectSchemaFilter : IInternalComplexValueObjectSchemaF
    {
       foreach (var memberInfo in metadata.AssignableMembers)
       {
-         if (memberInfo.GetCustomAttribute<RequiredAttribute>() is not null
+         if (!ReferenceEquals(memberInfo.GetCustomAttribute<RequiredAttribute>(), null)
              || !_requiredMemberEvaluator.IsRequired(schema, context, memberInfo))
             continue;
 

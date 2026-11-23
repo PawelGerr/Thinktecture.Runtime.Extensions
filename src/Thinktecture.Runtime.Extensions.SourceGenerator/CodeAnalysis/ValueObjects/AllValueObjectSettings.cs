@@ -85,7 +85,7 @@ public sealed class AllValueObjectSettings : IEquatable<AllValueObjectSettings>,
 
    public bool Equals(AllValueObjectSettings? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

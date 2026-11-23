@@ -72,7 +72,7 @@ public sealed class AdHocUnionSettings : IEquatable<AdHocUnionSettings>
 
    public bool Equals(AdHocUnionSettings? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

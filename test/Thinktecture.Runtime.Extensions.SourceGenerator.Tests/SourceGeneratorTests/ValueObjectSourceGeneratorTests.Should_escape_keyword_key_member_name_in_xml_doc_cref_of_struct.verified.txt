@@ -38,7 +38,7 @@ namespace Thinktecture.Tests
                      error = global::Thinktecture.Tests.TestValueObject.Validate(typedKey, null, out var item);
                      obj = item;
 
-                     return error is null;
+                     return global::System.Object.ReferenceEquals(error, null);
                   }
 
                   obj = null;
@@ -69,7 +69,7 @@ namespace Thinktecture.Tests
          global::Thinktecture.ValidationError? validationError = null;
          ValidateFactoryArguments(ref validationError, ref @class);
 
-         if (validationError is null)
+         if (global::System.Object.ReferenceEquals(validationError, null))
          {
             obj = new global::Thinktecture.Tests.TestValueObject(@class);
             obj.FactoryPostInit();
@@ -95,7 +95,7 @@ namespace Thinktecture.Tests
       {
          var validationError = Validate(@class, null, out global::Thinktecture.Tests.TestValueObject obj);
 
-         if (validationError is not null)
+         if (!global::System.Object.ReferenceEquals(validationError, null))
             throw new global::System.ComponentModel.DataAnnotations.ValidationException(validationError.ToString() ?? "Validation failed.");
 
          return obj!;
@@ -138,7 +138,7 @@ namespace Thinktecture.Tests
       {
          validationError = Validate(@class, null, out obj);
 
-         return validationError is null;
+         return global::System.Object.ReferenceEquals(validationError, null);
       }
 
       static partial void ValidateFactoryArguments(ref global::Thinktecture.ValidationError? validationError, ref int @class);

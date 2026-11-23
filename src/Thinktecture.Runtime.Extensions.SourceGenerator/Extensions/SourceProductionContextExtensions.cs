@@ -17,7 +17,7 @@ public static class SourceProductionContextExtensions
          return;
 
       var containingTypeNames = containingTypes.IsDefaultOrEmpty ? null : String.Join(".", containingTypes.Select(t => t.GenericParameters.Length > 0 ? $"{t.Name}`{t.GenericParameters.Length}" : t.Name)) + ".";
-      var hintName = $"{(typeNamespace is null ? null : $"{typeNamespace}.")}{containingTypeNames}{typeName}{(numberOfGenerics > 0 ? $"`{numberOfGenerics}" : null)}{fileNameSuffix}.g.cs";
+      var hintName = $"{(ReferenceEquals(typeNamespace, null) ? null : $"{typeNamespace}.")}{containingTypeNames}{typeName}{(numberOfGenerics > 0 ? $"`{numberOfGenerics}" : null)}{fileNameSuffix}.g.cs";
       context.AddSource(hintName, generatedCode!);
    }
 

@@ -116,7 +116,7 @@ public abstract partial class ThinktectureSchemaFilterTests : IAsyncLifetime
       {
          // Swashbuckle 10.3+ reads the MVC JSON options only if MVC is registered, and the Minimal API (Http.Json) options otherwise.
          // Thinktecture's JsonSerializerOptionsResolver uses the same order, so the converter is registered in the options that the app under test reads.
-         if (_controllerType is null)
+         if (ReferenceEquals(_controllerType, null))
          {
             appBuilder.Services.ConfigureHttpJsonOptions(
                jsonOptions => jsonOptions.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
@@ -128,7 +128,7 @@ public abstract partial class ThinktectureSchemaFilterTests : IAsyncLifetime
          }
       }
 
-      if (_controllerType is not null)
+      if (!ReferenceEquals(_controllerType, null))
       {
          appBuilder.Services.AddMvc(options =>
                    {
@@ -155,7 +155,7 @@ public abstract partial class ThinktectureSchemaFilterTests : IAsyncLifetime
       var app = appBuilder.Build();
       app.UseSwagger(options => options.OpenApiVersion = Constants.OpenApiSpecVersion);
 
-      if (_controllerType is not null)
+      if (!ReferenceEquals(_controllerType, null))
          app.MapControllers();
 
       return app;
@@ -189,7 +189,7 @@ public abstract partial class ThinktectureSchemaFilterTests : IAsyncLifetime
 
    public async ValueTask DisposeAsync()
    {
-      if (_app is null)
+      if (ReferenceEquals(_app, null))
          return;
 
       await _app.StopAsync();

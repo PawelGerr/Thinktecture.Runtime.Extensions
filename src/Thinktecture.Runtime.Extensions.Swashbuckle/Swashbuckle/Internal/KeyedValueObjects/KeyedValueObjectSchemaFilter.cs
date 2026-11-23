@@ -59,7 +59,7 @@ public class KeyedValueObjectSchemaFilter : IInternalKeyedValueObjectSchemaFilte
       // properties above leaves that component orphaned. Record it so it can be removed afterwards if it ends
       // up unreferenced (see "RemoveOrphanedKeyTypeSchemasDocumentFilter"). For the default (non-public key)
       // Value Object nothing is registered in the main repository, so the document filter leaves it untouched.
-      if (keyTypeComponentId is not null)
+      if (!ReferenceEquals(keyTypeComponentId, null))
          _orphanKeyTypeSchemaRegistry.Register(context.SchemaRepository, keyTypeComponentId);
 
       schema.Type = keySchema.Type;

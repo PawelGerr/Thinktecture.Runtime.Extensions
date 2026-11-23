@@ -22,7 +22,7 @@ public sealed class LoggerFactory
       {
          var sink = _fileSystemSinkProvider.GetSinkOrNull(filePath, filePathMustBeUnique, initialBufferSize, _owner);
 
-         return sink is null ? new SelfLogErrorLogger(source) : CreateLogger(logLevel, sink, source);
+         return ReferenceEquals(sink, null) ? new SelfLogErrorLogger(source) : CreateLogger(logLevel, sink, source);
       }
       catch (Exception ex)
       {

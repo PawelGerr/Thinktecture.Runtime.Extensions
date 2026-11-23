@@ -388,7 +388,7 @@ public class BindModelAsync
       if (context.Result.IsModelSet)
          throw new Exception("Model msut not be set");
 
-      if (context.Result.Model is not null)
+      if (!ReferenceEquals(context.Result.Model, null))
          throw new Exception("Model must be null");
    }
 

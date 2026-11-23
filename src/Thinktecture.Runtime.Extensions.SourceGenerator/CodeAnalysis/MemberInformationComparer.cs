@@ -6,10 +6,10 @@ public sealed class MemberInformationComparer : IEqualityComparer<IMemberInforma
 
    public bool Equals(IMemberInformation? x, IMemberInformation? y)
    {
-      if (x is null)
-         return y is null;
+      if (ReferenceEquals(x, null))
+         return ReferenceEquals(y, null);
 
-      if (y is null)
+      if (ReferenceEquals(y, null))
          return false;
 
       return x.Name == y.Name

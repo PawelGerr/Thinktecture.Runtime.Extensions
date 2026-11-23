@@ -37,12 +37,12 @@ public class ThinktectureParameterFilter : IParameterFilter
       IOpenApiParameter parameter,
       ParameterFilterContext context)
    {
-      if (context.ParameterInfo is null)
+      if (ReferenceEquals(context.ParameterInfo, null))
          return;
 
       var modelBindingType = GetModelBindingType(context.ParameterInfo.ParameterType);
 
-      if (modelBindingType is null)
+      if (ReferenceEquals(modelBindingType, null))
          return;
 
       modelBindingType = context.ParameterInfo.ParameterType.NormalizeStructType(modelBindingType);

@@ -94,7 +94,7 @@ public static class ImmutableArrayExtensions
          }
       }
 
-      if (builder is null || builder.Count == 0)
+      if (ReferenceEquals(builder, null) || builder.Count == 0)
          return ImmutableArray<TResult>.Empty;
 
       return builder.DrainToImmutable();

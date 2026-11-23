@@ -47,7 +47,7 @@ partial class ComplexValueObjectWithNonNullProperty
                                        @property!,
                                        out var __obj);
 
-            if (__validationError is not null)
+            if (!global::System.Object.ReferenceEquals(__validationError, null))
                throw new global::MessagePack.MessagePackSerializationException(__validationError.ToString() ?? "Unable to deserialize \"ComplexValueObjectWithNonNullProperty\".");
 
             return __obj;
@@ -61,7 +61,7 @@ partial class ComplexValueObjectWithNonNullProperty
       /// <inheritdoc />
       public void Serialize(ref global::MessagePack.MessagePackWriter writer, global::Thinktecture.Tests.ComplexValueObjectWithNonNullProperty? value, global::MessagePack.MessagePackSerializerOptions options)
       {
-         if(value is null)
+         if(global::System.Object.ReferenceEquals(value, null))
          {
             writer.WriteNil();
             return;

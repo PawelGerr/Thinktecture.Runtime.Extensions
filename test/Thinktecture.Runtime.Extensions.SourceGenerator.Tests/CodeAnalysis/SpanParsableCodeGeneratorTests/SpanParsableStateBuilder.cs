@@ -82,7 +82,7 @@ public class SpanParsableStateBuilder
 
    public SpanParsableStateBuilder WithIsKeyMemberParsable(bool isParsable = true)
    {
-      if (_keyMember is null)
+      if (ReferenceEquals(_keyMember, null))
          throw new InvalidOperationException("Key member not defined yet");
 
       _keyMember.IsParsable.Returns(isParsable);

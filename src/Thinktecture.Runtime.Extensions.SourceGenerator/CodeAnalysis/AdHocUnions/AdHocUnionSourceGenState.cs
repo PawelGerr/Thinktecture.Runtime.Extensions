@@ -56,7 +56,7 @@ public sealed class AdHocUnionSourceGenState
 
    public bool Equals(AdHocUnionSourceGenState? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

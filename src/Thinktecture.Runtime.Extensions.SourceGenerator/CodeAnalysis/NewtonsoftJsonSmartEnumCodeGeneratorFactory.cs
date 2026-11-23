@@ -27,7 +27,7 @@ public abstract class NewtonsoftJsonKeyedSerializerCodeGeneratorFactoryBase : IK
       if (_isForObjectFactories)
          return hasObjectFactory;
 
-      return state.KeyMember is not null && !hasObjectFactory;
+      return !ReferenceEquals(state.KeyMember, null) && !hasObjectFactory;
    }
 
    public CodeGeneratorBase Create(KeyedSerializerGeneratorState state, StringBuilder stringBuilder)

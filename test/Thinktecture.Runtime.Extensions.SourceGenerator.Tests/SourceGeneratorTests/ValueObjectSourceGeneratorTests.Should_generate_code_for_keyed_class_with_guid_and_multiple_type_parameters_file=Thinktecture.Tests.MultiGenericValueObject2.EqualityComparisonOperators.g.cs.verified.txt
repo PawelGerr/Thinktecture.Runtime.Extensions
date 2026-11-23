@@ -16,8 +16,8 @@ partial class MultiGenericValueObject<T1, T2> :
       [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
       public static bool operator ==(global::Thinktecture.Tests.MultiGenericValueObject<T1, T2>? obj, global::Thinktecture.Tests.MultiGenericValueObject<T1, T2>? other)
       {
-         if (obj is null)
-            return other is null;
+         if (global::System.Object.ReferenceEquals(obj, null))
+            return global::System.Object.ReferenceEquals(other, null);
 
          return obj.Equals(other);
       }

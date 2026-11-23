@@ -21,13 +21,13 @@ internal static class TypeExtensions
       // violate the invariant IObjectFactory<T, ...> constraint.
       var typeToCheck = type;
 
-      while (typeToCheck is not null)
+      while (!ReferenceEquals(typeToCheck, null))
       {
          var objectFactoriesProperty = typeToCheck.GetProperty(
             "global::Thinktecture.Internal.IObjectFactoryOwner.ObjectFactories",
             BindingFlags.Static | BindingFlags.NonPublic);
 
-         if (objectFactoriesProperty is not null)
+         if (!ReferenceEquals(objectFactoriesProperty, null))
          {
             var factories = (IReadOnlyList<ObjectFactoryMetadata>?)objectFactoriesProperty.GetValue(null)
                             ?? throw new InvalidOperationException($"Could not retrieve object factories for type '{typeToCheck.FullName}'.");

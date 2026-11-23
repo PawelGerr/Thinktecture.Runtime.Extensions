@@ -51,7 +51,7 @@ public class ValueObjectDemos
 
       var validationError = ProductName.Validate("Milk", null, out var milk);
 
-      if (validationError is null)
+      if (ReferenceEquals(validationError, null))
          logger.Information("Product name '{Name}' created with 'TryCreate'.", milk);
 
       if (ProductName.TryCreate("Milk", out milk))
@@ -74,7 +74,7 @@ public class ValueObjectDemos
 
       var nullValidationError = ProductName.Validate(null, null, out nullProduct);
 
-      if (nullValidationError is null)
+      if (ReferenceEquals(nullValidationError, null))
          logger.Information("Null-Product name: {NullProduct}", nullProduct);
 
       if (ProductName.TryCreate(null, out nullProduct))
@@ -294,7 +294,7 @@ public class ValueObjectDemos
 
       var validationError = Boundary.Validate(lower: 1, upper: 2, out var boundaryWithValidate);
 
-      if (validationError is null)
+      if (ReferenceEquals(validationError, null))
       {
          logger.Information("Boundary {Boundary} created via Validate", boundaryWithValidate);
       }
@@ -309,7 +309,7 @@ public class ValueObjectDemos
       // Custom implementation of IObjectFactory<Boundary, string>
       var boundaryValidationError = BoundaryWithFactories.Validate("3:4", null, out var boundaryFromString);
 
-      if (boundaryValidationError is null)
+      if (ReferenceEquals(boundaryValidationError, null))
       {
          logger.Information("BoundaryWithFactories '{Boundary}' created from string", boundaryFromString);
       }
@@ -321,7 +321,7 @@ public class ValueObjectDemos
       // Custom implementation of IObjectFactory<Boundary, (int Lower, int Upper)>
       boundaryValidationError = BoundaryWithFactories.Validate((5, 6), null, out var boundaryFromTuple);
 
-      if (boundaryValidationError is null)
+      if (ReferenceEquals(boundaryValidationError, null))
       {
          logger.Information("BoundaryWithFactories '{Boundary}' created from tuple", boundaryFromTuple);
       }

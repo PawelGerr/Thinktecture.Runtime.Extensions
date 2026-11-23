@@ -120,12 +120,12 @@ public sealed class InstanceMemberInfo : IMemberState, IEquatable<InstanceMember
    {
       var messagePackKeyAttribute = member.FindAttribute(a => a.IsMessagePackKeyAttribute());
 
-      if (messagePackKeyAttribute is null || messagePackKeyAttribute.ConstructorArguments.Length != 1)
+      if (ReferenceEquals(messagePackKeyAttribute, null) || messagePackKeyAttribute.ConstructorArguments.Length != 1)
          return null;
 
       var ctorArg = messagePackKeyAttribute.ConstructorArguments[0];
 
-      if (ctorArg.Type is null)
+      if (ReferenceEquals(ctorArg.Type, null))
          return null;
 
       return ctorArg.Type.SpecialType == SpecialType.System_Int32
@@ -138,7 +138,7 @@ public sealed class InstanceMemberInfo : IMemberState, IEquatable<InstanceMember
    {
       var jsonIgnoreAttribute = member.FindAttribute(a => a.IsJsonIgnoreAttribute());
 
-      if (jsonIgnoreAttribute is null)
+      if (ReferenceEquals(jsonIgnoreAttribute, null))
          return null;
 
       return jsonIgnoreAttribute.FindJsonIgnoreCondition() ?? Json.JsonIgnoreCondition.Always;
@@ -166,10 +166,10 @@ public sealed class InstanceMemberInfo : IMemberState, IEquatable<InstanceMember
 
    public Location? GetIdentifierLocation(CancellationToken cancellationToken)
    {
-      if (_symbol.Field is not null)
+      if (!ReferenceEquals(_symbol.Field, null))
          return _symbol.Field.GetFieldLocation(cancellationToken);
 
-      if (_symbol.Property is not null)
+      if (!ReferenceEquals(_symbol.Property, null))
          return _symbol.Property.GetPropertyLocation(PropertyDeclarationSyntaxKind.All, cancellationToken);
 
       return null;
@@ -187,7 +187,7 @@ public sealed class InstanceMemberInfo : IMemberState, IEquatable<InstanceMember
 
    public bool Equals(InstanceMemberInfo? other)
    {
-      if (other is null)
+      if (ReferenceEquals(other, null))
          return false;
       if (ReferenceEquals(this, other))
          return true;

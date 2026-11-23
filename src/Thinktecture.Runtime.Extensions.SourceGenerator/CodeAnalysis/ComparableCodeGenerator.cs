@@ -35,7 +35,7 @@ public sealed class ComparableCodeGenerator : IInterfaceCodeGenerator
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    public int CompareTo(object? obj)
    {
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 
       if(obj is not ").AppendTypeFullyQualified(state.Type).Append(@" item)
@@ -53,12 +53,12 @@ public sealed class ComparableCodeGenerator : IInterfaceCodeGenerator
       if (state.Type.IsReferenceType)
       {
          sb.Append(@"
-      if(obj is null)
+      if(global::System.Object.ReferenceEquals(obj, null))
          return 1;
 ");
       }
 
-      if (_comparerAccessor is not null)
+      if (!ReferenceEquals(_comparerAccessor, null))
       {
          sb.Append(@"
       return ").Append(_comparerAccessor).Append(".Comparer.Compare(this.").AppendIdentifier(state.KeyMember.Name).Append(", obj.").AppendIdentifier(state.KeyMember.Name).Append(");");
@@ -72,10 +72,12 @@ public sealed class ComparableCodeGenerator : IInterfaceCodeGenerator
       {
          if (state.KeyMember.MayBeNull())
          {
+            var isReferenceType = state.KeyMember.IsReferenceType;
+
             sb.Append(@"
-      if(this.").AppendIdentifier(state.KeyMember.Name).Append(@" is null)
-         return obj.").AppendIdentifier(state.KeyMember.Name).Append(@" is null ? 0 : -1;
-      if(obj.").AppendIdentifier(state.KeyMember.Name).Append(@" is null)
+      if(").AppendNullCheckPrefix(isReferenceType).Append("this.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType).Append(@")
+         return ").AppendNullCheckPrefix(isReferenceType).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType).Append(@" ? 0 : -1;
+      if(").AppendNullCheckPrefix(isReferenceType).Append("obj.").AppendIdentifier(state.KeyMember.Name).AppendNullCheckSuffix(isReferenceType).Append(@")
          return 1;
 ");
          }

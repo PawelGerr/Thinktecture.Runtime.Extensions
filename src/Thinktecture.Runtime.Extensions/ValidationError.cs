@@ -59,8 +59,8 @@ public sealed class ValidationError : IValidationError<ValidationError>, IEquata
    /// <returns><c>true</c> if both instances are equal; otherwise <c>false</c>.</returns>
    public static bool operator ==(ValidationError? left, ValidationError? right)
    {
-      if (left is null)
-         return right is null;
+      if (ReferenceEquals(left, null))
+         return ReferenceEquals(right, null);
 
       return left.Equals(right);
    }

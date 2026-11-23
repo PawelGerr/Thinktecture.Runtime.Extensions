@@ -29,7 +29,7 @@ internal sealed class RemoveOrphanedKeyTypeSchemasDocumentFilter : IDocumentFilt
    {
       var schemas = document.Components?.Schemas;
 
-      if (schemas is null || schemas.Count == 0)
+      if (ReferenceEquals(schemas, null) || schemas.Count == 0)
          return;
 
       var candidates = _registry.GetCandidates(context.SchemaRepository);
