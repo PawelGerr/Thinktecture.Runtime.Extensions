@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using System.Threading;
 using Microsoft.CodeAnalysis;
@@ -477,9 +476,7 @@ public partial class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [userTree, generatedTree],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");
@@ -510,9 +507,7 @@ public class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [generatedTree],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");
@@ -549,9 +544,7 @@ public partial class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [userTree, designerTree],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");
@@ -591,9 +584,7 @@ public partial class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [userTree, generatedTree],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");
@@ -633,9 +624,7 @@ public partial class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [userTree, generatedTree],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");
@@ -939,9 +928,7 @@ public partial class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [tree1, tree2],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");
@@ -1026,9 +1013,7 @@ public partial class MyClass
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
          [userTree, generatedTree],
-         AppDomain.CurrentDomain.GetAssemblies()
-                  .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                  .Select(a => MetadataReference.CreateFromFile(a.Location)),
+         TestReferenceAssemblies.Framework,
          new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var type = compilation.GetTypeByMetadataName("Test.MyClass");

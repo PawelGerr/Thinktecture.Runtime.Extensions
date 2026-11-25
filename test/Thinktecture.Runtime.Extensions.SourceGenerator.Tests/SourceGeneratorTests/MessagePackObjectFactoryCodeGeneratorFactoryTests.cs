@@ -74,7 +74,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -108,7 +108,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ValueObjectAttribute<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -145,7 +145,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -180,7 +180,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -217,7 +217,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -270,7 +270,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -316,7 +316,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -362,7 +362,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ISmartEnum<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -396,7 +396,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ValueObjectAttribute<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -438,7 +438,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ComplexValueObjectAttribute).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -472,7 +472,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(AdHocUnionAttribute<,>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -510,7 +510,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ValueObjectAttribute<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -548,7 +548,7 @@ public class MessagePackObjectFactoryCodeGeneratorFactoryTests : SourceGenerator
                                                                     typeof(ValueObjectAttribute<>).Assembly,
                                                                     typeof(ObjectFactoryAttribute).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().NotContain("ReadOnlySpan<byte>");
 

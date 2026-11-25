@@ -1,5 +1,5 @@
-using System;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -38,15 +38,14 @@ public class TestClass
    public void Returns_modules_when_MetadataReference_is_PortableExecutableReference()
    {
       // Arrange
-      var systemRuntime = typeof(object).Assembly.Location;
-      var portableExecutableReference = MetadataReference.CreateFromFile(systemRuntime);
+      var portableExecutableReference = TestReferenceAssemblies.Framework.OfType<PortableExecutableReference>().Single(r => Path.GetFileName(r.FilePath) == "System.Runtime.dll");
 
       // Act
       var result = portableExecutableReference.GetModules();
 
       // Assert
       result.Should().NotBeEmpty();
-      result.Should().Contain(m => m.Name.Contains("System.Private.CoreLib") || m.Name.Contains("mscorlib"));
+      result.Should().ContainSingle(m => m.Name == "System.Runtime.dll");
    }
 
    [Fact]
@@ -104,9 +103,7 @@ public class Class2
       var syntaxTree1 = CSharpSyntaxTree.ParseText(source1, parseOptions, cancellationToken: TestContext.Current.CancellationToken);
       var syntaxTree2 = CSharpSyntaxTree.ParseText(source2, parseOptions, cancellationToken: TestContext.Current.CancellationToken);
 
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
 
       var compilation = CSharpCompilation.Create(
          "MultiTreeAssembly",
@@ -128,8 +125,7 @@ public class Class2
    public void Returns_modules_for_different_assembly_types()
    {
       // Arrange - Test with System.Linq assembly
-      var systemLinq = typeof(Enumerable).Assembly.Location;
-      var portableExecutableReference = MetadataReference.CreateFromFile(systemLinq);
+      var portableExecutableReference = TestReferenceAssemblies.Framework.OfType<PortableExecutableReference>().Single(r => Path.GetFileName(r.FilePath) == "System.Linq.dll");
 
       // Act
       var result = portableExecutableReference.GetModules();
@@ -184,8 +180,7 @@ public class TestClass
    public void Returns_modules_for_PortableExecutableReference_from_different_framework_assembly()
    {
       // Arrange - Use System.Collections assembly
-      var systemCollections = typeof(System.Collections.Generic.List<>).Assembly.Location;
-      var portableExecutableReference = MetadataReference.CreateFromFile(systemCollections);
+      var portableExecutableReference = TestReferenceAssemblies.Framework.OfType<PortableExecutableReference>().Single(r => Path.GetFileName(r.FilePath) == "System.Collections.dll");
 
       // Act
       var result = portableExecutableReference.GetModules();
@@ -334,9 +329,7 @@ public class TestClass
    {
       var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
 
       return CSharpCompilation.Create(
          assemblyName,

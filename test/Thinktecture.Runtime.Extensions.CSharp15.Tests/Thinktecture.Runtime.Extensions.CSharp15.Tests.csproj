@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0;net11.0</TargetFrameworks>
     <LangVersion>15.0</LangVersion>
     <Nullable>enable</Nullable>
     <!-- CS8509: a switch that is not exhaustive. As an error it proves that the compiler treats the types as a union and as a closed hierarchy. -->

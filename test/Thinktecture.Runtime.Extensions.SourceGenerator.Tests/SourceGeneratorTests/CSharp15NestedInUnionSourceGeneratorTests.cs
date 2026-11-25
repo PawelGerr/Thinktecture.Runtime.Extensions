@@ -84,7 +84,7 @@ public class CSharp15NestedInUnionSourceGeneratorTests : SourceGeneratorTestsBas
                                                                     typeof(ThinktectureNewtonsoftJsonConverterFactory).Assembly,
                                                                     typeof(JsonToken).Assembly,
                                                                     typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                    typeof(MessagePackFormatterAttribute).Assembly);
+                                                                    typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       outputs.Keys.Should().Contain(k => k.Contains("Thinktecture.Tests.NativePet.Age.ValueObject.g.cs"))
              .And.Contain(k => k.Contains("Thinktecture.Tests.NativePet.Age.Json.g.cs"))
@@ -104,7 +104,7 @@ public class CSharp15NestedInUnionSourceGeneratorTests : SourceGeneratorTestsBas
                                                                   typeof(ThinktectureNewtonsoftJsonConverterFactory).Assembly,
                                                                   typeof(JsonToken).Assembly,
                                                                   typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                  typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       outputs.Keys.Should().Contain(k => k.Contains("Thinktecture.Tests.NativePet.Kind.SmartEnum.g.cs"))
              .And.Contain(k => k.Contains("Thinktecture.Tests.NativePet.Kind.Json.g.cs"));
@@ -138,7 +138,7 @@ public class CSharp15NestedInUnionSourceGeneratorTests : SourceGeneratorTestsBas
                                                                       typeof(ThinktectureNewtonsoftJsonConverterFactory).Assembly,
                                                                       typeof(JsonToken).Assembly,
                                                                       typeof(ThinktectureMessagePackFormatter<,,>).Assembly,
-                                                                      typeof(MessagePackFormatterAttribute).Assembly);
+                                                                      typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       outputs.Keys.Should().Contain(k => k.Contains("Thinktecture.Tests.NativePet.Custom.ObjectFactories.g.cs"));
       AssertContainingUnion(outputs.Values, "NativePet");

@@ -32,8 +32,8 @@ This file is organized in tiers:
 ### Development Requirements
 
 - .NET 11 SDK (as specified in global.json)
-- C# 14.0 (as specified in Directory.Build.props). Test projects compile with the default language version of each target framework (C# 13 on net9.0, C# 14 on net10.0, C# 15 on net11.0); `CSharp15.Tests` compiles as C# 15.
-- .NET 9 and .NET 10 runtimes for the tests; `CSharp15.Tests` also runs on 11.0, and `EntityFrameworkCore11.Tests` runs on 11.0 only.
+- C# 15 (as specified in Directory.Build.props) for the product projects and the samples; `Basic.Samples` uses `preview`. Test projects compile with the default language version of each target framework (C# 13 on net9.0, C# 14 on net10.0, C# 15 on net11.0); `CSharp15.Tests` compiles as C# 15 on every target framework.
+- .NET 9, .NET 10 and .NET 11 runtimes for the tests; `EntityFrameworkCore9.Tests` runs on 9.0 only, `EntityFrameworkCore10.Tests` runs on 10.0 only, and `EntityFrameworkCore11.Tests` runs on 11.0 only.
 
 ---
 
@@ -225,11 +225,12 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Use AwesomeAssertions for fluent assertions
 - Use Verify.XunitV3 for snapshot testing generated code
 - Test naming: `Should_[ExpectedBehavior]_when_[Condition]`
+- An in-memory test compilation takes its framework references from `TestReferenceAssemblies` (`RoslynTests.Shared`) and not from the test host (`AppDomain.CurrentDomain.GetAssemblies()`, `typeof(object).Assembly.Location`, `TRUSTED_PLATFORM_ASSEMBLIES`), so that a test has the same result on every target framework. A test passes every other assembly that its source needs explicitly. The only exception is the test `Guid_and_Uri_of_implementation_assemblies_should_use_cached_state` in `TypedMemberStateFactoryTests`, which covers the implementation assemblies `System.Private.CoreLib.dll` and `System.Private.Uri.dll`. The tests of `TypedMemberStateFactoryProvider` also use `TestReferenceAssemblies.FrameworkNet100` and `TestReferenceAssemblies.FrameworkNet110`, because the provider stores the factory of .NET 9, of .NET 10 and of .NET 11 each in its own field, and the factories of the other versions in a dictionary.
 
 **Target Frameworks**:
 
 - Runtime packages target net9.0, including `EntityFrameworkCore9`; `EntityFrameworkCore10` targets net10.0 and `EntityFrameworkCore11` targets net11.0; the source generator, the analyzers and the refactorings target netstandard2.0
-- Test projects run on net9.0 and net10.0; `CSharp15.Tests` runs on net9.0, net10.0 and net11.0; `EntityFrameworkCore9.Tests` runs on net9.0; `EntityFrameworkCore10.Tests` runs on net10.0; `EntityFrameworkCore11.Tests` runs on net11.0
+- Test projects run on net9.0, net10.0 and net11.0; `EntityFrameworkCore9.Tests` runs on net9.0 only; `EntityFrameworkCore10.Tests` runs on net10.0 only; `EntityFrameworkCore11.Tests` runs on net11.0 only
 - Run the affected test projects on each of their target frameworks
 
 **Generated Code Patterns** (rules for what source generators emit):

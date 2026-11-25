@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
@@ -54,8 +55,11 @@ public class GetFactoryOrNull : CompilationTestBase
       factory.Should().NotBeNull("because compilation is valid");
    }
 
-   [Fact]
-   public void Should_return_same_factory_instance_for_same_compilation()
+   [Theory]
+   [InlineData(9)]
+   [InlineData(10)]
+   [InlineData(11)]
+   public void Should_return_same_factory_instance_for_same_compilation(int dotnetVersion)
    {
       var source = """
          namespace N
@@ -64,7 +68,7 @@ public class GetFactoryOrNull : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source);
+      var compilation = CreateCompilation(source, dotnetVersion);
 
       var factory1 = TypedMemberStateFactoryProvider.GetFactoryOrNull(compilation);
       var factory2 = TypedMemberStateFactoryProvider.GetFactoryOrNull(compilation);
@@ -74,8 +78,11 @@ public class GetFactoryOrNull : CompilationTestBase
       factory1.Should().BeSameAs(factory2, "because factory should be cached for the same .NET version");
    }
 
-   [Fact]
-   public void Should_return_same_factory_instance_for_different_compilations_with_same_dotnet_version()
+   [Theory]
+   [InlineData(9)]
+   [InlineData(10)]
+   [InlineData(11)]
+   public void Should_return_same_factory_instance_for_different_compilations_with_same_dotnet_version(int dotnetVersion)
    {
       var source1 = """
          namespace N1
@@ -91,8 +98,8 @@ public class GetFactoryOrNull : CompilationTestBase
          }
          """;
 
-      var compilation1 = CreateCompilation(source1, assemblyName: "Assembly1");
-      var compilation2 = CreateCompilation(source2, assemblyName: "Assembly2");
+      var compilation1 = CreateCompilation(source1, dotnetVersion, "Assembly1");
+      var compilation2 = CreateCompilation(source2, dotnetVersion, "Assembly2");
 
       var obj1 = compilation1.GetSpecialType(SpecialType.System_Object);
       var obj2 = compilation2.GetSpecialType(SpecialType.System_Object);
@@ -116,9 +123,8 @@ public class GetFactoryOrNull : CompilationTestBase
       var source = "public class C { }";
       var syntaxTree = CSharpSyntaxTree.ParseText(source, cancellationToken: TestContext.Current.CancellationToken);
 
-      // Create a minimal reference that has System.Object but potentially no version info
-      var coreAssembly = typeof(object).Assembly;
-      var coreRef = MetadataReference.CreateFromFile(coreAssembly.Location);
+      // A minimal reference that has System.Object: the reference assembly "System.Runtime.dll"
+      var coreRef = TestReferenceAssemblies.Framework.OfType<PortableExecutableReference>().Single(r => Path.GetFileName(r.FilePath) == "System.Runtime.dll");
 
       var compilation = CSharpCompilation.Create(
          "TestAssembly",
@@ -134,8 +140,11 @@ public class GetFactoryOrNull : CompilationTestBase
       factory.Should().NotBeNull("because compilation has valid System.Object");
    }
 
-   [Fact]
-   public async Task Should_return_same_factory_instance_when_called_concurrently()
+   [Theory]
+   [InlineData(9)]
+   [InlineData(10)]
+   [InlineData(11)]
+   public async Task Should_return_same_factory_instance_when_called_concurrently(int dotnetVersion)
    {
       var source = """
          namespace N
@@ -144,7 +153,7 @@ public class GetFactoryOrNull : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source);
+      var compilation = CreateCompilation(source, dotnetVersion);
 
       // Call GetFactoryOrNull concurrently from multiple threads
       var tasks = Enumerable.Range(0, 10)
@@ -311,5 +320,24 @@ public class GetFactoryOrNull : CompilationTestBase
       factory1.Should().NotBeNull();
       factory2.Should().NotBeNull();
       factory1.Should().BeSameAs(factory2, "because nullable context doesn't affect .NET version");
+   }
+
+   /// <summary>
+   /// A compilation that references the reference assemblies of the given .NET version.
+   /// The provider keeps the factory of .NET 9, of .NET 10 and of .NET 11 each in its own field and the factories of all other versions in a dictionary.
+   /// </summary>
+   private CSharpCompilation CreateCompilation(string source, int dotnetVersion, string assemblyName = "TestAssembly")
+   {
+      var compilation = dotnetVersion is 10 or 11
+                           ? CSharpCompilation.Create(assemblyName,
+                                                      [CSharpSyntaxTree.ParseText(source, cancellationToken: TestContext.Current.CancellationToken)],
+                                                      dotnetVersion == 10 ? TestReferenceAssemblies.FrameworkNet100 : TestReferenceAssemblies.FrameworkNet110,
+                                                      new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary))
+                           : CreateCompilation(source, assemblyName: assemblyName);
+
+      compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).Should().BeEmpty();
+      compilation.GetSpecialType(SpecialType.System_Object).ContainingAssembly.Identity.Version.Major.Should().Be(dotnetVersion);
+
+      return compilation;
    }
 }

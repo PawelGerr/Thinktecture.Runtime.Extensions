@@ -3,7 +3,7 @@ namespace Thinktecture;
 
 /// <summary>
 /// The C# 15 compiler binds a <c>union</c> declaration and a <c>closed</c> type only when these types exist.
-/// .NET 11 ships them. The test target frameworks net9.0 and net10.0 do not ship them.
+/// .NET 11 ships them. The reference assemblies of the test compilations (.NET 9, <c>TestReferenceAssemblies</c>) do not contain them.
 /// A test source that uses C# 15 syntax appends <see cref="Source"/>.
 /// </summary>
 public static class CSharp15Polyfills

@@ -233,12 +233,9 @@ public class C
 
    private static INamedTypeSymbol GetTypeSymbol(string source, string metadataName = "Test.C")
    {
-      _ = typeof(IgnoreMemberAttribute);
       var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.With([typeof(IgnoreMemberAttribute).Assembly]);
 
       var compilation = CSharpCompilation.Create(
          "IsIgnored_FieldTests",

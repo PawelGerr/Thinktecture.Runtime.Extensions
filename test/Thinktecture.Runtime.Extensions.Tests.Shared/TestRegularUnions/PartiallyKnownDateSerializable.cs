@@ -7,7 +7,9 @@ namespace Thinktecture.Runtime.Tests.TestRegularUnions;
    UseForSerialization = SerializationFrameworks.All,
    UseForModelBinding = true,
    UseWithEntityFramework = true)]
+#pragma warning disable TTRESG111 // "abstract" on purpose: the tests need a union that the user declares "abstract", and this project must compile as C# 13.
 public abstract partial record PartiallyKnownDateSerializable
+#pragma warning restore TTRESG111
 {
    public int Year { get; }
 

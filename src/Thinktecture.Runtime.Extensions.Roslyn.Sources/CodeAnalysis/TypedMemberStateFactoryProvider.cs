@@ -6,6 +6,7 @@ public static class TypedMemberStateFactoryProvider
 {
    private static Lazy<TypedMemberStateFactory>? _dotnet9;
    private static Lazy<TypedMemberStateFactory>? _dotnet10;
+   private static Lazy<TypedMemberStateFactory>? _dotnet11;
    private static readonly ConcurrentDictionary<int, TypedMemberStateFactory> _factoriesByVersion = new();
 
    public static TypedMemberStateFactory? GetFactoryOrNull(Compilation compilation)
@@ -24,6 +25,7 @@ public static class TypedMemberStateFactoryProvider
       {
          9 => GetFactory(compilation, ref _dotnet9),
          10 => GetFactory(compilation, ref _dotnet10),
+         11 => GetFactory(compilation, ref _dotnet11),
          _ => GetFactoryFromDictionary(version, compilation)
       };
    }

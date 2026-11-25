@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
@@ -498,17 +496,10 @@ public class KeywordIdentifierEscapingTests : SourceGeneratorTestsBase
    {
       var syntaxTree = CSharpSyntaxTree.ParseText(source);
 
-      // Reference the full framework closure from the trusted platform assemblies so that the generated code
-      // (which uses e.g. System.Linq.Expressions) compiles, then add the Thinktecture runtime library. The
-      // Thinktecture assemblies are excluded from the closure and added back explicitly, so that a test decides
-      // which serializer integration - and therefore which additional code generator - takes part.
-      var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
-                       .Split(Path.PathSeparator)
-                       .Where(p => !string.IsNullOrEmpty(p) && !Path.GetFileName(p).Contains("Thinktecture"))
-                       .Select(p => (MetadataReference)MetadataReference.CreateFromFile(p))
-                       .Append(MetadataReference.CreateFromFile(typeof(ISmartEnum<>).Assembly.Location))
-                       .Concat(furtherAssemblies.Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location)))
-                       .ToList();
+      // Only the Thinktecture runtime library is added to the framework references. A test passes the other
+      // Thinktecture assemblies explicitly. Therefore the test decides which serializer integration and which
+      // additional code generator take part.
+      var references = TestReferenceAssemblies.With([typeof(ISmartEnum<>).Assembly, .. furtherAssemblies]).ToList();
 
       var compilation = CSharpCompilation.Create("SourceGeneratorTests",
                                                  [syntaxTree],

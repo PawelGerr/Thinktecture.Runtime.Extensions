@@ -32,7 +32,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -55,7 +55,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -96,7 +96,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -121,7 +121,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -144,7 +144,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -167,7 +167,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -196,7 +196,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -222,7 +222,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -254,7 +254,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -285,7 +285,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -317,7 +317,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -357,7 +357,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -385,7 +385,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -411,7 +411,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -437,7 +437,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -463,7 +463,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -496,7 +496,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var outputs = GetGeneratedOutputs<SmartEnumSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(outputs,
                         "Thinktecture.Tests.FirstEnum.MessagePack.g.cs",
@@ -523,7 +523,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -551,7 +551,7 @@ public class MessagePackSmartEnumSourceGeneratorTests : SourceGeneratorTestsBase
          """;
       var output = GetGeneratedOutput<SmartEnumSourceGenerator>(source,
                                                                 ".MessagePack",
-                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                typeof(ISmartEnum<>).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }

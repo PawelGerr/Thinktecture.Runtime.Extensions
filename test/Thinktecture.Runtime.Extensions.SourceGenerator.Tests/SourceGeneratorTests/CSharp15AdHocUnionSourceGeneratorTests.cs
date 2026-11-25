@@ -261,13 +261,7 @@ public class CSharp15AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
       var initialOtherTree = CSharpSyntaxTree.ParseText(initialOtherSource, path: "Other.cs");
       var editedOtherTree = CSharpSyntaxTree.ParseText(editedOtherSource, path: "Other.cs");
 
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => a.FullName?.Contains("Thinktecture") != true)
-                                .Append(typeof(AdHocUnionSourceGenerator).Assembly)
-                                .Append(typeof(AdHocUnionAttribute<,>).Assembly)
-                                .Where(a => !a.IsDynamic)
-                                .Distinct()
-                                .Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.With([typeof(AdHocUnionSourceGenerator).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]);
 
       var compilation = CSharpCompilation.Create("SourceGeneratorTests",
                                                  [unionTree, initialOtherTree],

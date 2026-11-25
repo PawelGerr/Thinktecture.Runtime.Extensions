@@ -269,9 +269,7 @@ public class TestClass;
 ";
       var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
       var syntaxTree = CSharpSyntaxTree.ParseText(src, parseOptions, cancellationToken: TestContext.Current.CancellationToken);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
 
       var compilation = CSharpCompilation.Create(
          "IsAdHocUnionAttributeTests",
@@ -390,9 +388,7 @@ public partial class TestUnion;
    {
       var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location))
+      var references = TestReferenceAssemblies.Framework
                                 .Concat([
                                    MetadataReference.CreateFromFile(typeof(AdHocUnionAttribute<,>).Assembly.Location),
                                 ]);

@@ -214,19 +214,7 @@ public abstract class SourceGeneratorTestsBase
       var initialTree = CSharpSyntaxTree.ParseText(initialSource);
       var editedTree = CSharpSyntaxTree.ParseText(editedSource);
 
-      var assemblies = new HashSet<Assembly>(AppDomain.CurrentDomain.GetAssemblies().Where(a => a.FullName?.Contains("Thinktecture") != true))
-                       {
-                          typeof(T).Assembly
-                       };
-
-      foreach (var furtherAssembly in furtherAssemblies)
-      {
-         assemblies.Add(furtherAssembly);
-      }
-
-      var references = assemblies.Where(assembly => !assembly.IsDynamic)
-                                 .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
-                                 .Cast<MetadataReference>();
+      var references = TestReferenceAssemblies.With([typeof(T).Assembly, .. furtherAssemblies]);
 
       var compilation = CSharpCompilation.Create("SourceGeneratorTests",
                                                  [initialTree],
@@ -302,22 +290,7 @@ public abstract class SourceGeneratorTestsBase
       where T : IIncrementalGenerator, new()
    {
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
-      var assemblies = new HashSet<Assembly>(AppDomain.CurrentDomain.GetAssemblies().Where(a => a.FullName?.Contains("Thinktecture") != true))
-                       {
-                          typeof(T).Assembly,
-                          typeof(System.ComponentModel.TypeConverterAttribute).Assembly,
-                          typeof(System.ComponentModel.DataAnnotations.ValidationAttribute).Assembly,
-                          typeof(System.Linq.Expressions.Expression).Assembly
-                       };
-
-      foreach (var furtherAssembly in furtherAssemblies)
-      {
-         assemblies.Add(furtherAssembly);
-      }
-
-      var references = assemblies.Where(assembly => !assembly.IsDynamic)
-                                 .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
-                                 .Cast<MetadataReference>();
+      var references = TestReferenceAssemblies.With([typeof(T).Assembly, .. furtherAssemblies]);
 
       var compilation = CSharpCompilation.Create("SourceGeneratorTests",
                                                  [syntaxTree],

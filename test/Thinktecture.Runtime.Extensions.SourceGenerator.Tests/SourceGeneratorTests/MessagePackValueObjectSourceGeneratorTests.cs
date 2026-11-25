@@ -31,7 +31,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -52,7 +52,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -76,7 +76,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -103,7 +103,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -127,7 +127,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -154,7 +154,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -184,7 +184,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -208,7 +208,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -232,7 +232,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -258,7 +258,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       output.Should().BeNull();
    }
@@ -284,7 +284,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -316,7 +316,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -347,7 +347,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -372,7 +372,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }
@@ -400,7 +400,7 @@ public class MessagePackValueObjectSourceGeneratorTests : SourceGeneratorTestsBa
          """;
       var output = GetGeneratedOutput<ValueObjectSourceGenerator>(source,
                                                                   ".MessagePack",
-                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly);
+                                                                  typeof(ComplexValueObjectAttribute).Assembly, typeof(ThinktectureMessagePackFormatter<,,>).Assembly, typeof(MessagePackFormatterAttribute).Assembly, typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly);
 
       await VerifyAsync(output);
    }

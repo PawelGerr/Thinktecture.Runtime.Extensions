@@ -6,4 +6,14 @@
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
+  <!-- Downloads the reference assemblies of the in-memory test compilations (TestReferenceAssemblies). The restore puts the packages into the global packages folder, so that a test run needs no network. -->
+  <!-- The versions are added to the item of the SDK, which downloads its own version of this package when the targeting pack of a target framework is not installed. A second item with the same id is warning NU1505. -->
+  <Target Name="DownloadReferenceAssembliesOfTestCompilations" DependsOnTargets="ProcessFrameworkReferences" BeforeTargets="CollectPackageDownloads" Condition="'$(TargetFramework)' != ''">
+    <ItemGroup>
+      <_SdkRefPack Include="@(PackageDownload)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Ref'" />
+      <PackageDownload Remove="Microsoft.NETCore.App.Ref" />
+      <PackageDownload Include="Microsoft.NETCore.App.Ref" Version="@(_SdkRefPack->'%(Version);')[9.0.0];[10.0.0];[11.0.0]" />
+    </ItemGroup>
+  </Target>
+
 </Project>

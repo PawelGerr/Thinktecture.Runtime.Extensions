@@ -102,11 +102,7 @@ public abstract class CompilationTestBase
       params MetadataReference[] additionalReferences)
    {
       var syntaxTree = GetSyntaxTree(source);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location))
-                                .Concat(additionalReferences)
-                                .ToList();
+      var references = TestReferenceAssemblies.With([MetadataReference.CreateFromFile(typeof(ISmartEnum<>).Assembly.Location), .. additionalReferences]).ToList();
 
       var compilation = CSharpCompilation.Create(
          assemblyName,

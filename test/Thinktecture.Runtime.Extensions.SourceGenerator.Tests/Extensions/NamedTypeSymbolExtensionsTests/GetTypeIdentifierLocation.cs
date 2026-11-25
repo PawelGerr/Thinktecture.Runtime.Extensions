@@ -193,9 +193,7 @@ public partial class MultiPartialClass
       var syntaxTree1 = CSharpSyntaxTree.ParseText(src1, CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview), cancellationToken: TestContext.Current.CancellationToken);
       var syntaxTree2 = CSharpSyntaxTree.ParseText(src2, CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview), cancellationToken: TestContext.Current.CancellationToken);
 
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
 
       var compilation = CSharpCompilation.Create(
          "MultiPartialTest",
@@ -468,9 +466,7 @@ public ref struct RefStruct
    {
       var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
 
       var compilation = CSharpCompilation.Create(
          "GetTypeIdentifierLocationTests",

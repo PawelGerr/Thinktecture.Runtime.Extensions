@@ -147,7 +147,7 @@ public class CSharp15SupportsClosedTypes
    {
       return CSharpCompilation.Create("consumer",
                                       [CSharpSyntaxTree.ParseText(source, new CSharpParseOptions(languageVersion))],
-                                      [MetadataReference.CreateFromFile(typeof(object).Assembly.Location), .. libraries],
+                                      [.. TestReferenceAssemblies.Framework, .. libraries],
                                       new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
    }
 
@@ -155,7 +155,7 @@ public class CSharp15SupportsClosedTypes
    {
       return CSharpCompilation.Create(assemblyName,
                                       [CSharpSyntaxTree.ParseText(source)],
-                                      [MetadataReference.CreateFromFile(typeof(object).Assembly.Location)],
+                                      TestReferenceAssemblies.Framework,
                                       new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary))
                               .ToMetadataReference();
    }

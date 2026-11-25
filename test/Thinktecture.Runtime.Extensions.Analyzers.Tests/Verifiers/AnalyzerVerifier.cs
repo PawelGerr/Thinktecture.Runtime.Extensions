@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
@@ -55,16 +54,9 @@ public static class AnalyzerVerifier<TAnalyzer>
       {
          TestCode = source;
          ExpectedDiagnostics.AddRange(expected);
-#if NET9_0
-         ReferenceAssemblies = new ReferenceAssemblies("net9.0", new PackageIdentity("Microsoft.NETCore.App.Ref", "9.0.0"), Path.Combine("ref", "9.0.0"));
-#else
-         ReferenceAssemblies = new ReferenceAssemblies("net10.0", new PackageIdentity("Microsoft.NETCore.App.Ref", "10.0.0"), Path.Combine("ref", "10.0.0"));
-#endif
+         ReferenceAssemblies = TestReferenceAssemblies.Net90;
 
-         foreach (var additionalReference in additionalReferences)
-         {
-            TestState.AdditionalReferences.Add(additionalReference);
-         }
+         TestState.AdditionalReferences.AddRange(TestReferenceAssemblies.WithoutFramework(additionalReferences));
 
          this.DisableNullableReferenceWarnings();
       }

@@ -176,10 +176,7 @@ public class CSharp15AdHocUnionSemanticsWarningTests
 
       var parseOptions = languageVersion.HasValue ? new CSharpParseOptions(languageVersion.Value) : null;
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions, "TestUnion.cs");
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !String.IsNullOrEmpty(a.Location) && a.FullName?.Contains("Thinktecture") != true)
-                                .Append(typeof(AdHocUnionAttribute<,>).Assembly)
-                                .Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.With([typeof(AdHocUnionAttribute<,>).Assembly]);
       var compilation = CSharpCompilation.Create("SourceGeneratorTests", [syntaxTree], references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       var driver = CSharpGeneratorDriver.Create([new AdHocUnionSourceGenerator().AsSourceGenerator()], parseOptions: parseOptions)

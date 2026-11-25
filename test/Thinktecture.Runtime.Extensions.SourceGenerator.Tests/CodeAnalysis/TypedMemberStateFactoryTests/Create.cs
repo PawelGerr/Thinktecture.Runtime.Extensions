@@ -1,5 +1,7 @@
+using System;
 using System.Linq;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Thinktecture.CodeAnalysis;
 
 #nullable enable
@@ -729,7 +731,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Uri).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -754,7 +756,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Uri).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -779,7 +781,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Numerics.BigInteger).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -804,7 +806,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Numerics.BigInteger).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -829,7 +831,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Net.IPAddress).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -854,7 +856,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Net.IPAddress).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -879,7 +881,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Net.IPAddress).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -904,7 +906,7 @@ public class Create : CompilationTestBase
          }
          """;
 
-      var compilation = CreateCompilation(source, additionalReferences: [typeof(System.Net.IPAddress).Assembly.Location]);
+      var compilation = CreateCompilation(source);
       var c = GetTypeSymbol(compilation, "N.C");
       var p = c.GetMembers("P").OfType<IPropertySymbol>().Single();
 
@@ -913,5 +915,43 @@ public class Create : CompilationTestBase
 
       state.Should().BeOfType<CachedTypedMemberState>();
       state.IsReferenceType.Should().BeTrue();
+   }
+
+   /// <summary>
+   /// This test is the only test whose compilation references the assemblies of the test host. A compilation with the
+   /// implementation assemblies finds <c>Guid</c> in <c>System.Private.CoreLib.dll</c> and <c>Uri</c> in
+   /// <c>System.Private.Uri.dll</c>; the reference assemblies have both types in <c>System.Runtime.dll</c>.
+   /// The factory is created directly, so that the cache of <c>TypedMemberStateFactoryProvider</c> stays untouched.
+   /// </summary>
+   [Fact]
+   public void Guid_and_Uri_of_implementation_assemblies_should_use_cached_state()
+   {
+      var source = """
+         using System;
+         namespace N
+         {
+            public class C
+            {
+               public Guid G { get; }
+               public Uri U { get; }
+            }
+         }
+         """;
+
+      var compilation = CSharpCompilation.Create("TestAssembly",
+                                                 [CSharpSyntaxTree.ParseText(source, cancellationToken: TestContext.Current.CancellationToken)],
+                                                 [MetadataReference.CreateFromFile(typeof(object).Assembly.Location), MetadataReference.CreateFromFile(typeof(Uri).Assembly.Location)],
+                                                 new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+      var c = GetTypeSymbol(compilation, "N.C");
+      var guid = c.GetMembers("G").OfType<IPropertySymbol>().Single().Type;
+      var uri = c.GetMembers("U").OfType<IPropertySymbol>().Single().Type;
+
+      guid.ContainingModule.MetadataName.Should().Be("System.Private.CoreLib.dll");
+      uri.ContainingModule.MetadataName.Should().Be("System.Private.Uri.dll");
+
+      var factory = TypedMemberStateFactory.Create(compilation);
+
+      factory.Create(guid).Should().BeOfType<CachedTypedMemberState>();
+      factory.Create(uri).Should().BeOfType<CachedTypedMemberState>();
    }
 }

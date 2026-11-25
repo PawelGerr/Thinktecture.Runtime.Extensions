@@ -58,7 +58,7 @@ public sealed class TypedMemberStateFactory
       CreateAndAddStatesForSystemRuntime(compilation, "System.Half", lookup);
       CreateAndAddStatesForSystemRuntime(compilation, "System.Int128", lookup);
       CreateAndAddStatesForSystemRuntime(compilation, "System.UInt128", lookup);
-      CreateAndAddStatesForWhitelistedModules(compilation, "System.Uri", [_SYSTEM_PRIVATE_URI_DLL], lookup);
+      CreateAndAddStatesForWhitelistedModules(compilation, "System.Uri", [_SYSTEM_RUNTIME_DLL, _SYSTEM_PRIVATE_URI_DLL], lookup);
       CreateAndAddStatesForWhitelistedModules(compilation, "System.Numerics.BigInteger", [_SYSTEM_RUNTIME_NUMERICS_DLL, _SYSTEM_NUMERICS_DLL], lookup);
       CreateAndAddStatesForWhitelistedModules(compilation, "System.Net.IPAddress", [_SYSTEM_NET_PRIMITIVES_DLL], lookup);
       CreateAndAddStatesForWhitelistedModules(compilation, "System.Net.IPEndPoint", [_SYSTEM_NET_PRIMITIVES_DLL], lookup);

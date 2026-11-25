@@ -4,7 +4,8 @@
     <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions.Refactorings\Thinktecture.Runtime.Extensions.Refactorings.csproj" />
     <ProjectReference Include="..\..\src\Thinktecture.Runtime.Extensions\Thinktecture.Runtime.Extensions.csproj" />
     <ProjectReference Include="..\Thinktecture.Runtime.Extensions.RoslynTests.Shared\Thinktecture.Runtime.Extensions.RoslynTests.Shared.csproj" />
-    <ProjectReference Include="..\Thinktecture.Runtime.Extensions.Tests.Shared\Thinktecture.Runtime.Extensions.Tests.Shared.csproj" />
+    <!-- The tests pass this assembly as a reference to in-memory compilations, which reference the reference assemblies of .NET 9. Therefore every target framework uses the net9.0 build. -->
+    <ProjectReference Include="..\Thinktecture.Runtime.Extensions.Tests.Shared\Thinktecture.Runtime.Extensions.Tests.Shared.csproj" SetTargetFramework="TargetFramework=net9.0" />
   </ItemGroup>
 
   <ItemGroup>

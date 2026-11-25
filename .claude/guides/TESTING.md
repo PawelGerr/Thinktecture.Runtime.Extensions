@@ -123,7 +123,7 @@ The test suite is organized into multiple projects, each with a specific purpose
 
 **Purpose**: Compilation smoke testing - simple type declarations that verify source generators produce compilable code.
 
-**CRITICAL FOR NEW FEATURES**: When adding a new feature, **always create new test types in this project** that exercise the new feature configuration. Test types that need C# 15 syntax go into `Thinktecture.Runtime.Extensions.CSharp15.Tests` instead, because this project compiles with the default language version of each target framework, C# 13 on net9.0 and C# 14 on net10.0 (see "C# 15 Test Sources"). Test types and test code outside `CSharp15.Tests` must therefore compile as C# 13.
+**CRITICAL FOR NEW FEATURES**: When adding a new feature, **always create new test types in this project** that exercise the new feature configuration. Test types that need C# 15 syntax go into `Thinktecture.Runtime.Extensions.CSharp15.Tests` instead, because this project compiles with the default language version of each target framework, C# 13 on net9.0, C# 14 on net10.0 and C# 15 on net11.0 (see "C# 15 Test Sources"). Test types and test code outside `CSharp15.Tests` must therefore compile as C# 13. On net11.0 a regular union of this project without a modifier is generated as `closed`, because the project compiles as C# 15 there and .NET 11 has `IsClosedTypeAttribute`. Three unions are declared `abstract` (`ApiResponse.Failure`, `ApiResponseWithSimpleNaming.Failure`, `PartiallyKnownDateSerializable`), and a `#pragma warning disable TTRESG111` at each of these declarations suppresses the warning.
 
 **Key characteristics**:
 
@@ -246,7 +246,24 @@ public class MyGeneratorTests : SourceGeneratorTestsBase
 
 - **`GetGeneratedOutput<T>`** (in `SourceGeneratorTestsBase`): Compiles source, runs generator, returns output (synchronous, not async)
 - **`CreateCompilation`**: Creates `CSharpCompilation` with references
-- Access to common references (System.Runtime, System.Linq, etc.)
+- References of `CreateCompilation`: the reference assemblies of .NET 9 and the runtime library `Thinktecture.Runtime.Extensions`. `GetGeneratedOutput<T>` references the reference assemblies of .NET 9, the generator and the assemblies that the test passes (see "Reference Assemblies of Test Compilations").
+
+### Reference Assemblies of Test Compilations
+
+Every in-memory test compilation references the reference assemblies of .NET 9 (package `Microsoft.NETCore.App.Ref` 9.0.0), on net9.0, net10.0 and net11.0. The exceptions are `FrameworkNet100`, `FrameworkNet110` and one test of `TypedMemberStateFactoryTests`, all named below. Therefore a generator, analyzer or refactoring test has the same result on every test target framework, and a snapshot test has one snapshot file. `TestReferenceAssemblies` in `RoslynTests.Shared` provides them:
+
+- `TestReferenceAssemblies.Net90` is the `ReferenceAssemblies` value of `AnalyzerVerifier`, `CodeFixVerifier` and `CodeRefactoringVerifier`.
+- `TestReferenceAssemblies.Framework` and `TestReferenceAssemblies.With(...)` are the references of a hand-built `CSharpCompilation`. `SourceGeneratorTestsBase` and `CompilationTestBase` use them. `CompilationTestBase` adds the runtime library `Thinktecture.Runtime.Extensions`.
+- `TestReferenceAssemblies.FrameworkNet100` and `TestReferenceAssemblies.FrameworkNet110` have the reference assemblies of .NET 10 and of .NET 11. Use them only for a test whose subject depends on the major version of the framework. These tests are the tests of `TypedMemberStateFactoryProvider`, because the provider stores the factory of .NET 9, of .NET 10 and of .NET 11 each in its own field, and the factories of the other versions in a dictionary.
+
+Rules:
+
+- Do not take references from the test host (`AppDomain.CurrentDomain.GetAssemblies()`, `typeof(object).Assembly.Location`, `TRUSTED_PLATFORM_ASSEMBLIES`). The content of the host assemblies depends on the target framework of the test run, for example .NET 11 ships `IsClosedTypeAttribute`. The only exception is the test `Guid_and_Uri_of_implementation_assemblies_should_use_cached_state` in `TypedMemberStateFactoryTests`. It covers the implementation assemblies `System.Private.CoreLib.dll` and `System.Private.Uri.dll`, and it creates its factory with `TypedMemberStateFactory.Create` and not through `TypedMemberStateFactoryProvider`, so that it does not change the shared cache.
+- Pass every other assembly that the test source needs explicitly, for example `typeof(MessagePack.Formatters.IMessagePackFormatter).Assembly`. No assembly is referenced only because the test host has loaded it.
+- A framework assembly in the passed list (for example `typeof(JsonConverterAttribute).Assembly`) is skipped in every harness, because the reference assemblies contain it already. Do not pass framework assemblies in new tests.
+- An assembly that a test passes must be built for net9.0 or lower, otherwise the compiler reports CS1705. Therefore `Analyzers.Tests` and `Refactorings.Tests` reference the net9.0 build of `Tests.Shared` on every target framework.
+- The project file of `RoslynTests.Shared` downloads the packages during the restore (target `DownloadReferenceAssembliesOfTestCompilations`). The versions there and in `TestReferenceAssemblies` must be the same. A test run needs no network after a restore.
+- The compile check of a generator test proves that generated code compiles against the API of .NET 9. A change of a newer framework that breaks generated code shows only in the projects that compile for that framework: `Tests.Shared`, `CSharp15.Tests` and the runtime test projects.
 
 ### Testing Attributes
 
@@ -268,15 +285,15 @@ The Roslyn test harnesses `SourceGeneratorTestsBase`, `AnalyzerVerifier`, `CodeF
 
 A test source that uses `union` or `closed` follows these rules:
 
-- Append `CSharp15Polyfills.Source` to the source. The test target frameworks net9.0 and net10.0 lack the compiler support types `UnionAttribute`, `IUnion` and `IsClosedTypeAttribute` in `System.Runtime.CompilerServices`. These types come only from that constant. Do not declare them by hand in a test source.
+- Append `CSharp15Polyfills.Source` to the source. The reference assemblies of the test compilations (see "Reference Assemblies of Test Compilations") lack the compiler support types `UnionAttribute`, `IUnion` and `IsClosedTypeAttribute` in `System.Runtime.CompilerServices`. These types come only from that constant. Do not declare them by hand in a test source.
 - Use a block-scoped namespace in the source. The constant contains a block-scoped namespace, and a file cannot mix both forms (CS8955).
 - A code fix test and a refactoring test append the constant to the input and to the expected text.
 - A source whose namespace is outside `Thinktecture` and that contains `using Thinktecture;`, `using System.Runtime.CompilerServices;` and the unqualified attribute `[Union]` does not compile (CS0104), the same as on .NET 11. Inside `namespace Thinktecture.Tests` the unqualified `[Union]` binds to `Thinktecture.UnionAttribute` without a diagnostic, because the enclosing namespace is searched before the `using` directives. Therefore write `[System.Runtime.CompilerServices.Union]` in full when the test means the attribute of .NET. `[AdHocUnion<T1, T2>]` is not affected.
-- The constant also decides the header of a generated regular union. A regular union without a modifier gets `closed` in the generated output when the source contains `CSharp15Polyfills.Source`, and `abstract` when it does not, because `SupportsClosedTypes` requires an accessible `IsClosedTypeAttribute`. This holds because the Roslyn test projects run on .NET 9 and .NET 10, whose core libraries have no `IsClosedTypeAttribute`. On a .NET 11 test host every regular union without a modifier gets `closed`.
+- The constant also decides the header of a generated regular union. A regular union without a modifier gets `closed` in the generated output when the source contains `CSharp15Polyfills.Source`, and `abstract` when it does not, because `SupportsClosedTypes` requires an accessible `IsClosedTypeAttribute`. This rule holds on every test target framework, because the reference assemblies of .NET 9 have no `IsClosedTypeAttribute`.
 - For a case that must compile as C# 14, use `GetGeneratedOutputs<T>(source, LanguageVersion, ...)` of `SourceGeneratorTestsBase` or the overload of `AnalyzerVerifier.VerifyAnalyzerAsync` with a `LanguageVersion` parameter.
 - Put the test into a file named `CSharp15*.cs`. The same rule applies to test code that uses Roslyn API newer than 5.0.0, for example `UnionDeclarationSyntax`. Reason: the product compiles against Roslyn 5.0.0, and all other test files must stay runnable against Roslyn 5.0.0.
 - A generator test whose source has an ad hoc union with `[System.Runtime.CompilerServices.Union]` passes two compiler messages as `expectedCompilerErrors` (see `_INPUT_ERRORS` in `CSharp15AdHocUnionSourceGeneratorTests`). Reason: the compiler requires constructors and the property `Value` of a union type, and the input compilation of a generator test does not contain them, because they are generated (CS9385, CS9386).
-- `CSharp15AdHocUnionSemanticsWarningTests` (TTRESG112) does not use `SourceGeneratorTestsBase`. Its private runner does not assert the compiler errors of the input compilation, because a source with a written `[System.Runtime.CompilerServices.Union]` has such errors by definition, and some rows do not compile as a C# union at all. The tests assert only the diagnostics of the generator. The runner takes its references from the test host, the same as `SourceGeneratorTestsBase`.
+- `CSharp15AdHocUnionSemanticsWarningTests` (TTRESG112) does not use `SourceGeneratorTestsBase`. Its private runner does not assert the compiler errors of the input compilation, because a source with a written `[System.Runtime.CompilerServices.Union]` has such errors by definition, and some rows do not compile as a C# union at all. The tests assert only the diagnostics of the generator. The runner takes its references from `TestReferenceAssemblies`, the same as `SourceGeneratorTestsBase`.
 
 ```csharp
 var source = """
@@ -291,7 +308,7 @@ var source = """
 
 Test code may use Roslyn 5.12 API. Product code must not use it; product code detects C# 15 syntax by text (keyword text `union`, modifier text `closed`) and the language version by its numeric value (`LanguageVersion` 1500 is C# 15).
 
-Runtime behavior under C# 15 is tested in `Thinktecture.Runtime.Extensions.CSharp15.Tests`. Declare test types that need C# 15 syntax in that project and not in `Tests.Shared`, because `Tests.Shared` is compiled as C# 13 on net9.0 and as C# 14 on net10.0. The .NET 11 SDK compiles that project with `LangVersion` 15, and it runs on net9.0, net10.0 and net11.0. Its internal polyfills of the compiler support types are in `CompilerSupportTypes.cs`.
+Runtime behavior under C# 15 is tested in `Thinktecture.Runtime.Extensions.CSharp15.Tests`. Declare test types that need C# 15 syntax in that project and not in `Tests.Shared`, because `Tests.Shared` must compile as C# 13, the language version of its target framework net9.0. `CSharp15.Tests` compiles with `LangVersion` 15 and runs on net9.0, net10.0 and net11.0. Its internal polyfills of the compiler support types are in `CompilerSupportTypes.cs`.
 
 ## Testing Analyzers
 

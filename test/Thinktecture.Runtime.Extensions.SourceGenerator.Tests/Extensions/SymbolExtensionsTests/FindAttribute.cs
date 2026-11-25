@@ -102,9 +102,7 @@ public class C;
    {
       var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
-      var references = AppDomain.CurrentDomain.GetAssemblies()
-                                .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                                .Select(a => MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
 
       var compilation = CSharpCompilation.Create(
          "FindAttributeTests",

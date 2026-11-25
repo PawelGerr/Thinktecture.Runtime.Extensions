@@ -138,9 +138,7 @@ public class CSharp15SourceGeneratorTests : SourceGeneratorTestsBase
       root.DescendantNodes().OfType<UnionDeclarationSyntax>().Should().ContainSingle();
       root.DescendantNodes().OfType<RecordDeclarationSyntax>().Should().ContainSingle(r => r.Modifiers.Any(SyntaxKind.ClosedKeyword));
 
-      var references = System.AppDomain.CurrentDomain.GetAssemblies()
-                             .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-                             .Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location));
+      var references = TestReferenceAssemblies.Framework;
       var compilation = CSharpCompilation.Create("Test", [tree], references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
       // CS8509 would mean that the compiler does not treat the types as a union and as a closed hierarchy.
