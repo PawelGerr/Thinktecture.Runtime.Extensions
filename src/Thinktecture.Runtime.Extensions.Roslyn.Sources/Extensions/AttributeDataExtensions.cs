@@ -293,6 +293,11 @@ public static class AttributeDataExtensions
       return GetBooleanParameterValue(attributeData, Constants.Attributes.Properties.USE_SINGLE_BACKING_FIELD);
    }
 
+   public static bool? FindSkipCSharpUnion(this AttributeData attributeData)
+   {
+      return GetBooleanParameterValue(attributeData, Constants.Attributes.Properties.SKIP_CSHARP_UNION);
+   }
+
    public static ITypeSymbol? FindSingleBackingFieldType(this AttributeData attributeData)
    {
       var value = attributeData.FindNamedAttributeValue(Constants.Attributes.Properties.SINGLE_BACKING_FIELD_TYPE);

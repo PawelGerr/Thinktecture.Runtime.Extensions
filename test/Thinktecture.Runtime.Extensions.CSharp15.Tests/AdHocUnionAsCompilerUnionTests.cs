@@ -20,7 +20,7 @@ public partial struct TextOrNumber;
 [System.Runtime.CompilerServices.Union]
 public partial class NullableCatOrDog;
 
-[AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true)]
+[AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true, SkipCSharpUnion = true)]
 public partial class NullableCatOrDogWithoutAttribute;
 
 [AdHocUnion<Cat, Dog>(T1IsNullableReferenceType = true, T2IsNullableReferenceType = true)]

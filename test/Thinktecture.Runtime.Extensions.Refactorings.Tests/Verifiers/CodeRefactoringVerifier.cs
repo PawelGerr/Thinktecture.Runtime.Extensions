@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis.CodeRefactorings;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
 using Thinktecture.Extensions;
@@ -16,17 +17,19 @@ public static class CodeRefactoringVerifier<TRefactoring>
       string source,
       string fixedSource,
       IEnumerable<Assembly> additionalReferences,
-      int? codeActionIndex = null)
+      int? codeActionIndex = null,
+      LanguageVersion? languageVersion = null)
    {
-      var test = new RefactoringTest(source, fixedSource, additionalReferences, codeActionIndex);
+      var test = new RefactoringTest(source, fixedSource, additionalReferences, codeActionIndex, languageVersion);
       await test.RunAsync(CancellationToken.None);
    }
 
    public static async Task VerifyNoRefactoringAsync(
       string source,
-      IEnumerable<Assembly> additionalReferences)
+      IEnumerable<Assembly> additionalReferences,
+      LanguageVersion? languageVersion = null)
    {
-      var test = new RefactoringTest(source, source, additionalReferences, null)
+      var test = new RefactoringTest(source, source, additionalReferences, null, languageVersion)
                  {
                     CodeActionValidationMode = CodeActionValidationMode.None
                  };
@@ -40,7 +43,8 @@ public static class CodeRefactoringVerifier<TRefactoring>
          string source,
          string fixedSource,
          IEnumerable<Assembly> additionalReferences,
-         int? codeActionIndex)
+         int? codeActionIndex,
+         LanguageVersion? languageVersion)
       {
          TestCode = source.NormalizeLineEndings();
          FixedCode = fixedSource.NormalizeLineEndings();
@@ -51,6 +55,9 @@ public static class CodeRefactoringVerifier<TRefactoring>
          ReferenceAssemblies = TestReferenceAssemblies.Net90;
 
          TestState.AdditionalReferences.AddRange(TestReferenceAssemblies.WithoutFramework(additionalReferences));
+
+         if (languageVersion.HasValue)
+            SolutionTransforms.Add((solution, projectId) => solution.WithProjectParseOptions(projectId, ((CSharpParseOptions)solution.GetProject(projectId)!.ParseOptions!).WithLanguageVersion(languageVersion.Value)));
 
          this.DisableNullableReferenceWarnings();
       }

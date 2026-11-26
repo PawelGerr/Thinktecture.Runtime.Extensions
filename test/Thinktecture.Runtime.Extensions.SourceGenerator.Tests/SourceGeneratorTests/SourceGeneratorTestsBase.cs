@@ -198,6 +198,24 @@ public abstract class SourceGeneratorTestsBase
    }
 
    /// <summary>
+   /// Runs the generator on several syntax trees, each with its own file path, and returns the outputs and the generator diagnostics.
+   /// The references are the framework, the generator assembly, the runtime library and <paramref name="furtherReferences"/>.
+   /// </summary>
+   protected static GeneratorResult GetGeneratedOutputsWithDiagnostics<T>(
+      (string Path, string Source)[] sources,
+      MetadataReference[] furtherReferences,
+      LanguageVersion? languageVersion = null,
+      string[] expectedCompilerErrors = null)
+      where T : IIncrementalGenerator, new()
+   {
+      var parseOptions = languageVersion.HasValue ? new CSharpParseOptions(languageVersion.Value) : null;
+      var syntaxTrees = sources.Select(s => CSharpSyntaxTree.ParseText(s.Source, parseOptions, s.Path)).ToList();
+      MetadataReference[] references = [.. TestReferenceAssemblies.With([typeof(T).Assembly, typeof(AdHocUnionAttribute<,>).Assembly]), .. furtherReferences];
+
+      return RunGeneratorCore<T>(syntaxTrees, references, null, expectedCompilerErrors ?? [], assertNoUnexpectedGeneratorErrors: false, parseOptions);
+   }
+
+   /// <summary>
    /// Runs the generator twice on the same driver instance: first on <paramref name="initialSource"/>,
    /// then on <paramref name="editedSource"/> after replacing the syntax tree. Reusing the driver is what
    /// exercises the incremental cache: if a state object compares equal despite a relevant change, the
@@ -292,8 +310,20 @@ public abstract class SourceGeneratorTestsBase
       var syntaxTree = CSharpSyntaxTree.ParseText(source, parseOptions);
       var references = TestReferenceAssemblies.With([typeof(T).Assembly, .. furtherAssemblies]);
 
+      return RunGeneratorCore<T>([syntaxTree], references, generatedFileNameFragment, expectedCompilerErrors, assertNoUnexpectedGeneratorErrors, parseOptions);
+   }
+
+   private static GeneratorResult RunGeneratorCore<T>(
+      IEnumerable<SyntaxTree> syntaxTrees,
+      IEnumerable<MetadataReference> references,
+      string generatedFileNameFragment,
+      string[] expectedCompilerErrors,
+      bool assertNoUnexpectedGeneratorErrors,
+      CSharpParseOptions parseOptions)
+      where T : IIncrementalGenerator, new()
+   {
       var compilation = CSharpCompilation.Create("SourceGeneratorTests",
-                                                 [syntaxTree],
+                                                 syntaxTrees,
                                                  references,
                                                  new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: OptimizationLevel.Release));
 

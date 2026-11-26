@@ -1,4 +1,6 @@
+using System;
 using System.Threading.Tasks;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Testing;
 using Verifier = Thinktecture.Runtime.Tests.Verifiers.AnalyzerVerifier<Thinktecture.CodeAnalysis.Diagnostics.ThinktectureRuntimeExtensionsAnalyzer>;
 
@@ -602,5 +604,113 @@ public class CSharp15_TTRESG085_TypeNotCompatibleWithCompilerUnionAttribute
                               }
                            }
                         """);
+   }
+
+   [Fact]
+   public async Task Should_trigger_when_SkipCSharpUnion_is_true()
+   {
+      await VerifyAsync("""
+                           [AdHocUnion<int, string>(SkipCSharpUnion = true)]
+                           [{|#0:System.Runtime.CompilerServices.Union|}]
+                           public partial struct {|#1:TestUnion|};
+                        """,
+                        NoConstructors(), NoValueProperty(),
+                        Expect("TestUnion", "'SkipCSharpUnion' is 'true'", "Remove the attribute or remove 'SkipCSharpUnion'"));
+   }
+
+   public static TheoryData<string, string> SharedObstacleRows()
+   {
+      var data = new TheoryData<string, string>();
+
+      foreach (var (declaration, obstacle) in CSharpUnionObstacleRows.Rows)
+      {
+         data.Add(declaration, obstacle);
+      }
+
+      return data;
+   }
+
+   // The rows are shared with the tests of TTRESG086 of the generator, so that both diagnostics cover the same configurations.
+   // Each row expects the reason of its own obstacle, so a row that triggers TTRESG085 for another reason fails.
+   [Theory]
+   [MemberData(nameof(SharedObstacleRows))]
+   public async Task Should_trigger_for_each_shared_row(string declaration, string obstacle)
+   {
+      var expected = obstacle switch
+      {
+         "ConstructorAccessModifier" => Constructors("TestUnion", "Private"),
+         "ValueMemberName" => ValueName("TestUnion", "Raw"),
+         "ValueMemberAccessModifier" => ValueAccess("TestUnion", "Internal"),
+         "SingleBackingFieldType" => BackingFieldType("TestUnion", "IComparable"),
+         "DuplicateMemberType" => Duplicate("TestUnion", "string"),
+         "StatelessReferenceType" => Stateless("TestUnion", 2, "Version"),
+         _ => throw new ArgumentOutOfRangeException(nameof(obstacle), obstacle, "Unknown obstacle name.")
+      };
+
+      await VerifyAsync(String.Format(declaration, "[{|#0:System.Runtime.CompilerServices.Union|}]", "{|#1:TestUnion|}"),
+                        NoConstructors(), NoValueProperty(),
+                        expected);
+   }
+
+   // The generator adds the attribute to the generated part, together with the generated members.
+   // The second source simulates the generated part. Its file name does not end with '.g.cs', because Roslyn drops a diagnostic
+   // that an analyzer reports in a generated file, and the test would then pass also with a rule that reports the attribute.
+   // The first two rows have no rule of TTRESG085 (ConversionFromValue is an obstacle of the generator only), so nothing is reported.
+   // The last row is the control: with private constructors the analyzer reports TTRESG085 at the attribute in the second source.
+   // The columns are: the ad hoc union attribute, whether TTRESG085 is expected.
+   [Theory]
+   [InlineData("[AdHocUnion<int, string>]", false)]
+   [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)]", false)]
+   [InlineData("[AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)]", true)]
+   public async Task Should_report_only_TTRESG085_rules_when_union_attribute_is_in_simulated_generated_part(string attribute, bool expectDiagnostic)
+   {
+      const string generatedPartFileName = "TestNamespace.TestUnion.AdHocUnion.cs";
+      const string generatedPartSource = """
+         #nullable enable
+         namespace TestNamespace
+         {
+            [{0}]
+            partial struct TestUnion
+            {
+               private readonly object? _value;
+
+               public TestUnion(int value) { _value = value; }
+               public TestUnion(string value) { _value = value; }
+
+               public object? Value => _value;
+
+               public bool HasValue => !global::System.Object.ReferenceEquals(_value, null);
+
+               public bool TryGetValue(out int value)
+               {
+                  if (_value is int intValue)
+                  {
+                     value = intValue;
+                     return true;
+                  }
+
+                  value = default;
+                  return false;
+               }
+
+               public bool TryGetValue([global::System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out string value)
+               {
+                  value = _value as string;
+                  return !global::System.Object.ReferenceEquals(value, null);
+               }
+            }
+         }
+         """;
+
+      const string unionAttribute = "global::System.Runtime.CompilerServices.UnionAttribute";
+
+      // The markup is added only when a diagnostic refers to it.
+      var generatedPart = generatedPartSource.Replace("{0}", expectDiagnostic ? "{|#0:" + unionAttribute + "|}" : unionAttribute);
+      DiagnosticResult[] expected = expectDiagnostic ? [Constructors("TestUnion", "Private")] : [];
+
+      await Verifier.VerifyAnalyzerAsync(_HEADER + attribute + " public partial struct TestUnion;" + _FOOTER,
+                                         [(generatedPartFileName, generatedPart)],
+                                         [typeof(AdHocUnionAttribute<,>).Assembly],
+                                         expected);
    }
 }

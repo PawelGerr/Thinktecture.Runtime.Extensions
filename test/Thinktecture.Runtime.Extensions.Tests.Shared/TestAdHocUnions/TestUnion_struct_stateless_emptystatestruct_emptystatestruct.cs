@@ -6,5 +6,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
    T1Name = "First",
    T2Name = "Second",
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial struct TestUnion_struct_stateless_emptystatestruct_emptystatestruct;

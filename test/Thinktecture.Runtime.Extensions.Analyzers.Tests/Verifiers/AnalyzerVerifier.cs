@@ -36,6 +36,22 @@ public static class AnalyzerVerifier<TAnalyzer>
 
    public static async Task VerifyAnalyzerAsync(
       string source,
+      (string FileName, string Source)[] additionalSources,
+      IEnumerable<Assembly> additionalReferences,
+      params DiagnosticResult[] expected)
+   {
+      var test = new AnalyzerTest(source, additionalReferences, expected);
+
+      foreach (var additionalSource in additionalSources)
+      {
+         test.TestState.Sources.Add((additionalSource.FileName, additionalSource.Source));
+      }
+
+      await test.RunAsync(CancellationToken.None);
+   }
+
+   public static async Task VerifyAnalyzerAsync(
+      string source,
       IEnumerable<Assembly> additionalReferences,
       LanguageVersion languageVersion,
       params DiagnosticResult[] expected)

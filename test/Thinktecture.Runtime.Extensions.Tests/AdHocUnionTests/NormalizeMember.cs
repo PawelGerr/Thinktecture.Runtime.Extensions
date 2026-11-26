@@ -224,7 +224,7 @@ public partial class FactoryThroughCtorUnion
 
 // Both members have counter != 0 (T1=1, T2=2). Normalize lives in the factory body, not in the
 // private indexed ctor. Owns a private static counter so no other test type can race on it.
-[AdHocUnion<string, string>(T1Name = "Name", T2Name = "Email")]
+[AdHocUnion<string, string>(T1Name = "Name", T2Name = "Email", SkipCSharpUnion = true)]
 public partial class DuplicateFactoryUnion
 {
    private static int _normalizeEmailCallCount;
@@ -245,7 +245,7 @@ public partial class DuplicateFactoryUnion
 
 public sealed class Missing;
 
-[AdHocUnion<Missing, string>(T1IsStateless = true)]
+[AdHocUnion<Missing, string>(T1IsStateless = true, SkipCSharpUnion = true)]
 public partial class StatelessAwareUnion
 {
    static partial void NormalizeString(ref string @string)
@@ -278,7 +278,7 @@ public partial class ThrowingUnion
    }
 }
 
-[AdHocUnion<string, string>(T1Name = "Name", T2Name = "Email")]
+[AdHocUnion<string, string>(T1Name = "Name", T2Name = "Email", SkipCSharpUnion = true)]
 public partial class ContactUnionThrowing
 {
    static partial void NormalizeName(ref string @name)
@@ -295,7 +295,7 @@ public partial class ContactUnionThrowing
 [AdHocUnion<string, int>]
 public partial class PassthroughUnion;
 
-[AdHocUnion<int, double>(SingleBackingFieldType = typeof(IComparable))]
+[AdHocUnion<int, double>(SingleBackingFieldType = typeof(IComparable), SkipCSharpUnion = true)]
 public partial class ComparableUnion
 {
    static partial void NormalizeInt32(ref int @int32)

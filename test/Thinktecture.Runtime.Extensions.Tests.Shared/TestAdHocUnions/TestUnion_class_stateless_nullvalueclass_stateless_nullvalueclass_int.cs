@@ -5,5 +5,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
    T1IsStateless = true,
    T2IsStateless = true,
    T1Name = "NullValueClass1",
-   T2Name = "NullValueClass2")]
+   T2Name = "NullValueClass2",
+   SkipCSharpUnion = true)]
 public partial class TestUnion_class_stateless_nullvalueclass_stateless_nullvalueclass_int;

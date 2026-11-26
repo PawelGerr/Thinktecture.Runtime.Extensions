@@ -33,18 +33,26 @@ public sealed class AdHocUnionSourceGenState
    /// </summary>
    public bool GenerateHasValue { get; }
 
+   /// <summary>
+   /// Whether the generated part carries the attribute <c>System.Runtime.CompilerServices.UnionAttribute</c>,
+   /// which makes the ad hoc union a C# 15 union.
+   /// </summary>
+   public bool EmitCompilerUnionAttribute { get; }
+
    public AdHocUnionSourceGenState(
       INamedTypeSymbol type,
       ImmutableArray<ContainingTypeState> containingTypes,
       ImmutableArray<AdHocUnionMemberTypeState> memberTypes,
       AdHocUnionSettings settings,
       AttributeInfo attributeInfo,
-      bool generateHasValue)
+      bool generateHasValue,
+      bool emitCompilerUnionAttribute)
    {
       MemberTypes = memberTypes;
       Settings = settings;
       AttributeInfo = attributeInfo;
       GenerateHasValue = generateHasValue;
+      EmitCompilerUnionAttribute = emitCompilerUnionAttribute;
       Name = type.Name;
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
       ContainingTypes = containingTypes;
@@ -73,6 +81,7 @@ public sealed class AdHocUnionSourceGenState
              && IsValueType == other.IsValueType
              && IsRefStruct == other.IsRefStruct
              && GenerateHasValue == other.GenerateHasValue
+             && EmitCompilerUnionAttribute == other.EmitCompilerUnionAttribute
              && Settings.Equals(other.Settings)
              && AttributeInfo.Equals(other.AttributeInfo)
              && MemberTypes.SequenceEqual(other.MemberTypes)
@@ -89,6 +98,7 @@ public sealed class AdHocUnionSourceGenState
          hashCode = (hashCode * 397) ^ IsValueType.GetHashCode();
          hashCode = (hashCode * 397) ^ IsRefStruct.GetHashCode();
          hashCode = (hashCode * 397) ^ GenerateHasValue.GetHashCode();
+         hashCode = (hashCode * 397) ^ EmitCompilerUnionAttribute.GetHashCode();
          hashCode = (hashCode * 397) ^ Settings.GetHashCode();
          hashCode = (hashCode * 397) ^ AttributeInfo.GetHashCode();
          hashCode = (hashCode * 397) ^ MemberTypes.ComputeHashCode();

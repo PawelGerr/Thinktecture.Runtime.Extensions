@@ -25,7 +25,8 @@ public partial struct TestUnion_struct_MapToFirstMember_UseSingleBackingField;
    T1IsStateless = true,
    DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public readonly partial struct TestUnion_struct_MapToFirstMember_SingleBackingFieldType;
 
 // Generic "MaybeOf<T>": the value member is the type parameter, the first member is the stateless "Null" marker.

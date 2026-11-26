@@ -87,6 +87,12 @@ namespace ").Append(_state.Namespace).Append(@"
    {
       _sb.GenerateStructLayoutAttributeIfRequired(_state.IsReferenceType, _state.AttributeInfo.HasStructLayoutAttribute);
 
+      if (_state.EmitCompilerUnionAttribute)
+      {
+         _sb.Append(@"
+   [global::").Append(Constants.CompilerSupportTypes.UNION_ATTRIBUTE).Append("]");
+      }
+
       _sb.Append(@"
    [global::System.Diagnostics.CodeAnalysis.SuppressMessage(""ThinktectureRuntimeExtensionsAnalyzer"", ""TTRESG1000:Internal Thinktecture.Runtime.Extensions API usage"")]
    ").Append(_state.IsReferenceType ? "sealed " : "readonly ").Append("partial ").AppendTypeKind(_state).Append(" ").Append(_state.Name).AppendGenericTypeParameters(_state).Append(" :");

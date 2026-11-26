@@ -33,6 +33,9 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
    private const string _USE_AD_HOC_UNION_ATTRIBUTE = "Replace with 'AdHocUnion'";
    private const string _REPLACE_UNION_ATTRIBUTE = "Replace 'Union' attribute";
 
+   private const string _SET_SKIP_CSHARP_UNION = "Set 'SkipCSharpUnion = true'";
+   private const string _SET_SKIP_CSHARP_UNION_EQUIVALENCE_KEY = "TTRESG086_SetSkipCSharpUnion";
+
    /// <inheritdoc />
    public override ImmutableArray<string> FixableDiagnosticIds { get; } =
    [
@@ -58,6 +61,7 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
       DiagnosticsDescriptors.TypeParamRefRequiresNotnullConstraint.Id,
       DiagnosticsDescriptors.AbstractModifierPreventsClosedRegularUnion.Id,
       DiagnosticsDescriptors.UseRecommendedUnionAttribute.Id,
+      DiagnosticsDescriptors.AdHocUnionNotCompatibleWithCSharpUnion.Id,
    ];
 
    /// <inheritdoc />
@@ -208,7 +212,55 @@ public sealed class ThinktectureRuntimeExtensionsCodeFixProvider : CodeFixProvid
                context.RegisterCodeFix(CodeAction.Create(title, t => UseRecommendedUnionAttributeAsync(context.Document, root, attributeName, t), _REPLACE_UNION_ATTRIBUTE), diagnostic);
             }
          }
+         else if (diagnostic.Id == DiagnosticsDescriptors.AdHocUnionNotCompatibleWithCSharpUnion.Id)
+         {
+            // The generator reports the diagnostic at the type identifier of the declaration that carries the ad hoc union attribute.
+            var typeDeclaration = GetCodeFixesContext().TypeDeclaration;
+
+            if (ReferenceEquals(typeDeclaration, null))
+               continue;
+
+            var semanticModel = await context.Document.GetSemanticModelAsync(context.CancellationToken).ConfigureAwait(false);
+
+            if (ReferenceEquals(semanticModel, null))
+               continue;
+
+            var adHocUnionAttribute = FindAdHocUnionAttribute(semanticModel, typeDeclaration, context.CancellationToken);
+
+            if (ReferenceEquals(adHocUnionAttribute, null))
+               continue;
+
+            context.RegisterCodeFix(CodeAction.Create(_SET_SKIP_CSHARP_UNION, _ => SetSkipCSharpUnionAsync(context.Document, root, adHocUnionAttribute), _SET_SKIP_CSHARP_UNION_EQUIVALENCE_KEY), diagnostic);
+         }
       }
+   }
+
+   private static AttributeSyntax? FindAdHocUnionAttribute(
+      SemanticModel semanticModel,
+      TypeDeclarationSyntax typeDeclaration,
+      CancellationToken cancellationToken)
+   {
+      foreach (var attributeList in typeDeclaration.AttributeLists)
+      {
+         foreach (var attribute in attributeList.Attributes)
+         {
+            if (semanticModel.GetSymbolInfo(attribute, cancellationToken).Symbol is IMethodSymbol constructor
+                && constructor.ContainingType.IsAdHocUnionAttribute())
+               return attribute;
+         }
+      }
+
+      return null;
+   }
+
+   private static Task<Document> SetSkipCSharpUnionAsync(
+      Document document,
+      SyntaxNode root,
+      AttributeSyntax adHocUnionAttribute)
+   {
+      var newRoot = root.ReplaceNode(adHocUnionAttribute, adHocUnionAttribute.WithSkipCSharpUnion());
+
+      return Task.FromResult(document.WithSyntaxRoot(newRoot));
    }
 
    private static SimpleNameSyntax? GetSimpleName(NameSyntax name)

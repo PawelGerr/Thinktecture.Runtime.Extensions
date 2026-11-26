@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
@@ -78,6 +79,56 @@ public static class CodeFixVerifier<TAnalyzer, TCodeFix>
    {
       var test = new CodeFixTest(source, fixedSource, additionalReferences, null, compilerDiagnostics, codeActionIndex, expected);
       await test.RunAsync(CancellationToken.None);
+   }
+
+   /// <summary>
+   /// Verifies a code fix over several documents with the given source generators. A diagnostic that a generator reports is expected like a compiler diagnostic.
+   /// The generated sources are not compared, and an iteration count is set only when the argument has a value.
+   /// </summary>
+   public static async Task VerifyCodeFixAsync(
+      (string FileName, string Source)[] sources,
+      (string FileName, string Source)[] fixedSources,
+      IEnumerable<Assembly> additionalReferences,
+      Type[] generators,
+      int? numberOfIncrementalIterations,
+      int? numberOfFixAllIterations,
+      params DiagnosticResult[] expected)
+   {
+      var test = new GeneratorCodeFixTest(generators);
+
+      foreach (var (fileName, source) in sources)
+      {
+         test.TestState.Sources.Add((fileName, source.NormalizeLineEndings()!));
+      }
+
+      foreach (var (fileName, source) in fixedSources)
+      {
+         test.FixedState.Sources.Add((fileName, source.NormalizeLineEndings()!));
+      }
+
+      test.ExpectedDiagnostics.AddRange(expected);
+
+      if (numberOfIncrementalIterations.HasValue)
+         test.NumberOfIncrementalIterations = numberOfIncrementalIterations.Value;
+
+      if (numberOfFixAllIterations.HasValue)
+         test.NumberOfFixAllIterations = numberOfFixAllIterations.Value;
+
+      test.ReferenceAssemblies = TestReferenceAssemblies.Net90;
+      test.TestState.AdditionalReferences.AddRange(TestReferenceAssemblies.WithoutFramework(additionalReferences));
+      test.CodeFixTestBehaviors = CodeFixTestBehaviors.SkipLocalDiagnosticCheck;
+      test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
+      test.DisableNullableReferenceWarnings();
+
+      await test.RunAsync(CancellationToken.None);
+   }
+
+   private sealed class GeneratorCodeFixTest(Type[] generators) : CSharpCodeFixTest<TAnalyzer, TCodeFix, DefaultVerifier>
+   {
+      protected override IEnumerable<Type> GetSourceGenerators()
+      {
+         return generators;
+      }
    }
 
    private class CodeFixTest : CSharpCodeFixTest<TAnalyzer, TCodeFix, DefaultVerifier>

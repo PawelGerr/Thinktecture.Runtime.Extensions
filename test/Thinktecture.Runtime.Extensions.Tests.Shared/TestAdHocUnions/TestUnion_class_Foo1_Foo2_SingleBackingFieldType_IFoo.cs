@@ -21,5 +21,6 @@ public class Foo2 : IFoo
 [AdHocUnion<Foo1, Foo2>(
    SingleBackingFieldType = typeof(IFoo),
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial class TestUnion_class_Foo1_Foo2_SingleBackingFieldType_IFoo;

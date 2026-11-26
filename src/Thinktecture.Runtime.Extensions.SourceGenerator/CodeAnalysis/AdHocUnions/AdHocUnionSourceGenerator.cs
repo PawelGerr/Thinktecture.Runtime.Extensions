@@ -216,16 +216,20 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
          // references (required for source-generator incremental caching).
          var rawSingleBackingFieldType = context.Attributes[0].FindSingleBackingFieldType();
          var hasSingleBackingFieldType = !ReferenceEquals(rawSingleBackingFieldType, null);
-         var singleBackingFieldTypeInfo = NormalizeSingleBackingFieldType(context, rawSingleBackingFieldType, type);
+         var singleBackingFieldTypeInfo = NormalizeSingleBackingFieldType(context, rawSingleBackingFieldType, type, out var resolvedSingleBackingFieldType);
 
          var settings = new AdHocUnionSettings(context.Attributes[0],
                                                memberTypeSymbols.Length,
                                                hasSingleBackingFieldType,
                                                singleBackingFieldTypeInfo);
 
-         // A type with 'System.Runtime.CompilerServices.UnionAttribute' is a C# 15 union. The user writes the attribute.
-         // 'FindCSharpUnionSemanticDifferences' lists every configuration that the C# compiler treats differently from the generated members,
-         // and the differences make the generator report TTRESG112. The code is generated in every case.
+         // A type with 'System.Runtime.CompilerServices.UnionAttribute' is a C# 15 union. The user can write the attribute.
+         // For a written attribute, 'FindCSharpUnionSemanticDifferences' lists every configuration that the C# compiler treats differently
+         // from the generated members, and the differences make the generator report TTRESG112. The code is generated in every case.
+         // Otherwise the generator adds it to the generated part when the setting 'SkipCSharpUnion' is not 'true', the compilation
+         // supports C# 15 union types ('SupportsUnionTypes'), and the configuration of the union fits a C# union.
+         // 'FindCSharpUnionObstacles' lists every configuration that does not fit, and each obstacle makes the generator
+         // report TTRESG086 instead of adding the attribute. The code is still generated in that case, without the attribute.
          // For a C# 15 union the generator adds the non-boxing access pattern ('HasValue' and 'TryGetValue'),
          // so that a pattern on the union does not read the value property.
          // A member with one of these names that the user declares or inherits takes precedence, because a second declaration
@@ -233,11 +237,25 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
          // A union type with one of these names gets no member with that name, because a member cannot have the name of its enclosing type (CS0542).
          // A union in which a member type is or contains a type parameter gets no 'TryGetValue': a type parameter can be every type at run time,
          // and the conversion rules of C# do not describe that (there is no conversion from an unconstrained 'T' to 'string').
-         var isCompilerUnion = HasCompilerUnionAttribute(type);
-         List<string>? semanticDifferences = isCompilerUnion ? FindCSharpUnionSemanticDifferences(type, settings, memberTypeSymbols) : null;
-         SourceGenDiagnostic? csharpUnionDiagnostic = semanticDifferences is { Count: > 0 }
-                                                         ? new SourceGenDiagnostic(tds, DiagnosticsDescriptors.AdHocUnionBehavesDifferentlyAsCSharpUnion, [type.ToMinimallyQualifiedDisplayString(), String.Join("; ", semanticDifferences)])
-                                                         : null;
+         var hasUserWrittenUnionAttribute = HasCompilerUnionAttribute(type);
+         var isAutomaticCandidate = !hasUserWrittenUnionAttribute
+                                    && context.Attributes[0].FindSkipCSharpUnion() != true
+                                    && context.SemanticModel.Compilation.SupportsUnionTypes();
+         List<string>? obstacles = isAutomaticCandidate ? FindCSharpUnionObstacles(type, settings, memberTypeSymbols, resolvedSingleBackingFieldType) : null;
+         var emitCompilerUnionAttribute = isAutomaticCandidate && obstacles!.Count == 0;
+         var isCompilerUnion = hasUserWrittenUnionAttribute || emitCompilerUnionAttribute;
+         List<string>? semanticDifferences = hasUserWrittenUnionAttribute ? FindCSharpUnionSemanticDifferences(type, settings, memberTypeSymbols) : null;
+         SourceGenDiagnostic? csharpUnionDiagnostic = null;
+
+         if (obstacles is { Count: > 0 })
+         {
+            csharpUnionDiagnostic = new SourceGenDiagnostic(tds, DiagnosticsDescriptors.AdHocUnionNotCompatibleWithCSharpUnion, [type.ToMinimallyQualifiedDisplayString(), String.Join("; ", obstacles)]);
+         }
+         else if (semanticDifferences is { Count: > 0 })
+         {
+            csharpUnionDiagnostic = new SourceGenDiagnostic(tds, DiagnosticsDescriptors.AdHocUnionBehavesDifferentlyAsCSharpUnion, [type.ToMinimallyQualifiedDisplayString(), String.Join("; ", semanticDifferences)]);
+         }
+
          var generateHasValue = isCompilerUnion
                                 && type.Name != Constants.Members.HAS_VALUE
                                 && settings.ValueMemberName != Constants.Members.HAS_VALUE
@@ -313,7 +331,8 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
                                                   memberTypeStates.DrainToImmutable(),
                                                   settings,
                                                   attributeInfo,
-                                                  generateHasValue);
+                                                  generateHasValue,
+                                                  emitCompilerUnionAttribute);
 
          if (warning.HasValue || csharpUnionDiagnostic.HasValue)
             return new SourceGenContext(state, null, warning, csharpUnionDiagnostic);
@@ -442,6 +461,69 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
       return differences;
    }
 
+   /// <summary>
+   /// Lists every configuration of the ad hoc union that does not fit a C# 15 union (TTRESG086).
+   /// The obstacles are independent of each other, and the order of the list is fixed.
+   /// The comments name the checks of this method ('ConstructorAccessModifier', 'ValueMemberName', 'ValueMemberAccessModifier', 'SingleBackingFieldType', 'DuplicateMemberType', 'StatelessReferenceType'); the generator tests and the shared test rows ('CSharpUnionObstacleRows') use these names.
+   /// The list ends with the differences of 'FindCSharpUnionSemanticDifferences'.
+   /// The compilation of a generator contains no generated code, therefore every constructor and member that is found here is written by the user.
+   /// </summary>
+   private static List<string> FindCSharpUnionObstacles(
+      INamedTypeSymbol type,
+      AdHocUnionSettings settings,
+      ImmutableArray<ITypeSymbol> memberTypes,
+      ITypeSymbol? singleBackingFieldType)
+   {
+      var obstacles = new List<string>();
+
+      // The compiler needs a public constructor per case type and a public property 'Value' of type 'object'.
+      // ConstructorAccessModifier
+      if (settings.ConstructorAccessModifier != UnionConstructorAccessModifier.Public)
+         obstacles.Add($"'{Constants.Attributes.Properties.CONSTRUCTOR_ACCESS_MODIFIER}' is '{settings.ConstructorAccessModifier}' (a C# union needs public constructors)");
+
+      // ValueMemberName
+      if (settings.ValueMemberName != Constants.Members.VALUE)
+         obstacles.Add($"'{Constants.Attributes.Properties.VALUE_MEMBER_NAME}' is '{settings.ValueMemberName}' (a C# union needs the public property '{Constants.Members.VALUE}' of type 'object')");
+
+      // ValueMemberAccessModifier
+      if (settings.ValueMemberAccessModifier != AccessModifier.Public)
+         obstacles.Add($"'{Constants.Attributes.Properties.VALUE_MEMBER_ACCESS_MODIFIER}' is '{settings.ValueMemberAccessModifier}' (a C# union needs the public property '{Constants.Members.VALUE}' of type 'object')");
+
+      // SingleBackingFieldType
+      if (!ReferenceEquals(singleBackingFieldType, null))
+         obstacles.Add($"'{Constants.Attributes.Properties.SINGLE_BACKING_FIELD_TYPE}' is '{singleBackingFieldType.ToMinimallyQualifiedDisplayString()}' (the property '{Constants.Members.VALUE}' of a C# union has the type 'object')");
+
+      // DuplicateMemberType: a member type that occurs more than once.
+      for (var i = 0; i < memberTypes.Length; i++)
+      {
+         if (IndexOfMemberType(memberTypes, memberTypes[i]) == i && IndexOfMemberType(memberTypes, memberTypes[i], i + 1) >= 0)
+            obstacles.Add($"the member type '{memberTypes[i].ToMinimallyQualifiedDisplayString()}' occurs more than once (a duplicated member type has no public constructor)");
+      }
+
+      // StatelessReferenceType
+      for (var i = 0; i < memberTypes.Length; i++)
+      {
+         if (settings.MemberTypeSettings[i].IsStateless && memberTypes[i].IsReferenceType)
+            obstacles.Add($"'T{i + 1}IsStateless' is 'true' for the reference type '{memberTypes[i].ToMinimallyQualifiedDisplayString()}' (its value is always 'null')");
+      }
+
+      // The differences of 'FindCSharpUnionSemanticDifferences'
+      obstacles.AddRange(FindCSharpUnionSemanticDifferences(type, settings, memberTypes));
+
+      return obstacles;
+   }
+
+   private static int IndexOfMemberType(ImmutableArray<ITypeSymbol> memberTypes, ITypeSymbol memberType, int startIndex = 0)
+   {
+      for (var i = startIndex; i < memberTypes.Length; i++)
+      {
+         if (SymbolEqualityComparer.Default.Equals(memberTypes[i], memberType))
+            return i;
+      }
+
+      return -1;
+   }
+
    // The compilation of a generator contains no generated code, therefore every member that is found here is written by the user.
    private static bool DeclaresOrInheritsMember(INamedTypeSymbol type, string name)
    {
@@ -494,9 +576,11 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
    private static SingleBackingFieldTypeInfo? NormalizeSingleBackingFieldType(
       GeneratorAttributeSyntaxContext context,
       ITypeSymbol? rawSingleBackingFieldType,
-      INamedTypeSymbol type)
+      INamedTypeSymbol type,
+      out ITypeSymbol? resolvedSingleBackingFieldType)
    {
       SingleBackingFieldTypeInfo? singleBackingFieldTypeInfo = null;
+      resolvedSingleBackingFieldType = null;
 
       if (ReferenceEquals(rawSingleBackingFieldType, null))
          return singleBackingFieldTypeInfo;
@@ -513,6 +597,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
       // code path is preserved byte-for-byte.
       if (resolved.SpecialType != SpecialType.System_Object)
       {
+         resolvedSingleBackingFieldType = resolved;
          singleBackingFieldTypeInfo = new SingleBackingFieldTypeInfo(
             resolved.ToFullyQualifiedDisplayString(),
             resolved.IsReferenceType,

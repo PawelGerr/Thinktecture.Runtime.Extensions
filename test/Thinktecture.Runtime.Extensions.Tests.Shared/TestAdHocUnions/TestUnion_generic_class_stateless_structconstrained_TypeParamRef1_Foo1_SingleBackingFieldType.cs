@@ -11,6 +11,7 @@ public readonly struct FooStruct : IFoo
    T1IsStateless = true,
    T2IsNullableReferenceType = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial class TestUnion_generic_class_stateless_structconstrained_TypeParamRef1_Foo1_SingleBackingFieldType<T>
    where T : struct, IFoo;

@@ -27,6 +27,7 @@ public abstract class UnionAttributeBase : Attribute
    /// set <see cref="ConstructorAccessModifier"/> to <see cref="UnionConstructorAccessModifier.Private"/>
    /// <b>and</b> additionally disable the inbound conversions via
    /// <see cref="ConversionFromValue"/> = <see cref="ConversionOperatorsGeneration.None"/>.
+   /// In a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>), this setting needs <see cref="SkipCSharpUnion"/> = <c>true</c> (TTRESG086).
    /// </remarks>
    public UnionConstructorAccessModifier ConstructorAccessModifier { get; set; }
 
@@ -34,6 +35,9 @@ public abstract class UnionAttributeBase : Attribute
    /// Indication whether and how the generator should generate the conversion operators from value to union type.
    /// Default is <see cref="ConversionOperatorsGeneration.Implicit"/>.
    /// </summary>
+   /// <remarks>
+   /// In a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>), the values <see cref="ConversionOperatorsGeneration.None"/> and <see cref="ConversionOperatorsGeneration.Explicit"/> need <see cref="SkipCSharpUnion"/> = <c>true</c> (TTRESG086).
+   /// </remarks>
    public ConversionOperatorsGeneration ConversionFromValue { get; set; }
 
    /// <summary>
@@ -80,6 +84,9 @@ public abstract class UnionAttributeBase : Attribute
    /// For generic unions, <c>SingleBackingFieldType</c> supports the <c>TypeParamRef1</c>–<c>TypeParamRef5</c> placeholders to reference the union's own type parameters.
    /// Nested usage (e.g. <c>typeof(IFoo&lt;TypeParamRef1&gt;)</c>) is supported.
    /// </para>
+   /// <para>
+   /// In a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>), this setting needs <see cref="SkipCSharpUnion"/> = <c>true</c> (TTRESG086).
+   /// </para>
    /// </remarks>
    public Type? SingleBackingFieldType { get; set; }
 
@@ -103,6 +110,7 @@ public abstract class UnionAttributeBase : Attribute
    /// This setting applies to ad-hoc unions only. Regular unions have no generated <c>Value</c> property.
    /// The generated code still reads the property internally (for metadata and partial switch callbacks),
    /// so a non-public value only hides it from the type's consumers.
+   /// In a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>), this setting needs <see cref="SkipCSharpUnion"/> = <c>true</c> (TTRESG086).
    /// </remarks>
    public AccessModifier ValueMemberAccessModifier { get; set; }
 
@@ -115,6 +123,7 @@ public abstract class UnionAttributeBase : Attribute
    /// <c>Value</c> identifier, for example to hand-write a <c>Value</c> property of a different type
    /// in the partial part. The name is emitted as-is; an invalid or colliding identifier produces a
    /// C# compiler error in the generated code, matching how <c>KeyMemberName</c> behaves.
+   /// In a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>), this setting needs <see cref="SkipCSharpUnion"/> = <c>true</c> (TTRESG086).
    /// </remarks>
    public string ValueMemberName
    {
@@ -132,6 +141,26 @@ public abstract class UnionAttributeBase : Attribute
    /// the value <c>default(TUnion)</c> represents the first member instead of an invalid state.
    /// </remarks>
    public UnionDefaultValueHandling DefaultValueHandling { get; set; }
+
+   /// <summary>
+   /// Indication whether the generator should skip the attribute <c>System.Runtime.CompilerServices.UnionAttribute</c>,
+   /// which makes the ad hoc union a C# 15 union.
+   /// Default is <c>false</c>.
+   /// </summary>
+   /// <remarks>
+   /// <para>
+   /// The generator adds the attribute when the project compiles as C# 15 or later, the attribute type is available,
+   /// and the configuration of the union fits a C# union. A configuration that does not fit is error TTRESG086.
+   /// </para>
+   /// <para>
+   /// With <c>true</c> the type is no C# union: a pattern tests the union instance and not its content,
+   /// and the members <c>HasValue</c> and <c>TryGetValue</c> are not generated.
+   /// Use it for a configuration that TTRESG086 reports, for a library whose users compile with C# 14 or older,
+   /// or to keep the meaning that <c>is null</c> had in version 10.
+   /// Changing the setting on a public type is a breaking change.
+   /// </para>
+   /// </remarks>
+   public bool SkipCSharpUnion { get; set; }
 
    /// <summary>
    /// Initializes a new instance of <see cref="UnionAttributeBase"/>.

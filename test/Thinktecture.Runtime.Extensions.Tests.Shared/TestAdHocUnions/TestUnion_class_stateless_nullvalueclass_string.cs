@@ -4,5 +4,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 [AdHocUnion<NullValueClass, string>(
    T1IsStateless = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial class TestUnion_class_stateless_nullvalueclass_string;

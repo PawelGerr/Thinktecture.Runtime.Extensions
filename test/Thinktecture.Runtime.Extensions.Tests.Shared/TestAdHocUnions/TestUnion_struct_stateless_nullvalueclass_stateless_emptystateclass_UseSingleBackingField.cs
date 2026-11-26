@@ -6,5 +6,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
    T1IsStateless = true,
    T2IsStateless = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial struct TestUnion_struct_stateless_nullvalueclass_stateless_emptystateclass_UseSingleBackingField;

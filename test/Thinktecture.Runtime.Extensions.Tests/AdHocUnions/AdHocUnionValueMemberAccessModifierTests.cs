@@ -5,10 +5,10 @@ using System.Reflection;
 namespace Thinktecture.Runtime.Tests.AdHocUnions;
 
 // Local test unions so the test is self-contained and independent of shared-type churn.
-[AdHocUnion<int, string>(ValueMemberAccessModifier = AccessModifier.Private)]
+[AdHocUnion<int, string>(ValueMemberAccessModifier = AccessModifier.Private, SkipCSharpUnion = true)]
 public partial class PrivateValueUnion;
 
-[AdHocUnion<int, string>(ValueMemberAccessModifier = AccessModifier.Internal)]
+[AdHocUnion<int, string>(ValueMemberAccessModifier = AccessModifier.Internal, SkipCSharpUnion = true)]
 public partial class InternalValueUnion;
 
 [AdHocUnion<int, string>]

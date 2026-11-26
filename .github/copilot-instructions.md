@@ -191,6 +191,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - XML documentation required for all publicly visible types and members in `src/Thinktecture.Runtime.Extensions` and framework integration projects
 - XML documentation NOT required in source generator, analyzer, test, and sample projects
 - Do not use `#region`/`#endregion`
+- Every branch of an `if`/`else` chain has braces; `else if` continues the chain and needs no extra braces. The rule covers all hand-written C# code (product, tests and samples). An `if` without `else` may stay without braces.
 
 **Source Generator Code** (treat as a checklist -- verify all items before presenting code):
 

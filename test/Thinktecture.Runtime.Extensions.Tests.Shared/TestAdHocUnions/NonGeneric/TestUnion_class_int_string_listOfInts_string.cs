@@ -6,5 +6,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions.NonGeneric;
 [AdHocUnion(
    typeof(int), typeof(string), typeof(List<int>), typeof(string),
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial class TestUnion_class_int_string_listOfInts_string;

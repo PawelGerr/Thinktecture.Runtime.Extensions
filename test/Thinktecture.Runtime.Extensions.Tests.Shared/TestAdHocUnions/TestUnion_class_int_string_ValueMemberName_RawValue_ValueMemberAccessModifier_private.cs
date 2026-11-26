@@ -7,7 +7,8 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 [AdHocUnion<int, string>(ValueMemberName = "RawValue",
                          ValueMemberAccessModifier = AccessModifier.Private,
                          SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-                         MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+                         MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+                         SkipCSharpUnion = true)]
 public partial class TestUnion_class_int_string_ValueMemberName_RawValue_ValueMemberAccessModifier_private
 {
    public object? ReadRawValueInternally() => RawValue;

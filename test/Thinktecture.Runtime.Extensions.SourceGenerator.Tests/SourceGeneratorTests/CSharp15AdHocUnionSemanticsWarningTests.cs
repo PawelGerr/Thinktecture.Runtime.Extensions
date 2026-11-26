@@ -87,7 +87,9 @@ public class CSharp15AdHocUnionSemanticsWarningTests
    // A configuration that is error TTRESG085 does not change the list.
    [InlineData("[AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private, ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
    [InlineData("[AdHocUnion<int, string>(ConstructorAccessModifier = UnionConstructorAccessModifier.Private)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "")]
-   // Without a written attribute the type is no C# union.
+   // A written attribute keeps the type a C# union also with 'SkipCSharpUnion = true', which is error TTRESG085.
+   [InlineData("[AdHocUnion<int, string>(SkipCSharpUnion = true, ConversionFromValue = ConversionOperatorsGeneration.None)] [System.Runtime.CompilerServices.Union] public partial class TestUnion;", "ConversionFromValue")]
+   // Without a written attribute TTRESG112 is not reported. The generator reports a configuration that does not fit as TTRESG086.
    [InlineData("[AdHocUnion<int, string>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion;", "")]
    [InlineData("[AdHocUnion<string, int>] public partial class TestUnion { public bool HasValue => true; }", "")]
    public void Should_report_differences_only_when_union_attribute_is_written(string declaration, string expectedDifferences)
@@ -106,6 +108,20 @@ public class CSharp15AdHocUnionSemanticsWarningTests
       var result = Run(declaration, LanguageVersion.CSharp14);
 
       AssertDifferences(result, expectedDifferences);
+   }
+
+   // With a union member provider, TTRESG112 lists only the provider and the stateless members.
+   // TTRESG086 then omits the rows for ConversionFromValue, the constructor, HasValue and TryGetValue.
+   [Fact]
+   public void Should_report_only_provider_in_TTRESG086_when_union_without_written_attribute_has_member_provider()
+   {
+      var result = Run("[AdHocUnion<string, int>(ConversionFromValue = ConversionOperatorsGeneration.None)] public partial class TestUnion : TestUnion.IUnionMembers { public interface IUnionMembers; public TestUnion(Guid id) { } }",
+                       diagnosticId: "TTRESG086");
+
+      var message = result.Diagnostics.Should().ContainSingle().Which.GetMessage();
+      message.Should().Contain(_DIFFERENCE_TEXTS["UnionMemberProvider"]);
+      message.Should().NotContain(_DIFFERENCE_TEXTS["ConversionFromValue"]);
+      message.Should().NotContain(_DIFFERENCE_TEXTS["PublicConstructor"]);
    }
 
    [Fact]
@@ -161,7 +177,7 @@ public class CSharp15AdHocUnionSemanticsWarningTests
    // The input compilation has errors by definition: the compiler looks for the constructors and the property 'Value' of a union type,
    // and these members are generated. Some declarations of the rows do not compile as a C# union at all.
    // Therefore this runner does not assert the errors of the compiler, and the tests assert only the diagnostics of the generator.
-   private static RunResult Run(string declaration, LanguageVersion? languageVersion = null)
+   private static RunResult Run(string declaration, LanguageVersion? languageVersion = null, string diagnosticId = _DIAGNOSTIC_ID)
    {
       var source = $$"""
          #nullable enable
@@ -184,6 +200,6 @@ public class CSharp15AdHocUnionSemanticsWarningTests
 
       var outputs = driver.GetRunResult().Results.SelectMany(r => r.GeneratedSources).Select(s => s.SyntaxTree.ToString()).ToList();
 
-      return new RunResult(source, [.. diagnostics.Where(d => d.Id == _DIAGNOSTIC_ID)], outputs);
+      return new RunResult(source, [.. diagnostics.Where(d => d.Id == diagnosticId)], outputs);
    }
 }

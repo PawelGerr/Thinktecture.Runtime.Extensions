@@ -4,5 +4,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions;
 [AdHocUnion<Foo1, Foo1, FooStruct>(
    SingleBackingFieldType = typeof(IFoo),
    T1Name = "First",
-   T2Name = "Second")]
+   T2Name = "Second",
+   SkipCSharpUnion = true)]
 public partial class TestUnion_class_Foo1_Foo1_FooStruct_SingleBackingFieldType;

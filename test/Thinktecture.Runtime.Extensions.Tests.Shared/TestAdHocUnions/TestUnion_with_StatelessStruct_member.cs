@@ -10,5 +10,6 @@ public readonly struct EmptyFooStruct : IFoo
    SingleBackingFieldType = typeof(IFoo),
    T1IsStateless = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial class TestUnion_with_StatelessStruct_member;

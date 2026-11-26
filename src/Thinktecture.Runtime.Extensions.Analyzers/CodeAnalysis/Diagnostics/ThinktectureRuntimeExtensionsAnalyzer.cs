@@ -131,6 +131,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
          CheckManualIDisallowDefaultValue(context, type, keyedValueObjectAttribute, complexValueObjectAttribute);
 
          // TTRESG085: only the generated code of an ad-hoc union supports the union attribute of C# 15.
+         // For an ad-hoc union the generator adds the attribute itself, and the generator reports TTRESG086 for a union that does not fit.
          // A type that has only 'ObjectFactoryAttribute' is not reported, because its members are written by the user.
          if (ReferenceEquals(adHocUnionAttribute, null)
              && (!ReferenceEquals(smartEnumAttribute, null) || !ReferenceEquals(keyedValueObjectAttribute, null) || !ReferenceEquals(complexValueObjectAttribute, null) || !ReferenceEquals(regularUnionAttribute, null))
@@ -855,6 +856,9 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
    /// without the generated code. They mirror these generator rules of 'AdHocUnionCodeGenerator':
    /// 'GenerateConstructors' (access modifier; one private constructor with an index for a duplicated member type)
    /// and 'GenerateRawValueGetter' (name, access modifier and type of the value property).
+   /// A written attribute together with 'SkipCSharpUnion = true' is reported as well.
+   /// Without a written attribute, the generator adds the attribute itself when the union fits a C# union,
+   /// and the generator reports TTRESG086 when the union does not fit.
    /// </summary>
    private static void CheckAdHocUnionCompilerUnionAttribute(
       SymbolAnalysisContext context,
@@ -869,6 +873,9 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       var location = GetAttributeLocation(context, type, compilerUnionAttribute);
       var typeName = BuildTypeName(type);
       var memberTypes = GetAdHocUnionMemberTypes(adHocUnionAttribute);
+
+      if (adHocUnionAttribute.FindSkipCSharpUnion() == true)
+         Report($"'{Constants.Attributes.Properties.SKIP_CSHARP_UNION}' is 'true'", $"Remove the attribute or remove '{Constants.Attributes.Properties.SKIP_CSHARP_UNION}'");
 
       // With a union member provider the compiler takes the creation members and 'Value' from the provider, so the user owns them.
       if (!type.HasUnionMemberProvider())

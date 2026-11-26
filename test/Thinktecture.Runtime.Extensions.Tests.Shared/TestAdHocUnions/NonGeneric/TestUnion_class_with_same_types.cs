@@ -6,5 +6,6 @@ namespace Thinktecture.Runtime.Tests.TestAdHocUnions.NonGeneric;
    T4IsNullableReferenceType = true,
    T1Name = "Text",
    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
-   SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]
+   SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
+   SkipCSharpUnion = true)]
 public partial class TestUnion_class_with_same_types;

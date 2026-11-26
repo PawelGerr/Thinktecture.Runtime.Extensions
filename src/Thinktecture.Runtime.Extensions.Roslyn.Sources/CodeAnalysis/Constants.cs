@@ -17,6 +17,7 @@ public static class Constants
    public static class CompilerSupportTypes
    {
       public const string IS_CLOSED_TYPE_ATTRIBUTE = "System.Runtime.CompilerServices.IsClosedTypeAttribute";
+      public const string UNION_ATTRIBUTE = "System.Runtime.CompilerServices.UnionAttribute";
    }
 
    public static class SmartEnum
@@ -178,6 +179,7 @@ public static class Constants
          public const string SKIP_ISPAN_PARSABLE = "SkipISpanParsable";
          public const string SKIP_KEY_MEMBER = "SkipKeyMember";
          public const string SKIP_TO_STRING = "SkipToString";
+         public const string SKIP_CSHARP_UNION = "SkipCSharpUnion";
          public const string STOP_AT = "StopAt";
          public const string SUBTRACTION_OPERATORS = "SubtractionOperators";
          public const string SWITCH_MAP_STATE_PARAMETER_NAME = "SwitchMapStateParameterName";

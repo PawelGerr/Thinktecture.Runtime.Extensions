@@ -25,7 +25,8 @@ public partial struct MaybeFoo_SingleBackingField;
 [AdHocUnion<EmptyFooStruct, Foo1>(
    T1IsStateless = true,
    SingleBackingFieldType = typeof(IFoo),
-   DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember)]
+   DefaultValueHandling = UnionDefaultValueHandling.MapToFirstMember,
+   SkipCSharpUnion = true)]
 public partial struct MaybeFoo_SingleBackingFieldType;
 
 public class AdHocUnionDefaultValueHandlingTests

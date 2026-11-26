@@ -33,6 +33,7 @@ public sealed class AdHocUnionAttribute<T1, T2> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T1)</c> from accessors like <c>AsT1</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T1IsStateless { get; set; }
 
@@ -60,6 +61,7 @@ public sealed class AdHocUnionAttribute<T1, T2> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T2)</c> from accessors like <c>AsT2</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T2IsStateless { get; set; }
 }
@@ -98,6 +100,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T1)</c> from accessors like <c>AsT1</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T1IsStateless { get; set; }
 
@@ -125,6 +128,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T2)</c> from accessors like <c>AsT2</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T2IsStateless { get; set; }
 
@@ -152,6 +156,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T3)</c> from accessors like <c>AsT3</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T3IsStateless { get; set; }
 }
@@ -191,6 +196,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T1)</c> from accessors like <c>AsT1</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T1IsStateless { get; set; }
 
@@ -218,6 +224,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T2)</c> from accessors like <c>AsT2</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T2IsStateless { get; set; }
 
@@ -245,6 +252,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T3)</c> from accessors like <c>AsT3</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T3IsStateless { get; set; }
 
@@ -272,6 +280,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T4)</c> from accessors like <c>AsT4</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T4IsStateless { get; set; }
 }
@@ -312,6 +321,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4, T5> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T1)</c> from accessors like <c>AsT1</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T1IsStateless { get; set; }
 
@@ -339,6 +349,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4, T5> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T2)</c> from accessors like <c>AsT2</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T2IsStateless { get; set; }
 
@@ -366,6 +377,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4, T5> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T3)</c> from accessors like <c>AsT3</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T3IsStateless { get; set; }
 
@@ -393,6 +405,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4, T5> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T4)</c> from accessors like <c>AsT4</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T4IsStateless { get; set; }
 
@@ -420,6 +433,7 @@ public sealed class AdHocUnionAttribute<T1, T2, T3, T4, T5> : UnionAttributeBase
    /// Stateless types reduce memory footprint by storing only the discriminator index rather than type data.
    /// The generated code will return <c>default(T5)</c> from accessors like <c>AsT5</c> and <c>Value</c>.
    /// It is recommended to use struct types for stateless members to avoid null-handling complexity.
+   /// For a reference type, a <see cref="Nullable{T}"/> or a type parameter without a <c>struct</c> constraint, a compilation with C# 15 union support (C# 15 or later and the type <c>System.Runtime.CompilerServices.UnionAttribute</c>) needs <c>SkipCSharpUnion</c> = <c>true</c> (TTRESG086).
    /// </summary>
    public bool T5IsStateless { get; set; }
 }
