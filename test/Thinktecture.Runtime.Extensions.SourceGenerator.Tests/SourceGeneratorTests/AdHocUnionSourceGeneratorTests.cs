@@ -2822,4 +2822,85 @@ public class AdHocUnionSourceGeneratorTests : SourceGeneratorTestsBase
 
       await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
    }
+
+   [Fact]
+   public async Task Should_suppress_null_of_shared_field_in_Value_when_stateless_struct_type_parameter_keeps_the_switch()
+   {
+      // The shared field is `object?`. `Value` and `AsT` stay non-nullable, because a struct constraint excludes a null value.
+      var source = """
+         using System;
+
+         namespace Thinktecture.Tests
+         {
+         	[AdHocUnion<TypeParamRef1, int>(UseSingleBackingField = true, T1IsStateless = true)]
+         	public partial class TestUnion<T>
+         		where T : struct;
+         }
+         """;
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
+
+      await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
+   }
+
+   [Fact]
+   public async Task Should_initialize_typed_single_backing_field_when_stateless_struct_type_parameter_assigns_nothing()
+   {
+      // The constructor of the stateless member assigns nothing to the non-nullable typed field.
+      var source = """
+         using System;
+
+         namespace Thinktecture.Tests
+         {
+         	public interface IFoo { }
+         	public class Foo1 : IFoo { }
+
+         	[AdHocUnion<TypeParamRef1, Foo1>(SingleBackingFieldType = typeof(IFoo), T1IsStateless = true)]
+         	public partial class TestUnion<T>
+         		where T : struct, IFoo;
+         }
+         """;
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
+
+      await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion`1.AdHocUnion.g.cs");
+   }
+
+   [Fact]
+   public async Task Should_declare_cached_boxed_default_as_nullable_when_stateless_member_is_nullable_struct()
+   {
+      // The boxed default of a `Nullable<T>` is null.
+      var source = """
+         using System;
+
+         namespace Thinktecture.Tests
+         {
+         	[AdHocUnion<int?, string>(UseSingleBackingField = true, T1IsStateless = true)]
+         	public partial class TestUnion;
+         }
+         """;
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
+
+      await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
+   }
+
+   [Fact]
+   public async Task Should_suppress_null_of_value_in_indexed_constructor_when_duplicate_member_types_have_typed_single_backing_field()
+   {
+      // The parameter of the indexed constructor is null-annotated, the typed field is not.
+      var source = """
+         using System;
+
+         namespace Thinktecture.Tests
+         {
+         	public interface IFoo { }
+         	public class Foo1 : IFoo { }
+         	public struct FooStruct : IFoo { }
+
+         	[AdHocUnion<Foo1, Foo1, FooStruct>(SingleBackingFieldType = typeof(IFoo), T1Name = "First", T2Name = "Second")]
+         	public partial class TestUnion;
+         }
+         """;
+      var outputs = GetGeneratedOutputs<AdHocUnionSourceGenerator>(source, typeof(AdHocUnionAttribute<,>).Assembly);
+
+      await VerifyAsync(outputs, "Thinktecture.Tests.TestUnion.AdHocUnion.g.cs");
+   }
 }

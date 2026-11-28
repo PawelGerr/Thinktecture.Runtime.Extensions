@@ -9,8 +9,6 @@ public readonly struct FooStruct : IFoo
 [AdHocUnion<TypeParamRef1, Foo1>(
    SingleBackingFieldType = typeof(IFoo),
    T1IsStateless = true,
-   // Without a nullable member the typed backing field is non-nullable, and the constructor of the
-   // stateless member leaves it unassigned, which produces CS8618 in the generated code.
    T2IsNullableReferenceType = true,
    SwitchMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads,
    MapMethods = SwitchMapMethodsGeneration.DefaultWithPartialOverloads)]

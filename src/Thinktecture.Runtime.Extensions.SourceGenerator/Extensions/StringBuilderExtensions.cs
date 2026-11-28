@@ -887,7 +887,7 @@ public static class StringBuilderExtensions
    {
       sb.AppendTypeFullyQualified(type);
 
-      if (type is { IsReferenceType: true, NullableAnnotation: NullableAnnotation.Annotated })
+      if (type.NullableAnnotation == NullableAnnotation.Annotated && (type.IsReferenceType || type is { IsTypeParameter: true, IsValueType: false }))
          sb.Length -= 1;
 
       return sb;

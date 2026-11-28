@@ -34,7 +34,7 @@ partial class ComplexValueObject<T1, T2, T3>
 
          this._propertyConverter = (global::System.Text.Json.Serialization.JsonConverter<T1>)global::Thinktecture.Internal.JsonSerializerOptionsExtensions.GetCustomMemberConverter(options, typeof(T1));
          this._propertyPropertyName = namingPolicy?.ConvertName("Property") ?? "Property";
-         this._nullablePropertyConverter = (global::System.Text.Json.Serialization.JsonConverter<T2?>)global::Thinktecture.Internal.JsonSerializerOptionsExtensions.GetCustomMemberConverter(options, typeof(T2?));
+         this._nullablePropertyConverter = (global::System.Text.Json.Serialization.JsonConverter<T2?>)global::Thinktecture.Internal.JsonSerializerOptionsExtensions.GetCustomMemberConverter(options, typeof(T2));
          this._nullablePropertyPropertyName = namingPolicy?.ConvertName("NullableProperty") ?? "NullableProperty";
          this._structPropertyConverter = (global::System.Text.Json.Serialization.JsonConverter<T3>)global::Thinktecture.Internal.JsonSerializerOptionsExtensions.GetCustomMemberConverter(options, typeof(T3));
          this._structPropertyPropertyName = namingPolicy?.ConvertName("StructProperty") ?? "StructProperty";
@@ -77,7 +77,7 @@ partial class ComplexValueObject<T1, T2, T3>
             }
             else if (__comparer.Equals(__propName, this._nullablePropertyPropertyName))
             {
-               @nullableProperty = this._nullablePropertyConverter.Read(ref __reader, typeof(T2?), __options);
+               @nullableProperty = this._nullablePropertyConverter.Read(ref __reader, typeof(T2), __options);
             }
             else if (__comparer.Equals(__propName, this._structPropertyPropertyName))
             {

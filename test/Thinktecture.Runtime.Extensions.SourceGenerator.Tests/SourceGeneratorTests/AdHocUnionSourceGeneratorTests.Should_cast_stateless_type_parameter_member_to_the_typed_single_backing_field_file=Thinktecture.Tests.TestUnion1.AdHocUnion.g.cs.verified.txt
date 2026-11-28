@@ -22,17 +22,17 @@ namespace Thinktecture.Tests
                            typeof(global::Thinktecture.Tests.Foo)
                        }
                        .AsReadOnly(),
-         ConvertToValue = static global::Thinktecture.Tests.IFoo (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
-         ConvertToValueExpression = static global::Thinktecture.Tests.IFoo (global::Thinktecture.Tests.TestUnion<T> item) => item.Value!,
+         ConvertToValue = static global::Thinktecture.Tests.IFoo? (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
+         ConvertToValueExpression = static global::Thinktecture.Tests.IFoo? (global::Thinktecture.Tests.TestUnion<T> item) => item.Value,
          GetValue = static object? (object item) => ((global::Thinktecture.Tests.TestUnion<T>)item).Value
       };
 
       private readonly int _valueIndex;
 
-      private readonly global::Thinktecture.Tests.IFoo _obj;
+      private readonly global::Thinktecture.Tests.IFoo? _obj;
 
       /// <summary>
-      /// Indication whether the current value is of type <typeparamref name="T"/>.
+      /// Indication whether the current value is of type <typeparamref name="T?"/>.
       /// </summary>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       public bool IsT => this._valueIndex == 1;
@@ -44,11 +44,11 @@ namespace Thinktecture.Tests
       public bool IsFoo => this._valueIndex == 2;
 
       /// <summary>
-      /// Gets the current value as <typeparamref name="T"/>.
+      /// Gets the current value as <typeparamref name="T?"/>.
       /// </summary>
-      /// <exception cref="global::System.InvalidOperationException">If the current value is not of type <typeparamref name="T"/>.</exception>
+      /// <exception cref="global::System.InvalidOperationException">If the current value is not of type <typeparamref name="T?"/>.</exception>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
-      public T AsT => IsT ? default(T) : throw new global::System.InvalidOperationException($"'{nameof(global::Thinktecture.Tests.TestUnion<T>)}' is not of type 'T' but of type '{GetMemberTypeName()}'.");
+      public T? AsT => IsT ? default(T) : throw new global::System.InvalidOperationException($"'{nameof(global::Thinktecture.Tests.TestUnion<T>)}' is not of type 'T?' but of type '{GetMemberTypeName()}'.");
 
       /// <summary>
       /// Gets the current value as <see cref="global::Thinktecture.Tests.Foo"/>.
@@ -64,7 +64,7 @@ namespace Thinktecture.Tests
          return this._valueIndex switch
          {
             0 => "<uninitialized>",
-            1 => "T",
+            1 => "T?",
             2 => "Foo",
             _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
          };
@@ -74,10 +74,10 @@ namespace Thinktecture.Tests
       /// Gets the current value as <see cref="global::Thinktecture.Tests.IFoo"/>.
       /// </summary>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
-      public global::Thinktecture.Tests.IFoo Value => this._valueIndex switch
+      public global::Thinktecture.Tests.IFoo? Value => this._valueIndex switch
       {
-         1 => (global::Thinktecture.Tests.IFoo)(object?)default(T)!,
-         2 => this._obj!,
+         1 => (global::Thinktecture.Tests.IFoo?)(object?)default(T),
+         2 => this._obj,
          _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
       };
 
@@ -86,7 +86,7 @@ namespace Thinktecture.Tests
       /// </summary>
       /// <param name="t">Value to create a new instance for.</param>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
-      public TestUnion(T @t)
+      public TestUnion(T? @t)
       {
          this._valueIndex = 1;
       }
@@ -104,13 +104,13 @@ namespace Thinktecture.Tests
       }
 
       /// <summary>
-      /// Creates a new instance of <c>TestUnion&lt;T&gt;</c> from a value of type <typeparamref name="T"/>.
+      /// Creates a new instance of <c>TestUnion&lt;T&gt;</c> from a value of type <typeparamref name="T?"/>.
       /// </summary>
       /// <returns>A new instance of <c>TestUnion&lt;T&gt;</c>.</returns>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       public static global::Thinktecture.Tests.TestUnion<T> CreateT()
       {
-         return new global::Thinktecture.Tests.TestUnion<T>(default(T));
+         return new global::Thinktecture.Tests.TestUnion<T>(default(T?));
       }
 
       /// <summary>
@@ -128,12 +128,12 @@ namespace Thinktecture.Tests
       /// <summary>
       /// Executes an action depending on the current value.
       /// </summary>
-      /// <param name="t">The action to execute if the current value is of type <typeparamref name="T"/>.</param>
+      /// <param name="t">The action to execute if the current value is of type <typeparamref name="T?"/>.</param>
       /// <param name="foo">The action to execute if the current value is of type <see cref="global::Thinktecture.Tests.Foo"/>.</param>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
       public void Switch(
-         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<T> @t,
+         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<T?> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<global::Thinktecture.Tests.Foo> @foo)
       {
          switch (this._valueIndex)
@@ -155,13 +155,13 @@ namespace Thinktecture.Tests
       /// Executes an action depending on the current value.
       /// </summary>
       /// <param name="state">State to be passed to the callbacks.</param>
-      /// <param name="t">The action to execute if the current value is of type <typeparamref name="T"/>.</param>
+      /// <param name="t">The action to execute if the current value is of type <typeparamref name="T?"/>.</param>
       /// <param name="foo">The action to execute if the current value is of type <see cref="global::Thinktecture.Tests.Foo"/>.</param>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
       public void Switch<TState>(
          TState @state,
-         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, T> @t,
+         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, T?> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<TState, global::Thinktecture.Tests.Foo> @foo)
 #if NET9_0_OR_GREATER
 		where TState : allows ref struct
@@ -185,12 +185,12 @@ namespace Thinktecture.Tests
       /// <summary>
       /// Executes a function depending on the current value.
       /// </summary>
-      /// <param name="t">The function to execute if the current value is of type <typeparamref name="T"/>.</param>
+      /// <param name="t">The function to execute if the current value is of type <typeparamref name="T?"/>.</param>
       /// <param name="foo">The function to execute if the current value is of type <see cref="global::Thinktecture.Tests.Foo"/>.</param>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
       public TResult Switch<TResult>(
-         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<T, TResult> @t,
+         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<T?, TResult> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.Foo, TResult> @foo)
 #if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
@@ -213,13 +213,13 @@ namespace Thinktecture.Tests
       /// Executes a function depending on the current value.
       /// </summary>
       /// <param name="state">State to be passed to the callbacks.</param>
-      /// <param name="t">The function to execute if the current value is of type <typeparamref name="T"/>.</param>
+      /// <param name="t">The function to execute if the current value is of type <typeparamref name="T?"/>.</param>
       /// <param name="foo">The function to execute if the current value is of type <see cref="global::Thinktecture.Tests.Foo"/>.</param>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
       public TResult Switch<TState, TResult>(
          TState @state,
-         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, T, TResult> @t,
+         [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, T?, TResult> @t,
          [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<TState, global::Thinktecture.Tests.Foo, TResult> @foo)
 #if NET9_0_OR_GREATER
 		   where TResult : allows ref struct
@@ -241,7 +241,7 @@ namespace Thinktecture.Tests
       /// <summary>
       /// Maps current value to an instance of type <typeparamref name="TResult"/>.
       /// </summary>
-      /// <param name="t">The instance to return if the current value is of type <typeparamref name="T"/>.</param>
+      /// <param name="t">The instance to return if the current value is of type <typeparamref name="T?"/>.</param>
       /// <param name="foo">The instance to return if the current value is of type <see cref="global::Thinktecture.Tests.Foo"/>.</param>
       [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
       [global::System.Diagnostics.DebuggerStepThroughAttribute]
@@ -342,7 +342,7 @@ namespace Thinktecture.Tests
          return this._valueIndex switch
          {
             1 => true,
-            2 => ((global::Thinktecture.Tests.Foo)this._obj).Equals(((global::Thinktecture.Tests.Foo?)other._obj)),
+            2 => global::System.Object.ReferenceEquals(this._obj, null) ? global::System.Object.ReferenceEquals(other._obj, null) : ((global::Thinktecture.Tests.Foo)this._obj!).Equals(((global::Thinktecture.Tests.Foo?)other._obj)),
             _ => throw new global::System.IndexOutOfRangeException($"Unexpected value index '{this._valueIndex}'.")
          };
       }

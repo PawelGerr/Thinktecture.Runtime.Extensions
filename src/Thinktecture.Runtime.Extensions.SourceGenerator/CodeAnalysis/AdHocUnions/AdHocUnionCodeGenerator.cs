@@ -1218,11 +1218,15 @@ namespace ").Append(_state.Namespace).Append(@"
       // so its name has to come from the declaring member, not from the possibly-later stateless member.
       var cachedBoxedFieldOwner = group.FirstOrDefault(g => g.Member.DeclaresCachedBoxedDefaultField(_state)).Member;
 
+      // The parameter of the indexed constructor is null-annotated, a typed single backing field of a reference type is not.
+      var suppressNullOfValue = _state.HasNonNullableTypedSharedField()
+                                && (statefulRepresentative.IsReferenceType || statefulRepresentative is { IsTypeParameter: true, IsValueType: false });
+
       if (!hasStateless)
       {
          // All-stateful group: unconditional assignment, identical to the historic output.
          _sb.Append(@"
-         ").AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, statefulRepresentative, false).Append(" = @value;");
+         ").AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, statefulRepresentative, false).Append(" = @value").Append(suppressNullOfValue ? "!" : null).Append(";");
          return;
       }
 
@@ -1287,7 +1291,7 @@ namespace ").Append(_state.Namespace).Append(@"
 
          _sb.Append(@"
       ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
-      private static readonly ").Append(boxedFieldType).Append(" _cachedBoxed").Append(memberType.Name).Append(" = default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(");");
+      private static readonly ").Append(boxedFieldType).Append(memberType.IsNullableStruct && _state.Settings.SingleBackingFieldType is not { IsNullableStruct: true } ? "?" : null).Append(" _cachedBoxed").Append(memberType.Name).Append(" = default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(");");
       }
 
       // Pass 2: emit the shared non-static `_obj` field. The condition lives in
@@ -1297,8 +1301,9 @@ namespace ").Append(_state.Namespace).Append(@"
       {
          if (!ReferenceEquals(singleBackingFieldType, null))
          {
+            // A stateless member without a cached boxed default assigns nothing, so a non-nullable field gets the initializer `null!`.
             _sb.Append(@"
-      private readonly ").Append(singleBackingFieldType).Append(singleBackingFieldIsNullable ? "?" : null).Append(" _obj;");
+      private readonly ").Append(singleBackingFieldType).Append(singleBackingFieldIsNullable ? "?" : null).Append(" _obj").Append(_state.HasNonNullableTypedSharedField() && _state.MemberTypes.Any(m => m.Setting.IsStateless && (!m.HasCachedBoxedDefault(_state) || m.TypeDuplicateCounter != 0)) ? " = null!" : null).Append(";");
          }
          else
          {
@@ -1547,26 +1552,21 @@ namespace ").Append(_state.Namespace).Append(@"
          {
             // A type parameter carries no constraint that makes `default(T)` convertible to a typed
             // single backing field, so the value is routed through `object` to keep the generated
-            // code compiling for every type argument. The suppression sits on `default(T)` so that
-            // the cast never produces a nullability warning.
+            // code compiling for every type argument. A non-nullable field gets the suppression on `default(T)`
+            // so that the cast never produces a nullability warning.
             if (!ReferenceEquals(singleBackingFieldType, null) && memberType.IsTypeParameter)
             {
                _sb.Append("(").Append(singleBackingFieldType).Append(singleBackingFieldNeedsNullable ? "?" : null)
-                  .Append(")(object?)default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(")!");
+                  .Append(")(object?)default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(")").Append(singleBackingFieldNeedsNullable ? null : "!");
             }
             else
             {
-               // `default(T)` of a type parameter that is not known to be a value type may be null,
-               // so it needs the same suppression the non-stateless arms below use when Value is
-               // declared non-nullable.
-               var suppressNull = memberType is { IsTypeParameter: true, IsValueType: false } && !hasNullableTypes;
-
-               _sb.Append("default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(")").Append(suppressNull ? "!" : null);
+               _sb.Append("default(").AppendTypeFullyQualifiedWithoutNullAnnotation(memberType).Append(")");
             }
          }
          else
          {
-            _sb.AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType, withCast: false, nullAnnotated: false, suppressed: false).Append((memberType.IsReferenceType || memberType is { IsTypeParameter: true, IsValueType: false }) && !hasNullableTypes ? "!" : null);
+            _sb.AppendBackingFieldAccess(_state, _useSharedObjectForRefTypes, memberType, withCast: false, nullAnnotated: false, suppressed: false).Append((memberType.IsReferenceType || memberType is { IsTypeParameter: true, IsValueType: false } || (ReferenceEquals(singleBackingFieldType, null) && _state.UseSharedObjectBackingField(_useSharedObjectForRefTypes, memberType))) && !hasNullableTypes ? "!" : null);
          }
 
          _sb.Append(",");
@@ -1744,6 +1744,12 @@ file static class Extensions
       }
 
       return sb;
+   }
+
+   public static bool HasNonNullableTypedSharedField(this AdHocUnionSourceGenState state)
+   {
+      return state.Settings.SingleBackingFieldType is { IsReferenceType: true }
+             && !state.SingleBackingFieldNeedsNullableAnnotation();
    }
 
    public static bool HasNullableMemberTypes(this AdHocUnionSourceGenState state)

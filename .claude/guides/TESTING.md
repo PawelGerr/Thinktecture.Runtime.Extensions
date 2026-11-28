@@ -131,6 +131,7 @@ The test suite is organized into multiple projects, each with a specific purpose
 - Minimal implementation (often just the attribute decoration)
 - If the project builds successfully, the source generator produces valid C# code
 - These types virtually guarantee compilation correctness
+- The project treats nullable warnings as errors (`WarningsAsErrors` with `nullable`). Generated files enable nullable themselves, so every test type is a compile test for nullable warnings in generated code
 - Other test projects reference and test these types
 
 **Organization**:
