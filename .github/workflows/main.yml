@@ -98,11 +98,30 @@ jobs:
             out/*.snupkg
           if-no-files-found: 'error'
 
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    # nuget.org trusted publishing: the job exchanges its OIDC token for an API key that is valid for one hour.
+    # The trusted publishing policy on nuget.org names this repository and the workflow file 'main.yml'.
+    permissions:
+      id-token: write
+
+    steps:
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: out
+
+      - name: nuget.org login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: push to nuget.org
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          cd out
-          dotnet nuget push "*.nupkg" -k "$env:API_KEY" --skip-duplicate
+        run: dotnet nuget push "out/*.nupkg" --api-key "$env:NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
         shell: pwsh
         env:
-          API_KEY: ${{ secrets.NUGET_ORG_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
