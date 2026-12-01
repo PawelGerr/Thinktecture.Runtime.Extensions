@@ -389,6 +389,26 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       SymbolAnalysisContext context,
       INamedTypeSymbol type)
    {
+      // In code that compiles, 'Interfaces' has the interface when a base list of the type names it, also the base
+      // list of another partial declaration or of the generated part. For a type without it, the method returns
+      // before it reads a declaration and before it creates a semantic model. A base list entry that the compiler
+      // rejects can be missing in 'Interfaces', for example 'IDisallowDefaultValue<int>' (CS0308). Such a type gets
+      // no diagnostic of this method.
+      var interfaces = type.Interfaces;
+      var implementsInterface = false;
+
+      for (var i = 0; i < interfaces.Length; i++)
+      {
+         if (interfaces[i].IsIDisallowDefaultValue())
+         {
+            implementsInterface = true;
+            break;
+         }
+      }
+
+      if (!implementsInterface)
+         return null;
+
       var references = type.DeclaringSyntaxReferences;
 
       for (var i = 0; i < references.Length; i++)

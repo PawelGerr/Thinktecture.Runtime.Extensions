@@ -140,6 +140,30 @@ public class GetFactoryOrNull : CompilationTestBase
       factory.Should().NotBeNull("because compilation has valid System.Object");
    }
 
+   [Fact]
+   public void Should_return_one_factory_per_dotnet_version_when_version_is_not_9_10_or_11()
+   {
+      var compilation1 = CreateCompilationWithOwnCoreLibrary(98, "Assembly1");
+      var compilation2 = CreateCompilationWithOwnCoreLibrary(98, "Assembly2");
+      var compilationOfOtherVersion = CreateCompilationWithOwnCoreLibrary(99, "Assembly3");
+
+      var factory1 = TypedMemberStateFactoryProvider.GetFactoryOrNull(compilation1);
+      var factory2 = TypedMemberStateFactoryProvider.GetFactoryOrNull(compilation2);
+      var factoryOfOtherVersion = TypedMemberStateFactoryProvider.GetFactoryOrNull(compilationOfOtherVersion);
+
+      factory1.Should().NotBeNull();
+      TypedMemberStateFactoryProvider.GetFactoryOrNull(compilation1).Should().BeSameAs(factory1, "because the dictionary keeps the factory of a version");
+      factory2.Should().BeSameAs(factory1, "because both compilations have the same .NET version");
+      factoryOfOtherVersion.Should().NotBeNull();
+      factoryOfOtherVersion.Should().NotBeSameAs(factory1, "because the dictionary has one factory per .NET version");
+
+      foreach (var dotnetVersion in new[] { 9, 10, 11 })
+      {
+         TypedMemberStateFactoryProvider.GetFactoryOrNull(CreateCompilation("", dotnetVersion))
+                                        .Should().NotBeSameAs(factory1, "because .NET 9, .NET 10 and .NET 11 have their own factories");
+      }
+   }
+
    [Theory]
    [InlineData(9)]
    [InlineData(10)]
@@ -320,6 +344,46 @@ public class GetFactoryOrNull : CompilationTestBase
       factory1.Should().NotBeNull();
       factory2.Should().NotBeNull();
       factory1.Should().BeSameAs(factory2, "because nullable context doesn't affect .NET version");
+   }
+
+   /// <summary>
+   /// A compilation without references that declares <c>System.Object</c> itself, so that the provider reads the version of the compilation's own assembly.
+   /// The test projects have the reference assemblies of .NET 9, .NET 10 and .NET 11 only, and the provider keeps the factory of every other version in a dictionary.
+   /// Pass a major version that no real reference set has, because the provider keeps the first factory of a version for the whole test process.
+   /// </summary>
+   private static CSharpCompilation CreateCompilationWithOwnCoreLibrary(int majorVersion, string assemblyName)
+   {
+      var source = $$"""
+         [assembly: System.Reflection.AssemblyVersion("{{majorVersion}}.0.0.0")]
+
+         namespace System
+         {
+            public class Object { }
+            public abstract class ValueType { }
+            public abstract class Attribute { }
+            public class String { }
+            public struct Void { }
+         }
+
+         namespace System.Reflection
+         {
+            public sealed class AssemblyVersionAttribute : Attribute
+            {
+               public AssemblyVersionAttribute(string version) { }
+            }
+         }
+         """;
+
+      var compilation = CSharpCompilation.Create(
+         assemblyName,
+         [CSharpSyntaxTree.ParseText(source, cancellationToken: TestContext.Current.CancellationToken)],
+         references: [],
+         new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+
+      compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).Should().BeEmpty();
+      compilation.GetSpecialType(SpecialType.System_Object).ContainingAssembly.Identity.Version.Major.Should().Be(majorVersion);
+
+      return compilation;
    }
 
    /// <summary>

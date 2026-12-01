@@ -507,7 +507,7 @@ public sealed class AdHocUnionSourceGenerator() : ThinktectureSourceGeneratorBas
             obstacles.Add($"'T{i + 1}IsStateless' is 'true' for the reference type '{memberTypes[i].ToMinimallyQualifiedDisplayString()}' (its value is always 'null')");
       }
 
-      // The differences of 'FindCSharpUnionSemanticDifferences'
+      // The list ends with the differences of 'FindCSharpUnionSemanticDifferences'.
       obstacles.AddRange(FindCSharpUnionSemanticDifferences(type, settings, memberTypes));
 
       return obstacles;

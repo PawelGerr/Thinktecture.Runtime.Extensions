@@ -4,12 +4,12 @@ using Thinktecture.Internal;
 
 namespace Thinktecture.Runtime.Tests.TestValueObjects;
 
-// A hand-written IObjectFactoryOwner, not an [ObjectFactory<ReadOnlySpan<byte>>] annotation: the MessagePack and
-// Newtonsoft.Json code generators would select the ReadOnlySpan<byte> factory as the serialization value type and emit
-// a formatter/converter attribute with a ref struct as its generic argument, which does not compile (backlog area A6
-// aligns the generators with the runtime). The type simulates a class whose only conversion mechanism is a
-// ReadOnlySpan<byte> object factory, so the runtime factories must exclude every ref-struct factory instead of only
-// ReadOnlySpan<char>. Because the type has no key-based metadata either, no formatter or converter remains for it.
+// A hand-written IObjectFactoryOwner, not an [ObjectFactory<ReadOnlySpan<byte>>] annotation. With
+// UseForSerialization = SerializationFrameworks.All, as in the metadata below, such an annotation gets warning
+// TTRESG108, because the code generators ignore a ReadOnlySpan<byte> object factory for every serialization framework.
+// The type simulates a class whose only conversion mechanism is a ReadOnlySpan<byte> object factory, so the runtime
+// factories must exclude every ref-struct factory instead of only ReadOnlySpan<char>. Because the type has no key-based
+// metadata either, no formatter or converter remains for it.
 //
 // The explicit interface member must keep the "global::" qualification. TypeExtensions.FindObjectFactoryMetadata looks
 // the property up by the reflection name "global::Thinktecture.Internal.IObjectFactoryOwner.ObjectFactories", which is

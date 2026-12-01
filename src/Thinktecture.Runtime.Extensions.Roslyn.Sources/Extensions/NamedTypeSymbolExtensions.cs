@@ -156,12 +156,14 @@ public static class NamedTypeSymbolExtensions
 
    /// <summary>
    /// Indication whether the type is declared with the C# 15 keyword <c>union</c>.
+   /// The type kind must be <c>TypeKind.Struct</c>, which is the type kind of a union declaration in Roslyn 5.12.0, and the keyword of a declaration must have the text <c>union</c>.
    /// The check compares the keyword text, because Roslyn 5.0.0 has neither a syntax kind nor a symbol API for a union declaration.
+   /// A Roslyn version that reports another type kind for a union declaration makes this method return <c>false</c> for every union declaration.
    /// A struct or class with <c>System.Runtime.CompilerServices.UnionAttribute</c> is not a union declaration.
    /// </summary>
    public static bool IsUnionDeclaration(this INamedTypeSymbol type, CancellationToken cancellationToken)
    {
-      // A union declaration is a struct for the compiler. This check needs no syntax, so every other type is answered without reading its declarations.
+      // A union declaration is a struct for the compiler. The type kind needs no syntax, so the method returns for every other type before it reads a declaration.
       if (type.TypeKind != TypeKind.Struct)
          return false;
 

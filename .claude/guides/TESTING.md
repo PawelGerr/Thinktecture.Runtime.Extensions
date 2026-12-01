@@ -250,11 +250,12 @@ public class MyGeneratorTests : SourceGeneratorTestsBase
 
 ### Reference Assemblies of Test Compilations
 
-Every in-memory test compilation references the reference assemblies of .NET 9 (package `Microsoft.NETCore.App.Ref` 9.0.0), on net9.0, net10.0 and net11.0. The exceptions are `FrameworkNet100`, `FrameworkNet110` and one test of `TypedMemberStateFactoryTests`, all named below. Therefore a generator, analyzer or refactoring test has the same result on every test target framework, and a snapshot test has one snapshot file. `TestReferenceAssemblies` in `RoslynTests.Shared` provides them:
+Every in-memory test compilation references the reference assemblies of .NET 9 (package `Microsoft.NETCore.App.Ref` 9.0.0), on net9.0, net10.0 and net11.0. The exceptions are `FrameworkNet100`, `FrameworkNet110`, the compilations without references of the `TypedMemberStateFactoryProvider` tests, and one test of `TypedMemberStateFactoryTests`, all named below. Therefore a generator, analyzer or refactoring test has the same result on every test target framework, and a snapshot test has one snapshot file. `TestReferenceAssemblies` in `RoslynTests.Shared` provides them:
 
 - `TestReferenceAssemblies.Net90` is the `ReferenceAssemblies` value of `AnalyzerVerifier`, `CodeFixVerifier` and `CodeRefactoringVerifier`.
 - `TestReferenceAssemblies.Framework` and `TestReferenceAssemblies.With(...)` are the references of a hand-built `CSharpCompilation`. `SourceGeneratorTestsBase` and `CompilationTestBase` use them. `CompilationTestBase` adds the runtime library `Thinktecture.Runtime.Extensions`.
 - `TestReferenceAssemblies.FrameworkNet100` and `TestReferenceAssemblies.FrameworkNet110` have the reference assemblies of .NET 10 and of .NET 11. Use them only for a test whose subject depends on the major version of the framework. These tests are the tests of `TypedMemberStateFactoryProvider`, because the provider stores the factory of .NET 9, of .NET 10 and of .NET 11 each in its own field, and the factories of the other versions in a dictionary.
+- The tests of `TypedMemberStateFactoryProvider` also use compilations without references. The test `Should_return_null_when_compilation_has_error_type_for_System_Object` uses such a compilation, so that `System.Object` is an error type. The test of the dictionary declares `System.Object` itself in such a compilation (`CreateCompilationWithOwnCoreLibrary`) and uses major versions that no reference set has, because the provider keeps the first factory of a version for the whole test process.
 
 Rules:
 
