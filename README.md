@@ -137,7 +137,7 @@ If you installed the skill from `PawelGerr/Thinktecture.Runtime.Extensions`, rei
 ## Requirements
 
 - C# 11 (or higher) for generated code
-- SDK 8.0.416 (or higher) for building projects
+- .NET 10 SDK (or higher) for building projects
 
 ## Documentation
 

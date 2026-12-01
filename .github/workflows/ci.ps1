@@ -12,6 +12,17 @@ function Set-VersionSuffixOnTag([string]$dir, [string]$branch)
     {
         Write-Host "Set-VersionSuffixOnTag detected a tag"
 
+        # The tag sets only the suffix. The version prefix comes from Directory.Build.props.
+        # A tag with another version would build packages with a wrong version.
+        $prefix = $match.Groups["prefix"].Value
+        $propsFile = Join-Path $dir "../Directory.Build.props"
+        $versionPrefix = @(([xml](Get-Content $propsFile)).Project.PropertyGroup.VersionPrefix) | Where-Object { $_ } | Select-Object -First 1
+
+        if ($prefix -ne $versionPrefix)
+        {
+            throw "The tag '$branch' has the version '$prefix', but the VersionPrefix in Directory.Build.props is '$versionPrefix'."
+        }
+
         $suffix = $match.Groups["suffix"].Value
 
         if (![string]::IsNullOrWhiteSpace($suffix))

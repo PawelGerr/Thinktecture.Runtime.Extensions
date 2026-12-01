@@ -26,6 +26,10 @@ jobs:
       - name: checkout repository
         uses: actions/checkout@v2
 
+      - name: test ci.ps1
+        run: ./.github/workflows/ci.tests.ps1
+        shell: pwsh
+
       - name: set version
         run: |
           . ./.github/workflows/ci.ps1          
