@@ -6,7 +6,7 @@ partial class TestEnum
 {
 
    /// <inheritdoc />
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    public static global::TestEnum Parse(global::System.ReadOnlySpan<char> s, global::System.IFormatProvider? provider)
    {
       var validationError = global::TestEnum.Validate(s, provider, out var result);
@@ -18,7 +18,7 @@ partial class TestEnum
    }
 
    /// <inheritdoc />
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    public static bool TryParse(
       global::System.ReadOnlySpan<char> s,
       global::System.IFormatProvider? provider,

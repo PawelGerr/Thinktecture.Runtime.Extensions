@@ -7,7 +7,7 @@ namespace Thinktecture.Tests;
 abstract partial class ApiResponse :
    global::Thinktecture.Internal.IMetadataOwner
 {
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
    static global::Thinktecture.Internal.Metadata global::Thinktecture.Internal.IMetadataOwner.Metadata { get; }
@@ -22,7 +22,7 @@ abstract partial class ApiResponse :
                        .AsReadOnly()
       };
 
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
    private ApiResponse()
    {
@@ -34,7 +34,7 @@ abstract partial class ApiResponse :
    /// </summary>
    /// <param name="failureNotFound">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure.NotFound"/>.</param>
    /// <param name="success">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public void Switch(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<global::Thinktecture.Tests.ApiResponse.Failure.NotFound> @failureNotFound,
@@ -61,7 +61,7 @@ abstract partial class ApiResponse :
    /// <param name="state">State to be passed to the callbacks.</param>
    /// <param name="failureNotFound">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure.NotFound"/>.</param>
    /// <param name="success">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public void Switch<TState>(
       TState @state,
@@ -89,7 +89,7 @@ abstract partial class ApiResponse :
    /// </summary>
    /// <param name="failureNotFound">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure.NotFound"/>.</param>
    /// <param name="success">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Failure.NotFound, TResult> @failureNotFound,
@@ -115,7 +115,7 @@ abstract partial class ApiResponse :
    /// <param name="state">State to be passed to the callbacks.</param>
    /// <param name="failureNotFound">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure.NotFound"/>.</param>
    /// <param name="success">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Switch<TState, TResult>(
       TState @state,
@@ -142,7 +142,7 @@ abstract partial class ApiResponse :
    /// </summary>
    /// <param name="failureNotFound">The instance to return if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure.NotFound"/>.</param>
    /// <param name="success">The instance to return if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Map<TResult>(
       TResult @failureNotFound,
@@ -167,7 +167,7 @@ abstract partial class ApiResponse :
    /// </summary>
    /// <param name="success">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
    /// <param name="failure">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public void Switch(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Action<global::Thinktecture.Tests.ApiResponse.Success> @success,
@@ -194,7 +194,7 @@ abstract partial class ApiResponse :
    /// <param name="state">State to be passed to the callbacks.</param>
    /// <param name="success">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
    /// <param name="failure">The action to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public void Switch<TState>(
       TState @state,
@@ -222,7 +222,7 @@ abstract partial class ApiResponse :
    /// </summary>
    /// <param name="success">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
    /// <param name="failure">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Switch<TResult>(
       [global::JetBrains.Annotations.InstantHandleAttribute] global::System.Func<global::Thinktecture.Tests.ApiResponse.Success, TResult> @success,
@@ -248,7 +248,7 @@ abstract partial class ApiResponse :
    /// <param name="state">State to be passed to the callbacks.</param>
    /// <param name="success">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Success"/>.</param>
    /// <param name="failure">The function to execute if the current type is <see cref="global::Thinktecture.Tests.ApiResponse.Failure"/>.</param>
-   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "10.7.0.0")]
+   [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Thinktecture.Runtime.Extensions.SourceGenerator", "11.0.0.0")]
    [global::System.Diagnostics.DebuggerStepThroughAttribute]
    public TResult Switch<TState, TResult>(
       TState @state,
