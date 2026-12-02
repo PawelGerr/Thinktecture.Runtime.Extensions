@@ -37,7 +37,6 @@
         <File Path=".github/workflows/claude.yml" />
         <File Path=".github/workflows/claude-code-review.yml" />
         <File Path=".github/workflows/ci.ps1" />
-        <File Path=".github/copilot-instructions.md" />
         <File Path=".github/workflows/mcp-config.json" />
         <File Path=".github/workflows/main.yml" />
     </Folder>
