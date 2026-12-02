@@ -80,6 +80,8 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       DiagnosticsDescriptors.TypeMustNotBeAbstractOrClosed,
       DiagnosticsDescriptors.AbstractModifierPreventsClosedRegularUnion,
       DiagnosticsDescriptors.TypeNotCompatibleWithCompilerUnionAttribute,
+      DiagnosticsDescriptors.OutsideCaseOfGenericRegularUnion,
+      DiagnosticsDescriptors.FileLocalCaseOfClosedRegularUnion,
    ];
 
    /// <inheritdoc />
@@ -106,6 +108,10 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
 
       try
       {
+         // A case of a closed regular union can be declared outside the union type, so the class itself is checked against the unions in its base chain.
+         if (type.TypeKind == TypeKind.Class)
+            CheckRegularUnionsInBaseChain(context, type);
+
          if (!TryGetThinktectureAttibutes(
                 type,
                 out var smartEnumAttribute,
@@ -1149,10 +1155,21 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       SymbolAnalysisContext context,
       INamedTypeSymbol type)
    {
-      CheckConstructors(context, type, mustBePrivate: true, canHavePrimaryConstructor: false);
+      var supportsClosedTypes = context.Compilation.SupportsClosedTypes();
+
+      // The compiler allows subtypes of a closed type in the same assembly only, so a closed union allows every constructor accessibility and a primary constructor.
+      if (type.IsClosedRegularUnion(supportsClosedTypes, context.CancellationToken))
+      {
+         CheckConstructors(context, type, mustBePrivate: false, canHavePrimaryConstructor: true);
+      }
+      else
+      {
+         CheckConstructors(context, type, mustBePrivate: true, canHavePrimaryConstructor: false);
+      }
+
       TypeMustBePartial(context, type);
       CheckForNonDerivedUnionTypes(context, type);
-      ValidateUnionDerivedTypes(context, type);
+      ValidateUnionDerivedTypes(context, type, supportsClosedTypes);
       AbstractModifierPreventsClosedRegularUnion(context, type);
    }
 
@@ -1914,7 +1931,7 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
       }
    }
 
-   private static void ValidateUnionDerivedTypes(SymbolAnalysisContext context, INamedTypeSymbol type)
+   private static void ValidateUnionDerivedTypes(SymbolAnalysisContext context, INamedTypeSymbol type, bool supportsClosedTypes)
    {
       var derivedTypes = type.FindDerivedInnerTypes();
 
@@ -1928,18 +1945,134 @@ public sealed class ThinktectureRuntimeExtensionsAnalyzer : DiagnosticAnalyzer
          if (!derivedType.IsAbstract && derivedType.HasLowerAccessibility(type.DeclaredAccessibility, type))
             ReportDiagnostic(context, DiagnosticsDescriptors.NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion, derivedType.GetTypeIdentifierLocation(context.CancellationToken), derivedType, type);
 
-         if (!derivedType.IsSealed)
+         // The compiler allows subtypes of a closed intermediate in the same assembly only, so TTRESG054 and TTRESG055 do not apply to it.
+         if (!derivedType.IsSealed && !IsClosedIntermediate(derivedType, supportsClosedTypes, context.CancellationToken))
+            ReportUnsealedCase(context, derivedType);
+      }
+   }
+
+   private static void ReportUnsealedCase(SymbolAnalysisContext context, INamedTypeSymbol derivedType)
+   {
+      if (derivedType.IsRecord)
+      {
+         ReportDiagnostic(context, DiagnosticsDescriptors.UnionRecordMustBeSealed, derivedType.GetTypeIdentifierLocation(context.CancellationToken), derivedType);
+      }
+      else if (derivedType.Constructors.Any(ctor => ctor.DeclaredAccessibility != Accessibility.Private))
+      {
+         ReportDiagnostic(context, DiagnosticsDescriptors.UnionMustBeSealedOrHavePrivateConstructorsOnly, derivedType.GetTypeIdentifierLocation(context.CancellationToken), derivedType);
+      }
+   }
+
+   /// <summary>
+   /// A type with a regular union attribute and no modifier is closed only through its generated part, and the generator emits no part for a union without any case.
+   /// Therefore such a type counts as closed by its attribute only when it has a nested case. In a real build, a union with outside cases only is closed through its generated part, which <c>IsDeclaredClosed</c> reads.
+   /// Known cost: in a compilation without the source generator, such a union with outside cases only is not closed and gets TTRESG054 or TTRESG055.
+   /// </summary>
+   private static bool IsClosedIntermediate(INamedTypeSymbol type, bool supportsClosedTypes, CancellationToken cancellationToken)
+   {
+      return type.IsDeclaredClosed(cancellationToken)
+             || (type.IsClosedRegularUnion(supportsClosedTypes, cancellationToken) && type.FindDerivedInnerTypes().Count > 0);
+   }
+
+   /// <summary>
+   /// Checks a class against the regular unions in its base chain that are declared in the current compilation.
+   /// The rules TTRESG053 to TTRESG056 cover the outside cases of a closed union here; a case that is nested in a union of its chain gets them from <see cref="ValidateUnionDerivedTypes"/> of that union.
+   /// Each diagnostic id is reported at most once; the nearest union in the chain is the argument.
+   /// </summary>
+   private static void CheckRegularUnionsInBaseChain(SymbolAnalysisContext context, INamedTypeSymbol type)
+   {
+      List<INamedTypeSymbol>? unions = null;
+
+      for (var baseType = type.BaseType; !ReferenceEquals(baseType, null); baseType = baseType.BaseType)
+      {
+         var definition = baseType.OriginalDefinition;
+
+         // The assembly is compared first, because it is cheaper than reading the attributes.
+         if (SymbolEqualityComparer.Default.Equals(definition.ContainingAssembly, context.Compilation.Assembly) && definition.HasRegularUnionAttribute())
+            (unions ??= []).Add(definition);
+      }
+
+      if (ReferenceEquals(unions, null))
+         return;
+
+      var supportsClosedTypes = context.Compilation.SupportsClosedTypes();
+      var isNestedInUnionOfChain = unions.Any(type.IsNestedIn);
+      var location = type.GetTypeIdentifierLocation(context.CancellationToken);
+      var isClosedIntermediate = IsClosedIntermediate(type, supportsClosedTypes, context.CancellationToken);
+      var effectiveAccessibility = GetEffectiveAccessibility(type);
+      var isFileLocal = type.IsFileLocalOrNestedInFileLocalType();
+
+      var reportedOutsideCaseOfGenericUnion = false;
+      var reportedFileLocalCase = false;
+      var reportedGenericCase = false;
+      var reportedUnsealedCase = false;
+      var reportedLowerAccessibility = false;
+
+      for (var i = 0; i < unions.Count; i++)
+      {
+         var union = unions[i];
+
+         if (type.IsNestedIn(union) || !union.IsClosedRegularUnion(supportsClosedTypes, context.CancellationToken))
+            continue;
+
+         if (union.IsGenericType)
          {
-            if (derivedType.IsRecord)
+            if (!reportedOutsideCaseOfGenericUnion)
             {
-               ReportDiagnostic(context, DiagnosticsDescriptors.UnionRecordMustBeSealed, derivedType.GetTypeIdentifierLocation(context.CancellationToken), derivedType);
+               ReportDiagnostic(context, DiagnosticsDescriptors.OutsideCaseOfGenericRegularUnion, location, type, union);
+               reportedOutsideCaseOfGenericUnion = true;
             }
-            else if (derivedType.Constructors.Any(ctor => ctor.DeclaredAccessibility != Accessibility.Private))
-            {
-               ReportDiagnostic(context, DiagnosticsDescriptors.UnionMustBeSealedOrHavePrivateConstructorsOnly, derivedType.GetTypeIdentifierLocation(context.CancellationToken), derivedType);
-            }
+
+            continue;
+         }
+
+         if (!reportedFileLocalCase && isFileLocal)
+         {
+            ReportDiagnostic(context, DiagnosticsDescriptors.FileLocalCaseOfClosedRegularUnion, location, type, union);
+            reportedFileLocalCase = true;
+         }
+
+         // The union of the chain in which the class is nested reports these rules for the class.
+         if (isNestedInUnionOfChain)
+            continue;
+
+         if (!reportedGenericCase && type.IsGenericType)
+         {
+            ReportDiagnostic(context, DiagnosticsDescriptors.UnionDerivedTypesMustNotBeGeneric, location, type);
+            reportedGenericCase = true;
+         }
+
+         // TTRESG054 and TTRESG055 do not depend on the union, so the first closed union decides.
+         if (!reportedUnsealedCase && !type.IsSealed && !isClosedIntermediate)
+         {
+            ReportUnsealedCase(context, type);
+            reportedUnsealedCase = true;
+         }
+
+         // A file-local case is not accessible because of the modifier 'file', which TTRESG088 reports, so it gets no second error.
+         if (!reportedLowerAccessibility && !isFileLocal && !type.IsAbstract && effectiveAccessibility < GetEffectiveAccessibility(union))
+         {
+            ReportDiagnostic(context, DiagnosticsDescriptors.NonAbstractDerivedUnionIsLessAccessibleThanBaseUnion, location, type, union);
+            reportedLowerAccessibility = true;
          }
       }
+   }
+
+   /// <summary>
+   /// Returns the lowest declared accessibility of the type and all its containing types.
+   /// Known gap, the same as in <see cref="NamedTypeSymbolExtensions.HasLowerAccessibility"/>: the order of the enum values treats 'Protected' as lower than 'Internal', although the two are not comparable.
+   /// </summary>
+   private static Accessibility GetEffectiveAccessibility(INamedTypeSymbol type)
+   {
+      var accessibility = type.DeclaredAccessibility;
+
+      for (var containingType = type.ContainingType; !ReferenceEquals(containingType, null); containingType = containingType.ContainingType)
+      {
+         if (containingType.DeclaredAccessibility < accessibility)
+            accessibility = containingType.DeclaredAccessibility;
+      }
+
+      return accessibility;
    }
 
    private static void CheckForNonDerivedUnionTypes(SymbolAnalysisContext context, INamedTypeSymbol type)

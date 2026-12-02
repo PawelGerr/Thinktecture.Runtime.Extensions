@@ -16,11 +16,11 @@ public enum NestedUnionParameterNameGeneration
    /// Simple naming strategy: Uses only the final type name as the parameter name.
    /// For example, a nested type <c>Failure.NotFound</c> generates the parameter name <c>notFound</c>.
    /// <para>
-   /// <b>WARNING:</b> This can cause parameter name collisions if multiple nested unions have types
-   /// with the same name. The C# compiler will report duplicate parameter errors if conflicts occur.
+   /// <b>WARNING:</b> This can cause parameter name collisions if two cases of the union have the same name.
+   /// A collision in one generated signature is error TTRESG089 of the source generator, and the generator emits no code for the union.
    /// </para>
    /// <example>
-   /// This will cause a compilation error:
+   /// This causes error TTRESG089:
    /// <code>
    /// [RegularUnion(NestedUnionParameterNames = NestedUnionParameterNameGeneration.Simple)]
    /// public partial class Response

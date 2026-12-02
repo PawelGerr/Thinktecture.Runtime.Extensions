@@ -337,7 +337,7 @@ Checklists for reviewing code changes to this library's source generators, analy
 - [ ] Diagnostic ID follows `TTRESG` prefix convention (IDs < 100 are primarily errors with rare exceptions; >= 100 = warnings/info)
 - [ ] Category is `Constants.ANALYZER_CATEGORY` (`"ThinktectureRuntimeExtensionsAnalyzer"`)
 - [ ] `context.EnableConcurrentExecution()` called
-- [ ] `context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None)` called
+- [ ] `context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None)` called. The one exception is `ThinktectureRuntimeExtensionsRegularUnionCoverageAnalyzer` with `GeneratedCodeAnalysisFlags.Analyze` without `ReportDiagnostics`: with `None` a class that only another source generator declares is not analyzed, and the compiler drops a diagnostic at a location in generated code, so it reports at the union declaration when `SymbolAnalysisContext.IsGeneratedCode` is `true`
 - [ ] Diagnostics reported with precise `Location` from syntax nodes (not symbol locations)
 - [ ] Error messages are clear and actionable
 - [ ] No false positives on valid configurations

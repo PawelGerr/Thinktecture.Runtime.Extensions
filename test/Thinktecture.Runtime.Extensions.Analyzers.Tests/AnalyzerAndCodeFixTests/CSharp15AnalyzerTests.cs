@@ -87,7 +87,7 @@ public class CSharp15AnalyzerTests
    }
 
    [Fact]
-   public async Task Should_report_TTRESG054_when_closed_nested_class_has_non_private_constructor()
+   public async Task Should_not_report_TTRESG054_when_closed_nested_class_has_non_private_constructor()
    {
       var code = """
 
@@ -100,7 +100,7 @@ public class CSharp15AnalyzerTests
             {
                public sealed class First : TestUnion;
 
-               public closed class {|#0:Second|} : TestUnion
+               public closed class Second : TestUnion
                {
                   public sealed class Third : Second;
                }
@@ -108,12 +108,11 @@ public class CSharp15AnalyzerTests
          }
          """ + CSharp15Polyfills.Source;
 
-      var expected = AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.Diagnostic("TTRESG054").WithLocation(0).WithArguments("Second");
-      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 
    [Fact]
-   public async Task Should_report_TTRESG055_when_nested_record_is_closed()
+   public async Task Should_not_report_TTRESG055_when_nested_record_is_closed()
    {
       var code = """
 
@@ -126,7 +125,7 @@ public class CSharp15AnalyzerTests
             {
                public sealed record First : TestUnion;
 
-               public closed record {|#0:Second|} : TestUnion
+               public closed record Second : TestUnion
                {
                   public sealed record Third : Second;
                }
@@ -134,7 +133,6 @@ public class CSharp15AnalyzerTests
          }
          """ + CSharp15Polyfills.Source;
 
-      var expected = AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.Diagnostic("TTRESG055").WithLocation(0).WithArguments("Second");
-      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly], expected);
+      await AnalyzerVerifier<ThinktectureRuntimeExtensionsAnalyzer>.VerifyAnalyzerAsync(code, [typeof(RegularUnionAttribute).Assembly]);
    }
 }

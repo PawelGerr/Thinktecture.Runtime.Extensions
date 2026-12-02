@@ -202,6 +202,67 @@ public static class NamedTypeSymbolExtensions
       return default;
    }
 
+   public static bool HasRegularUnionAttribute(this INamedTypeSymbol type)
+   {
+      var attributes = type.GetAttributes();
+
+      for (var i = 0; i < attributes.Length; i++)
+      {
+         if (attributes[i].AttributeClass.IsRegularUnionAttribute())
+            return true;
+      }
+
+      return false;
+   }
+
+   /// <summary>
+   /// Returns <c>true</c> when a declaration of the type carries the modifier <c>closed</c> (C# 15). In a compilation with generated code, the generated part counts.
+   /// </summary>
+   public static bool IsDeclaredClosed(this INamedTypeSymbol type, CancellationToken cancellationToken)
+   {
+      return type.IsAbstract && type.FindAbstractOrClosedModifier(cancellationToken).Text == Constants.Keywords.CLOSED;
+   }
+
+   /// <summary>
+   /// Returns <c>true</c> for a type with a regular union attribute that is closed: no declaration carries <c>abstract</c> or <c>closed</c> and
+   /// <paramref name="supportsClosedTypes"/> is <c>true</c> (the generated part then declares the type <c>closed</c>), or a declaration carries <c>closed</c>.
+   /// The source generator and the analyzer use this condition. A generated part is not required.
+   /// </summary>
+   public static bool IsClosedRegularUnion(this INamedTypeSymbol type, bool supportsClosedTypes, CancellationToken cancellationToken)
+   {
+      if (!type.HasRegularUnionAttribute())
+         return false;
+
+      return type.IsAbstract ? type.IsDeclaredClosed(cancellationToken) : supportsClosedTypes;
+   }
+
+   /// <summary>
+   /// Returns <c>true</c> when the type is nested in <paramref name="container"/>, at any depth. The original definitions are compared.
+   /// </summary>
+   public static bool IsNestedIn(this INamedTypeSymbol type, INamedTypeSymbol container)
+   {
+      var containerDefinition = container.OriginalDefinition;
+
+      for (var current = type.ContainingType; !ReferenceEquals(current, null); current = current.ContainingType)
+      {
+         if (SymbolEqualityComparer.Default.Equals(current.OriginalDefinition, containerDefinition))
+            return true;
+      }
+
+      return false;
+   }
+
+   public static bool IsFileLocalOrNestedInFileLocalType(this INamedTypeSymbol type)
+   {
+      for (var current = type; !ReferenceEquals(current, null); current = current.ContainingType)
+      {
+         if (current.IsFileLocal)
+            return true;
+      }
+
+      return false;
+   }
+
    public static Location GetTypeIdentifierLocation(this INamedTypeSymbol type, CancellationToken cancellationToken)
    {
       Location? inSourceLocation = null;

@@ -33,6 +33,9 @@ public sealed class RegularUnionAttribute : Attribute
    /// <summary>
    /// Controls how parameter names are generated in Switch/Map methods for nested Regular Union types.
    /// Default is <see cref="NestedUnionParameterNameGeneration.Default"/>, which includes intermediate type names.
+   /// With <see cref="NestedUnionParameterNameGeneration.Default"/>, the name is built from the containing types of the case and the name of the case.
+   /// When the case is nested in the union, the containing types of the union and the union itself are left out. A case <c>Result.Failure.NotFound</c> of the union <c>Result</c> gets <c>failureNotFound</c>,
+   /// and a case <c>Errors.NotFound</c> of a closed union that is not nested in the union gets <c>errorsNotFound</c>. The namespace is never part of the name.
    /// </summary>
    /// <example>
    /// <code>

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
@@ -61,8 +62,25 @@ public static class AnalyzerVerifier<TAnalyzer>
       await test.RunAsync(CancellationToken.None);
    }
 
+   /// <summary>
+   /// Verifies the analyzer on the compilation that the given source generators produce. A diagnostic that a generator reports is expected like a compiler diagnostic.
+   /// The generated sources are not compared.
+   /// </summary>
+   public static async Task VerifyAnalyzerAsync(
+      string source,
+      IEnumerable<Assembly> additionalReferences,
+      Type[] generators,
+      params DiagnosticResult[] expected)
+   {
+      var test = new AnalyzerTest(source, additionalReferences, expected) { Generators = generators };
+      test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
+      await test.RunAsync(CancellationToken.None);
+   }
+
    private class AnalyzerTest : CSharpAnalyzerTest<TAnalyzer, DefaultVerifier>
    {
+      public Type[] Generators { get; init; } = [];
+
       public AnalyzerTest(
          string source,
          IEnumerable<Assembly> additionalReferences,
@@ -75,6 +93,11 @@ public static class AnalyzerVerifier<TAnalyzer>
          TestState.AdditionalReferences.AddRange(TestReferenceAssemblies.WithoutFramework(additionalReferences));
 
          this.DisableNullableReferenceWarnings();
+      }
+
+      protected override IEnumerable<Type> GetSourceGenerators()
+      {
+         return Generators;
       }
    }
 }

@@ -127,6 +127,7 @@ SyntaxProvider (filter by attribute via ForAttributeWithMetadataName)
 
 1. `ThinktectureRuntimeExtensionsAnalyzer` -- 54 diagnostic rules (`TTRESG` prefix) for correct usage
 2. `ThinktectureRuntimeExtensionsInternalUsageAnalyzer` -- Prevents external use of internal APIs
+3. `ThinktectureRuntimeExtensionsRegularUnionCoverageAnalyzer` -- TTRESG090, the safety net of regular unions: reports a class that derives from a regular union of the current compilation but is missing from the generated case list
 
 ### Runtime Metadata
 
@@ -217,7 +218,7 @@ Skipping step 3 is a policy violation, even if you are confident you know the AP
 - Diagnostic IDs use `TTRESG` prefix (e.g., `TTRESG001`)
 - Category is always `"Thinktecture.Runtime.Extensions"`
 - Enable concurrent execution: `context.EnableConcurrentExecution()`
-- Configure generated code analysis: `context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None)`
+- Configure generated code analysis: `context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None)`. The one exception is `ThinktectureRuntimeExtensionsRegularUnionCoverageAnalyzer`: it uses `GeneratedCodeAnalysisFlags.Analyze` without `ReportDiagnostics`, because a class that only another source generator declares is not analyzed with `None`, and the compiler drops an analyzer diagnostic at a location in generated code. It therefore reports at the class when `SymbolAnalysisContext.IsGeneratedCode` is `false`, and at the union declaration otherwise.
 - Report diagnostics with precise locations
 
 **Test Code**:

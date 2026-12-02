@@ -7,8 +7,12 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
    public string Name { get; }
    public bool IsAbstract { get; }
 
-   // True for a nested union without 'abstract' and without 'closed': only its own generated part makes it abstract.
+   // True for a union case without 'abstract' and without 'closed' that has its own regular union attribute and subtypes in the case list: only its own generated part makes it abstract.
    public bool IsAbstractByGeneratedPart { get; }
+
+   // The number of containing types that the parameter name of Switch/Map leaves out: the containers of the union plus the union itself when the case is nested in the union, otherwise 0.
+   public int UnionPrefixLength { get; }
+
    public bool IsInterface { get; }
    public Accessibility DeclaredAccessibility { get; }
    public SpecialType SpecialType { get; }
@@ -22,22 +26,23 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
       INamedTypeSymbol type,
       ImmutableArray<ContainingTypeState> containingTypes,
       INamedTypeSymbol typeDefinition,
-      ImmutableArray<DefaultMemberState> uniqueSingleArgumentConstructors)
+      ImmutableArray<DefaultMemberState> uniqueSingleArgumentConstructors,
+      int unionPrefixLength,
+      bool isAbstractByGeneratedPart)
    {
       Name = type.Name;
       TypeFullyQualified = type.ToFullyQualifiedDisplayString();
       TypeDefinitionFullyQualified = typeDefinition.ToFullyQualifiedDisplayString();
 
-      // The base type is never null here: FindDerivedInnerTypes only returns types that are derived from
-      // the union, and the transform reports TTRESG098 before constructing this state if it ever were null.
+      // The base type is never null here: every case derives from the union, and the transform reports
+      // TTRESG098 before constructing this state if it ever were null.
       var baseType = type.BaseType!;
 
       BaseTypeFullyQualified = baseType.ToFullyQualifiedDisplayString();
       BaseTypeDefinitionFullyQualified = baseType.GetGenericTypeDefinition().ToFullyQualifiedDisplayString();
       IsAbstract = type.IsAbstract;
-      IsAbstractByGeneratedPart = !type.IsAbstract
-                                  && type.GetAttributes().Any(static a => a.AttributeClass.IsRegularUnionAttribute())
-                                  && type.FindDerivedInnerTypes().Count > 0;
+      IsAbstractByGeneratedPart = isAbstractByGeneratedPart;
+      UnionPrefixLength = unionPrefixLength;
       IsInterface = type.TypeKind == TypeKind.Interface;
       DeclaredAccessibility = type.DeclaredAccessibility;
       SpecialType = type.SpecialType;
@@ -63,6 +68,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
              && BaseTypeFullyQualified == other.BaseTypeFullyQualified
              && IsAbstract == other.IsAbstract
              && IsAbstractByGeneratedPart == other.IsAbstractByGeneratedPart
+             && UnionPrefixLength == other.UnionPrefixLength
              && IsInterface == other.IsInterface
              && DeclaredAccessibility == other.DeclaredAccessibility
              && SpecialType == other.SpecialType
@@ -79,6 +85,7 @@ public sealed class RegularUnionTypeMemberState : IEquatable<RegularUnionTypeMem
          hashCode = (hashCode * 397) ^ BaseTypeFullyQualified.GetHashCode();
          hashCode = (hashCode * 397) ^ IsAbstract.GetHashCode();
          hashCode = (hashCode * 397) ^ IsAbstractByGeneratedPart.GetHashCode();
+         hashCode = (hashCode * 397) ^ UnionPrefixLength;
          hashCode = (hashCode * 397) ^ IsInterface.GetHashCode();
          hashCode = (hashCode * 397) ^ (int)DeclaredAccessibility;
          hashCode = (hashCode * 397) ^ (int)SpecialType;

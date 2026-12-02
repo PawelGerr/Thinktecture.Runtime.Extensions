@@ -117,7 +117,7 @@ public sealed class RegularUnionCodeGenerator : CodeGeneratorBase
    {
       var skipLevels = _state.Settings.NestedUnionParameterNames == NestedUnionParameterNameGeneration.Simple
                           ? typeMember.ContainingTypes.Length
-                          : _state.ContainingTypes.Length + 1;
+                          : typeMember.UnionPrefixLength;
 
       var argName = typeMember.ContainingTypes
                               .MakeFullyQualifiedArgumentName(typeMember.Name, skipLevels, sb);
@@ -171,13 +171,57 @@ namespace ").Append(_state.Namespace).Append(@";
 
    ").Append(GENERATED_CODE_ATTRIBUTE).Append(@"
    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-   private ").Append(_state.Name).Append(@"()
+   ").Append(_state.HasOutsideCases ? "private protected " : "private ").Append(_state.Name).Append(@"()
    {
    }");
       }
 
       cancellationToken.ThrowIfCancellationRequested();
 
+      foreach (var signatures in GetSwitchMapSignatures())
+      {
+         var typeMembers = signatures.TypeMembers;
+
+         if (signatures.Switch)
+         {
+            GenerateSwitchForAction(false, false, typeMembers);
+
+            if (signatures.SwitchPartially)
+               GenerateSwitchForAction(false, true, typeMembers);
+
+            GenerateSwitchForAction(true, false, typeMembers);
+
+            if (signatures.SwitchPartially)
+               GenerateSwitchForAction(true, true, typeMembers);
+
+            GenerateSwitchForFunc(false, false, typeMembers);
+
+            if (signatures.SwitchPartially)
+               GenerateSwitchForFunc(false, true, typeMembers);
+
+            GenerateSwitchForFunc(true, false, typeMembers);
+
+            if (signatures.SwitchPartially)
+               GenerateSwitchForFunc(true, true, typeMembers);
+         }
+
+         if (signatures.Map)
+            GenerateMap(false, typeMembers);
+
+         if (signatures.MapPartially)
+            GenerateMap(true, typeMembers);
+      }
+
+      GenerateConversionsFromValue();
+
+      _sb.Append(@"
+}");
+   }
+
+   // Decides per member list which Switch/Map methods are emitted. 'GenerateUnion' and 'FindDuplicateParameterName' both read this result,
+   // so that the check of the parameter names and the emission cannot differ.
+   private List<SwitchMapSignatures> GetSwitchMapSignatures()
+   {
       var typeMembersToProcess = _state.Settings.SwitchMapOverloads
                                        .Select(FilterTypeMembersForOverload)
                                        .Prepend(_typeMembers)
@@ -185,50 +229,95 @@ namespace ").Append(_state.Namespace).Append(@";
 
       var mapParameterCounts = new HashSet<int>();
       var mapPartiallyParameterCounts = new HashSet<int>();
+      var signatures = new List<SwitchMapSignatures>();
 
       foreach (var typeMembers in typeMembersToProcess)
       {
          if (typeMembers.Count <= 0)
             continue;
 
-         if (_state.Settings.SwitchMethods != SwitchMapMethodsGeneration.None)
+         var generateSwitch = _state.Settings.SwitchMethods != SwitchMapMethodsGeneration.None;
+         var generateSwitchPartially = _state.Settings.SwitchMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads;
+
+         // All parameters of 'Map' have the type 'TResult', so two overloads with the same number of parameters are the same method (CS0111).
+         var generateMap = _state.Settings.MapMethods != SwitchMapMethodsGeneration.None
+                           && mapParameterCounts.Add(GetCaseMembers(typeMembers).Count);
+         var generateMapPartially = _state.Settings.MapMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads
+                                    && mapPartiallyParameterCounts.Add(typeMembers.Count);
+
+         signatures.Add(new SwitchMapSignatures(typeMembers, generateSwitch, generateSwitchPartially, generateMap, generateMapPartially));
+      }
+
+      return signatures;
+   }
+
+   /// <summary>
+   /// Returns the first two cases that get the same parameter name in one emitted Switch/Map signature, or <c>null</c>.
+   /// The two cases are fully qualified without <c>global::</c> and in the order of <see cref="RegularUnionSourceGenState.TypeMembers"/>.
+   /// </summary>
+   public static (string FirstCase, string SecondCase, string ParameterName)? FindDuplicateParameterName(
+      RegularUnionSourceGenState state,
+      StringBuilder sb)
+   {
+      return new RegularUnionCodeGenerator(state, sb).FindDuplicateParameterName();
+   }
+
+   private (string FirstCase, string SecondCase, string ParameterName)? FindDuplicateParameterName()
+   {
+      foreach (var signatures in GetSwitchMapSignatures())
+      {
+         // The full overloads have one parameter per 'case', the partial overloads one parameter per member of the list.
+         if (signatures.Switch || signatures.Map)
          {
-            GenerateSwitchForAction(false, false, typeMembers);
+            var duplicate = FindDuplicateParameterName(GetCaseMembers(signatures.TypeMembers));
 
-            if (_state.Settings.SwitchMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads)
-               GenerateSwitchForAction(false, true, typeMembers);
-
-            GenerateSwitchForAction(true, false, typeMembers);
-
-            if (_state.Settings.SwitchMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads)
-               GenerateSwitchForAction(true, true, typeMembers);
-
-            GenerateSwitchForFunc(false, false, typeMembers);
-
-            if (_state.Settings.SwitchMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads)
-               GenerateSwitchForFunc(false, true, typeMembers);
-
-            GenerateSwitchForFunc(true, false, typeMembers);
-
-            if (_state.Settings.SwitchMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads)
-               GenerateSwitchForFunc(true, true, typeMembers);
+            if (duplicate.HasValue)
+               return duplicate;
          }
 
-         if (_state.Settings.MapMethods != SwitchMapMethodsGeneration.None)
+         if (signatures.SwitchPartially || signatures.MapPartially)
          {
-            // All parameters of 'Map' have the type 'TResult', so two overloads with the same number of parameters are the same method (CS0111).
-            if (mapParameterCounts.Add(GetCaseMembers(typeMembers).Count))
-               GenerateMap(false, typeMembers);
+            var duplicate = FindDuplicateParameterName(signatures.TypeMembers);
 
-            if (_state.Settings.MapMethods == SwitchMapMethodsGeneration.DefaultWithPartialOverloads && mapPartiallyParameterCounts.Add(typeMembers.Count))
-               GenerateMap(true, typeMembers);
+            if (duplicate.HasValue)
+               return duplicate;
          }
       }
 
-      GenerateConversionsFromValue();
+      return null;
+   }
 
-      _sb.Append(@"
-}");
+   private (string FirstCase, string SecondCase, string ParameterName)? FindDuplicateParameterName(IReadOnlyList<TypeMember> typeMembers)
+   {
+      var membersByName = new Dictionary<string, TypeMember>(StringComparer.Ordinal);
+
+      for (var i = 0; i < typeMembers.Count; i++)
+      {
+         var typeMember = typeMembers[i];
+
+         if (!membersByName.TryGetValue(typeMember.ArgumentName, out var otherMember))
+         {
+            membersByName.Add(typeMember.ArgumentName, typeMember);
+            continue;
+         }
+
+         var (first, second) = _state.TypeMembers.IndexOf(otherMember.State) <= _state.TypeMembers.IndexOf(typeMember.State)
+                                  ? (otherMember, typeMember)
+                                  : (typeMember, otherMember);
+
+         return (RemoveGlobalPrefix(first.State.TypeFullyQualified), RemoveGlobalPrefix(second.State.TypeFullyQualified), typeMember.ArgumentName);
+      }
+
+      return null;
+   }
+
+   private static string RemoveGlobalPrefix(string typeFullyQualified)
+   {
+      const string globalPrefix = "global::";
+
+      return typeFullyQualified.StartsWith(globalPrefix, StringComparison.Ordinal)
+                ? typeFullyQualified.Substring(globalPrefix.Length)
+                : typeFullyQualified;
    }
 
    private void GenerateConversionsFromValue()
@@ -845,6 +934,13 @@ namespace ").Append(_state.Namespace).Append(@";
          currentBaseType = currentBaseType.BaseType;
       }
    }
+
+   private readonly record struct SwitchMapSignatures(
+      IReadOnlyList<TypeMember> TypeMembers,
+      bool Switch,
+      bool SwitchPartially,
+      bool Map,
+      bool MapPartially);
 
    private sealed record TypeMember(
       RegularUnionTypeMemberState State,

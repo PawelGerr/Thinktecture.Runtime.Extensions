@@ -22,6 +22,9 @@ public sealed class RegularUnionSourceGenState
    // True when the compiler accepts 'closed' in the compilation of the type (C# 15 and 'IsClosedTypeAttribute').
    public bool IsClosedSupported { get; }
 
+   // True when at least one case is not nested in the union type. The generated constructor is then 'private protected'.
+   public bool HasOutsideCases { get; }
+
    public bool IsTypeParameter => false;
    public bool IsReferenceType => true;
    public bool IsValueType => false;
@@ -38,7 +41,8 @@ public sealed class RegularUnionSourceGenState
       ImmutableArray<ContainingTypeState> containingTypes,
       ImmutableArray<RegularUnionTypeMemberState> typeMembers,
       RegularUnionSettings settings,
-      bool isClosedSupported)
+      bool isClosedSupported,
+      bool hasOutsideCases)
    {
       Name = type.Name;
       Namespace = type.ContainingNamespace?.IsGlobalNamespace == true ? null : type.ContainingNamespace?.ToString();
@@ -51,6 +55,7 @@ public sealed class RegularUnionSourceGenState
       IsRecord = type.IsRecord;
       IsAbstract = type.IsAbstract;
       IsClosedSupported = isClosedSupported;
+      HasOutsideCases = hasOutsideCases;
       TypeMembers = typeMembers;
       Settings = settings;
    }
@@ -71,6 +76,7 @@ public sealed class RegularUnionSourceGenState
              && IsRecord == other.IsRecord
              && IsAbstract == other.IsAbstract
              && IsClosedSupported == other.IsClosedSupported
+             && HasOutsideCases == other.HasOutsideCases
              && HasNonDefaultConstructor == other.HasNonDefaultConstructor
              && Settings.Equals(other.Settings)
              && GenericParameters.SequenceEqual(other.GenericParameters)
@@ -86,6 +92,7 @@ public sealed class RegularUnionSourceGenState
          hashCode = (hashCode * 397) ^ IsRecord.GetHashCode();
          hashCode = (hashCode * 397) ^ IsAbstract.GetHashCode();
          hashCode = (hashCode * 397) ^ IsClosedSupported.GetHashCode();
+         hashCode = (hashCode * 397) ^ HasOutsideCases.GetHashCode();
          hashCode = (hashCode * 397) ^ HasNonDefaultConstructor.GetHashCode();
          hashCode = (hashCode * 397) ^ Settings.GetHashCode();
          hashCode = (hashCode * 397) ^ GenericParameters.ComputeHashCode();

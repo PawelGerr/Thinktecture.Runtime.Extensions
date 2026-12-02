@@ -336,6 +336,8 @@ public async Task Should_report_diagnostic_when_type_not_partial()
 }
 ```
 
+An analyzer that needs generated code, for example the coverage analyzer of TTRESG090, which reads the case list of the generated metadata, uses the overload of `AnalyzerVerifier.VerifyAnalyzerAsync` with the parameter `Type[] generators`. It runs the given source generators before the analyzer, expects a generator diagnostic like a compiler diagnostic, and does not compare the generated sources. The test generators in `Analyzers.Tests/Verifiers/DerivedClassEmittingGenerator.cs` cover generated declarations: `DerivedClassEmittingGenerator` emits a class that only a source generator declares, and `PartialClassEmittingGenerator` emits a second declaration of a partial class that the test also declares in user code.
+
 ### Code Fix Tests
 
 Test that code fix providers produce correct fixes:

@@ -254,7 +254,9 @@ RegularUnionAttribute()
 **NestedUnionParameterNames Values**:
 
 - **`Default` (0)**: Includes intermediate type names in parameter names (e.g., `failureNotFound` for `Failure.NotFound`). Ensures uniqueness but results in longer names. **This is backward compatible and the current behavior.**
-- **`Simple` (1)**: Uses only the final type name (e.g., `notFound` for `Failure.NotFound`). Shorter and more readable, but **can cause compilation errors if multiple nested unions have types with the same name**.
+- **`Simple` (1)**: Uses only the final type name (e.g., `notFound` for `Failure.NotFound`). Shorter and more readable, but **two cases with the same name collide**.
+
+With `Default`, the name is built from the containing types of the case plus the type name. The containing types of the union and the union itself are left out only when the case is nested in the union (`RegularUnionTypeMemberState.UnionPrefixLength`). Therefore a case `Errors.NotFound` of a closed union outside the union type gets `errorsNotFound`, a top-level case `NotFound` gets `notFound`, and `B.NotFound` for the union `A.Result` gets `bNotFound`. The namespace is never part of the name. Two cases with the same parameter name in one generated `Switch` or `Map` signature are error TTRESG089 of the source generator, in both modes, and the union then gets no generated code.
 
 **Example**:
 
